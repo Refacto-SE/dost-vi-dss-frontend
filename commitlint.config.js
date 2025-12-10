@@ -1,21 +1,21 @@
 module.exports = {
-  extends: ['@commitlint/config-conventional'],
+  extends: ["@commitlint/config-conventional"],
   rules: {
-    'type-enum': [
+    "type-enum": [
       2,
-      'always',
+      "always",
       [
-        'feat', // New feature
-        'fix', // Bug fix
-        'docs', // Documentation only changes
-        'style', // Code style changes (formatting, missing semi colons, etc)
-        'refactor', // Code refactoring
-        'perf', // Performance improvements
-        'test', // Adding or updating tests
-        'chore', // Maintenance tasks
-        'revert', // Reverting changes
-        'build', // Build system changes
-        'ci', // CI configuration changes
+        "feat", // New feature
+        "fix", // Bug fix
+        "docs", // Documentation only changes
+        "style", // Code style changes (formatting, missing semi colons, etc)
+        "refactor", // Code refactoring
+        "perf", // Performance improvements
+        "test", // Adding or updating tests
+        "chore", // Maintenance tasks
+        "revert", // Reverting changes
+        "build", // Build system changes
+        "ci", // CI configuration changes
       ],
     ],
   },
