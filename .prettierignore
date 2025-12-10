@@ -1,0 +1,7 @@
+build/
+dist/
+*.min.js
+*.bundle.js
+*.css
+*.scss
+*.html
