@@ -1,8 +1,8 @@
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Card } from "@/components/ui/card"
+import { Button } from "@/src/components/ui/button";
+import { Input } from "@/src/components/ui/input";
+import { Label } from "@/src/components/ui/label";
+import { Checkbox } from "@/src/components/ui/checkbox";
+import { Card } from "@/src/components/ui/card";
 
 export default function SampleTest() {
   return (
@@ -21,5 +21,5 @@ export default function SampleTest() {
         <Button type="submit">Shadcn Submit</Button>
       </Card>
     </main>
-  )
+  );
 }
