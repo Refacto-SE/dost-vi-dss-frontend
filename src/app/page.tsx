@@ -1,6 +1,6 @@
 "use client";
 
-import { UploadPage } from "./uploadpage";
+import { UploadPage } from "../pages/upload-page";
 import Sidebar from "../components/ui/sidebar";
 import Header from "../components/ui/header";
 import React, { useState } from "react";
