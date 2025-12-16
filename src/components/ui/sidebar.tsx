@@ -18,9 +18,9 @@ interface SidebarProps {
 
 export default function Sidebar({ onNavigate, activePage }: SidebarProps) {
   return (
-    <aside className="h-screen group/sidebar bg-white border-r flex flex-col py-6 px-2 shadow-sm transition-all duration-300 w-16 hover:w-64">
-      <div className="flex items-center gap-3 px-4 mb-8 transition-all duration-300 w-full">
-        <div className="w-9 h-10 rounded-full bg-blue-700 flex items-center justify-center text-white text-xl font-bold flex-shrink-0">
+    <aside className="h-screen group/sidebar bg-white border-r flex flex-col py-6 px-2 shadow-sm transition-all duration-300 w-16 hover:w-64 overflow-visible">
+      <div className="flex items-center gap-3 px-2 mb-8 transition-all duration-300 w-full">
+        <div className="w-10 h-10 rounded-full bg-blue-700 flex items-center justify-center text-white text-xl font-bold flex-shrink-0 transition-all duration-300">
           D
         </div>
         <div className="sidebar-label opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 whitespace-nowrap overflow-hidden">
