@@ -15,6 +15,14 @@ export default function LoginInterface(){
     const [error, setError] = useState('')
     const [isLoading, setIsLoading] = useState(false)
 
+   const handleLogin = async (e: any) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError('');
+
+   console.log("login button clicked")
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#0033A0] via-[#0033A0] to-[#CE1126]/30 flex items-center justify-center p-4">
       <div className="w-full max-w-md">
@@ -39,7 +47,7 @@ export default function LoginInterface(){
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <form className="space-y-4">
+            <form onSubmit={handleLogin} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="email">Email</Label>
                 <Input
