@@ -1,4 +1,6 @@
+"use client";
 import React from "react";
+import Link from "next/link";
 
 const menuItems = [
   { label: "Dashboard", key: "dashboard", active: true },
@@ -11,16 +13,11 @@ const menuItems = [
   { label: "Settings", key: "settings" },
 ];
 
-interface SidebarProps {
-  onNavigate?: (page: string) => void;
-  activePage?: string;
-}
-
-export default function Sidebar({ onNavigate, activePage }: SidebarProps) {
+function Sidebar() {
   return (
     <aside className="h-screen group/sidebar bg-white border-r flex flex-col py-6 px-2 shadow-sm transition-all duration-300 w-16 hover:w-64 overflow-visible">
       <div className="flex items-center gap-3 px-2 mb-8 transition-all duration-300 w-full">
-        <div className="w-10 h-10 rounded-full bg-blue-700 flex items-center justify-center text-white text-xl font-bold flex-shrink-0 transition-all duration-300">
+        <div className="w-10 h-10 rounded-full bg-blue-700 flex items-center justify-center text-white text-xl font-bold shrink-0 transition-all duration-300">
           D
         </div>
         <div className="sidebar-label opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 whitespace-nowrap overflow-hidden">
@@ -35,22 +32,28 @@ export default function Sidebar({ onNavigate, activePage }: SidebarProps) {
       <nav className="flex-1">
         <ul className="space-y-1">
           {menuItems.map((item) => {
-            const isActive = activePage === item.key;
+            let href = "/";
+            switch (item.key) {
+              case "dashboard":
+                href = "/";
+                break;
+              case "upload":
+                href = "/upload-project";
+                break;
+              default:
+                href = "/" + item.key;
+            }
             return (
               <li key={item.label}>
-                <a
-                  href="#"
-                  className={`flex items-center gap-3 px-4 py-2 rounded-lg transition-colors
-                    ${isActive ? "bg-blue-50 text-blue-700 font-semibold" : "text-gray-700"}
-                    hover:bg-blue-100 hover:text-blue-900`}
-                  style={{ cursor: "pointer", minWidth: 0 }}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    if (onNavigate) onNavigate(item.key);
-                  }}
+                <Link
+                  href={href}
+                  className={
+                    "flex items-center gap-3 px-4 py-2 rounded-lg transition-colors text-gray-700 hover:bg-blue-100 hover:text-blue-900"
+                  }
+                  style={{ minWidth: 0 }}
                 >
-                  {/* Icon - always visible */}
-                  <span className="flex-shrink-0 flex items-center justify-center w-6 h-6">
+                  {/* Icon will be visible when collapsed */}
+                  <span className="shrink-0 flex items-center justify-center w-6 h-6">
                     {item.key === "dashboard" && (
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -219,7 +222,7 @@ export default function Sidebar({ onNavigate, activePage }: SidebarProps) {
                   <span className="truncate sidebar-label opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 ml-2">
                     {item.label}
                   </span>
-                </a>
+                </Link>
               </li>
             );
           })}
@@ -228,3 +231,5 @@ export default function Sidebar({ onNavigate, activePage }: SidebarProps) {
     </aside>
   );
 }
+
+export default Sidebar;
