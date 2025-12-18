@@ -1,6 +1,7 @@
 import React from "react";
 import { Label } from "../../components/ui/label";
 import { Upload, CheckCircle } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 
 interface FileUploadFieldProps {
   id: string;
@@ -15,6 +16,8 @@ export function FileUploadField({
   file,
   onFileChange,
 }: FileUploadFieldProps) {
+  const [error, setError] = React.useState<string | null>(null);
+
   return (
     <div className="space-y-3">
       <Label className="text-base">{label}</Label>
@@ -34,7 +37,7 @@ export function FileUploadField({
                   const maxSizeInMB = 100; // Maximum file size
                   const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
                   if (file.size > maxSizeInBytes) {
-                    alert(
+                    setError(
                       `File size exceeds ${maxSizeInMB}MB. Please upload a smaller file.`
                     );
                     return;
@@ -53,6 +56,12 @@ export function FileUploadField({
             {file ? file.name : "Choose File"}
           </span>
         </div>
+        {error && (
+          <Alert variant="destructive" className="mt-4">
+            <AlertTitle>Error</AlertTitle>
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
+        )}
         {file && (
           <div className="mt-4 flex items-center gap-2 text-green-600 bg-green-50 p-3 rounded-lg">
             <CheckCircle className="w-5 h-5" />

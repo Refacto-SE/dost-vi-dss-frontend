@@ -1,19 +1,21 @@
+"use client";
+
 import React from "react";
 
 export default function Header() {
   return (
-    <header className="w-full flex items-center justify-between px-6 py-3 bg-white shadow-sm">
+    <header className="w-full flex items-center justify-between px-4 py-2 bg-white shadow-sm">
       <div className="flex flex-col gap-0">
-        <span className="text-2xl font-semibold text-gray-800">
+        <span className="text-xl font-semibold text-gray-800">
           DOST VI Decision Support System
         </span>
-        <span className="mt-1 text-sm text-gray-500">
+        <span className="mt-1 text-xs text-gray-500">
           SETUP Program Evaluation Platform
         </span>
       </div>
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-3">
         <div className="flex items-center gap-2">
-          <span className="w-8 h-8 flex items-center justify-center rounded-full bg-blue-700 text-white font-semibold text-lg">
+          <span className="w-7 h-7 flex items-center justify-center rounded-full bg-blue-700 text-white font-semibold text-md">
             MS
           </span>
           <div className="flex flex-col leading-tight">
@@ -22,8 +24,11 @@ export default function Header() {
           </div>
         </div>
         <button
-          className="p-2 rounded-full hover:bg-gray-100 focus:outline-none"
+          className="p-2 rounded-full hover:bg-gray-100 focus:outline-none cursor-pointer"
           aria-label="Log out"
+          onClick={() => {
+            // logout logic here
+          }}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

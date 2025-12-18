@@ -3,7 +3,7 @@ import React from "react";
 import Link from "next/link";
 
 const menuItems = [
-  { label: "Dashboard", key: "dashboard" },
+  { label: "Dashboard", key: "dashboard", active: true },
   { label: "Upload Proposal", key: "upload" },
   { label: "AI Prediction", key: "prediction" },
   { label: "Recommendations", key: "recommendations" },
@@ -14,8 +14,16 @@ const menuItems = [
 ];
 
 function Sidebar() {
+  const [isExpanded, setIsExpanded] = React.useState(false);
+
   return (
-    <aside className="h-screen group/sidebar bg-white border-r flex flex-col py-6 px-2 shadow-sm transition-all duration-300 w-16 hover:w-64 overflow-visible">
+    <aside
+      className={`h-screen group/sidebar bg-white border-r flex flex-col py-6 px-2 shadow-sm transition-all duration-300 ${
+        isExpanded ? "w-64" : "w-16"
+      } overflow-visible`}
+      onMouseEnter={() => setIsExpanded(true)}
+      onMouseLeave={() => setIsExpanded(false)}
+    >
       <div className="flex items-center gap-3 px-2 mb-8 transition-all duration-300 w-full">
         <div className="w-10 h-10 rounded-full bg-blue-700 flex items-center justify-center text-white text-xl font-bold shrink-0 transition-all duration-300">
           D
@@ -50,6 +58,7 @@ function Sidebar() {
                   className={
                     "flex items-center gap-3 px-4 py-2 rounded-lg transition-colors text-gray-700 hover:bg-blue-100 hover:text-blue-900"
                   }
+                  aria-current={item.active ? "page" : undefined}
                   style={{ minWidth: 0 }}
                 >
                   <span className="shrink-0 flex items-center justify-center w-6 h-6">

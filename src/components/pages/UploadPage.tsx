@@ -107,7 +107,7 @@ export function UploadPage({ onNavigate }: { onNavigate?: () => void }) {
               {/* Submit Button */}
               <Button
                 type="submit"
-                className="w-full h-12 bg-[#0033A0] hover:bg-[#0033A0]/90 text-white shadow-lg hover:shadow-xl transition-all"
+                className="w-full h-12 bg-[#0033A0] hover:bg-[#0033A0]/90 text-white shadow-lg hover:shadow-xl transition-all cursor-pointer"
                 size="lg"
               >
                 <Brain className="w-5 h-5 mr-2" />
@@ -117,7 +117,6 @@ export function UploadPage({ onNavigate }: { onNavigate?: () => void }) {
           </Card>
         </form>
       </div>
-      {/* )} */}
     </div>
   );
 }

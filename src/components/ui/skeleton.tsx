@@ -38,10 +38,7 @@ export const SkeletonBlock: React.FC<SkeletonBlockProps> = ({
   return (
     <div className={cn(rowGap, className)}>
       {Array.from({ length: rows }).map((_, index) => (
-        <div
-          key={index}
-          className={`bg-gray-200 dark:bg-gray-700 rounded ${rowHeight}`}
-        />
+        <Skeleton key={index} className={rowHeight} />
       ))}
     </div>
   );
