@@ -1,7 +1,6 @@
 import React from "react";
 import { Label } from "../../components/ui/label";
 import { Upload, CheckCircle } from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 
 interface FileUploadFieldProps {
   id: string;
@@ -28,6 +27,9 @@ export function FileUploadField({
             htmlFor={id}
           >
             <Upload className="w-6 h-6 text-[#0033A0]" />
+            <div aria-live="polite" aria-atomic="true" className="sr-only">
+              {error && <span>{error}</span>}
+            </div>
             <input
               type="file"
               accept=".pdf,.docx"
@@ -42,6 +44,7 @@ export function FileUploadField({
                     );
                     return;
                   }
+                  setError(null); // Clear error if file is valid
                   onFileChange(file);
                 }
               }}
@@ -56,12 +59,6 @@ export function FileUploadField({
             {file ? file.name : "Choose File"}
           </span>
         </div>
-        {error && (
-          <Alert variant="destructive" className="mt-4">
-            <AlertTitle>Error</AlertTitle>
-            <AlertDescription>{error}</AlertDescription>
-          </Alert>
-        )}
         {file && (
           <div className="mt-4 flex items-center gap-2 text-green-600 bg-green-50 p-3 rounded-lg">
             <CheckCircle className="w-5 h-5" />

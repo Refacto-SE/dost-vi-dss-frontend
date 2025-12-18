@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 const menuItems = [
   { label: "Dashboard", key: "dashboard", active: true },
@@ -15,6 +16,7 @@ const menuItems = [
 
 function Sidebar() {
   const [isExpanded, setIsExpanded] = React.useState(false);
+  const pathname = usePathname();
 
   return (
     <aside
@@ -55,10 +57,8 @@ function Sidebar() {
               <li key={item.label}>
                 <Link
                   href={href}
-                  className={
-                    "flex items-center gap-3 px-4 py-2 rounded-lg transition-colors text-gray-700 hover:bg-blue-100 hover:text-blue-900"
-                  }
-                  aria-current={item.active ? "page" : undefined}
+                  className={`flex items-center gap-3 px-4 py-2 rounded-lg transition-colors text-gray-700 hover:bg-blue-100 hover:text-blue-900 ${pathname === href ? "!text-blue-900 !font-bold" : ""}`}
+                  aria-current={pathname === href ? "page" : undefined}
                   style={{ minWidth: 0 }}
                 >
                   <span className="shrink-0 flex items-center justify-center w-6 h-6">
