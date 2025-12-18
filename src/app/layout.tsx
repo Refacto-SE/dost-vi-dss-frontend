@@ -29,11 +29,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <div style={{ display: "flex", height: "100vh" }}>
+        <div className="flex h-screen">
           <Sidebar />
-          <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
+          <div className="flex flex-1 flex-col">
             <Header />
-            <main style={{ flex: 1 }}>{children}</main>
+            <main className="flex-1">{children}</main>
           </div>
         </div>
       </body>

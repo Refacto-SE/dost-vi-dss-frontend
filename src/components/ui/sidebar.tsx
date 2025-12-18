@@ -32,7 +32,7 @@ function Sidebar() {
       <nav className="flex-1">
         <ul className="space-y-1">
           {menuItems.map((item) => {
-            let href = "/";
+            let href;
             switch (item.key) {
               case "dashboard":
                 href = "/";
@@ -52,7 +52,6 @@ function Sidebar() {
                   }
                   style={{ minWidth: 0 }}
                 >
-                  {/* Icon will be visible when collapsed */}
                   <span className="shrink-0 flex items-center justify-center w-6 h-6">
                     {item.key === "dashboard" && (
                       <svg
@@ -218,7 +217,7 @@ function Sidebar() {
                       </svg>
                     )}
                   </span>
-                  {/* icon only visible */}
+                  {/* label text will be hidden when sidebar is collapsed */}
                   <span className="truncate sidebar-label opacity-0 group-hover/sidebar:opacity-100 transition-opacity duration-300 ml-2">
                     {item.label}
                   </span>

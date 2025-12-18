@@ -2,5 +2,5 @@
 import { UploadPage } from "../../components/pages/UploadPage";
 
 export default function UploadPageRoute() {
-  return <UploadPage onNavigate={() => {}} />;
+  return <UploadPage />;
 }

@@ -30,7 +30,17 @@ export function FileUploadField({
               accept=".pdf,.docx"
               onChange={(e) => {
                 const file = e.target.files?.[0];
-                if (file) onFileChange(file);
+                if (file) {
+                  const maxSizeInMB = 100; // Maximum file size
+                  const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
+                  if (file.size > maxSizeInBytes) {
+                    alert(
+                      `File size exceeds ${maxSizeInMB}MB. Please upload a smaller file.`
+                    );
+                    return;
+                  }
+                  onFileChange(file);
+                }
               }}
               className="hidden"
               id={id}

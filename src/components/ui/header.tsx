@@ -21,7 +21,10 @@ export default function Header() {
             <span className="text-xs text-gray-500">Admin</span>
           </div>
         </div>
-        <button className="p-2 rounded-full hover:bg-gray-100 focus:outline-none">
+        <button
+          className="p-2 rounded-full hover:bg-gray-100 focus:outline-none"
+          aria-label="Log out"
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
