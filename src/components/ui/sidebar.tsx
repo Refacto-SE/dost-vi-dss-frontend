@@ -3,7 +3,7 @@ import React from "react";
 import Link from "next/link";
 
 const menuItems = [
-  { label: "Dashboard", key: "dashboard", active: true },
+  { label: "Dashboard", key: "dashboard" },
   { label: "Upload Proposal", key: "upload" },
   { label: "AI Prediction", key: "prediction" },
   { label: "Recommendations", key: "recommendations" },
