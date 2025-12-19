@@ -6,14 +6,13 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "../../components/ui/card";
-import { Button } from "../../components/ui/button";
-import { Alert, AlertDescription } from "../../components/ui/alert";
+} from "../../ui/card";
+import { Button } from "../../ui/button";
+import { Alert, AlertDescription } from "../../ui/alert";
 import { FileText, Brain } from "lucide-react";
-import { UploadHeader } from "./UploadHeader";
-import { FileUploadField } from "./FileUploadField";
+import { FileUploadField } from "../file-upload-field/FileUploadField";
 import { useRouter } from "next/navigation";
-import { Skeleton } from "../../components/ui/skeleton"; // Import Skeleton component
+import { Skeleton } from "../../ui/skeleton"; // Import Skeleton component
 
 export function UploadPage({ onNavigate }: { onNavigate?: () => void }) {
   const router = useRouter();
@@ -64,7 +63,14 @@ export function UploadPage({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="min-h-[calc(100vh-200px)] flex items-center justify-center py-8">
       <div className="w-full max-w-2xl px-4">
-        <UploadHeader />
+        <div className="text-center mb-8">
+          <h1 className="text-2xl font-bold text-[#0033A0] mb-2">
+            Upload Project Proposal
+          </h1>
+          <p className="text-muted-foreground">
+            Upload your SETUP program documents for AI evaluation
+          </p>
+        </div>
         <form onSubmit={handleSubmit}>
           <Card className="shadow-lg border-[#0033A0]/10">
             <CardHeader>

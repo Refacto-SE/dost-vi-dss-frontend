@@ -1,5 +1,5 @@
 import React from "react";
-import { Label } from "../../components/ui/label";
+import { Label } from "../../ui/label";
 import { Upload, CheckCircle } from "lucide-react";
 
 interface FileUploadFieldProps {
@@ -69,3 +69,4 @@ export function FileUploadField({
     </div>
   );
 }
+export default FileUploadField;
