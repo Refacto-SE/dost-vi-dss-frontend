@@ -1,8 +1,5 @@
-import LoginPage from "./(auth)/page"
-
+import LoginPage from "./(auth)/login/page";
 
 export default function App() {
-  return (
-    <LoginPage isLoading={false}/>
-  )
+  return <LoginPage />;
 }
