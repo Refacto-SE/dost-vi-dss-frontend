@@ -1,1 +1,3 @@
-export { default as LoginPageInterface } from "./LoginPageInterface";
+export { default as LoginHeader } from "./LoginHeader";
+export { default as LoginFooter } from "./LoginFooter";
+export { default as LoginCard } from "./LoginCard";
