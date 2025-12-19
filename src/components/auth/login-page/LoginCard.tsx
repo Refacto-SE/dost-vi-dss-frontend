@@ -1,0 +1,107 @@
+"use client";
+
+import { useState } from "react";
+import { emailRegex, passwordRegex } from "@/src/utils/loginValidators";
+import {
+  Alert,
+  AlertDescription,
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "../../ui";
+import LoginEmail from "./LoginEmail";
+import LoginPassword from "./LoginPassword";
+
+export default function LoginCard() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [emailError, setEmailError] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setError(null);
+
+    let valid = true;
+    if (email.trim() === "") {
+      setEmailError("Email is required.");
+      valid = false;
+    } else if (!emailRegex.test(email)) {
+      setEmailError("Please enter a valid email address.");
+      valid = false;
+    } else {
+      setEmailError("");
+    }
+
+    if (password.trim() === "") {
+      setPasswordError("Password is required.");
+      valid = false;
+    } else if (!passwordRegex.test(password)) {
+      setPasswordError("Password must be at least 8 characters long.");
+      valid = false;
+    } else {
+      setPasswordError("");
+    }
+
+    if (!valid) {
+      return;
+    }
+    setIsLoading(true);
+    console.log(
+      `login button clicked, add logic here. Email: ${email}, Password: ${password}`
+    );
+  };
+
+  return (
+    <Card className="shadow-2xl border-0">
+      <CardHeader className="space-y-1">
+        <CardTitle className="text-2xl text-center">Welcome Back</CardTitle>
+        <CardDescription className="text-center">
+          Sign in to access the evaluation dashboard
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <form onSubmit={handleLogin} className="space-y-4" noValidate>
+          <LoginEmail
+            email={email}
+            setEmail={setEmail}
+            emailError={emailError}
+          />
+
+          <LoginPassword
+            password={password}
+            setPassword={setPassword}
+            passwordError={passwordError}
+          />
+
+          {error && (
+            <Alert className="border-[#CE1126] bg-red-50">
+              <AlertDescription className="text-[#CE1126]">
+                {error}
+              </AlertDescription>
+            </Alert>
+          )}
+
+          <Button
+            type="submit"
+            className="w-full h-11 bg-[#0033A0] hover:bg-[#0033A0]/90"
+            disabled={isLoading}
+          >
+            {isLoading ? "Signing in..." : "Sign In"}
+          </Button>
+
+          <div className="text-center">
+            <Button variant="link" className="text-[#0033A0] p-0">
+              Forgot password?
+            </Button>
+          </div>
+        </form>
+      </CardContent>
+    </Card>
+  );
+}
