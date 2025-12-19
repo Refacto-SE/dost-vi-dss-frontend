@@ -11,9 +11,10 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "../../ui";
-import LoginEmail from "./LoginEmail";
-import LoginPassword from "./LoginPassword";
+} from "../../../ui";
+import { LoginEmail } from "./login-email";
+import { LoginPassword } from "./login-password";
+// import { useRouter } from "next/navigation";
 
 export default function LoginCard() {
   const [email, setEmail] = useState("");
@@ -22,6 +23,8 @@ export default function LoginCard() {
   const [passwordError, setPasswordError] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+
+  // const router = useRouter();
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -52,9 +55,8 @@ export default function LoginCard() {
       return;
     }
     setIsLoading(true);
-    console.log(
-      `login button clicked, add logic here. Email: ${email}, Password: ${password}`
-    );
+    console.log("Log in button clicked. Add dashboard path here");
+    // router.push("/dashboard");
   };
 
   return (
@@ -62,7 +64,7 @@ export default function LoginCard() {
       <CardHeader className="space-y-1">
         <CardTitle className="text-2xl text-center">Welcome Back</CardTitle>
         <CardDescription className="text-center">
-          Sign in to access the evaluation dashboard
+          Log in to access the evaluation dashboard
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -92,7 +94,7 @@ export default function LoginCard() {
             className="w-full h-11 bg-[#0033A0] hover:bg-[#0033A0]/90"
             disabled={isLoading}
           >
-            {isLoading ? "Signing in..." : "Sign In"}
+            {isLoading ? "Logging in..." : "Log In"}
           </Button>
 
           <div className="text-center">
