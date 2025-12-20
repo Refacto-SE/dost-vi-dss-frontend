@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { UserProfile } from "./user-profile";
 
 export default function Header() {
   return (
@@ -15,9 +16,7 @@ export default function Header() {
       </div>
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2">
-          <span className="w-7 h-7 flex items-center justify-center rounded-full bg-blue-700 text-white font-semibold text-md">
-            MS
-          </span>
+          <UserProfile name="Maria Santos" />
           <div className="flex flex-col leading-tight">
             <span className="text-gray-800 font-medium">Maria Santos</span>
             <span className="text-xs text-gray-500">Admin</span>
