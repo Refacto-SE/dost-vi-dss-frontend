@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { emailRegex, passwordRegex } from "@/src/utils/loginValidators";
+import { emailRegex, passwordRegex } from "@/utils/loginValidators";
 import {
   Alert,
   AlertDescription,
