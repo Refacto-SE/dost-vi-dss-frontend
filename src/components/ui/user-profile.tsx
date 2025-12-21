@@ -12,12 +12,15 @@ interface UserProfileProps {
 }
 
 export function UserProfile({
-  name = "Maria Santos",
+  name,
   avatarUrl,
   size = "md",
   className,
 }: UserProfileProps) {
-  const getInitials = (fullName: string) => {
+  const getInitials = (fullName: string | undefined) => {
+    if (!fullName || fullName.trim() === "") {
+      return "U"; // Default to "U" for User if no name provided
+    }
     const names = fullName.trim().split(" ");
     if (names.length >= 2) {
       return `${names[0][0]}${names[names.length - 1][0]}`.toUpperCase();
@@ -26,6 +29,7 @@ export function UserProfile({
   };
 
   const initials = getInitials(name);
+  const displayName = name || "User";
 
   const sizeClasses = {
     sm: "h-7 w-7 text-sm",
@@ -37,7 +41,7 @@ export function UserProfile({
 
   return (
     <Avatar className={cn(sizeClass, className)}>
-      {avatarUrl && <AvatarImage src={avatarUrl} alt={name} />}
+      {avatarUrl && <AvatarImage src={avatarUrl} alt={displayName} />}
       <AvatarFallback className="bg-blue-700 text-white font-semibold">
         {initials}
       </AvatarFallback>
