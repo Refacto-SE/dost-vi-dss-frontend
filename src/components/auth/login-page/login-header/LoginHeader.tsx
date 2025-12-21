@@ -1,4 +1,4 @@
-import DOSTlogo from "@/src/assets/images/dost.png";
+import dostLogo from "@/assets/images/dost.png";
 import Image from "next/image";
 
 export default function LoginHeader() {
@@ -7,7 +7,7 @@ export default function LoginHeader() {
       <div className="flex justify-center items-center gap-4 mb-6">
         <div className="w-20 h-20 bg-white rounded-2xl p-2 flex items-center justify-center shadow-xl">
           <Image
-            src={DOSTlogo}
+            src={dostLogo}
             alt="DOSTlogo"
             className="w-full h-full object-contain"
           />

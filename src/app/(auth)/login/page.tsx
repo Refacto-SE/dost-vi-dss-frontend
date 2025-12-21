@@ -1,4 +1,4 @@
-import { LoginPageInterface } from "@/src/components/auth/login-page";
+import { LoginPageInterface } from "@/components/auth/login-page";
 
 export default function LoginPage() {
   return (

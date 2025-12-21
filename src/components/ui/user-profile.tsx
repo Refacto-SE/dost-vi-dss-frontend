@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Avatar, AvatarImage, AvatarFallback } from "./avatar";
-import { cn } from "@/src/lib/utils";
+import { cn } from "@/lib/utils";
 
 interface UserProfileProps {
   name?: string;
