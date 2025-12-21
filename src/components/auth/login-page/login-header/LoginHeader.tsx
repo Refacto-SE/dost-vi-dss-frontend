@@ -1,4 +1,4 @@
-import DOSTlogo from "@/src/dost.png";
+import DOSTlogo from "@/src/assets/images/dost.png";
 import Image from "next/image";
 
 export default function LoginHeader() {
