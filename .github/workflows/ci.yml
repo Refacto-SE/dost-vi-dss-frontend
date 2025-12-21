@@ -25,11 +25,9 @@ jobs:
 
       - name: Lint check
         run: npm run lint
-        # Strict: Fails if eslint returns any error
 
       - name: Type check
         run: npx tsc --noEmit
-        # Separate step to ensure TS compliance regardless of build behavior
 
       - name: Run tests
         run: npm run test
@@ -38,4 +36,3 @@ jobs:
 
       - name: Build application
         run: npm run build
-        # Strict: Fails if Next.js build fails
