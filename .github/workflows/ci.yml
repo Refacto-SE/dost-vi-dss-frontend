@@ -15,7 +15,7 @@ jobs:
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: "22"
           cache: "npm"
 
       - name: Install dependencies
@@ -30,7 +30,6 @@ jobs:
       - name: Run tests
         run: npm run test
         continue-on-error: true
-        # Lenient: Runs vitest but won't block the pipeline if tests fail
 
       - name: Build application
         run: npm run build

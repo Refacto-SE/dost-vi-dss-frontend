@@ -1,11 +1,12 @@
-name: Docker CI
+name: Docker Build & Test
 
 on:
-  push:
-    branches: ["**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # Allows manual trigger from GitHub UI
 
 jobs:
-  docker-build-check:
+  docker-build-and-test:
     runs-on: ubuntu-latest
 
     steps:
@@ -20,7 +21,42 @@ jobs:
         with:
           context: .
           push: false
-          tags: nextjs-frontend:latest
+          tags: frontend:test
+          load: true # Important: Load image to Docker daemon so we can run it
           cache-from: type=gha
           cache-to: type=gha,mode=max
-          # Strict: Job will fail if Dockerfile instructions fail
+
+      - name: Run container health check
+        run: |
+          # Start container in background
+          docker run -d --name frontend-test -p 3000:3000 frontend:test
+
+          # Wait for container to be healthy (max 60 seconds)
+          echo "Waiting for container to be ready..."
+          for i in {1..30}; do
+            if docker ps | grep -q frontend-test; then
+              echo "Container is running, checking health..."
+              sleep 2
+              
+              # Check if Next.js server responds
+              if curl -f http://localhost:3000 > /dev/null 2>&1; then
+                echo "✅ Container is healthy and responding!"
+                docker logs frontend-test
+                docker stop frontend-test
+                exit 0
+              fi
+            fi
+            echo "Attempt $i/30: Container not ready yet..."
+            sleep 2
+          done
+
+          # If we get here, container failed
+          echo "❌ Container health check failed!"
+          echo "Container logs:"
+          docker logs frontend-test || echo "Could not get logs"
+          docker stop frontend-test || true
+          exit 1
+
+      - name: Cleanup
+        if: always()
+        run: docker rm -f frontend-test || true
