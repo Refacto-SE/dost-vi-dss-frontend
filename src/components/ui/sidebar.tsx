@@ -48,7 +48,7 @@ function Sidebar() {
                 href = "/";
                 break;
               case "upload":
-                href = "/upload-project";
+                href = "/upload-page";
                 break;
               default:
                 href = "/" + item.key;
