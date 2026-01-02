@@ -1,80 +1,187 @@
-# Next.js Frontend - DOST VI DSS Project
+# DOST VI Decicion Support System - Frontend
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+The **DOST VI Decision Support System (DSS) Frontend** is a web application built for **DOST Region VI evaluators and administrators**.  
+It serves as the primary user interface for reviewing, evaluating, and managing project proposals using data provided by the backend services.
+
+This repository contains the **entire frontend application** of the DSS, supporting both **Admin** and **Evaluator** roles.
 
 ---
 
-## Getting Started (Local Development)
+## 📖 Overview
 
-First, run the development server locally (fast refresh included):
+The frontend is designed to:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Provide a **clear, efficient, and role-aware UI** for project proposal evaluation
+- Consume backend APIs to display proposal data, evaluation metrics, and decision inputs
+- Enforce **role-based access** at the UI level
+- Serve as the main interaction layer of the DSS (no business logic lives here)
+
+> This application focuses on **usability, clarity, and correctness**, ensuring evaluators can make informed decisions with minimal friction.
+
+---
+
+## 🧠 Core Responsibilities
+
+What this frontend **does**:
+
+- Renders dashboards and pages for **Admins** and **Evaluators**
+- Displays proposal details, evaluation data, and system feedback
+- Manages client-side state, caching, and API communication
+- Handles authentication tokens and role-based UI behavior
+
+What this frontend **does NOT do**:
+
+- Business rules and validation (backend responsibility)
+- Decision scoring logic
+- Data persistence
+
+---
+
+## 🧱 Tech Stack
+
+| Technology                  | Purpose                             |
+| --------------------------- | ----------------------------------- |
+| **Next.js 16 (App Router)** | Application framework               |
+| **TypeScript**              | Type safety and maintainability     |
+| **Tailwind CSS**            | Utility-first styling               |
+| **Shadcn UI**               | Reusable, accessible UI components  |
+| **TanStack Query**          | Server-state management and caching |
+| **REST API**                | Backend communication               |
+
+---
+
+## 📁 Project Structure
+
+```txt
+src/
+├── app/            # Next.js App Router (pages, layouts, route handlers, route-level loading & error states)
+├── components/     # UI components (feature-based + shared presentation components)
+│   ├── ui/         # Shadcn UI primitives (buttons, dialogs, inputs, etc.)
+│   └── <feature>/  # Feature-specific components composed into pages
+├── hooks/          # Custom React hooks (UI logic + orchestration, consumes services)
+├── services/       # API and external service clients (REST calls, auth, integrations)
+├── types/          # Shared TypeScript types, interfaces, and DTOs
+├── assets/         # Static assets (images, icons, illustrations, fonts)
+└── lib/            # Framework-agnostic utilities and helpers (formatters, constants, config)
+
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Component Organization Rules
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Feature-based components** live in `components/<feature>/`
+- **Shared components** (headers, layouts, common UI) live directly under `components/`
+- **Shadcn UI components** are placed in `components/ui`
+- Avoid dumping everything into a generic `common/` folder
+
+Absolute imports are enforced using `@/` mapped to `src/`.
 
 ---
 
-## Running with Docker
+## 🔑 Environment Variables
 
-We provide a Docker setup to run the frontend in a containerized environment. This ensures consistency across all machines and matches the production environment.
+Environment variables are defined via a `.env` file.
 
-> **Note:** Docker must be installed on your machine to run the following commands.
-> You can download Docker Desktop here: [https://www.docker.com/get-started](https://www.docker.com/get-started)
+A template is provided:
 
-### **1. Build the Docker image**
+```bash
+.env.example
+```
 
-Run this in the root of the frontend repo:
+Expected variables (subject to change during development):
+
+- API base URL
+- Authentication-related keys
+
+> ⚠️ Client-side variables must use the `NEXT_PUBLIC_` prefix.
+> ⚠️ **Never commit secrets** to the repository.
+
+---
+
+## 🚀 Development
+
+### Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+The app runs at:
+
+```
+http://localhost:3000
+```
+
+---
+
+### Running with Docker
+
+This repo includes a Docker setup to ensure consistency across environments.
+
+#### Build the image
 
 ```bash
 docker build -t dost-vi-dss-frontend .
 ```
 
-This will create a Docker image named `dost-vi-dss-frontend`.
-
----
-
-### **2. Run the Docker container**
-
-After building the image, start a container:
+#### Run the container
 
 ```bash
 docker run -p 3000:3000 dost-vi-dss-frontend
 ```
 
-- This maps **container port 3000** to **localhost:3000**
-- Open [http://localhost:3000](http://localhost:3000) to see your app running in the container.
+Access the app at:
+
+```
+http://localhost:3000
+```
 
 ---
 
-## Learn More
+## 🧪 Quality & CI
 
-To learn more about Next.js, take a look at the following resources:
+This repository enforces quality checks via CI:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [Next.js GitHub repository](https://github.com/vercel/next.js) - feedback and contributions welcome.
+- TypeScript type checks
+- Linting and formatting
+- Production build validation
+- Docker image build verification
 
----
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All pull requests to `main` must pass CI before merging.
 
 ---
 
-💡 **Tip for team members:**
+## 🔐 Authentication & Roles
 
-- You don’t need Node.js installed if you’re using Docker — the container already includes Node.js and all dependencies.
-- For CI/CD and production, we use Docker images so the system runs consistently across servers.
+Authentication will be implemented using **JWT**, issued and validated by the backend.
+
+Planned roles:
+
+- **Admin**
+- **Evaluator**
+
+Security model:
+
+- Backend: JWT validation and authorization
+- Frontend: route protection and role-based UI rendering
+
+> Frontend authorization is for UX only — backend remains the source of truth.
+
+---
+
+## 🤝 Contributing
+
+Please read the contribution guidelines before making changes:
+
+➡️ **`.github/CONTRIBUTING.md`**
+
+---
+
+## 📌 Notes
+
+- This project is under active development
+- Public release is planned pending approval and removal of sensitive information
+
+```
+
+```
