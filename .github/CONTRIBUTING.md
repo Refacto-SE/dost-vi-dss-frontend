@@ -37,7 +37,7 @@ This repository uses **Conventional Commits** enforced via commitlint.
 
 ### Format
 
-````
+```
 
 type: message
 
@@ -97,6 +97,3 @@ docs/readme-update
 - Do not commit `.env` files
 - Do not bypass lint or type checks
 - Do not introduce dependencies without justification
-```
-
-````
