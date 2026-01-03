@@ -1,5 +1,17 @@
 # DOST VI Decicion Support System - Frontend
 
+<p align="center">
+  <img src="https://cdn.worldvectorlogo.com/logos/next-js.svg" alt="Next.js" width="48" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://cdn.worldvectorlogo.com/logos/typescript.svg" alt="TypeScript" width="48" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://cdn.worldvectorlogo.com/logos/tailwind-css-2.svg" alt="Tailwind CSS" width="48" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://ui.shadcn.com/favicon.ico" alt="Shadcn UI" width="48" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="https://tanstack.com/favicon.ico" alt="TanStack Query" width="48" />
+</p>
+
 The **DOST VI Decision Support System (DSS) Frontend** is a web application built for **DOST Region VI evaluators and administrators**.  
 It serves as the primary user interface for reviewing, evaluating, and managing project proposals using data provided by the backend services.
 
@@ -181,7 +193,3 @@ Please read the contribution guidelines before making changes:
 
 - This project is under active development
 - Public release is planned pending approval and removal of sensitive information
-
-```
-
-```
