@@ -2,7 +2,7 @@ name: Docker Build & Test
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, staged]
   workflow_dispatch: # Allows manual trigger from GitHub UI
 
 jobs:
