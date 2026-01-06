@@ -12,22 +12,6 @@ function LayoutContent({
 }>) {
   const { state } = useSidebar();
 
-  useEffect(() => {
-    const root = document.querySelector(
-      '[class*="sidebar-wrapper"]'
-    ) as HTMLElement;
-    if (root) {
-      root.style.setProperty(
-        "--sidebar-width",
-        state === "expanded" ? "14rem" : "16rem"
-      );
-      root.style.setProperty(
-        "--sidebar-width-icon",
-        state === "expanded" ? "3rem" : "4rem"
-      );
-    }
-  }, [state]);
-
   return (
     <div className="flex flex-col h-screen w-screen overflow-hidden bg-[#EDF4F7] ">
       <Sidebar />
