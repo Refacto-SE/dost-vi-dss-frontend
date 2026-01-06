@@ -1,20 +1,36 @@
 "use client";
 
 import React from "react";
+import { PanelsLeftBottom, LogOut } from "lucide-react";
+import { useSidebar } from "@/components/ui/sidebar";
 import { UserProfile } from "./user-profile";
 
 export default function Header() {
+  const { state, toggleSidebar } = useSidebar();
   return (
-    <header className="w-full flex items-center justify-between px-4 py-2 bg-white shadow-sm">
-      <div className="flex flex-col gap-0">
-        <span className="text-xl font-semibold text-gray-800">
-          DOST VI Decision Support System
-        </span>
-        <span className="mt-1 text-xs text-gray-500">
-          SETUP Program Evaluation Platform
-        </span>
+    <header className="w-full flex items-center justify-between px-4 py-2 bg-white shadow-sm min-w-0">
+      <div className="flex items-center gap-3 min-w-0 flex-1 overflow-hidden">
+        <button
+          className="p-2 rounded-full hover:bg-gray-100 focus:outline-none cursor-pointer flex-shrink-0"
+          aria-label={
+            state === "expanded" ? "Collapse sidebar" : "Expand sidebar"
+          }
+          onClick={toggleSidebar}
+        >
+          <PanelsLeftBottom
+            className={`h-6 w-6 text-blue-700 transition-transform ${state === "collapsed" ? "rotate-0" : "rotate-180"}`}
+          />
+        </button>
+        <div className="flex flex-col gap-0 min-w-0 overflow-hidden">
+          <span className="text-xl font-semibold text-gray-800 truncate">
+            DOST VI Decision Support System
+          </span>
+          <span className="mt-1 text-xs text-gray-500 truncate">
+            SETUP Program Evaluation Platform
+          </span>
+        </div>
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 flex-shrink-0 ml-4">
         <div className="flex items-center gap-2">
           <UserProfile name="Maria Santos" />
           <div className="flex flex-col leading-tight">
@@ -29,20 +45,7 @@ export default function Header() {
             // logout logic here
           }}
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            width="24"
-            height="24"
-            fill="none"
-            stroke="#EF4444"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={{ opacity: 1 }}
-          >
-            <path d="m16 17l5-5l-5-5m5 5H9m0 9H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-          </svg>
+          <LogOut className="h-6 w-6 text-red-500" />
         </button>
       </div>
     </header>
