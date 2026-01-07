@@ -1,7 +1,7 @@
 "use client";
 
 import Header from "../../../components/ui/header";
-import { Sidebar } from "@/components/user-sidebar";
+import { Sidebar } from "@/components/app-sidebar";
 import { SidebarProvider, useSidebar } from "@/components/ui/sidebar";
 
 function LayoutContent({
