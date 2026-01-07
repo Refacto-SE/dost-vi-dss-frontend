@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import {
   Sidebar as ShadcnSidebar,
   SidebarContent,
@@ -22,6 +23,11 @@ export default function Sidebar() {
         expanded ? "w-56 min-w-56" : "w-16 min-w-16"
       }`}
       data-state={state}
+      style={
+        !expanded
+          ? ({ "--sidebar-width-icon": "4rem" } as React.CSSProperties)
+          : undefined
+      }
     >
       <SidebarContent className="overflow-y-auto">
         <SidebarHeader expanded={expanded} />
