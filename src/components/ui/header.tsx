@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { PanelsLeftBottom, LogOut } from "lucide-react";
 import { useSidebar } from "@/components/ui/sidebar";
 import { UserProfile } from "./user-profile";

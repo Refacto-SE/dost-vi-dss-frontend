@@ -31,7 +31,7 @@ function LayoutContent({
   return (
     <div className="flex flex-col h-screen w-screen overflow-hidden">
       <Sidebar />
-      {/* Fixed Header - Cannot scroll */}
+      {/* Fixed Header */}
       <div
         className="flex fixed top-0 z-30 bg-white h-[73px] right-0 transition-[left,width] duration-300 ease-in-out"
         style={{
