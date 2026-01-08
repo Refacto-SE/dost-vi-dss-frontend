@@ -33,7 +33,6 @@ export const evaluationItems: SidebarItemConfig[] = [
 
 export const getSidebarHref = (key: string) => {
   if (key === "dashboard") return "/";
-  if (key === "admin-dashboard") return "/admin-dashboard";
   if (key === "upload") return "/evaluator/upload-project";
   return `/${key}`;
 };
