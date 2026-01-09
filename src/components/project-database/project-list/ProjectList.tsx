@@ -1,0 +1,66 @@
+import React from "react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "../../ui/card";
+import { Button } from "../../ui/button";
+import { Database } from "lucide-react";
+import { Project, ProjectClassification } from "../types";
+import { ProjectListItem } from "../project-list-item/ProjectListItem";
+
+interface ProjectListProps {
+  projects: Project[];
+  onClassificationSelect: (
+    projectId: number,
+    projectTitle: string,
+    newClassification: ProjectClassification
+  ) => void;
+  onNavigate: (page: string) => void;
+  onClearSearch: () => void;
+}
+
+export function ProjectList({
+  projects,
+  onClassificationSelect,
+  onNavigate,
+  onClearSearch,
+}: ProjectListProps) {
+  return (
+    <Card className="border-[#0033A0]/20 shadow-md max-w-5xl mx-auto">
+      <CardHeader>
+        <CardTitle className="text-[#0033A0]">Project Proposals</CardTitle>
+        <CardDescription>
+          {projects.length} {projects.length === 1 ? "project" : "projects"}{" "}
+          found
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="space-y-3">
+          {projects.map((project) => (
+            <ProjectListItem
+              key={project.id}
+              project={project}
+              onClassificationSelect={onClassificationSelect}
+              onNavigate={onNavigate}
+            />
+          ))}
+        </div>
+
+        {projects.length === 0 && (
+          <div className="text-center py-12">
+            <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
+            <p className="text-muted-foreground">
+              No projects found matching your search criteria.
+            </p>
+            <Button variant="outline" className="mt-4" onClick={onClearSearch}>
+              Clear Search
+            </Button>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
