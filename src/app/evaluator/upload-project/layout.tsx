@@ -29,7 +29,7 @@ function LayoutContent({
   }, [state]);
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden">
+    <div className="flex flex-col h-screen w-screen overflow-hidden bg-sky-50">
       <Sidebar />
       {/* Fixed Header */}
       <div
