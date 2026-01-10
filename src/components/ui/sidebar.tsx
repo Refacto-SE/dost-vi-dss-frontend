@@ -50,6 +50,12 @@ function Sidebar() {
               case "upload":
                 href = "/upload-page";
                 break;
+              case "prediction":
+                href = "/prediction-page";
+                break;
+              case "reports":
+                href = "/reports-page";
+                break;
               default:
                 href = "/" + item.key;
             }
