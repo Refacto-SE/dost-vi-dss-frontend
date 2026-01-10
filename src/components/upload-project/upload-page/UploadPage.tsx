@@ -12,18 +12,11 @@ import { Alert, AlertDescription } from "../../ui/alert";
 import { FileText, Brain } from "lucide-react";
 import { FileUploadField } from "../file-upload-field/FileUploadField";
 import { useRouter } from "next/navigation";
-import { Skeleton } from "../../ui/skeleton"; // Import Skeleton component
 
 export function UploadPage({ onNavigate }: { onNavigate?: () => void }) {
   const router = useRouter();
   const [files, setFiles] = useState<{ [key: string]: File }>({});
   const [error, setError] = useState("");
-  const [isLoading, setIsLoading] = useState(true); // Add loading state
-
-  React.useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 2000); // Simulate loading for 2 seconds
-    return () => clearTimeout(timer);
-  }, []);
 
   const handleFileUpload = (fileKey: string, file: File) => {
     setFiles((prev) => ({ ...prev, [fileKey]: file }));
@@ -44,21 +37,6 @@ export function UploadPage({ onNavigate }: { onNavigate?: () => void }) {
       router.push("/prediction");
     }
   };
-
-  if (isLoading) {
-    return (
-      <div className="min-h-[calc(100vh-200px)] flex items-center justify-center py-8">
-        <div className="w-full max-w-2xl px-4 space-y-6">
-          <div className="flex flex-col items-center space-y-4">
-            <Skeleton className="h-10 w-1/3" />
-            <Skeleton className="h-6 w-1/2" />
-          </div>
-          <Skeleton className="h-12 w-full" />
-          <Skeleton className="h-12 w-full" />
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-[calc(100vh-200px)] flex items-center justify-center py-8">
