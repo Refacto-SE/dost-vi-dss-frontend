@@ -34,7 +34,7 @@ export function ProjectList({
   return (
     <Card className=" shadow-md max-w-5xl mx-auto">
       <CardHeader>
-        <CardTitle className="text-[#0033A0]">Project Proposals</CardTitle>
+        <CardTitle className=" text-[#0033A0]">Project Proposals</CardTitle>
         <CardDescription>
           {projects.length} {projects.length === 1 ? "project" : "projects"}{" "}
           found

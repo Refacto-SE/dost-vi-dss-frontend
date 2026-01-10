@@ -72,7 +72,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
       <div className="text-center">
         <div className="flex items-center justify-center gap-2 mb-2 mt-10">
           <Database className="w-6 h-6 text-[#0033A0]" />
-          <h1 className="text-3xl font-bold text-[#0033A0]">
+          <h1 className="text-4xl font-bold text-[#0033A0]">
             Projects Database
           </h1>
         </div>

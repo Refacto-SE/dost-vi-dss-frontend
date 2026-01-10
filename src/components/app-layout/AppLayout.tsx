@@ -14,7 +14,6 @@ function LayoutContent({
 
   return (
     <div className="flex flex-col h-screen w-screen overflow-hidden bg-[#EDF4F7] ">
-
       <Sidebar />
       {/* Fixed Header */}
       <div
