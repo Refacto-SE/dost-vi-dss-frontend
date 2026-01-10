@@ -31,7 +31,7 @@ export function SearchCard({ searchTerm, onSearchChange }: SearchCardProps) {
           <div className="relative flex-1 bg-gray-50 rounded-lg shadow-xs">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
-              placeholder="Search by project title, company name, or sector..."
+              placeholder="Search..."
               value={searchTerm}
               onChange={(e) => onSearchChange(e.target.value)}
               className="pl-10"
