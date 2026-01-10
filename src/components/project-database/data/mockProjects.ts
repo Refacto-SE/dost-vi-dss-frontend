@@ -1,4 +1,4 @@
-import { Project } from "../types";
+import { Project } from "@/types/project-database";
 
 export const mockProjectsData: Project[] = [
   {

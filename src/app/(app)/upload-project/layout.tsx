@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Header from "../../../components/ui/header";
+
 import { Sidebar } from "@/components/app-sidebar";
 import { SidebarProvider, useSidebar } from "@/components/ui/sidebar";
 
@@ -29,7 +30,7 @@ function LayoutContent({
   }, [state]);
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-sky-50">
+    <div className="flex flex-col h-screen w-screen overflow-hidden ">
       <Sidebar />
       {/* Fixed Header */}
       <div
@@ -65,7 +66,7 @@ function LayoutContent({
   );
 }
 
-export default function EvaluatorLayout({
+export default function DashboardLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
