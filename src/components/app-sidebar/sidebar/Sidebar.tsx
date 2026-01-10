@@ -1,0 +1,53 @@
+"use client";
+
+import {
+  Sidebar as ShadcnSidebar,
+  SidebarContent,
+  SidebarSeparator,
+  useSidebar,
+} from "@/components/ui/sidebar";
+
+import { SidebarHeader } from "../sidebar-header";
+import { SidebarSection } from "../sidebar-section";
+import { administrationItems, evaluationItems } from "../config/sidebar.config";
+
+export default function Sidebar() {
+  const { state } = useSidebar();
+  const expanded = state === "expanded";
+
+  return (
+    <ShadcnSidebar
+      collapsible="icon"
+      className={`border-r transition-[width] duration-300 ease-in-out ${
+        expanded ? "w-56 min-w-56" : "w-16 min-w-16"
+      }`}
+      data-state={state}
+    >
+      <SidebarContent className="overflow-y-auto">
+        <SidebarHeader expanded={expanded} />
+
+        <div
+          className={`transition-all duration-300 overflow-hidden ${
+            expanded ? "opacity-100 max-h-2 -mt-3" : "opacity-0 max-h-0"
+          }`}
+        >
+          <SidebarSeparator />
+        </div>
+
+        <SidebarSection
+          title="Administration"
+          items={administrationItems}
+          expanded={expanded}
+        />
+
+        <SidebarSeparator />
+
+        <SidebarSection
+          title="Evaluation Tools"
+          items={evaluationItems}
+          expanded={expanded}
+        />
+      </SidebarContent>
+    </ShadcnSidebar>
+  );
+}
