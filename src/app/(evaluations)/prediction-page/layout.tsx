@@ -29,7 +29,7 @@ function LayoutContent({
   }, [state]);
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-sky-50">
+    <div className="flex flex-col h-screen w-screen overflow-hidden ">
       <Sidebar />
       {/* Fixed Header */}
       <div
@@ -65,7 +65,7 @@ function LayoutContent({
   );
 }
 
-export default function EvaluatorLayout({
+export default function DashboardLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;

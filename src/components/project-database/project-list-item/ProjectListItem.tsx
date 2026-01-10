@@ -8,9 +8,9 @@ import {
   SelectValue,
 } from "../../ui/select";
 import { Eye, Clock, Award, XCircle } from "lucide-react";
-import { Project, ProjectClassification } from "../types";
+import { Project, ProjectClassification } from "@/types/project-database";
 import { StatusBadge } from "../project-status/StatusBadges";
-import { getSuccessRateColor } from "../utils";
+import { getSuccessRateColor } from "@/utils/project-database";
 
 interface ProjectListItemProps {
   project: Project;

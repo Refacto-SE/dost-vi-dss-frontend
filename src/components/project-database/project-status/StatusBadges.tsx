@@ -8,7 +8,7 @@ import {
   Award,
   XCircle,
 } from "lucide-react";
-import { ProjectClassification } from "../types";
+import { ProjectClassification } from "@/types/project-database";
 
 interface StatusBadgeProps {
   status: string;

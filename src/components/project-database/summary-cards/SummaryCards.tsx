@@ -1,8 +1,7 @@
 import React from "react";
 import { Card, CardContent } from "../../ui/card";
-import { GradientBorder } from "../../ui/gradientborder";
-import { Clock, Award, XCircle } from "lucide-react";
-import { Project } from "../types";
+import { Clock, Award, XCircle, LogOut } from "lucide-react";
+import { Project } from "@/types/project-database";
 
 interface SummaryCardsProps {
   projects: Project[];
@@ -24,83 +23,66 @@ export function SummaryCards({ projects }: SummaryCardsProps) {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
-      {/* Ongoing Card */}
-      <GradientBorder
-        from="from-blue-200"
-        via="via-blue-100"
-        to="to-purple-200"
-      >
-        <Card className="border-blue-200 shadow-md h-30">
-          <CardContent className="p-4">
-            <div className="flex items-start justify-between -mt-3">
-              <div>
-                <div className="text-2xl font-bold text-blue-700">
-                  {ongoingCount}
-                </div>
-                <div className="text-sm text-muted-foreground mt-1">
-                  Ongoing
-                </div>
-              </div>
-              <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                <Clock className="w-6 h-6 text-blue-700" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </GradientBorder>
-
-      {/* Graduated Card */}
-      <Card className="border-green-200 shadow-md h-30">
-        <CardContent className="p-4">
-          <div className="flex items-start justify-between -mt-3">
+      <Card className="border-0 shadow-md bg-[#eef4ff] h-20">
+        <CardContent className="p-3 h-full">
+          <div className="flex items-center justify-between h-full">
             <div>
-              <div className="text-2xl font-bold text-green-600">
+              <div className="text-3xl font-bold text-[#2160d5] leading-tight">
+                {ongoingCount}
+              </div>
+              <div className="text-xs text-gray-600 mt-0.5">Ongoing</div>
+            </div>
+            <div className="w-10 h-10 bg-[#d2e0ff] rounded-full flex items-center justify-center flex-shrink-0">
+              <Clock className="w-5 h-5 text-[#2160d5]" />
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card className="border-0 shadow-md bg-[#e9fbee] h-20">
+        <CardContent className="p-3 h-full">
+          <div className="flex items-center justify-between h-full">
+            <div>
+              <div className="text-3xl font-bold text-[#28a745] leading-tight">
                 {graduatedCount}
               </div>
-              <div className="text-sm text-muted-foreground mt-1">
-                Graduated
-              </div>
+              <div className="text-xs text-gray-600 mt-0.5">Graduated</div>
             </div>
-            <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-              <Award className="w-6 h-6 text-green-600" />
+            <div className="w-10 h-10 bg-[#c2f0d1] rounded-full flex items-center justify-center flex-shrink-0">
+              <Award className="w-5 h-5 text-[#28a745]" />
             </div>
           </div>
         </CardContent>
       </Card>
 
       {/* Terminated Card */}
-      <Card className="border-[#CE1126]/20 shadow-md h-30">
-        <CardContent className="p-4">
-          <div className="flex items-start justify-between -mt-3">
+      <Card className="border-0 shadow-md bg-[#fff9e6] h-20">
+        <CardContent className="p-3 h-full">
+          <div className="flex items-center justify-between h-full">
             <div>
-              <div className="text-2xl font-bold text-[#CE1126]">
+              <div className="text-3xl font-bold text-[#ff9f00] leading-tight">
                 {terminatedCount}
               </div>
-              <div className="text-sm text-muted-foreground mt-1">
-                Terminated
-              </div>
+              <div className="text-xs text-gray-600 mt-0.5">Terminated</div>
             </div>
-            <div className="w-12 h-12 bg-[#CE1126]/10 rounded-xl flex items-center justify-center">
-              <XCircle className="w-6 h-6 text-[#CE1126]" />
+            <div className="w-10 h-10 bg-[#ffe5b2] rounded-full flex items-center justify-center flex-shrink-0">
+              <XCircle className="w-5 h-5 text-[#ff9f00]" />
             </div>
           </div>
         </CardContent>
       </Card>
 
-      {/* Withdrawn Card */}
-      <Card className="border-orange-200 shadow-md h-30">
-        <CardContent className="p-4">
-          <div className="flex items-start justify-between -mt-3">
+      <Card className="border-0 shadow-md bg-[#fff0f0] h-20">
+        <CardContent className="p-3 h-full">
+          <div className="flex items-center justify-between h-full">
             <div>
-              <div className="text-2xl font-bold text-orange-700">
+              <div className="text-3xl font-bold text-[#dc3545] leading-tight">
                 {withdrawnCount}
               </div>
-              <div className="text-sm text-muted-foreground mt-1">
-                Withdrawn
-              </div>
+              <div className="text-xs text-gray-600 mt-0.5">Withdrawn</div>
             </div>
-            <div className="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center">
-              <XCircle className="w-6 h-6 text-orange-700" />
+            <div className="w-10 h-10 bg-[#ffcccb] rounded-full flex items-center justify-center flex-shrink-0">
+              <LogOut className="w-5 h-5 text-[#dc3545]" />
             </div>
           </div>
         </CardContent>

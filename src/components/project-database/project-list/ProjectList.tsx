@@ -8,7 +8,10 @@ import {
 } from "../../ui/card";
 import { Button } from "../../ui/button";
 import { Database } from "lucide-react";
-import { Project, ProjectClassification } from "../types";
+import {
+  Project,
+  ProjectClassification,
+} from "../../../types/project-database/project.type";
 import { ProjectListItem } from "../project-list-item/ProjectListItem";
 
 interface ProjectListProps {
@@ -29,7 +32,7 @@ export function ProjectList({
   onClearSearch,
 }: ProjectListProps) {
   return (
-    <Card className="border-[#0033A0]/20 shadow-md max-w-5xl mx-auto">
+    <Card className=" shadow-md max-w-5xl mx-auto">
       <CardHeader>
         <CardTitle className="text-[#0033A0]">Project Proposals</CardTitle>
         <CardDescription>
