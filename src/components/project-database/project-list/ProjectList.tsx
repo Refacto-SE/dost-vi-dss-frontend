@@ -34,14 +34,18 @@ export function ProjectList({
   return (
     <Card className=" shadow-md max-w-5xl mx-auto">
       <CardHeader>
-        <CardTitle className=" text-[#0033A0]">Project Proposals</CardTitle>
-        <CardDescription>
-          {projects.length} {projects.length === 1 ? "project" : "projects"}{" "}
-          found
-        </CardDescription>
+        <div className="flex items-center justify-between">
+          <CardTitle className=" text-lg font-bold text-[#0033A0]">
+            Project Proposals
+          </CardTitle>
+          <CardDescription className="text-right">
+            {projects.length} {projects.length === 1 ? "project" : "projects"}{" "}
+            found
+          </CardDescription>
+        </div>
       </CardHeader>
       <CardContent>
-        <div className="space-y-3">
+        <div className="space-y-3 -mt-4">
           {projects.map((project) => (
             <ProjectListItem
               key={project.id}

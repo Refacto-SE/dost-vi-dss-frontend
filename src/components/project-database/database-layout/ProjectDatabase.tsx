@@ -23,7 +23,6 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     projectTitle: string,
     newClassification: ProjectClassification
   ) => {
-    // If trying to change from ongoing to a final status, show confirmation
     if (newClassification !== "ongoing") {
       setConfirmDialog({
         open: true,
@@ -45,7 +44,6 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
       )
     );
 
-    // Use classificationLabels if needed for notifications/logging
     const label = classificationLabels[confirmDialog.newClassification];
     console.log(`Project classification changed to: ${label}`);
 
@@ -68,7 +66,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 w-full max-w-full">
       <div className="text-center">
         <div className="flex items-center justify-center gap-2 mb-2 mt-10">
           <Database className="w-6 h-6 text-[#0033A0]" />

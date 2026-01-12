@@ -35,7 +35,7 @@ function LayoutContent({
       </div>
       {/* Main Content */}
       <main
-        className="flex-1 overflow-auto overscroll-contain bg-[#EDF4F7] pt-[72px] transition-[margin-left] duration-300 ease-in-out"
+        className="flex-1 overflow-y-auto overflow-x-hidden pt-[72px] px-6 pb-6 transition-[margin-left] duration-300 ease-in-out bg-[#EDF4F7]"
         style={{
           marginLeft:
             state === "expanded"

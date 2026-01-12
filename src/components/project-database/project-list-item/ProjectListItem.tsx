@@ -106,7 +106,7 @@ export function ProjectListItem({
                 }
                 disabled={project.classification !== "ongoing"}
               >
-                <SelectTrigger className="h-5 text-xs">
+                <SelectTrigger className="h-5 text-xs border-0 bg-sky-50">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
