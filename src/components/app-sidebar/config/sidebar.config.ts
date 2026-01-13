@@ -35,5 +35,6 @@ export const getSidebarHref = (key: string) => {
   if (key === "dashboard") return "/";
   if (key === "upload") return "/upload-project";
   if (key === "projects") return "/project-database";
+  if (key === "recommendations") return "/recommendation";
   return `/${key}`;
 };
