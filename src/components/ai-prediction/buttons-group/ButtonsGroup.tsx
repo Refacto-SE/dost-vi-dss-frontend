@@ -27,7 +27,7 @@ export function ButtonsGroup() {
       <Button
         variant="outline"
         size="lg"
-        onClick={() => router.push("upload-page")}
+        onClick={() => router.push("upload-project")}
         className="border-[#0033A0] text-[#0033A0] hover:bg-[#0033A0]/10"
       >
         Upload Another Proposal

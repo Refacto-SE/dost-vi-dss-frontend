@@ -4,7 +4,7 @@ import {
   SelectValue,
   SelectContent,
   SelectItem,
-} from "@radix-ui/react-select";
+} from "@/components/ui";
 import { Badge } from "lucide-react";
 import { ProjectProposal } from "../../ProjectContext";
 

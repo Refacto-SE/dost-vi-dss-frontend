@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useState, ReactNode } from "react";
+import { project } from "./MockData";
 
 export interface ProjectProposal {
   id: string;
@@ -16,6 +17,26 @@ export interface ProjectProposal {
   analysisDate?: string;
 }
 
+export interface ContributingFactor {
+  factor: string;
+  score: number;
+  category: string;
+}
+
+export interface KeyMetrics {
+  label: string;
+  value: number;
+  icon: React.ElementType;
+  color: string;
+  bgColor: string;
+}
+
+export interface AIAnalysisSummary {
+  strengths: string;
+  areasForAttention: string;
+  marketAssessment: string;
+}
+
 interface ProjectContextType {
   projects: ProjectProposal[];
   selectedProject: ProjectProposal;
@@ -25,23 +46,6 @@ interface ProjectContextType {
 }
 
 const ProjectContext = createContext<ProjectContextType | undefined>(undefined);
-
-//Test Data
-const project: ProjectProposal[] = [
-  {
-    id: "1",
-    title: "Smart Irrigation System for Sustainable Agriculture",
-    proponent: "AgroTech Solutions Inc.",
-    sector: "Agriculture",
-    budget: "PHP 2,500,000",
-    duration: "18 months",
-    submissionDate: "2024-10-08",
-    status: "Analyzed",
-    successRate: 88,
-    confidence: 92,
-    analysisDate: "2024-10-08",
-  },
-];
 
 export function ProjectProvider({ children }: { children: ReactNode }) {
   const analyzedProjects = project.filter((p) => p.status === "Analyzed");
