@@ -1,21 +1,28 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { RecommendationCard } from "../recommendation-card";
 import { Recommendation } from "@/types/recommendation/recommendation.type";
 
 interface RecommendationsListProps {
   recommendations: Recommendation[];
-  onEditSave?: () => void;
+  onEditSave?: (updatedRecommendation: Recommendation) => void;
 }
 
 export function RecommendationsList({
   recommendations,
   onEditSave,
 }: RecommendationsListProps) {
+  const [localRecommendations, setLocalRecommendations] =
+    useState<Recommendation[]>(recommendations);
   const [expandedCard, setExpandedCard] = useState<number | null>(null);
   const [editingRecommendation, setEditingRecommendation] = useState<
     number | null
   >(null);
   const [editedData, setEditedData] = useState<Recommendation | null>(null);
+
+  // Sync with prop changes (e.g., when project selection changes)
+  useEffect(() => {
+    setLocalRecommendations(recommendations);
+  }, [recommendations]);
 
   const handleToggleExpand = (id: number) => {
     setExpandedCard(expandedCard === id ? null : id);
@@ -42,8 +49,19 @@ export function RecommendationsList({
   };
 
   const handleSaveEdit = async () => {
-    if (onEditSave) {
-      onEditSave();
+    if (editedData) {
+      // Update the local recommendations state
+      const index = localRecommendations.findIndex(
+        (r) => r.id === editedData.id
+      );
+      if (index !== -1) {
+        const updated = [...localRecommendations];
+        updated[index] = editedData;
+        setLocalRecommendations(updated);
+      }
+      if (onEditSave) {
+        onEditSave(editedData);
+      }
     }
     setEditingRecommendation(null);
     setEditedData(null);
@@ -51,7 +69,7 @@ export function RecommendationsList({
 
   return (
     <div className="space-y-4">
-      {recommendations.map((recommendation) => {
+      {localRecommendations.map((recommendation) => {
         const isEditing = editingRecommendation === recommendation.id;
         const isExpanded = expandedCard === recommendation.id;
 
