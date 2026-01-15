@@ -45,7 +45,6 @@ export default function Header() {
           }}
         >
           <LogOut className="h-6 w-6 text-red-500" />
-          <LogOut className="h-6 w-6 text-red-500" />
         </button>
       </div>
     </header>

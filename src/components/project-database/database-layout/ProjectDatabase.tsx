@@ -45,7 +45,6 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     );
 
     const label = classificationLabels[confirmDialog.newClassification];
-    console.log(`Project classification changed to: ${label}`);
 
     setConfirmDialog(null);
   };
@@ -89,6 +88,38 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
         onNavigate={onNavigate}
         onClearSearch={handleClearSearch}
       />
+
+      {confirmDialog && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-white rounded-lg p-6 max-w-md mx-4 shadow-xl">
+            <h3 className="text-lg font-semibold mb-2">
+              Confirm Classification Change
+            </h3>
+            <p className="text-gray-600 mb-6">
+              Are you sure you want to change{" "}
+              <strong>&quot;{confirmDialog.projectTitle}&quot;</strong> to{" "}
+              <strong>
+                {classificationLabels[confirmDialog.newClassification]}
+              </strong>
+              ?
+            </p>
+            <div className="flex justify-end gap-3">
+              <button
+                onClick={cancelClassificationChange}
+                className="px-4 py-2 text-white bg-red-500 hover:bg-red-300 rounded-md transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={confirmClassificationChange}
+                className="px-4 py-2 bg-[#0033A0] text-white rounded-md hover:bg-blue-300 transition-colors"
+              >
+                Confirm
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
