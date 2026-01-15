@@ -32,3 +32,4 @@ export {
 } from "./select";
 export { Switch } from "./switch";
 export { Textarea } from "./textarea";
+export { Badge } from "./badge";

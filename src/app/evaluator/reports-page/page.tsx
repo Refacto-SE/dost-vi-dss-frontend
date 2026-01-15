@@ -1,3 +1,5 @@
+import { ReportsPageInterface } from "@/components/project-reports-page";
+
 export default function ReportsPage() {
-  return "Reports Page";
+  return <ReportsPageInterface />;
 }
