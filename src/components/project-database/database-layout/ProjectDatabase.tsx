@@ -6,7 +6,7 @@ import {
   SimpleDatabasePageProps,
   ConfirmDialogState,
 } from "../../../types/project-database/project.type";
-import { mockProjectsData } from "../data/mockProjects";
+import { mockProjectsData } from "../../../data/mockProjects";
 import { classificationLabels } from "@/utils/project-database";
 import { SearchCard } from "../search-project";
 import { SummaryCards } from "../summary-cards";

@@ -3,7 +3,7 @@ import {
   projectService,
   GetProjectsParams,
 } from "@/services/project-database/projectService";
-import { Project, ProjectClassification } from "@/types/project-database";
+import { ProjectClassification } from "@/types/project-database";
 
 // Query keys
 export const projectKeys = {
@@ -15,9 +15,7 @@ export const projectKeys = {
   detail: (id: number) => [...projectKeys.details(), id] as const,
 };
 
-/**
- * Hook to fetch all projects with optional filters
- */
+// fetch all projects with optional filters
 export function useProjects(params?: GetProjectsParams) {
   return useQuery({
     queryKey: projectKeys.list(params),
@@ -26,9 +24,7 @@ export function useProjects(params?: GetProjectsParams) {
   });
 }
 
-/**
- * Hook to fetch a single project by ID
- */
+// fetch single project by id
 export function useProject(id: number) {
   return useQuery({
     queryKey: projectKeys.detail(id),
@@ -38,9 +34,7 @@ export function useProject(id: number) {
   });
 }
 
-/**
- * Hook to update project classification
- */
+// update project classification
 export function useUpdateProjectClassification() {
   const queryClient = useQueryClient();
 
@@ -61,32 +55,15 @@ export function useUpdateProjectClassification() {
   });
 }
 
-/**
- * Hook to create a new project
- */
-export function useCreateProject() {
-  const queryClient = useQueryClient();
+// update project details
 
-  return useMutation({
-    mutationFn: (params: Parameters<typeof projectService.createProject>[0]) =>
-      projectService.createProject(params),
-    onSuccess: () => {
-      // Invalidate projects list to refetch
-      queryClient.invalidateQueries({ queryKey: projectKeys.lists() });
-    },
-  });
-}
-
-/**
- * Hook to update an existing project
- */
 export function useUpdateProject() {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn: (params: {
       id: number;
-      data: Partial<Parameters<typeof projectService.createProject>[0]>;
+      data: Partial<Parameters<typeof projectService.updateProject>[1]>;
     }) => projectService.updateProject(params.id, params.data),
     onSuccess: (updatedProject) => {
       // Invalidate projects list
@@ -96,23 +73,6 @@ export function useUpdateProject() {
         projectKeys.detail(updatedProject.id),
         updatedProject
       );
-    },
-  });
-}
-
-/**
- * Hook to delete a project
- */
-export function useDeleteProject() {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (id: number) => projectService.deleteProject(id),
-    onSuccess: (_, deletedId) => {
-      // Invalidate projects list
-      queryClient.invalidateQueries({ queryKey: projectKeys.lists() });
-      // Remove the specific project from cache
-      queryClient.removeQueries({ queryKey: projectKeys.detail(deletedId) });
     },
   });
 }

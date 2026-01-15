@@ -52,7 +52,7 @@ export function ProjectListItem({
           </div>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mt-3">
             <div className="flex items-center gap-2">
-              <div className="h-8 px-3 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+              <div className="h-8 px-3 bg-purple-100 rounded-full flex items-center justify-center shrink-0">
                 <Leaf className="w-4 h-4 text-purple-600" />
               </div>
               <div>
@@ -61,7 +61,7 @@ export function ProjectListItem({
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <div className="h-8 px-3 bg-orange-100 rounded-full flex items-center justify-center flex-shrink-0">
+              <div className="h-8 px-3 bg-orange-100 rounded-full flex items-center justify-center shrink-0">
                 <Wallet className="w-4 h-4 text-orange-600" />
               </div>
               <div>
@@ -70,7 +70,7 @@ export function ProjectListItem({
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <div className="h-8 w-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+              <div className="h-8 w-8 bg-green-100 rounded-full flex items-center justify-center shrink-0">
                 <Gauge className="w-4 h-4 text-green-600" />
               </div>
               <div>
@@ -83,7 +83,7 @@ export function ProjectListItem({
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <div className="h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+              <div className="h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center shrink-0">
                 <Calendar className="w-4 h-4 text-blue-600" />
               </div>
               <div>

@@ -32,7 +32,7 @@ export function SummaryCards({ projects }: SummaryCardsProps) {
               </div>
               <div className="text-xs text-gray-600 mt-0.5">Ongoing</div>
             </div>
-            <div className="w-10 h-10 bg-[#d2e0ff] rounded-full flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 bg-[#d2e0ff] rounded-full flex items-center justify-center shrink-0">
               <Clock className="w-5 h-5 text-[#2160d5]" />
             </div>
           </div>
@@ -48,7 +48,7 @@ export function SummaryCards({ projects }: SummaryCardsProps) {
               </div>
               <div className="text-xs text-gray-600 mt-0.5">Graduated</div>
             </div>
-            <div className="w-10 h-10 bg-[#c2f0d1] rounded-full flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 bg-[#c2f0d1] rounded-full flex items-center justify-center shrink-0">
               <Award className="w-5 h-5 text-[#28a745]" />
             </div>
           </div>
@@ -65,7 +65,7 @@ export function SummaryCards({ projects }: SummaryCardsProps) {
               </div>
               <div className="text-xs text-gray-600 mt-0.5">Terminated</div>
             </div>
-            <div className="w-10 h-10 bg-[#ffe5b2] rounded-full flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 bg-[#ffe5b2] rounded-full flex items-center justify-center shrink-0">
               <XCircle className="w-5 h-5 text-[#ff9f00]" />
             </div>
           </div>
@@ -81,7 +81,7 @@ export function SummaryCards({ projects }: SummaryCardsProps) {
               </div>
               <div className="text-xs text-gray-600 mt-0.5">Withdrawn</div>
             </div>
-            <div className="w-10 h-10 bg-[#ffcccb] rounded-full flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 bg-[#ffcccb] rounded-full flex items-center justify-center shrink-0">
               <LogOut className="w-5 h-5 text-[#dc3545]" />
             </div>
           </div>

@@ -33,9 +33,7 @@ export interface CreateProjectParams {
 }
 
 export const projectService = {
-  /**
-   * Get all projects with optional filters
-   */
+  // fetch all projects
   getProjects: async (
     params?: GetProjectsParams
   ): Promise<GetProjectsResponse> => {
@@ -45,17 +43,13 @@ export const projectService = {
     return response.data;
   },
 
-  /**
-   * Get a single project by ID
-   */
+  // fetch single project by id
   getProjectById: async (id: number): Promise<Project> => {
     const response = await apiClient.get<Project>(`/api/projects/${id}`);
     return response.data;
   },
 
-  /**
-   * Update project classification
-   */
+  // update project classification
   updateProjectClassification: async ({
     projectId,
     classification,
@@ -67,17 +61,7 @@ export const projectService = {
     return response.data;
   },
 
-  /**
-   * Create a new project
-   */
-  createProject: async (params: CreateProjectParams): Promise<Project> => {
-    const response = await apiClient.post<Project>("/api/projects", params);
-    return response.data;
-  },
-
-  /**
-   * Update an existing project
-   */
+  // update project details
   updateProject: async (
     id: number,
     params: Partial<CreateProjectParams>
@@ -87,12 +71,5 @@ export const projectService = {
       params
     );
     return response.data;
-  },
-
-  /**
-   * Delete a project
-   */
-  deleteProject: async (id: number): Promise<void> => {
-    await apiClient.delete(`/api/projects/${id}`);
   },
 };
