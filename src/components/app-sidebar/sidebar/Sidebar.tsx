@@ -40,7 +40,13 @@ export default function Sidebar() {
           expanded={expanded}
         />
 
-        <SidebarSeparator />
+        <div
+          className={`transition-all duration-300 overflow-hidden ${
+            expanded ? "opacity-100 max-h-2" : "opacity-0 max-h-0"
+          }`}
+        >
+          <SidebarSeparator />
+        </div>
 
         <SidebarSection
           title="Evaluation Tools"
