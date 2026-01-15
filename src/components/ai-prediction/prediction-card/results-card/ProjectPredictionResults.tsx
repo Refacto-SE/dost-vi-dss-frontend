@@ -12,14 +12,13 @@ import {
   getStatus,
 } from "../../StatusColors";
 import { ProjectProposal } from "../../ProjectContext";
-import { getProgressColor, getStatusIcon } from "../../StatusColors";
+import { getProgressColor, StatusIcon } from "../../StatusColors";
 
 interface PredictionResultsProps {
   selectedProject: ProjectProposal;
 }
 
 export function PredictionResults({ selectedProject }: PredictionResultsProps) {
-  const StatusIcon = getStatusIcon(selectedProject.successRate);
   const progressColor = getProgressColor(selectedProject.successRate);
 
   return (
@@ -78,16 +77,18 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
             </div>
 
             <div className="space-y-4">
-              {/* <div>
-                  <h3 className="text-xl font-bold mb-2">Predicted Success Rate</h3>
-                  <Badge 
-                    className={`text-sm px-4 py-2 ${getStatusColor(selectedProject.successRate)} border-2`}
-                    variant="outline"
-                  >
-                    <StatusIcon className="w-4 h-4 mr-2" />
-                    {getStatus(selectedProject.successRate)}
-                  </Badge>
-                </div> */}
+              <div>
+                <h3 className="text-xl font-bold mb-2">
+                  Predicted Success Rate
+                </h3>
+                <Badge
+                  className={`text-sm px-4 py-2 ${getStatusColor(selectedProject.successRate)} border-2`}
+                  variant="outline"
+                >
+                  <StatusIcon rate={selectedProject.successRate} />
+                  {getStatus(selectedProject.successRate)}
+                </Badge>
+              </div>
 
               <div className="pt-4 border-t border-current/20">
                 <div className="flex items-center justify-between text-sm mb-2">

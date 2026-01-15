@@ -18,10 +18,31 @@ export function getStatus(rate: number) {
   return "High Risk - Likely to Fail";
 }
 
-export function getStatusIcon(rate: number) {
-  if (rate >= 70) return CheckCircle;
-  if (rate >= 40) return AlertTriangle;
-  return XCircle;
+type IconStatus = "success" | "risk" | "fail";
+
+const iconGroup = {
+  success: CheckCircle,
+  risk: AlertTriangle,
+  fail: XCircle,
+};
+
+interface StatusIconProps {
+  rate: number;
+}
+
+export function StatusIcon({ rate }: StatusIconProps) {
+  let status: IconStatus;
+
+  if (rate >= 70) {
+    status = "success";
+  } else if (rate >= 40) {
+    status = "risk";
+  } else {
+    status = "fail";
+  }
+
+  const Icon = iconGroup[status];
+  return <Icon className="w-4 h-4 mr-2" />;
 }
 
 export function getStatusColor(rate: number) {
