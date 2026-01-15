@@ -1,9 +1,6 @@
 import React from "react";
 import { ProjectSelector } from "../project-selector/ProjectSelector";
-import { useProject } from "../project-context/ProjectContext";
-import { Card, CardContent } from "../../ui/card";
 import { Button } from "../../ui/button";
-import { Badge } from "../../ui/badge";
 import { Download, Lightbulb } from "lucide-react";
 import { RecommendationsList } from "../recommendations-list";
 import { AISummarySection } from "../ai-summary-section";
@@ -15,11 +12,10 @@ interface RecommendationsPageProps {
 }
 
 export function RecommendationsPage({ onNavigate }: RecommendationsPageProps) {
-  const { selectedProject } = useProject();
   const recommendations = useRecommendations();
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6">
       {/* Header */}
       <div className="text-center mt-7">
         <div className="flex items-center justify-center gap-2 mb-2">
@@ -35,24 +31,6 @@ export function RecommendationsPage({ onNavigate }: RecommendationsPageProps) {
 
       {/* Project Selector */}
       <ProjectSelector />
-
-      {/* Project Reference */}
-      <Card className="bg-white shadow-md">
-        <CardContent className="p-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="font-medium">{selectedProject.title}</h3>
-              <p className="text-sm text-muted-foreground">
-                {selectedProject.proponent} • Current Success Rate:{" "}
-                {selectedProject.successRate}%
-              </p>
-            </div>
-            <Badge className="bg-[#0033A0] text-white hover:bg-[#0033A0]">
-              {recommendations.length} Recommendations
-            </Badge>
-          </div>
-        </CardContent>
-      </Card>
 
       {/* Recommendations List */}
       <RecommendationsList recommendations={recommendations} />
