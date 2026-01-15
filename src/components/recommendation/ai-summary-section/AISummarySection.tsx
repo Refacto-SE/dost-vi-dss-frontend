@@ -7,7 +7,7 @@ import {
   CardTitle,
 } from "../../ui/card";
 import { Button } from "../../ui/button";
-import { Brain, Download, Share } from "lucide-react";
+import { Download, Brain } from "lucide-react";
 import { useProject } from "../project-context/ProjectContext";
 
 export function AISummarySection() {
@@ -101,18 +101,10 @@ Implementing these recommendations is projected to increase your success probabi
               </div>
             </div>
             <div className="flex gap-2">
-              <Button variant="outline" size="sm">
-                <Download className="w-4 h-4 mr-2" />
-                Export Summary
-              </Button>
-              <Button variant="outline" size="sm">
-                <Share className="w-4 h-4 mr-2" />
-                Share
-              </Button>
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => setAiSummary("")}
+                className="bg-blue-500 text-white"
               >
                 <Brain className="w-4 h-4 mr-2" />
                 Regenerate

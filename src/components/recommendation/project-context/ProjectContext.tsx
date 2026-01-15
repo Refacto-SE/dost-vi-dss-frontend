@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
-import { mockProjects } from "./data/mockProjects";
+import { mockProjects } from "@/data";
 
 // Project proposal interface
 export interface ProjectProposal {

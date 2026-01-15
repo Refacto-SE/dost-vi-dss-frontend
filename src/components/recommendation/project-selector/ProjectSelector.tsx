@@ -149,7 +149,7 @@ export function ProjectSelector() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
               <div className="flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                <Building2 className="w-4 h-4 text-muted-foreground shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-muted-foreground">Proponent</p>
                   {isEditing ? (
@@ -170,7 +170,7 @@ export function ProjectSelector() {
               </div>
 
               <div className="flex items-center gap-2">
-                <DollarSign className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                <DollarSign className="w-4 h-4 text-muted-foreground shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-muted-foreground">Budget</p>
                   {isEditing ? (
@@ -191,7 +191,7 @@ export function ProjectSelector() {
               </div>
 
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                <Clock className="w-4 h-4 text-muted-foreground shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-muted-foreground">Duration</p>
                   {isEditing ? (
@@ -212,7 +212,7 @@ export function ProjectSelector() {
               </div>
 
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+                <Calendar className="w-4 h-4 text-muted-foreground shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-muted-foreground">Submitted</p>
                   {isEditing ? (
