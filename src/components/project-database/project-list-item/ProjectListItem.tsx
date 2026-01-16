@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useId } from "react";
 import { Button } from "../../ui/button";
 import {
   Select,
@@ -36,6 +38,8 @@ export function ProjectListItem({
   onClassificationSelect,
   onNavigate,
 }: ProjectListItemProps) {
+  const selectId = useId();
+
   return (
     <div className="border rounded-xl p-4 hover:shadow-md transition-shadow">
       <div className="flex items-start justify-between gap-4">
@@ -106,7 +110,10 @@ export function ProjectListItem({
                 }
                 disabled={project.classification !== "ongoing"}
               >
-                <SelectTrigger className="h-5 text-xs border-0 bg-sky-50">
+                <SelectTrigger
+                  id={selectId}
+                  className="h-5 text-xs border-0 bg-sky-50"
+                >
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

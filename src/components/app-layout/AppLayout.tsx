@@ -51,7 +51,7 @@ function LayoutContent({
       </div>
       {/* Main Content */}
       <main
-        className="flex-1 overflow-y-auto overflow-x-hidden pt-[72px] px-6 pb-6 bg-[#EDF4F7] min-h-screen relative z-10 transition-[margin-left] duration-300 ease-in-out"
+        className="flex-1 overflow-y-auto overflow-x-hidden pt-[72px] px-6 pb-6 min-h-screen relative z-10 transition-[margin-left] duration-300 ease-in-out"
         style={{
           marginLeft: sidebarWidth,
         }}
