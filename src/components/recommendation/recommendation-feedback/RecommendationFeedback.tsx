@@ -146,7 +146,7 @@ export function RecommendationFeedback({
           <CardContent className="space-y-5 pt-0 border-t">
             {/* Info Banner */}
             <div className="p-3 bg-amber-50 rounded-md border border-amber-100 flex items-start gap-2 mt-4">
-              <Info className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+              <Info className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
               <p className="text-sm text-gray-600">
                 Your expertise helps refine future recommendations. Select
                 recommendations that need improvement and specify the type of
