@@ -1,6 +1,5 @@
 import { useProject } from "../ProjectContext";
 import { Card, CardContent } from "@/components/ui";
-// import { toast } from 'sonner@2.0.3';
 import { SelectorDropDown, ProjectSummary } from "./selector-components";
 
 export function ProjectSelector() {
