@@ -1,7 +1,10 @@
 import { DollarSign, BarChart3, Users, TrendingUp } from "lucide-react";
-import { AIAnalysisSummary, ProjectProposal } from "./ProjectContext";
-import { KeyMetrics } from "./ProjectContext";
-import { ContributingFactor } from "./ProjectContext";
+import { ProjectProposal } from "./ProjectContext";
+import {
+  AIAnalysisSummary,
+  ContributingFactor,
+  KeyMetrics,
+} from "@/types/prediction-page-types";
 
 interface ProjectData {
   keyMetrics: KeyMetrics[];
