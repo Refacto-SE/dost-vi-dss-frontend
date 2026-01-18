@@ -19,8 +19,7 @@ export function RecommendationsList({
   >(null);
   const [editedData, setEditedData] = useState<Recommendation | null>(null);
 
-  // Sync with prop changes (e.g., when project selection changes)
-  useEffect(() => {
+  React.useEffect(() => {
     setLocalRecommendations(recommendations);
   }, [recommendations]);
 
@@ -50,7 +49,6 @@ export function RecommendationsList({
 
   const handleSaveEdit = async () => {
     if (editedData) {
-      // Update the local recommendations state
       const index = localRecommendations.findIndex(
         (r) => r.id === editedData.id
       );
