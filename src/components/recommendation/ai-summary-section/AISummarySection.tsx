@@ -95,7 +95,7 @@ Implementing these recommendations is projected to increase your success probabi
           </div>
         ) : (
           <>
-            <div className="bg-sky-50 p-4 rounded-lg border border-[#0033A0]/20">
+            <div className=" p-4 rounded-lg border border-[#0033A0]/20">
               <div className="prose prose-sm max-w-none">
                 <div className="whitespace-pre-wrap">{aiSummary}</div>
               </div>
