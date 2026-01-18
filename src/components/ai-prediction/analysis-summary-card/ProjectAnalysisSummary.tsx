@@ -1,6 +1,6 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui";
 import { Info, CheckCircle, AlertTriangle, BarChart2 } from "lucide-react";
-import { AIAnalysisSummary } from "../ProjectContext";
+import { AIAnalysisSummary } from "@/types/prediction-page-types";
 import { AnalysisCard } from "./AnalysisCard";
 
 interface AnalysisSummaryProps {
