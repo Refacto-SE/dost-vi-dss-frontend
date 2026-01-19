@@ -7,14 +7,15 @@ import {
   SectorPerformance,
   SummaryCard,
 } from "./reports-page-components";
+import { toast } from "sonner";
 
 export function ReportsPageInterface() {
   const handleExportPDF = () => {
-    alert("PDF report will be generated and downloaded.");
+    toast.success("PDF report will be generated and downloaded.");
   };
 
   const handleExportExcel = () => {
-    alert("Excel dataset will be generated and downloaded.");
+    toast.success("Excel dataset will be generated and downloaded.");
   };
 
   return (

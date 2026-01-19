@@ -5,8 +5,8 @@ import {
   CardDescription,
   CardContent,
   Badge,
+  Progress,
 } from "@/components/ui";
-import { Progress } from "@radix-ui/react-progress";
 import { sectorPerformance } from "../MockData";
 
 export function SectorPerformance() {
@@ -23,11 +23,11 @@ export function SectorPerformance() {
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
-            {sectorPerformance.map((sector, index) => {
+            {sectorPerformance.map((sector) => {
               const Icon = sector.icon;
               return (
                 <div
-                  key={index}
+                  key={sector.sector}
                   className="border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow"
                 >
                   <div className="flex items-center justify-between mb-3">
