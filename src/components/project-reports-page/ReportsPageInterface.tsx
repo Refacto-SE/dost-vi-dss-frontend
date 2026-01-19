@@ -19,7 +19,7 @@ export function ReportsPageInterface() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pl-5">
       <ReportsPageHeader />
       <ExportFileOptions
         handleExportPDF={handleExportPDF}
