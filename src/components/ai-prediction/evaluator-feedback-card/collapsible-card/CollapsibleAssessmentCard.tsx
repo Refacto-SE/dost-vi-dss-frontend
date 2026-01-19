@@ -1,7 +1,6 @@
-import { Button, CardContent } from "@/components/ui";
+import { Button, CardContent, Label } from "@/components/ui";
 import { Collapsible, CollapsibleContent } from "@radix-ui/react-collapsible";
-import { Info, ThumbsUp, ThumbsDown, Send } from "lucide-react";
-import { Label } from "recharts";
+import { Info, ThumbsUp, ThumbsDown } from "lucide-react";
 import {
   AssessmentButtons,
   AssessmentReasons,
@@ -9,7 +8,7 @@ import {
   RevisionDropdown,
 } from "./assessment-card";
 import { useState } from "react";
-import { CollapsibleAssessmentHeader } from "./CollabsibleAssessmentHeader";
+import { CollapsibleAssessmentHeader } from "./CollapsibleAssessmentHeader";
 import { toast } from "sonner";
 
 export function AssessmentCard() {
@@ -48,7 +47,7 @@ export function AssessmentCard() {
       feedbackChoice === "disagree" &&
       (!revisedLabel || assessmentReasons.length === 0)
     ) {
-      alert(
+      toast.error(
         "Please provide a revised classification and select at least one assessment reason"
       );
       return;

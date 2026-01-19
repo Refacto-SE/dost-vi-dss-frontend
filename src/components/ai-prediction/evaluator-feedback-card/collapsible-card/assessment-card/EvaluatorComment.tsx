@@ -25,6 +25,7 @@ export function EvalComment({
         onChange={(e) => setEvaluatorComment(e.target.value)}
         rows={4}
         className="resize-none text-sm"
+        maxLength={500}
       />
       <p className="text-xs text-gray-500">
         {evaluatorComment.length}/500 characters

@@ -38,7 +38,7 @@ export function AssessmentCheckbox({
               onCheckedChange={() => handleReasonToggle(opt.id)}
             />
             <label
-              htmlFor={opt.label}
+              htmlFor={opt.id}
               className="text-sm cursor-pointer leading-tight"
             >
               {opt.label}

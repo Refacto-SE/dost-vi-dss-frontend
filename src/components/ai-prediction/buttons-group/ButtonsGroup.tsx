@@ -7,7 +7,7 @@ export function ButtonsGroup() {
   return (
     <div className="flex flex-col sm:flex-row gap-4 justify-center">
       <Button
-        onClick={() => router.push("recommendations")}
+        onClick={() => router.push("(evaluations)/recommendations")}
         className="bg-[#0033A0] hover:bg-[#0033A0]/90 shadow-lg hover:shadow-xl transition-all"
         size="lg"
       >
@@ -27,7 +27,7 @@ export function ButtonsGroup() {
       <Button
         variant="outline"
         size="lg"
-        onClick={() => router.push("upload-project")}
+        onClick={() => router.push("(evaluations)/upload-project")}
         className="border-[#0033A0] text-[#0033A0] hover:bg-[#0033A0]/10"
       >
         Upload Another Proposal

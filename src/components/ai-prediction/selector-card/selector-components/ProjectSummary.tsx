@@ -11,11 +11,13 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { ProjectProposal } from "../../ProjectContext";
+import { getStatus, getStatusColor } from "@/utils/prediction-page-utils";
+import { toast } from "sonner";
 
 interface ProjectSummaryProps {
   selectedProject: ProjectProposal;
   getAnalyzedProjects: () => ProjectProposal[];
-  updateProject: (id: string, updates: Partial<ProjectProposal>) => void | null;
+  updateProject: (id: string, updates: Partial<ProjectProposal>) => void;
   getSuccessRateColor: (rate: number) => string;
 }
 
@@ -45,7 +47,7 @@ export function ProjectSummary({
   const handleSave = () => {
     updateProject(selectedProject.id, editedValues);
     setIsEditing(false);
-    alert("Project details updated successfully");
+    toast.success("Project details updated successfully");
   };
 
   const handleCancel = () => {
@@ -56,13 +58,6 @@ export function ProjectSummary({
       submissionDate: selectedProject.submissionDate,
     });
     setIsEditing(false);
-  };
-
-  const getStatusColor = (rate: number) => {
-    if (rate >= 80) return "text-green-600";
-    if (rate >= 60) return "text-yellow-600";
-    if (rate >= 40) return "text-orange-600";
-    return "text-red-600";
   };
 
   return (
@@ -199,11 +194,7 @@ export function ProjectSummary({
           <span
             className={`font-medium ${getStatusColor(selectedProject.successRate)}`}
           >
-            {selectedProject.successRate >= 70
-              ? "Likely Successful"
-              : selectedProject.successRate >= 40
-                ? "Moderate Risk"
-                : "High Risk - Likely to Fail"}
+            {getStatus(selectedProject.successRate)}
           </span>
         </div>
       </div>

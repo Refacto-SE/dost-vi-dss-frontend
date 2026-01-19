@@ -4,8 +4,8 @@ import {
   SelectValue,
   SelectContent,
   SelectItem,
+  Badge,
 } from "@/components/ui";
-import { Badge } from "lucide-react";
 import { ProjectProposal } from "../../ProjectContext";
 
 interface SelectorDropDownProps {
