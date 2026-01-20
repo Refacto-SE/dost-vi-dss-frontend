@@ -1,5 +1,4 @@
 import { ProjectProposal } from "@/components/recommendation/project-context/ProjectContext";
-import { Project, ProjectClassification } from "@/types/project-database";
 
 // Comprehensive mock data for all pages
 // Based on recommendation page structure
@@ -138,64 +137,4 @@ export const mockProjectProposals: ProjectProposal[] = [
   },
 ];
 
-// Projects (for Project Database page)
-export const mockProjectsData: Project[] = [
-  {
-    id: 1,
-    title: "Smart Irrigation System for Sustainable Agriculture",
-    company: "AgroTech Solutions Inc.",
-    sector: "Agriculture",
-    status: "Predicted Successful",
-    successRate: 88,
-    lastUpdated: "2024-10-08",
-    budget: "₱2,500,000",
-    classification: "ongoing",
-  },
-  {
-    id: 2,
-    title: "AI-Powered Fish Farming Management System",
-    company: "AquaTech Innovations Corp.",
-    sector: "Aquaculture",
-    status: "Predicted Successful",
-    successRate: 76,
-    lastUpdated: "2024-10-07",
-    budget: "₱3,200,000",
-    classification: "ongoing",
-  },
-  {
-    id: 3,
-    title: "Renewable Energy Microgrid for Rural Communities",
-    company: "GreenPower Technologies Ltd.",
-    sector: "Energy",
-    status: "Predicted Successful",
-    successRate: 94,
-    lastUpdated: "2024-10-06",
-    budget: "₱4,800,000",
-    classification: "ongoing",
-  },
-  {
-    id: 4,
-    title: "Blockchain-Based Supply Chain for Local Farmers",
-    company: "ChainLink Agricultural Solutions",
-    sector: "Agriculture",
-    status: "Predicted Successful",
-    successRate: 82,
-    lastUpdated: "2024-10-05",
-    budget: "₱1,800,000",
-    classification: "ongoing",
-  },
-  {
-    id: 5,
-    title: "Mobile Health Monitoring System for Remote Areas",
-    company: "HealthTech Innovations",
-    sector: "Healthcare",
-    status: "At Risk",
-    successRate: 45,
-    lastUpdated: "2024-10-04",
-    budget: "₱1,800,000",
-    classification: "ongoing",
-  },
-];
-
-// Export alias for backward compatibility (recommendation page uses mockProjects)
 export const mockProjects = mockProjectProposals;
