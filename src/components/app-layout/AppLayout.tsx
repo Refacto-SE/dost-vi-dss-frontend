@@ -5,12 +5,18 @@ import Header from "../../components/ui/header";
 import { Sidebar } from "@/components/app-sidebar";
 import { SidebarProvider, useSidebar } from "@/components/ui/sidebar";
 
+const SIDEBAR_WIDTH_EXPANDED = "14rem";
+const SIDEBAR_WIDTH_COLLAPSED = "4rem";
+
 function LayoutContent({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const { state } = useSidebar();
+
+  const sidebarWidth =
+    state === "expanded" ? SIDEBAR_WIDTH_EXPANDED : SIDEBAR_WIDTH_COLLAPSED;
 
   useEffect(() => {
     const root = document.querySelector(
@@ -33,16 +39,10 @@ function LayoutContent({
       <Sidebar />
       {/* Fixed Header */}
       <div
-        className="flex fixed top-0 z-30 bg-white h-[69px] right-0 border-b border-[#D8E1E6] transition-[left,width] duration-300 ease-in-out"
+        className="flex fixed top-0 z-50 bg-white h-[69px] right-0 border-b border-[#D8E1E6] transition-[left,width] duration-300 ease-in-out"
         style={{
-          left:
-            state === "expanded"
-              ? "var(--sidebar-width)"
-              : "var(--sidebar-width-icon)",
-          width:
-            state === "expanded"
-              ? "calc(100% - var(--sidebar-width))"
-              : "calc(100% - var(--sidebar-width-icon))",
+          left: sidebarWidth,
+          width: `calc(100% - ${sidebarWidth})`,
         }}
       >
         <div className="flex-1 flex items-center min-w-0 h-full overflow-visible">
@@ -51,15 +51,12 @@ function LayoutContent({
       </div>
       {/* Main Content */}
       <main
-        className="flex-1 overflow-auto overscroll-contain bg-[#EDF4F7] pt-[72px] transition-[margin-left] duration-300 ease-in-out"
+        className="flex-1 overflow-y-auto overflow-x-hidden pt-[72px] px-6 pb-6 min-h-screen relative z-10 transition-[margin-left] duration-300 ease-in-out"
         style={{
-          marginLeft:
-            state === "expanded"
-              ? "var(--sidebar-width)"
-              : "var(--sidebar-width-icon)",
+          marginLeft: sidebarWidth,
         }}
       >
-        {children}
+        <div className="min-h-full">{children}</div>
       </main>
     </div>
   );
