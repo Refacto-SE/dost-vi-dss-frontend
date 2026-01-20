@@ -10,6 +10,7 @@ interface FeedbackFooterProps {
   onSubmit: () => void;
   onCancel: () => void;
   maxLength?: number;
+  placeholder?: string;
 }
 
 export function FeedbackFooter({
@@ -18,6 +19,7 @@ export function FeedbackFooter({
   onSubmit,
   onCancel,
   maxLength = 1000,
+  placeholder,
 }: FeedbackFooterProps) {
   return (
     <div className="space-y-5">
@@ -30,14 +32,17 @@ export function FeedbackFooter({
         </Label>
         <Textarea
           id="recommendation-feedback"
-          placeholder="Share any additional thoughts, suggestions, or details..."
+          placeholder={
+            placeholder ||
+            "Share any additional thoughts, suggestions, or details..."
+          }
           value={value}
           onChange={(e) => onChange(e.target.value)}
           rows={5}
           className="resize-none text-sm"
         />
         <p className="text-xs text-gray-500">
-          {value.length}/{maxLength} characters
+          {value.length}/{maxLength || 1000} characters
         </p>
       </div>
 

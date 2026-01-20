@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { RecommendationCard } from "../recommendation-card";
 import { Recommendation } from "@/types/recommendation/recommendation.type";
 

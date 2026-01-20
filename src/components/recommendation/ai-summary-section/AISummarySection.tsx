@@ -105,6 +105,7 @@ Implementing these recommendations is projected to increase your success probabi
                 variant="outline"
                 size="sm"
                 className="bg-blue-500 text-white"
+                onClick={generateAISummary}
               >
                 <Brain className="w-4 h-4 mr-2" />
                 Regenerate
