@@ -16,11 +16,7 @@ export const projectKeys = {
 };
 
 // fetch all projects with optional filters
-export function useProjects(params?: GetProjectsParams) {
   return useQuery({
-    queryKey: projectKeys.list(params),
-    queryFn: () => projectService.getProjects(params),
-    staleTime: 1000 * 60 * 5, // 5 minutes
   });
 }
 
