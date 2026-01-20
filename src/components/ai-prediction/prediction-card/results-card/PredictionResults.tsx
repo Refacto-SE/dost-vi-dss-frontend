@@ -10,12 +10,9 @@ import {
   getStatusBgColor,
   getStatusColor,
   getStatus,
-} from "../../../../utils/prediction-page-utils";
+} from "../../../../utils/prediction";
 import { ProjectProposal } from "../../ProjectContext";
-import {
-  getProgressColor,
-  StatusIcon,
-} from "../../../../utils/prediction-page-utils";
+import { getProgressColor, StatusIcon } from "../../../../utils/prediction";
 
 interface PredictionResultsProps {
   selectedProject: ProjectProposal;

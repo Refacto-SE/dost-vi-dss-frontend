@@ -1,6 +1,6 @@
 import { useProject } from "../ProjectContext";
 import { Card, CardContent } from "@/components/ui";
-import { SelectorDropDown, ProjectSummary } from "./selector-components";
+import { SelectorDropDown, ProjectSummary } from "./selector-card-items";
 
 export function ProjectSelector() {
   const {

@@ -6,7 +6,7 @@ import {
   AssessmentReasons,
   EvalComment,
   RevisionDropdown,
-} from "./assessment-card";
+} from "./assessment-card-items";
 import { useState } from "react";
 import { CollapsibleAssessmentHeader } from "./CollapsibleAssessmentHeader";
 import { toast } from "sonner";

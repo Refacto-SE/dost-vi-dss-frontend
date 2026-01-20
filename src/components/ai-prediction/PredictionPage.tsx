@@ -3,11 +3,11 @@
 import { PredictionPageHeader } from "./prediction-header";
 import { ProjectSelector } from "./selector-card";
 import { ButtonsGroup } from "./buttons-group";
-import { getProjectData, getAIAnalysisSummary } from "./MockData";
+import { getProjectData, getAIAnalysisSummary } from "../../data/MockData";
 import { useProject } from "./ProjectContext";
 import { PredictionCard } from "./prediction-card";
-import { AnalysisSummary } from "./analysis-summary-card";
-import { ContributionBar } from "./contribution-bar-card";
+import { AnalysisSummary } from "./project-analysis-summary";
+import { ContributionBar } from "./contribution-bar";
 import { EvalFeedback } from "./evaluator-feedback-card";
 
 export function PredictionPage() {
@@ -15,7 +15,7 @@ export function PredictionPage() {
   const { contributingFactors } = getProjectData(selectedProject);
   const aiAnalysis = getAIAnalysisSummary(selectedProject);
   return (
-    <div className="max-w-6xl mx-auto space-y-6">
+    <div className="max-w-6xl mx-auto space-y-6 pb-5 pt-5">
       <PredictionPageHeader />
       <ProjectSelector />
       <PredictionCard selectedProject={selectedProject} />

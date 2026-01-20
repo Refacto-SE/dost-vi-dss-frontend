@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 import { ProjectProposal } from "../../ProjectContext";
-import { getStatus, getStatusColor } from "@/utils/prediction-page-utils";
+import { getStatus, getStatusColor } from "@/utils/prediction";
 import { toast } from "sonner";
 
 interface ProjectSummaryProps {

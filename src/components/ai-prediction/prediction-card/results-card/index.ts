@@ -1,1 +1,1 @@
-export * from "./ProjectPredictionResults";
+export * from "./PredictionResults";

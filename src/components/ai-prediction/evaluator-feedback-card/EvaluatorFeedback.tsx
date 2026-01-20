@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui";
-import { AssessmentCard } from "./collapsible-card";
+import { AssessmentCard } from "./collapsible-assessment-card";
 
 export function EvalFeedback() {
   return (

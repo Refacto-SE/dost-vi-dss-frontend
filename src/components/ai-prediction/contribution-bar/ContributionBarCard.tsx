@@ -16,8 +16,8 @@ import {
   Cell,
   Tooltip as RechartsTooltip,
 } from "recharts";
-import { getBarColor } from "../../../utils/prediction-page-utils";
-import { ContributingFactor } from "@/types/prediction-page-types";
+import { getBarColor } from "../../../utils/prediction";
+import { ContributingFactor } from "@/types/prediction";
 
 interface ContributionBarProps {
   contributingFactors: ContributingFactor[];

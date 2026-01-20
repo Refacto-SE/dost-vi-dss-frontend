@@ -1,1 +1,1 @@
-export * from "./ProjectInfoCard";
+export * from "./InfoCard";
