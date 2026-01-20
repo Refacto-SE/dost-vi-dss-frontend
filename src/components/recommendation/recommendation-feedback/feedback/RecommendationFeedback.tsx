@@ -76,7 +76,13 @@ export function RecommendationFeedback({
 
   return (
     <Card className="border-gray-200 bg-white shadow-sm">
-      <Collapsible open={feedbackOpen} onOpenChange={setFeedbackOpen}>
+      <Collapsible
+        open={feedbackSubmitted ? false : feedbackOpen}
+        onOpenChange={(open) => {
+          if (feedbackSubmitted) return;
+          setFeedbackOpen(open);
+        }}
+      >
         <FeedbackHeader
           feedbackOpen={feedbackOpen}
           feedbackSubmitted={feedbackSubmitted}

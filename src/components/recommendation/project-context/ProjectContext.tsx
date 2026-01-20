@@ -1,20 +1,6 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
 import { mockProjects } from "@/data";
-
-// Project proposal interface
-export interface ProjectProposal {
-  id: string;
-  title: string;
-  proponent: string;
-  sector: string;
-  budget: string;
-  duration: string;
-  submissionDate: string;
-  status: "Under Review" | "Analyzed" | "Approved" | "Rejected";
-  successRate: number;
-  confidence: number;
-  analysisDate?: string;
-}
+import { ProjectProposal } from "@/types/recommendation/recommendation.type";
 
 interface ProjectContextType {
   projects: ProjectProposal[];
@@ -27,7 +13,6 @@ interface ProjectContextType {
 const ProjectContext = createContext<ProjectContextType | undefined>(undefined);
 
 export function ProjectProvider({ children }: { children: ReactNode }) {
-  // Default to the most recent analyzed project
   const analyzedProjects = mockProjects.filter((p) => p.status === "Analyzed");
   const [projects, setProjects] = useState<ProjectProposal[]>(mockProjects);
   const [selectedProject, setSelectedProject] = useState<ProjectProposal>(

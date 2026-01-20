@@ -42,7 +42,7 @@ export function RecommendationsPage({ onNavigate }: RecommendationsPageProps) {
       <RecommendationFeedback recommendations={recommendations} />
 
       {/* Action Buttons */}
-      <div className="flex gap-3 justify-center">
+      <div className="flex gap-3 justify-center mb-6">
         <Button
           variant="outline"
           onClick={() => onNavigate("prediction")}

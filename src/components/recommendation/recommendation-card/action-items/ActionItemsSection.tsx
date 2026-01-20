@@ -3,7 +3,6 @@ import { Button } from "../../../ui/button";
 import { Input } from "../../../ui/input";
 import { Recommendation } from "@/types/recommendation/recommendation.type";
 
-// Internal ActionItem component (only used within ActionItemsSection)
 interface ActionItemProps {
   detail: string;
   index: number;
