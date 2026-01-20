@@ -18,7 +18,7 @@ export default function Sidebar() {
   return (
     <ShadcnSidebar
       collapsible="icon"
-      className={`border-r transition-[width] duration-300 ease-in-out ${
+      className={`border-r border-[#D8E1E6] transition-[width] duration-300 ease-in-out ${
         expanded ? "w-56 min-w-56" : "w-16 min-w-16"
       }`}
       data-state={state}
@@ -40,7 +40,13 @@ export default function Sidebar() {
           expanded={expanded}
         />
 
-        <SidebarSeparator />
+        <div
+          className={`transition-all duration-300 overflow-hidden ${
+            expanded ? "opacity-100 max-h-2" : "opacity-0 max-h-0"
+          }`}
+        >
+          <SidebarSeparator />
+        </div>
 
         <SidebarSection
           title="Evaluation Tools"

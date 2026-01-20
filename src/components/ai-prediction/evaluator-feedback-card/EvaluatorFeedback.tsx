@@ -1,0 +1,12 @@
+import { Card } from "@/components/ui";
+import { AssessmentCard } from "./collapsible-assessment-card";
+
+export function EvalFeedback() {
+  return (
+    <div>
+      <Card className="border-gray-200 bg-white shadow-sm">
+        <AssessmentCard />
+      </Card>
+    </div>
+  );
+}
