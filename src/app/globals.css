@@ -118,7 +118,13 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    background-color: #edf4f7;
+    overscroll-behavior-y: none;
+  }
   body {
     @apply bg-background text-foreground;
+    background-color: #edf4f7;
+    overscroll-behavior-y: none;
   }
 }
