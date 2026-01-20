@@ -14,11 +14,10 @@ import {
   Recommendation,
 } from "@/types/recommendation/recommendation.type";
 import { toast } from "sonner";
-import { EditableField } from "../edit/EditableField";
+import { EditableField } from "../editable-field/EditableField";
 import { TooltipButton } from "../tooltip/TooltipButton";
 import { ActionItemsSection } from "../action-items/ActionItemsSection";
 
-// Constants (kept here so we don't need a separate constants.ts)
 export const IMPACT_OPTIONS = [
   "Low",
   "Medium",
@@ -42,6 +41,7 @@ export const impactColors: ImpactColors = {
 interface RecommendationHeaderProps {
   recommendation: Recommendation;
   isEditing: boolean;
+  isSaving: boolean;
   editedData: Recommendation | null;
   onEditedDataChange: (data: Recommendation) => void;
   onEditClick: (e: React.MouseEvent) => void;
@@ -52,6 +52,7 @@ interface RecommendationHeaderProps {
 function RecommendationHeader({
   recommendation,
   isEditing,
+  isSaving,
   editedData,
   onEditedDataChange,
   onEditClick,
@@ -63,14 +64,8 @@ function RecommendationHeader({
 
   const handleSaveEdit = async (e: React.MouseEvent) => {
     e.stopPropagation();
-    toast.promise(new Promise((resolve) => setTimeout(resolve, 1500)), {
-      loading: "Saving corrections and retraining AI model...",
-      success: () => {
-        onSaveEdit(e);
-        return "Changes saved! The AI model will be retrained with your expert corrections.";
-      },
-      error: "Error saving changes",
-    });
+    if (isSaving) return;
+    onSaveEdit(e);
   };
 
   const updateField = (
@@ -143,20 +138,33 @@ function RecommendationHeader({
       <div className="flex items-center gap-2 shrink-0 ml-2">
         {isEditing ? (
           <div className="flex gap-1" onClick={(e) => e.stopPropagation()}>
-            <TooltipButton
-              tooltip="Save changes and retrain AI model"
-              onClick={handleSaveEdit}
-              variant="default"
-              className="h-8 px-2 bg-green-600 hover:bg-green-700"
-            >
-              <Save className="w-3.5 h-3.5 mr-1" />
-              Save
-            </TooltipButton>
+            {isSaving ? (
+              <Button
+                size="sm"
+                variant="default"
+                className="h-8 px-2 bg-green-600 hover:bg-green-700 opacity-80"
+                disabled
+              >
+                <Save className="w-3.5 h-3.5 mr-1" />
+                Saving...
+              </Button>
+            ) : (
+              <TooltipButton
+                tooltip="Save changes and retrain AI model"
+                onClick={handleSaveEdit}
+                variant="default"
+                className="h-8 px-2 bg-green-600 hover:bg-green-700"
+              >
+                <Save className="w-3.5 h-3.5 mr-1" />
+                Save
+              </TooltipButton>
+            )}
             <Button
               size="sm"
               variant="outline"
               className="h-8 px-2"
               onClick={onCancelEdit}
+              disabled={isSaving}
             >
               <X className="w-3.5 h-3.5 mr-1" />
               Cancel
@@ -199,22 +207,60 @@ export function RecommendationCard({
   editedData,
   onEditedDataChange,
 }: RecommendationCardProps) {
+  const [isSaving, setIsSaving] = React.useState(false);
+
+  React.useEffect(() => {
+    if (!isEditing) setIsSaving(false);
+  }, [isEditing]);
+
+  const handleSaveEdit = async (e: React.MouseEvent) => {
+    if (isSaving) return;
+    setIsSaving(true);
+
+    const savePromise = new Promise<void>((resolve) =>
+      setTimeout(resolve, 1500)
+    );
+
+    toast.promise(savePromise, {
+      loading: "Saving corrections and retraining AI model...",
+      success: () => {
+        onSaveEdit(e);
+        return "Changes saved! The AI model will be retrained with your expert corrections.";
+      },
+      error: "Error saving changes",
+    });
+
+    try {
+      await savePromise;
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
   return (
     <Card
       className={`transition-all duration-200 hover:shadow-md ${
         isExpanded ? "ring-2 ring-[#0033A0]/20" : ""
-      } ${isEditing ? "ring-2 ring-[#FCD116]" : "cursor-pointer"}`}
-      onClick={() => !isEditing && onToggleExpand()}
+      } ${isEditing ? "ring-2 ring-[#FCD116]" : "cursor-pointer"} relative`}
+      onClick={() => !isEditing && !isSaving && onToggleExpand()}
     >
+      {isSaving && (
+        <div className="absolute inset-0 z-10 rounded-lg bg-white/70 backdrop-blur-sm flex items-center justify-center">
+          <div className="text-sm font-medium text-gray-700">
+            Saving changes...
+          </div>
+        </div>
+      )}
       <CardHeader className="pb-3">
         <RecommendationHeader
           recommendation={recommendation}
           isEditing={isEditing}
+          isSaving={isSaving}
           editedData={editedData}
           onEditedDataChange={onEditedDataChange}
           onEditClick={onEditClick}
           onCancelEdit={onCancelEdit}
-          onSaveEdit={onSaveEdit}
+          onSaveEdit={handleSaveEdit}
         />
       </CardHeader>
 

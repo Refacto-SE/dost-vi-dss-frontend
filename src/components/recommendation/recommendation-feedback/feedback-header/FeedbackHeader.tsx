@@ -34,25 +34,27 @@ export function FeedbackHeader({
             Help us improve AI recommendations by sharing your expert insights
           </CardDescription>
         </div>
-        <CollapsibleTrigger asChild>
-          <Button
-            variant="outline"
-            size="default"
-            className="border-[#FCD116] text-yellow-900 hover:bg-[#FCD116]/5"
-          >
-            {feedbackOpen ? (
-              <>
-                <ChevronUp className="w-4 h-4 mr-2" />
-                Close
-              </>
-            ) : (
-              <>
-                <MessageSquare className="w-4 h-4 mr-2" />
-                Submit Correction or Suggestion
-              </>
-            )}
-          </Button>
-        </CollapsibleTrigger>
+        {!feedbackSubmitted && (
+          <CollapsibleTrigger asChild>
+            <Button
+              variant="outline"
+              size="default"
+              className="border-[#FCD116] text-yellow-900 hover:bg-[#FCD116]/5"
+            >
+              {feedbackOpen ? (
+                <>
+                  <ChevronUp className="w-4 h-4 mr-2" />
+                  Close
+                </>
+              ) : (
+                <>
+                  <MessageSquare className="w-4 h-4 mr-2" />
+                  Submit Correction or Suggestion
+                </>
+              )}
+            </Button>
+          </CollapsibleTrigger>
+        )}
       </div>
     </CardHeader>
   );

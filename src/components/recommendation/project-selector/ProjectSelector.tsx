@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { useProject } from "../project-context/ProjectContext";
+import { toast } from "sonner";
 
 export function ProjectSelector() {
   const {
@@ -31,6 +32,7 @@ export function ProjectSelector() {
   const analyzedProjects = getAnalyzedProjects();
 
   const [isEditing, setIsEditing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [editedValues, setEditedValues] = useState({
     proponent: selectedProject.proponent,
     budget: selectedProject.budget,
@@ -62,12 +64,31 @@ export function ProjectSelector() {
     setIsEditing(true);
   };
 
-  const handleSave = () => {
-    updateProject(selectedProject.id, editedValues);
-    setIsEditing(false);
+  const handleSave = async () => {
+    if (isSaving) return;
+    setIsSaving(true);
+
+    const savePromise = new Promise<void>((resolve) =>
+      setTimeout(resolve, 1500)
+    );
+
+    toast.promise(savePromise, {
+      loading: "Saving project changes...",
+      success: "Project updated successfully.",
+      error: "Error saving project changes",
+    });
+
+    try {
+      await savePromise;
+      updateProject(selectedProject.id, editedValues);
+      setIsEditing(false);
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const handleCancel = () => {
+    if (isSaving) return;
     setEditedValues({
       proponent: selectedProject.proponent,
       budget: selectedProject.budget,
@@ -91,6 +112,7 @@ export function ProjectSelector() {
                 const project = analyzedProjects.find((p) => p.id === value);
                 if (project) setSelectedProject(project);
               }}
+              disabled={isSaving}
             >
               <SelectTrigger className="bg-sky-50 w-full shadow-sm border-[#0033A0]/20">
                 <SelectValue placeholder="Choose a project proposal..." />
@@ -110,6 +132,7 @@ export function ProjectSelector() {
                         </span>
                       </div>
                       <Badge
+                        variant="outline"
                         className={`ml-2 ${getSuccessRateColor(project.successRate)}`}
                       >
                         {project.successRate}%
@@ -122,13 +145,21 @@ export function ProjectSelector() {
           </div>
 
           {/* Selected Project Summary */}
-          <div className="bg-sky-50 rounded-lg p-4 border border-[#0033A0]/20">
+          <div className="bg-sky-50 rounded-lg p-4 border border-[#0033A0]/20 relative">
+            {isSaving && (
+              <div className="absolute inset-0 z-10 rounded-lg bg-white/70 backdrop-blur-sm flex items-center justify-center">
+                <div className="text-sm font-medium text-gray-700">
+                  Saving changes...
+                </div>
+              </div>
+            )}
             <div className="flex items-center justify-between mb-3">
               <h3 className="font-semibold text-[#0033A0]">
                 {selectedProject.title}
               </h3>
               <div className="flex items-center gap-2">
                 <Badge
+                  variant="outline"
                   className={getSuccessRateColor(selectedProject.successRate)}
                 >
                   {selectedProject.successRate}% Success Rate
@@ -139,6 +170,7 @@ export function ProjectSelector() {
                     size="sm"
                     onClick={handleEdit}
                     className="h-7 text-xs"
+                    disabled={isSaving}
                   >
                     <Edit2 className="w-3 h-3 mr-1" />
                     Edit
@@ -155,6 +187,7 @@ export function ProjectSelector() {
                   {isEditing ? (
                     <Input
                       value={editedValues.proponent}
+                      disabled={isSaving}
                       onChange={(e) =>
                         setEditedValues((prev) => ({
                           ...prev,
@@ -176,6 +209,7 @@ export function ProjectSelector() {
                   {isEditing ? (
                     <Input
                       value={editedValues.budget}
+                      disabled={isSaving}
                       onChange={(e) =>
                         setEditedValues((prev) => ({
                           ...prev,
@@ -197,6 +231,7 @@ export function ProjectSelector() {
                   {isEditing ? (
                     <Input
                       value={editedValues.duration}
+                      disabled={isSaving}
                       onChange={(e) =>
                         setEditedValues((prev) => ({
                           ...prev,
@@ -219,6 +254,7 @@ export function ProjectSelector() {
                     <Input
                       type="date"
                       value={editedValues.submissionDate}
+                      disabled={isSaving}
                       onChange={(e) =>
                         setEditedValues((prev) => ({
                           ...prev,
@@ -238,7 +274,12 @@ export function ProjectSelector() {
 
             {isEditing && (
               <div className="mt-3 pt-3 border-t border-[#0033A0]/10 flex items-center justify-end gap-2">
-                <Button variant="outline" size="sm" onClick={handleCancel}>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={handleCancel}
+                  disabled={isSaving}
+                >
                   <X className="w-3 h-3 mr-1" />
                   Cancel
                 </Button>
@@ -246,9 +287,10 @@ export function ProjectSelector() {
                   size="sm"
                   onClick={handleSave}
                   className="bg-[#0033A0] hover:bg-[#0033A0]/90"
+                  disabled={isSaving}
                 >
                   <Save className="w-3 h-3 mr-1" />
-                  Save Changes
+                  {isSaving ? "Saving..." : "Save Changes"}
                 </Button>
               </div>
             )}

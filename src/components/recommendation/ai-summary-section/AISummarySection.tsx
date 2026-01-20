@@ -106,9 +106,19 @@ Implementing these recommendations is projected to increase your success probabi
                 size="sm"
                 className="bg-blue-500 text-white"
                 onClick={generateAISummary}
+                disabled={isGeneratingSummary}
               >
-                <Brain className="w-4 h-4 mr-2" />
-                Regenerate
+                {isGeneratingSummary ? (
+                  <>
+                    <Brain className="w-4 h-4 mr-2 animate-spin" />
+                    Regenerating...
+                  </>
+                ) : (
+                  <>
+                    <Brain className="w-4 h-4 mr-2" />
+                    Regenerate
+                  </>
+                )}
               </Button>
             </div>
           </>

@@ -1,4 +1,4 @@
 export * from "./reco-card";
-export * from "./edit";
+export * from "./editable-field";
 export * from "./tooltip";
 export * from "./action-items";

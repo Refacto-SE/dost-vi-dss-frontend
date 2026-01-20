@@ -1,4 +1,4 @@
-import { ProjectProposal } from "@/components/recommendation/project-context/ProjectContext";
+import { ProjectProposal } from "@/types/recommendation/recommendation.type";
 
 // Comprehensive mock data for all pages
 // Based on recommendation page structure
