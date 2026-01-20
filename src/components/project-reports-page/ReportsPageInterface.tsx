@@ -7,7 +7,7 @@ import {
   SectorPerformance,
   SummaryCard,
 } from "./reports-page-components";
-import { toast } from "sonner";
+import { Toaster, toast } from "sonner";
 
 export function ReportsPageInterface() {
   const handleExportPDF = () => {
@@ -31,6 +31,7 @@ export function ReportsPageInterface() {
         handleExportPDF={handleExportPDF}
         handleExportExcel={handleExportExcel}
       />
+      <Toaster />
     </div>
   );
 }

@@ -7,7 +7,7 @@ import {
   Badge,
   Progress,
 } from "@/components/ui";
-import { sectorPerformance } from "../MockData";
+import { sectorPerformance } from "../../../data/MockDataReports";
 
 export function SectorPerformance() {
   return (
@@ -15,7 +15,7 @@ export function SectorPerformance() {
       <Card className="border-[#0033A0]/20 shadow-md">
         <CardHeader>
           <CardTitle className="text-[#0033A0]">
-            Sector Performance Analysis
+            Sector Performance Analysiss
           </CardTitle>
           <CardDescription>
             Success rates and project distribution across sectors
