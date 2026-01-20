@@ -4,7 +4,7 @@ const successColor = "#10b981";
 const riskColor = "#FCD116";
 const failColor = "#CE1126";
 
-const successVal = 80;
+const successVal = 75;
 const riskVal = 60;
 
 export function getBarColor(score: number) {

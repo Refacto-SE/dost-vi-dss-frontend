@@ -9,6 +9,7 @@ import { PredictionCard } from "./prediction-card";
 import { AnalysisSummary } from "./project-analysis-summary";
 import { ContributionBar } from "./contribution-bar";
 import { EvalFeedback } from "./evaluator-feedback-card";
+import { Toaster } from "sonner";
 
 export function PredictionPage() {
   const { selectedProject } = useProject();
@@ -23,6 +24,7 @@ export function PredictionPage() {
       <AnalysisSummary aiAnalysis={aiAnalysis} />
       <EvalFeedback />
       <ButtonsGroup />
+      <Toaster />
     </div>
   );
 }

@@ -42,6 +42,7 @@ export function CollapsibleAssessmentHeader({
             <Button
               variant="outline"
               size="default"
+              disabled={feedbackSubmitted}
               className="border-[#0033A0] text-[#0033A0] hover:bg-[#0033A0]/5"
             >
               {feedbackOpen ? (
