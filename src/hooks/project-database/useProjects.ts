@@ -1,8 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import {
-  projectService,
-  GetProjectsParams,
-} from "@/services/project-database/projectService";
+import { projectService, GetProjectsParams } from "@/services/project-database";
 import { ProjectClassification } from "@/types/project-database";
 
 // Query keys
