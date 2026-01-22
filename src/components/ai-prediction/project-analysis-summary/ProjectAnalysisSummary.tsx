@@ -10,9 +10,9 @@ interface AnalysisSummaryProps {
 export function AnalysisSummary({ aiAnalysis }: AnalysisSummaryProps) {
   return (
     <div>
-      <Card className="border-[#0033A0]/20">
+      <Card className="border-primary/20">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-[#0033A0]">
+          <CardTitle className="flex items-center gap-2 text-primary">
             <Info className="w-5 h-5" />
             AI Analysis Summary
           </CardTitle>

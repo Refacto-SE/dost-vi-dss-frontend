@@ -5,12 +5,12 @@ import {
   ProjectClassification,
   SimpleDatabasePageProps,
   ConfirmDialogState,
-} from "../../../types/project-database/project.type";
-import { mockProjectsData } from "../../../data/mockProjects";
+} from "@/types/project-database/project.type";
+import { mockProjectsData } from "@/data/mockProjects";
 import { classificationLabels } from "@/utils/project-database";
-import { SearchCard } from "../search-project";
-import { SummaryCards } from "../summary-cards";
-import { ProjectList } from "../project-list";
+import { SearchCard } from "@/components/project-database/search-project";
+import { SummaryCards } from "@/components/project-database/summary-cards";
+import { ProjectList } from "@/components/project-database/project-list";
 export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [projects, setProjects] = useState<Project[]>(mockProjectsData);
@@ -44,8 +44,6 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
       )
     );
 
-    const label = classificationLabels[confirmDialog.newClassification];
-
     setConfirmDialog(null);
   };
 
@@ -65,13 +63,11 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   };
 
   return (
-    <div className="space-y-6 w-full max-w-full">
+    <div className="max-w-7xl mx-auto space-y-6">
       <div className="text-center">
         <div className="flex items-center justify-center gap-2 mb-2 mt-10">
-          <Database className="w-6 h-6 text-[#0033A0]" />
-          <h1 className="text-4xl font-bold text-[#0033A0]">
-            Projects Database
-          </h1>
+          <Database className="w-6 h-6 text-primary" />
+          <h1 className="text-4xl font-bold text-primary">Projects Database</h1>
         </div>
         <p className="text-muted-foreground">
           View and manage all project proposals with their evaluation status
@@ -112,7 +108,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
               </button>
               <button
                 onClick={confirmClassificationChange}
-                className="px-4 py-2 bg-[#0033A0] text-white rounded-md hover:bg-blue-300 transition-colors"
+                className="px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-300 transition-colors"
               >
                 Confirm
               </button>

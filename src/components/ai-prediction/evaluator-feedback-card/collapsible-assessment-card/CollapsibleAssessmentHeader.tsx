@@ -22,8 +22,8 @@ export function CollapsibleAssessmentHeader({
         <div className="flex items-center justify-between">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <Brain className="w-5 h-5 text-[#0033A0]" />
-              <CardTitle className="text-[#0033A0]">
+              <Brain className="w-5 h-5 text-primary" />
+              <CardTitle className="text-primary">
                 Evaluator Feedback & Corrections
               </CardTitle>
               {feedbackSubmitted && (
@@ -43,7 +43,7 @@ export function CollapsibleAssessmentHeader({
               variant="outline"
               size="default"
               disabled={feedbackSubmitted}
-              className="border-[#0033A0] text-[#0033A0] hover:bg-[#0033A0]/5"
+              className="border-primary text-primary hover:bg-primary/5"
             >
               {feedbackOpen ? (
                 <>

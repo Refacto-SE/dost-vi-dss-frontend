@@ -1,7 +1,7 @@
 import React from "react";
-import { Button } from "../../../ui/button";
-import { Label } from "../../../ui/label";
-import { Textarea } from "../../../ui/textarea";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { Send } from "lucide-react";
 
 interface FeedbackFooterProps {
@@ -49,7 +49,7 @@ export function FeedbackFooter({
       <div className="flex gap-2">
         <Button
           onClick={onSubmit}
-          className="flex-1 bg-[#0033A0] hover:bg-[#0033A0]/90"
+          className="flex-1 bg-primary hover:bg-primary/90"
         >
           <Send className="w-4 h-4 mr-2" />
           Submit Feedback

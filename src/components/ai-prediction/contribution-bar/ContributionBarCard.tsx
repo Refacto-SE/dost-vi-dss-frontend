@@ -16,7 +16,7 @@ import {
   Cell,
   Tooltip as RechartsTooltip,
 } from "recharts";
-import { getBarColor } from "../../../utils/prediction";
+import { getBarColor } from "@/utils/prediction";
 import { ContributingFactor } from "@/types/prediction";
 
 interface ContributionBarProps {
@@ -25,9 +25,9 @@ interface ContributionBarProps {
 export function ContributionBar({ contributingFactors }: ContributionBarProps) {
   return (
     <div>
-      <Card className="border-[#0033A0]/20">
+      <Card className="border-primary/20">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-[#0033A0]">
+          <CardTitle className="flex items-center gap-2 text-primary">
             <BarChart3 className="w-5 h-5" />
             Contributing Factors to Success Rate
           </CardTitle>
@@ -82,7 +82,7 @@ export function ContributionBar({ contributingFactors }: ContributionBarProps) {
               <span className="text-gray-600">Strong (75-100%)</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-[#FCD116] rounded"></div>
+              <div className="w-4 h-4 bg-accent rounded"></div>
               <span className="text-gray-600">Moderate (60-74%)</span>
             </div>
             <div className="flex items-center gap-2">

@@ -6,7 +6,7 @@ import {
   SelectItem,
   Badge,
 } from "@/components/ui";
-import { ProjectProposal } from "../../ProjectContext";
+import { ProjectProposal } from "@/components/ai-prediction/ProjectContext";
 
 interface SelectorDropDownProps {
   selectedProject: ProjectProposal;
@@ -47,6 +47,7 @@ export function SelectorDropDown({
                   </span>
                 </div>
                 <Badge
+                  variant="static"
                   className={`ml-2 ${getSuccessRateColor(project.successRate)}`}
                 >
                   {project.successRate}%

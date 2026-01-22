@@ -397,7 +397,7 @@ const SidebarSeparator = React.forwardRef<
     <Separator
       ref={ref}
       data-sidebar="separator"
-      className={cn("w-full bg-[#D8E1E6]", className)}
+      className={cn("w-full bg-border", className)}
       {...props}
     />
   );

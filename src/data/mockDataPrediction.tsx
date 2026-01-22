@@ -1,5 +1,5 @@
 import { DollarSign, BarChart3, Users, TrendingUp } from "lucide-react";
-import { ProjectProposal } from "../components/ai-prediction/ProjectContext";
+import { ProjectProposal } from "@/components/ai-prediction/ProjectContext";
 import {
   AIAnalysisSummary,
   ContributingFactor,
@@ -109,8 +109,8 @@ export const getProjectData = (selectedProject: {
           label: "Financial Score",
           value: 75,
           icon: DollarSign,
-          color: "text-[#FCD116]",
-          bgColor: "bg-[#FCD116]/20",
+          color: "text-accent",
+          bgColor: "bg-accent/20",
         },
         {
           label: "Technical Score",
@@ -123,15 +123,15 @@ export const getProjectData = (selectedProject: {
           label: "Team Score",
           value: 65,
           icon: Users,
-          color: "text-[#FCD116]",
-          bgColor: "bg-[#FCD116]/20",
+          color: "text-accent",
+          bgColor: "bg-accent/20",
         },
         {
           label: "Market Score",
           value: 70,
           icon: TrendingUp,
-          color: "text-[#FCD116]",
-          bgColor: "bg-[#FCD116]/20",
+          color: "text-accent",
+          bgColor: "bg-accent/20",
         },
       ],
       contributingFactors: [

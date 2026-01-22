@@ -1,6 +1,5 @@
-import { Button, Input } from "@/components/ui";
+import { Button, Input, Badge } from "@/components/ui";
 import {
-  Badge,
   Edit2,
   Building2,
   DollarSign,
@@ -10,7 +9,7 @@ import {
   Save,
 } from "lucide-react";
 import { useState } from "react";
-import { ProjectProposal } from "../../ProjectContext";
+import { ProjectProposal } from "@/components/ai-prediction/ProjectContext";
 import { getStatus, getStatusColor } from "@/utils/prediction";
 import { toast } from "sonner";
 
@@ -61,13 +60,14 @@ export function ProjectSummary({
   };
 
   return (
-    <div className="bg-white/50 rounded-lg p-4 border border-[#0033A0]/10">
-      <div className="flex items-center justify-between mb-3">
-        <h3 className="font-semibold text-[#0033A0]">
-          {selectedProject.title}
-        </h3>
+    <div className="bg-white/50 rounded-lg p-4 border border-primary/10">
+      <div className="flex items-start justify-between mb-3">
+        <h3 className="font-semibold text-primary">{selectedProject.title}</h3>
         <div className="flex items-center gap-2">
-          <Badge className={getSuccessRateColor(selectedProject.successRate)}>
+          <Badge
+            variant="static"
+            className={getSuccessRateColor(selectedProject.successRate)}
+          >
             {selectedProject.successRate}% Success Rate
           </Badge>
           {!isEditing && (
@@ -86,7 +86,7 @@ export function ProjectSummary({
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
         <div className="flex items-center gap-2">
-          <Building2 className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+          <Building2 className="w-4 h-4 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
             <p className="text-muted-foreground">Proponent</p>
             {isEditing ? (
@@ -107,7 +107,7 @@ export function ProjectSummary({
         </div>
 
         <div className="flex items-center gap-2">
-          <DollarSign className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+          <DollarSign className="w-4 h-4 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
             <p className="text-muted-foreground">Budget</p>
             {isEditing ? (
@@ -128,7 +128,7 @@ export function ProjectSummary({
         </div>
 
         <div className="flex items-center gap-2">
-          <Clock className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+          <Clock className="w-4 h-4 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
             <p className="text-muted-foreground">Duration</p>
             {isEditing ? (
@@ -149,7 +149,7 @@ export function ProjectSummary({
         </div>
 
         <div className="flex items-center gap-2">
-          <Calendar className="w-4 h-4 text-muted-foreground flex-shrink-0" />
+          <Calendar className="w-4 h-4 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
             <p className="text-muted-foreground">Submitted</p>
             {isEditing ? (
@@ -172,7 +172,7 @@ export function ProjectSummary({
       </div>
 
       {isEditing && (
-        <div className="mt-3 pt-3 border-t border-[#0033A0]/10 flex items-center justify-end gap-2">
+        <div className="mt-3 pt-3 border-t border-primary/10 flex items-center justify-end gap-2">
           <Button variant="outline" size="sm" onClick={handleCancel}>
             <X className="w-3 h-3 mr-1" />
             Cancel
@@ -180,7 +180,7 @@ export function ProjectSummary({
           <Button
             size="sm"
             onClick={handleSave}
-            className="bg-[#0033A0] hover:bg-[#0033A0]/90"
+            className="bg-primary hover:bg-primary/90"
           >
             <Save className="w-3 h-3 mr-1" />
             Save Changes
@@ -188,7 +188,7 @@ export function ProjectSummary({
         </div>
       )}
 
-      <div className="mt-3 pt-3 border-t border-[#0033A0]/10">
+      <div className="mt-3 pt-3 border-t border-primary/10">
         <div className="flex items-center justify-between text-sm">
           <span className="text-muted-foreground">Analysis Status:</span>
           <span

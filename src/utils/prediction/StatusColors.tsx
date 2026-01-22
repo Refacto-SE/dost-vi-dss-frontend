@@ -1,8 +1,8 @@
 import { CheckCircle, AlertTriangle, XCircle } from "lucide-react";
 
 const successColor = "#10b981";
-const riskColor = "#FCD116";
-const failColor = "#CE1126";
+const riskColor = "#FCD116"; // accent
+const failColor = "#CE1126"; // destructive
 
 const successVal = 75;
 const riskVal = 60;
@@ -54,12 +54,12 @@ export function StatusIcon({ rate }: StatusIconProps) {
 
 export function getStatusColor(rate: number) {
   if (rate >= successVal) return "text-green-600";
-  if (rate >= riskVal) return "text-[#FCD116]";
-  return "text-[#CE1126]";
+  if (rate >= riskVal) return "text-accent";
+  return "text-destructive";
 }
 
 export function getStatusBgColor(rate: number) {
   if (rate >= successVal) return "bg-green-50 border-green-200";
-  if (rate >= riskVal) return "bg-[#FCD116]/10 border-[#FCD116]/30";
-  return "bg-[#CE1126]/10 border-[#CE1126]/30";
+  if (rate >= riskVal) return "bg-accent/10 border-accent/30";
+  return "bg-destructive/10 border-destructive/30";
 }

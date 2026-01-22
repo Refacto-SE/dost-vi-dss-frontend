@@ -6,7 +6,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "../../ui";
+} from "@/components/ui";
 
 interface ExportFileProps {
   handleExportPDF: () => void;
@@ -18,9 +18,9 @@ export function ExportFileOptions({
 }: ExportFileProps) {
   return (
     <div>
-      <Card className="border-[#0033A0]/20 shadow-md">
+      <Card className="border-primary/20 shadow-md">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-[#0033A0]">
+          <CardTitle className="flex items-center gap-2 text-primary">
             <Download className="w-5 h-5" />
             Quick Export Options
           </CardTitle>
@@ -32,7 +32,7 @@ export function ExportFileOptions({
           <div className="flex flex-wrap gap-3">
             <Button
               onClick={handleExportPDF}
-              className="bg-[#0033A0] hover:bg-[#0033A0]/90 shadow-md"
+              className="bg-primary hover:bg-primary/90 shadow-md"
             >
               <Download className="w-4 h-4 mr-2" />
               PDF Report
@@ -40,7 +40,7 @@ export function ExportFileOptions({
             <Button
               variant="outline"
               onClick={handleExportExcel}
-              className="border-[#0033A0] text-[#0033A0] hover:bg-[#0033A0]/10"
+              className="border-primary text-primary hover:bg-primary/10"
             >
               <Download className="w-4 h-4 mr-2" />
               Excel Data

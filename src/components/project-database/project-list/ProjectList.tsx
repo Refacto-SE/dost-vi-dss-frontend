@@ -5,14 +5,14 @@ import {
   CardHeader,
   CardTitle,
   CardDescription,
-} from "../../ui/card";
-import { Button } from "../../ui/button";
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Database } from "lucide-react";
 import {
   Project,
   ProjectClassification,
-} from "../../../types/project-database/project.type";
-import { ProjectListItem } from "../project-list-item/ProjectListItem";
+} from "@/types/project-database/project.type";
+import { ProjectListItem } from "@/components/project-database/project-list-item/ProjectListItem";
 
 interface ProjectListProps {
   projects: Project[];
@@ -35,7 +35,7 @@ export function ProjectList({
     <Card className=" shadow-md max-w-5xl mx-auto">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle className=" text-lg font-bold text-[#0033A0]">
+          <CardTitle className=" text-lg font-bold text-primary">
             Project Proposals
           </CardTitle>
           <CardDescription className="text-right">

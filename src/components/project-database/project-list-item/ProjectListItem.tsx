@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useId } from "react";
-import { Button } from "../../ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../ui/select";
+} from "@/components/ui/select";
 import {
   Eye,
   Clock,
@@ -20,7 +20,7 @@ import {
   Calendar,
 } from "lucide-react";
 import { Project, ProjectClassification } from "@/types/project-database";
-import { StatusBadge } from "../project-status/StatusBadges";
+import { StatusBadge } from "@/components/project-database/project-status/StatusBadges";
 import { getSuccessRateColor } from "@/utils/project-database";
 
 interface ProjectListItemProps {

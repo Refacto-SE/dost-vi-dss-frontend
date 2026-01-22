@@ -1,4 +1,4 @@
-import { ProjectProposal } from "../ProjectContext";
+import { ProjectProposal } from "@/components/ai-prediction/ProjectContext";
 import { ProjectInfo } from "./info-card";
 import { PredictionResults } from "./results-card";
 

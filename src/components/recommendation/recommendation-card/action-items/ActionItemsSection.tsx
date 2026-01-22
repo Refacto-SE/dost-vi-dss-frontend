@@ -1,6 +1,6 @@
 import { Target, CheckCircle, X } from "lucide-react";
-import { Button } from "../../../ui/button";
-import { Input } from "../../../ui/input";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Recommendation } from "@/types/recommendation/recommendation.type";
 
 interface ActionItemProps {
@@ -40,7 +40,7 @@ function ActionItem({
   }
   return (
     <li className="flex items-start gap-2 text-sm">
-      <CheckCircle className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
+      <CheckCircle className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
       <span>{detail}</span>
     </li>
   );

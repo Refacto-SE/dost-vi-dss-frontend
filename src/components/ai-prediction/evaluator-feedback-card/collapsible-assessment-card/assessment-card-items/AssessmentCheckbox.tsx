@@ -25,7 +25,7 @@ export function AssessmentCheckbox({
   return (
     <div className="space-y-2">
       {title && (
-        <p className="text-xs font-medium text-[#0033A0] uppercase tracking-wide">
+        <p className="text-xs font-medium text-primary uppercase tracking-wide">
           {title}
         </p>
       )}

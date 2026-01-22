@@ -1,6 +1,6 @@
 export const getSuccessRateColor = (rate: number): string => {
   if (rate >= 70) return "text-green-600";
-  if (rate >= 40) return "text-[#FCD116]";
+  if (rate >= 40) return "text-accent";
   return "text-[#CE1126]";
 };
 

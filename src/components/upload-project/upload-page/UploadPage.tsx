@@ -6,11 +6,11 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "../../ui/card";
-import { Button } from "../../ui/button";
-import { Alert, AlertDescription } from "../../ui/alert";
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { FileText, Brain } from "lucide-react";
-import { FileUploadField } from "../file-upload-field/FileUploadField";
+import { FileUploadField } from "@/components/upload-project/file-upload-field/FileUploadField";
 import { useRouter } from "next/navigation";
 
 export function UploadPage({ onNavigate }: { onNavigate?: () => void }) {
@@ -39,10 +39,10 @@ export function UploadPage({ onNavigate }: { onNavigate?: () => void }) {
   };
 
   return (
-    <div className="min-h-[calc(100vh-200px)] flex items-center justify-center py-8">
-      <div className="w-full max-w-2xl px-4">
+    <div className="max-w-5xl mx-auto py-8">
+      <div className="w-full max-w-2xl mx-auto px-4">
         <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-[#0033A0] mb-2">
+          <h1 className="text-2xl font-bold text-primary mb-2">
             Upload Project Proposal
           </h1>
           <p className="text-muted-foreground">
@@ -50,9 +50,9 @@ export function UploadPage({ onNavigate }: { onNavigate?: () => void }) {
           </p>
         </div>
         <form onSubmit={handleSubmit}>
-          <Card className="shadow-lg border-[#0033A0]/10">
+          <Card className="shadow-lg border-primary/10">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-[#0033A0]">
+              <CardTitle className="flex items-center gap-2 text-primary">
                 <FileText className="w-5 h-5" />
                 Required Documents
               </CardTitle>
@@ -82,8 +82,8 @@ export function UploadPage({ onNavigate }: { onNavigate?: () => void }) {
                 </Alert>
               )}
               {/* Info Alert */}
-              <Alert className="border-[#FCD116]/40 bg-[#FCD116]/10">
-                <FileText className="w-4 h-4 text-[#FCD116]" />
+              <Alert className="border-accent/40 bg-accent/10">
+                <FileText className="w-4 h-4 text-accent" />
                 <AlertDescription className="text-sm">
                   Supported formats: PDF, DOCX
                 </AlertDescription>
@@ -91,7 +91,7 @@ export function UploadPage({ onNavigate }: { onNavigate?: () => void }) {
               {/* Submit Button */}
               <Button
                 type="submit"
-                className="w-full h-12 bg-[#0033A0] hover:bg-[#0033A0]/90 text-white shadow-lg hover:shadow-xl transition-all cursor-pointer"
+                className="w-full h-12 bg-primary hover:bg-primary/90 text-white shadow-lg hover:shadow-xl transition-all cursor-pointer"
                 size="lg"
               >
                 <Brain className="w-5 h-5 mr-2" />

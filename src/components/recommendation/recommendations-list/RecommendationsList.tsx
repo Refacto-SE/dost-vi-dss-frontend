@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { RecommendationCard } from "../recommendation-card";
+import { RecommendationCard } from "@/components/recommendation/recommendation-card";
 import { Recommendation } from "@/types/recommendation/recommendation.type";
 
 interface RecommendationsListProps {

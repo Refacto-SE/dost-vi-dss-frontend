@@ -1,15 +1,15 @@
 import React, { useState } from "react";
-import { Card, CardContent } from "../../ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../ui/select";
-import { Badge } from "../../ui/badge";
-import { Button } from "../../ui/button";
-import { Input } from "../../ui/input";
+} from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Calendar,
   Building2,
@@ -19,7 +19,7 @@ import {
   Save,
   X,
 } from "lucide-react";
-import { useProject } from "../project-context/ProjectContext";
+import { useProject } from "@/components/recommendation/project-context/ProjectContext";
 import { toast } from "sonner";
 
 export function ProjectSelector() {
@@ -99,7 +99,7 @@ export function ProjectSelector() {
   };
 
   return (
-    <Card className="bg-white border-[#0033A0]/20">
+    <Card className="bg-white border-primary/20">
       <CardContent className="p-6">
         <div className="space-y-4">
           <div>
@@ -114,15 +114,15 @@ export function ProjectSelector() {
               }}
               disabled={isSaving}
             >
-              <SelectTrigger className="bg-sky-50 w-full shadow-sm border-[#0033A0]/20">
+              <SelectTrigger className="bg-sky-50 w-full shadow-sm border-primary/20">
                 <SelectValue placeholder="Choose a project proposal..." />
               </SelectTrigger>
-              <SelectContent className="bg-sky-50 border-[#0033A0]/20">
+              <SelectContent className="bg-sky-50 border-primary/20">
                 {analyzedProjects.map((project) => (
                   <SelectItem
                     key={project.id}
                     value={project.id}
-                    className="focus:bg-white focus:text-[#0033A0]/80"
+                    className="focus:bg-white focus:text-primary/80"
                   >
                     <div className=" flex items-center justify-between w-full">
                       <div className="flex flex-col">
@@ -145,7 +145,7 @@ export function ProjectSelector() {
           </div>
 
           {/* Selected Project Summary */}
-          <div className="bg-sky-50 rounded-lg p-4 border border-[#0033A0]/20 relative">
+          <div className="bg-sky-50 rounded-lg p-4 border border-primary/20 relative">
             {isSaving && (
               <div className="absolute inset-0 z-10 rounded-lg bg-white/70 backdrop-blur-sm flex items-center justify-center">
                 <div className="text-sm font-medium text-gray-700">
@@ -154,7 +154,7 @@ export function ProjectSelector() {
               </div>
             )}
             <div className="flex items-center justify-between mb-3">
-              <h3 className="font-semibold text-[#0033A0]">
+              <h3 className="font-semibold text-primary">
                 {selectedProject.title}
               </h3>
               <div className="flex items-center gap-2">
@@ -273,7 +273,7 @@ export function ProjectSelector() {
             </div>
 
             {isEditing && (
-              <div className="mt-3 pt-3 border-t border-[#0033A0]/10 flex items-center justify-end gap-2">
+              <div className="mt-3 pt-3 border-t border-primary/10 flex items-center justify-end gap-2">
                 <Button
                   variant="outline"
                   size="sm"
@@ -286,7 +286,7 @@ export function ProjectSelector() {
                 <Button
                   size="sm"
                   onClick={handleSave}
-                  className="bg-[#0033A0] hover:bg-[#0033A0]/90"
+                  className="bg-primary hover:bg-primary/90"
                   disabled={isSaving}
                 >
                   <Save className="w-3 h-3 mr-1" />
@@ -295,7 +295,7 @@ export function ProjectSelector() {
               </div>
             )}
 
-            <div className="mt-3 pt-3 border-t border-[#0033A0]/10">
+            <div className="mt-3 pt-3 border-t border-primary/10">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Analysis Status:</span>
                 <span

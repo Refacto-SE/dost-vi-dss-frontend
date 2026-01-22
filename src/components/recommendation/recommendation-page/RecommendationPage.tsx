@@ -1,10 +1,10 @@
 import React from "react";
-import { ProjectSelector } from "../project-selector/ProjectSelector";
-import { Button } from "../../ui/button";
+import { ProjectSelector } from "@/components/recommendation/project-selector/ProjectSelector";
+import { Button } from "@/components/ui/button";
 import { Download, Lightbulb } from "lucide-react";
-import { RecommendationsList } from "../recommendations-list";
-import { AISummarySection } from "../ai-summary-section";
-import { RecommendationFeedback } from "../recommendation-feedback";
+import { RecommendationsList } from "@/components/recommendation/recommendations-list";
+import { AISummarySection } from "@/components/recommendation/ai-summary-section";
+import { RecommendationFeedback } from "@/components/recommendation/recommendation-feedback";
 import { useRecommendations } from "@/hooks/recommendation/useRecommendations";
 
 interface RecommendationsPageProps {
@@ -19,8 +19,8 @@ export function RecommendationsPage({ onNavigate }: RecommendationsPageProps) {
       {/* Header */}
       <div className="text-center mt-7">
         <div className="flex items-center justify-center gap-2 mb-2">
-          <Lightbulb className="w-8 h-8 text-[#FCD116]" />
-          <h1 className="text-3xl font-bold text-[#0033A0]">
+          <Lightbulb className="w-8 h-8 text-accent" />
+          <h1 className="text-3xl font-bold text-primary">
             AI-Generated Recommendations
           </h1>
         </div>
@@ -46,12 +46,12 @@ export function RecommendationsPage({ onNavigate }: RecommendationsPageProps) {
         <Button
           variant="outline"
           onClick={() => onNavigate("prediction")}
-          className="border-[#0033A0] text-[#0033A0] hover:bg-[#0033A0]/10"
+          className="border-primary text-primary hover:bg-primary/10"
         >
           Back to Predictions
         </Button>
         <Button
-          className="bg-[#0033A0] hover:bg-[#0033A0]/90"
+          className="bg-primary hover:bg-primary/90"
           onClick={() => onNavigate("reports")}
         >
           <Download className="w-4 h-4 mr-2" />

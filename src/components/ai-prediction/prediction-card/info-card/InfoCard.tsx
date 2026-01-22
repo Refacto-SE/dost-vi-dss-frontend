@@ -1,6 +1,6 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui";
 import { FileText } from "lucide-react";
-import { ProjectProposal } from "../../ProjectContext";
+import { ProjectProposal } from "@/components/ai-prediction/ProjectContext";
 
 interface ProjectInfoProps {
   selectedProject: ProjectProposal;
@@ -9,9 +9,9 @@ interface ProjectInfoProps {
 export function ProjectInfo({ selectedProject }: ProjectInfoProps) {
   return (
     <div>
-      <Card className="lg:col-span-1 border-[#0033A0]/20">
+      <Card className="lg:col-span-1 border-primary/20">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-[#0033A0]">
+          <CardTitle className="flex items-center gap-2 text-primary">
             <FileText className="w-5 h-5" />
             Project Summary
           </CardTitle>

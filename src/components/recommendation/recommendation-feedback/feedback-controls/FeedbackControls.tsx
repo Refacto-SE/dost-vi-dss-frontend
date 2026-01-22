@@ -1,12 +1,12 @@
 import React from "react";
-import { Checkbox } from "../../../ui/checkbox";
-import { Label } from "../../../ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "../../../ui/tooltip";
+} from "@/components/ui/tooltip";
 import { HelpCircle } from "lucide-react";
 
 export interface LabeledCheckboxProps {
