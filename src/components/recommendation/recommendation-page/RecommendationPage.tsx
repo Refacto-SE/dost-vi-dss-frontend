@@ -1,5 +1,5 @@
 import React from "react";
-import { ProjectSelector } from "../project-selector/ProjectSelector";
+import { ProjectSelector } from "@/components/project-summary";
 import { Button } from "../../ui/button";
 import { Download, Lightbulb } from "lucide-react";
 import { RecommendationsList } from "../recommendations-list";

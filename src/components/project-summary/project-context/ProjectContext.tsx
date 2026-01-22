@@ -1,14 +1,22 @@
 "use client";
+import React, { createContext, useContext, useState, ReactNode } from "react";
+import { mockProjects } from "@/data";
+import { ProjectProposal } from "@/types/recommendation/recommendation.type";
 
-import { createContext, useContext, useState, ReactNode } from "react";
-import { project } from "../../data/MockData";
-import { ProjectContextType, ProjectProposal } from "@/types/prediction";
+interface ProjectContextType {
+  projects: ProjectProposal[];
+  selectedProject: ProjectProposal;
+  setSelectedProject: (project: ProjectProposal) => void;
+  getAnalyzedProjects: () => ProjectProposal[];
+  getSuccessRateColor: (rate: number) => string;
+  updateProject: (projectId: string, updates: Partial<ProjectProposal>) => void;
+}
 
 const ProjectContext = createContext<ProjectContextType | undefined>(undefined);
 
 export function ProjectProvider({ children }: { children: ReactNode }) {
-  const analyzedProjects = project.filter((p) => p.status === "Analyzed");
-  const [projects, setProjects] = useState<ProjectProposal[]>(project);
+  const analyzedProjects = mockProjects.filter((p) => p.status === "Analyzed");
+  const [projects, setProjects] = useState<ProjectProposal[]>(mockProjects);
   const [selectedProject, setSelectedProject] = useState<ProjectProposal>(
     analyzedProjects[0]
   );
@@ -33,9 +41,18 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
       )
     );
 
+    // Update selected project if it's the one being edited
     if (selectedProject.id === projectId) {
       setSelectedProject((prev) => ({ ...prev, ...updates }));
     }
+  };
+
+  // Add implementations for getSuccessRateColor and getStatusColor
+  const getSuccessRateColor = (rate: number) => {
+    if (rate >= 80) return "bg-green-100 text-green-700 border-green-200";
+    if (rate >= 60) return "bg-yellow-100 text-yellow-700 border-yellow-200";
+    if (rate >= 40) return "bg-orange-100 text-orange-700 border-orange-200";
+    return "bg-red-100 text-red-700 border-red-200";
   };
 
   return (
@@ -46,6 +63,7 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
         setSelectedProject,
         getAnalyzedProjects,
         updateProject,
+        getSuccessRateColor,
       }}
     >
       {children}
@@ -60,4 +78,3 @@ export function useProject() {
   }
   return context;
 }
-export type { ProjectProposal };
