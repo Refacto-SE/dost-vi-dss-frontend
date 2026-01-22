@@ -1,5 +1,5 @@
 import { DollarSign, BarChart3, Users, TrendingUp } from "lucide-react";
-import { ProjectProposal } from "@/components/ai-prediction/ProjectContext";
+import { ProjectProposal } from "@/types/prediction";
 import {
   AIAnalysisSummary,
   ContributingFactor,
