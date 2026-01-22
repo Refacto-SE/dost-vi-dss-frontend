@@ -1,0 +1,82 @@
+"use client";
+import React, { useState } from "react";
+import { Card, CardContent } from "../../../ui/card";
+import { ProjectSelectDropdown } from "../selector-dropdown/ProjectSelectDropdown";
+import { ProjectSummaryCard } from "../summary-card/ProjectSummaryCard";
+import { useProject } from "../../project-context/ProjectContext";
+import { toast } from "sonner";
+
+export function ProjectSelector() {
+  const { selectedProject, updateProject } = useProject();
+  const [isEditing, setIsEditing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [editedValues, setEditedValues] = useState({
+    proponent: selectedProject.proponent,
+    budget: selectedProject.budget,
+    duration: selectedProject.duration,
+    submissionDate: selectedProject.submissionDate,
+  });
+
+  const handleEdit = () => {
+    setEditedValues({
+      proponent: selectedProject.proponent,
+      budget: selectedProject.budget,
+      duration: selectedProject.duration,
+      submissionDate: selectedProject.submissionDate,
+    });
+    setIsEditing(true);
+  };
+
+  const handleSave = async () => {
+    if (isSaving) return;
+    setIsSaving(true);
+
+    const savePromise = new Promise<void>((resolve) =>
+      setTimeout(resolve, 1500)
+    );
+
+    toast.promise(savePromise, {
+      loading: "Saving project changes...",
+      success: "Project updated successfully.",
+      error: "Error saving project changes",
+    });
+
+    try {
+      await savePromise;
+      updateProject(selectedProject.id, editedValues);
+      setIsEditing(false);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleCancel = () => {
+    if (isSaving) return;
+    setEditedValues({
+      proponent: selectedProject.proponent,
+      budget: selectedProject.budget,
+      duration: selectedProject.duration,
+      submissionDate: selectedProject.submissionDate,
+    });
+    setIsEditing(false);
+  };
+
+  return (
+    <Card className="bg-linear-to-r from-[#5793f0]/10 to-[#f40404]/10 border-[#0033A0]/20">
+      <CardContent className="p-6">
+        <div className="space-y-4">
+          <ProjectSelectDropdown isSaving={isSaving} />
+          <ProjectSummaryCard
+            isEditing={isEditing}
+            isSaving={isSaving}
+            editedValues={editedValues}
+            setEditedValues={setEditedValues}
+            handleEdit={handleEdit}
+            handleSave={handleSave}
+            handleCancel={handleCancel}
+          />
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

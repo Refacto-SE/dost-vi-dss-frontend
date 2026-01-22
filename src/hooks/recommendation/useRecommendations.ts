@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { DollarSign, Wrench, Users, TrendingUp, FileText } from "lucide-react";
-import { useProject } from "@/components/recommendation/project-context/ProjectContext";
+import { useProject } from "@/components/project-summary/project-context/ProjectContext";
 import { Recommendation } from "@/types/recommendation/recommendation.type";
 
 export function useRecommendations(): Recommendation[] {
