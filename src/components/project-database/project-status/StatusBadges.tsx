@@ -1,5 +1,5 @@
 import React from "react";
-import { Badge } from "../../ui/badge";
+import { Badge } from "@/components/ui/badge";
 import {
   CheckCircle,
   AlertTriangle,
@@ -15,7 +15,7 @@ interface StatusBadgeProps {
   successRate: number;
 }
 
-export function StatusBadge({ status, successRate }: StatusBadgeProps) {
+export function StatusBadge({ status }: StatusBadgeProps) {
   if (status === "Predicted Successful") {
     return (
       <Badge className="bg-green-100 text-green-700 hover:bg-green-100 border-green-200">
@@ -32,7 +32,7 @@ export function StatusBadge({ status, successRate }: StatusBadgeProps) {
     );
   } else {
     return (
-      <Badge className="bg-[#FCD116]/20 text-yellow-800 hover:bg-[#FCD116]/20 border-[#FCD116]/40">
+      <Badge className="bg-accent/20 text-yellow-800 hover:bg-accent/20 border-accent/40">
         <TrendingUp className="w-3 h-3 mr-1" />
         Moderate Risk
       </Badge>

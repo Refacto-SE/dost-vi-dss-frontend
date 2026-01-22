@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import Header from "../../components/ui/header";
+import Header from "@/components/ui/header";
 import { Sidebar } from "@/components/app-sidebar";
 import { SidebarProvider, useSidebar } from "@/components/ui/sidebar";
 
@@ -35,11 +35,11 @@ function LayoutContent({
   }, [state]);
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-[#EDF4F7] ">
+    <div className="flex flex-col h-screen w-screen overflow-hidden bg-background ">
       <Sidebar />
       {/* Fixed Header */}
       <div
-        className="flex fixed top-0 z-50 bg-white h-[69px] right-0 border-b border-[#D8E1E6] transition-[left,width] duration-300 ease-in-out"
+        className="flex fixed top-0 z-50 bg-white h-[69px] right-0 border-b border-border transition-[left,width] duration-300 ease-in-out"
         style={{
           left: sidebarWidth,
           width: `calc(100% - ${sidebarWidth})`,

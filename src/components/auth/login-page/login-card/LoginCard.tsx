@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { emailRegex, passwordRegex } from "@/utils/loginValidators";
+import { emailRegex, passwordRegex } from "@/utils/login/loginValidators";
 import {
   Alert,
   AlertDescription,
@@ -11,7 +11,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "../../../ui";
+} from "@/components/ui";
 import { LoginEmail } from "./login-email";
 import { LoginPassword } from "./login-password";
 // import { useRouter } from "next/navigation";
@@ -91,14 +91,14 @@ export default function LoginCard() {
 
           <Button
             type="submit"
-            className="w-full h-11 bg-[#0033A0] hover:bg-[#0033A0]/90"
+            className="w-full h-11 bg-primary hover:bg-primary/90"
             disabled={isLoading}
           >
             {isLoading ? "Logging in..." : "Log In"}
           </Button>
 
           <div className="text-center">
-            <Button variant="link" className="text-[#0033A0] p-0">
+            <Button variant="link" className="text-primary p-0">
               Forgot password?
             </Button>
           </div>

@@ -1,4 +1,4 @@
-import { useProject } from "../ProjectContext";
+import { useProject } from "@/components/ai-prediction/ProjectContext";
 import { Card, CardContent } from "@/components/ui";
 import { SelectorDropDown, ProjectSummary } from "./selector-card-items";
 
@@ -19,7 +19,7 @@ export function ProjectSelector() {
   };
 
   return (
-    <Card className="bg-gradient-to-r from-[#0033A0]/5 to-[#FCD116]/5 border-[#0033A0]/20">
+    <Card className="bg-linear-to-r from-primary/5 to-accent/5 border-primary/20">
       <CardContent className="p-6">
         <div className="space-y-4">
           <SelectorDropDown

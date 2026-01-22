@@ -7,14 +7,14 @@ import {
   Badge,
   Progress,
 } from "@/components/ui";
-import { sectorPerformance } from "../../../data/MockDataReports";
+import { sectorPerformance } from "@/data/MockDataReports";
 
 export function SectorPerformance() {
   return (
     <div>
-      <Card className="border-[#0033A0]/20 shadow-md">
+      <Card className="border-primary/20 shadow-md">
         <CardHeader>
-          <CardTitle className="text-[#0033A0]">
+          <CardTitle className="text-primary">
             Sector Performance Analysiss
           </CardTitle>
           <CardDescription>
@@ -70,7 +70,7 @@ export function SectorPerformance() {
                           sector.success >= 80
                             ? "bg-green-100 text-green-700 hover:bg-green-100 border-green-200"
                             : sector.success >= 70
-                              ? "bg-[#FCD116]/20 text-yellow-800 hover:bg-[#FCD116]/20 border-[#FCD116]/40"
+                              ? "bg-accent/20 text-yellow-800 hover:bg-accent/20 border-accent/40"
                               : "bg-[#CE1126]/10 text-[#CE1126] hover:bg-[#CE1126]/10 border-[#CE1126]/30"
                         }
                       >

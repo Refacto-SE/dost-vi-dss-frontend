@@ -5,18 +5,18 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "../../../ui/card";
-import { Badge } from "../../../ui/badge";
-import { Button } from "../../../ui/button";
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Edit, Save, X } from "lucide-react";
 import {
   ImpactColors,
   Recommendation,
 } from "@/types/recommendation/recommendation.type";
 import { toast } from "sonner";
-import { EditableField } from "../editable-field/EditableField";
-import { TooltipButton } from "../tooltip/TooltipButton";
-import { ActionItemsSection } from "../action-items/ActionItemsSection";
+import { EditableField } from "@/components/recommendation/recommendation-card/editable-field/EditableField";
+import { TooltipButton } from "@/components/recommendation/recommendation-card/tooltip/TooltipButton";
+import { ActionItemsSection } from "@/components/recommendation/recommendation-card/action-items/ActionItemsSection";
 
 export const IMPACT_OPTIONS = [
   "Low",
@@ -32,7 +32,7 @@ export const impactColors: ImpactColors = {
   High: "bg-[#CE1126]/10 text-[#CE1126] border-[#CE1126]/30",
   Critical: "bg-[#CE1126]/10 text-[#CE1126] border-[#CE1126]/30",
   Urgent: "bg-orange-100 text-orange-700 border-orange-200",
-  Medium: "bg-[#FCD116]/20 text-yellow-800 border-[#FCD116]/40",
+  Medium: "bg-accent/20 text-yellow-800 border-accent/40",
   Low: "bg-green-100 text-green-700 border-green-200",
   Consideration: "bg-gray-100 text-gray-700 border-gray-200",
   Emergency: "bg-[#CE1126]/10 text-[#CE1126] border-[#CE1126]/30",
@@ -176,7 +176,7 @@ function RecommendationHeader({
             onClick={onEditClick}
             className="h-8 w-8 p-0"
           >
-            <Edit className="w-4 h-4 text-[#0033A0]" />
+            <Edit className="w-4 h-4 text-primary" />
           </TooltipButton>
         )}
       </div>
@@ -240,8 +240,8 @@ export function RecommendationCard({
   return (
     <Card
       className={`transition-all duration-200 hover:shadow-md ${
-        isExpanded ? "ring-2 ring-[#0033A0]/20" : ""
-      } ${isEditing ? "ring-2 ring-[#FCD116]" : "cursor-pointer"} relative`}
+        isExpanded ? "ring-2 ring-primary/20" : ""
+      } ${isEditing ? "ring-2 ring-accent" : "cursor-pointer"} relative`}
       onClick={() => !isEditing && !isSaving && onToggleExpand()}
     >
       {isSaving && (

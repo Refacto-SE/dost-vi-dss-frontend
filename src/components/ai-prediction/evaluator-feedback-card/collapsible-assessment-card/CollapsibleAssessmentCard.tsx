@@ -75,7 +75,7 @@ export function AssessmentCard() {
         <CollapsibleContent>
           <CardContent className="space-y-5 pt-0 border-t">
             <div className="p-3 bg-blue-50 rounded-md border border-blue-100 flex items-start gap-2 mt-4">
-              <Info className="w-4 h-4 text-[#0033A0] mt-0.5 flex-shrink-0" />
+              <Info className="w-4 h-4 text-primary mt-0.5 shrink-0" />
               <p className="text-sm text-gray-600">
                 Your feedback helps the AI learn and improve future predictions.
                 Your input is valuable for continuous system improvement.
@@ -90,9 +90,9 @@ export function AssessmentCard() {
                 <div className="grid grid-cols-2 gap-3">
                   <Button
                     onClick={handleAgree}
-                    className="bg-[#0033A0] hover:bg-[#0033A0]/90 h-auto py-3 justify-start"
+                    className="bg-primary hover:bg-primary/90 h-auto py-3 justify-start"
                   >
-                    <ThumbsUp className="w-4 h-4 mr-2 flex-shrink-0" />
+                    <ThumbsUp className="w-4 h-4 mr-2 shrink-0" />
                     <div className="text-left">
                       <div className="font-medium">Agree</div>
                       <div className="text-xs opacity-90">
@@ -105,7 +105,7 @@ export function AssessmentCard() {
                     variant="outline"
                     className="border-[#CE1126] text-[#CE1126] hover:bg-[#CE1126]/5 h-auto py-3 justify-start"
                   >
-                    <ThumbsDown className="w-4 h-4 mr-2 flex-shrink-0" />
+                    <ThumbsDown className="w-4 h-4 mr-2 shrink-0" />
                     <div className="text-left">
                       <div className="font-medium">Disagree / Correct</div>
                       <div className="text-xs opacity-90">

@@ -5,8 +5,8 @@ import {
   CardHeader,
   CardTitle,
   CardDescription,
-} from "../../ui/card";
-import { Input } from "../../ui/input";
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
 
 interface SearchCardProps {
@@ -18,7 +18,7 @@ export function SearchCard({ searchTerm, onSearchChange }: SearchCardProps) {
   return (
     <Card className=" shadow-md max-w-5xl mx-auto">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-[#0033A0]">
+        <CardTitle className="flex items-center gap-2 text-primary">
           <Search className="w-5 h-5" />
           Search Projects
         </CardTitle>

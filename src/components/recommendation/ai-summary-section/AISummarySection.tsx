@@ -5,10 +5,10 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "../../ui/card";
-import { Button } from "../../ui/button";
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Brain } from "lucide-react";
-import { useProject } from "../project-context/ProjectContext";
+import { useProject } from "@/components/recommendation/project-context/ProjectContext";
 
 export function AISummarySection() {
   const { selectedProject } = useProject();
@@ -64,7 +64,7 @@ Implementing these recommendations is projected to increase your success probabi
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Brain className="w-5 h-5 text-[#0033A0]" />
+          <Brain className="w-5 h-5 text-primary" />
           AI-Powered Executive Summary
         </CardTitle>
         <CardDescription>
@@ -78,7 +78,7 @@ Implementing these recommendations is projected to increase your success probabi
             <Button
               onClick={generateAISummary}
               disabled={isGeneratingSummary}
-              className="bg-[#0033A0] hover:bg-[#0033A0]/90"
+              className="bg-primary hover:bg-primary/90"
             >
               {isGeneratingSummary ? (
                 <>
@@ -95,7 +95,7 @@ Implementing these recommendations is projected to increase your success probabi
           </div>
         ) : (
           <>
-            <div className=" p-4 rounded-lg border border-[#0033A0]/20">
+            <div className=" p-4 rounded-lg border border-primary/20">
               <div className="prose prose-sm max-w-none">
                 <div className="whitespace-pre-wrap">{aiSummary}</div>
               </div>

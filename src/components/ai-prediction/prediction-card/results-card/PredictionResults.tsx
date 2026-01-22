@@ -10,9 +10,9 @@ import {
   getStatusBgColor,
   getStatusColor,
   getStatus,
-} from "../../../../utils/prediction";
-import { ProjectProposal } from "../../ProjectContext";
-import { getProgressColor, StatusIcon } from "../../../../utils/prediction";
+} from "@/utils/prediction";
+import { ProjectProposal } from "@/components/ai-prediction/ProjectContext";
+import { getProgressColor, StatusIcon } from "@/utils/prediction";
 
 interface PredictionResultsProps {
   selectedProject: ProjectProposal;
@@ -22,10 +22,10 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
   const progressColor = getProgressColor(selectedProject.successRate);
 
   return (
-    <div className="lg:col-span-2 border-[#0033A0]/20">
+    <div className="lg:col-span-2 border-primary/20">
       <Card>
         <CardHeader>
-          <CardTitle className="text-[#0033A0]">Prediction Results</CardTitle>
+          <CardTitle className="text-primary">Prediction Results</CardTitle>
           <CardDescription>
             AI model prediction with confidence metrics
           </CardDescription>
@@ -36,7 +36,7 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
           >
             <div className="mb-6">
               <div className="w-40 h-40 mx-auto relative">
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#0033A0]/20 to-[#FCD116]/20 blur-xl"></div>
+                <div className="absolute inset-0 rounded-full bg-linear-to-br from-primary/20 to-accent/20 blur-xl"></div>
                 <svg
                   className="w-40 h-40 transform -rotate-90 relative"
                   viewBox="0 0 36 36"
@@ -95,14 +95,14 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
                   <span className="text-muted-foreground">
                     Model Confidence
                   </span>
-                  <span className="font-medium text-[#0033A0]">
+                  <span className="font-medium text-primary">
                     {selectedProject.confidence}%
                   </span>
                 </div>
                 <div className="relative">
                   <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[#0033A0] rounded-full transition-all duration-1000 ease-out"
+                      className="h-full bg-primary rounded-full transition-all duration-1000 ease-out"
                       style={{ width: `${selectedProject.confidence}%` }}
                     ></div>
                   </div>

@@ -1,4 +1,4 @@
-import { Label, Input } from "../../../../ui";
+import { Label, Input } from "@/components/ui";
 
 interface LoginPasswordProps {
   password: string;

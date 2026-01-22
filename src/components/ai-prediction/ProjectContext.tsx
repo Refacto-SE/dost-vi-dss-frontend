@@ -1,13 +1,15 @@
 "use client";
 
 import { createContext, useContext, useState, ReactNode } from "react";
-import { project } from "../../data/MockData";
+import { project } from "@/data/mockDataPrediction";
 import { ProjectContextType, ProjectProposal } from "@/types/prediction";
 
 const ProjectContext = createContext<ProjectContextType | undefined>(undefined);
 
 export function ProjectProvider({ children }: { children: ReactNode }) {
-  const analyzedProjects = project.filter((p) => p.status === "Analyzed");
+  const analyzedProjects = project.filter(
+    (p: ProjectProposal) => p.status === "Analyzed"
+  );
   const [projects, setProjects] = useState<ProjectProposal[]>(project);
   const [selectedProject, setSelectedProject] = useState<ProjectProposal>(
     analyzedProjects[0]

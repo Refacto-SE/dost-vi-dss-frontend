@@ -22,7 +22,7 @@ export function AssessmentButtons({
     <div className="flex gap-2">
       <Button
         onClick={handleFeedbackSubmit}
-        className="flex-1 bg-[#0033A0] hover:bg-[#0033A0]/90"
+        className="flex-1 bg-primary hover:bg-primary/90"
       >
         <Send className="w-4 h-4 mr-2" />
         Submit Feedback

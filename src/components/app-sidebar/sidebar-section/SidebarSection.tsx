@@ -4,8 +4,11 @@ import {
   SidebarGroupLabel,
   SidebarMenu,
 } from "@/components/ui/sidebar";
-import { SidebarItem } from "../sidebar-item";
-import { SidebarItemConfig, getSidebarHref } from "../config/sidebar.config";
+import { SidebarItem } from "@/components/app-sidebar/sidebar-item";
+import {
+  SidebarItemConfig,
+  getSidebarHref,
+} from "@/components/app-sidebar/config/sidebar.config";
 
 type SidebarSectionProps = {
   title: string;

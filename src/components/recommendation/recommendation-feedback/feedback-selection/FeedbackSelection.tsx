@@ -1,11 +1,11 @@
 import React from "react";
-import { Badge } from "../../../ui/badge";
+import { Badge } from "@/components/ui/badge";
 import { Recommendation } from "@/types/recommendation/recommendation.type";
 import {
   LabelWithTooltip,
   LabeledCheckbox,
-} from "../feedback-controls/FeedbackControls";
-import { FEEDBACK_CATEGORIES } from "../../../../constant/feedback/feedback.constants";
+} from "@/components/recommendation/recommendation-feedback/feedback-controls/FeedbackControls";
+import { FEEDBACK_CATEGORIES } from "@/constant/feedback/feedback.constants";
 
 interface FeedbackSelectionProps {
   recommendations: Recommendation[];
@@ -114,7 +114,7 @@ export function FeedbackSelection({
                 placeholder="Specify other issue type..."
                 value={otherCategoryText}
                 onChange={(e) => onChangeOtherText(e.target.value)}
-                className="w-full ml-6 px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0033A0] focus:border-transparent"
+                className="w-full ml-6 px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
               />
             )}
           </div>

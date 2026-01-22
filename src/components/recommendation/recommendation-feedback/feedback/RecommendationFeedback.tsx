@@ -1,14 +1,14 @@
 import React, { useState } from "react";
-import { Card, CardContent } from "../../../ui/card";
-import { Collapsible, CollapsibleContent } from "../../../ui/collapsible";
+import { Card, CardContent } from "@/components/ui/card";
+import { Collapsible, CollapsibleContent } from "@/components/ui/collapsible";
 import { Recommendation } from "@/types/recommendation/recommendation.type";
 import { toast } from "sonner";
 import {
   FeedbackHeader,
   FeedbackInfoBanner,
-} from "../feedback-header/FeedbackHeader";
-import { FeedbackSelection } from "../feedback-selection/FeedbackSelection";
-import { FeedbackFooter } from "../feedback-footer/FeedbackFooter";
+} from "@/components/recommendation/recommendation-feedback/feedback-header/FeedbackHeader";
+import { FeedbackSelection } from "@/components/recommendation/recommendation-feedback/feedback-selection/FeedbackSelection";
+import { FeedbackFooter } from "@/components/recommendation/recommendation-feedback/feedback-footer/FeedbackFooter";
 
 interface RecommendationFeedbackProps {
   recommendations: Recommendation[];

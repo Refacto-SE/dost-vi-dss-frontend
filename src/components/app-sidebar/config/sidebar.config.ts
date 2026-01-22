@@ -18,7 +18,7 @@ export type SidebarItemConfig = {
 
 export const administrationItems: SidebarItemConfig[] = [
   { label: "Admin Dashboard", key: "admin-dashboard", icon: TrendingUp },
-  { label: "User Management", key: "users", icon: Users },
+  { label: "User Management", key: "user-management", icon: Users },
 ];
 
 export const evaluationItems: SidebarItemConfig[] = [
@@ -32,11 +32,14 @@ export const evaluationItems: SidebarItemConfig[] = [
 ];
 
 export const getSidebarHref = (key: string) => {
-  if (key === "dashboard") return "/";
-  if (key === "reports") return "/reports-page";
+  if (key === "dashboard") return "/dashboard";
+  if (key === "reports") return "/reports";
   if (key === "upload") return "/upload-project";
-  if (key === "prediction") return "/prediction-page";
+  if (key === "prediction") return "/prediction";
   if (key === "recommendations") return "/recommendation";
   if (key === "projects") return "/project-database";
+  if (key === "settings") return "/settings";
+  if (key === "admin-dashboard") return "/admin-dashboard";
+  if (key === "user-management") return "/user-management";
   return `/${key}`;
 };

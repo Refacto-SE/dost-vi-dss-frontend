@@ -1,8 +1,8 @@
 import React from "react";
-import { CardDescription, CardHeader, CardTitle } from "../../../ui/card";
-import { Button } from "../../../ui/button";
-import { Badge } from "../../../ui/badge";
-import { CollapsibleTrigger } from "../../../ui/collapsible";
+import { CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { CollapsibleTrigger } from "@/components/ui/collapsible";
 import { CheckCircle, ChevronUp, MessageSquare, Info } from "lucide-react";
 
 interface FeedbackHeaderProps {
@@ -19,8 +19,8 @@ export function FeedbackHeader({
       <div className="flex items-center justify-between">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <MessageSquare className="w-5 h-5 text-[#FCD116]" />
-            <CardTitle className="text-[#0033A0]">
+            <MessageSquare className="w-5 h-5 text-accent" />
+            <CardTitle className="text-primary">
               Improve These Recommendations
             </CardTitle>
             {feedbackSubmitted && (
@@ -39,7 +39,7 @@ export function FeedbackHeader({
             <Button
               variant="outline"
               size="default"
-              className="border-[#FCD116] text-yellow-900 hover:bg-[#FCD116]/5"
+              className="border-accent text-yellow-900 hover:bg-accent/5"
             >
               {feedbackOpen ? (
                 <>
@@ -63,7 +63,7 @@ export function FeedbackHeader({
 export function FeedbackInfoBanner() {
   return (
     <div className="p-3 bg-amber-50 rounded-md border border-amber-100 flex items-start gap-2 mt-4">
-      <Info className="w-4 h-4 text-amber-600 mt-0.5 flex-shrink-0" />
+      <Info className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
       <p className="text-sm text-gray-600">
         Your expertise helps refine future recommendations. Select
         recommendations that need improvement and specify the type of issues.

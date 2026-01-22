@@ -1,11 +1,11 @@
 import React from "react";
-import { Button } from "../../../ui/button";
+import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "../../../ui/tooltip";
+} from "@/components/ui/tooltip";
 
 interface TooltipButtonProps {
   tooltip: string;

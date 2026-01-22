@@ -7,9 +7,12 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
-import { SidebarHeader } from "../sidebar-header";
-import { SidebarSection } from "../sidebar-section";
-import { administrationItems, evaluationItems } from "../config/sidebar.config";
+import { SidebarHeader } from "@/components/app-sidebar/sidebar-header";
+import { SidebarSection } from "@/components/app-sidebar/sidebar-section";
+import {
+  administrationItems,
+  evaluationItems,
+} from "@/components/app-sidebar/config/sidebar.config";
 
 export default function Sidebar() {
   const { state } = useSidebar();
@@ -18,7 +21,7 @@ export default function Sidebar() {
   return (
     <ShadcnSidebar
       collapsible="icon"
-      className={`border-r border-[#D8E1E6] transition-[width] duration-300 ease-in-out ${
+      className={`border-r border-border transition-[width] duration-300 ease-in-out ${
         expanded ? "w-56 min-w-56" : "w-16 min-w-16"
       }`}
       data-state={state}
