@@ -8,7 +8,6 @@ import {
   Save,
   X,
 } from "lucide-react";
-import { ProjectProposal } from "@/components/ai-prediction/ProjectContext";
 import { getStatusColor } from "@/utils/prediction";
 import { useProject } from "../../project-context/ProjectContext";
 
