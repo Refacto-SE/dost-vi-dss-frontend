@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Brain } from "lucide-react";
-import { useProject } from "../../project-summary/project-context/ProjectContext";
+import { useProject } from "../../project-selector/project-context/ProjectContext";
 
 export function AISummarySection() {
   const { selectedProject } = useProject();

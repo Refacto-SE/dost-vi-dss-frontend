@@ -1,13 +1,13 @@
 import { useMemo } from "react";
 import { DollarSign, Wrench, Users, TrendingUp, FileText } from "lucide-react";
-import { useProject } from "@/components/project-summary/project-context/ProjectContext";
+import { useProject } from "@/components/project-selector/project-context/ProjectContext";
 import { Recommendation } from "@/types/recommendation/recommendation.type";
 
 export function useRecommendations(): Recommendation[] {
   const { selectedProject } = useProject();
 
   return useMemo(() => {
-    if (selectedProject.id === "proj-006") {
+    if (selectedProject.id === "1") {
       // Critical recommendations for failing crypto project
       return [
         {
@@ -68,7 +68,7 @@ export function useRecommendations(): Recommendation[] {
           ],
         },
       ];
-    } else if (selectedProject.id === "proj-002") {
+    } else if (selectedProject.id === "2") {
       // Moderate risk aquaculture project
       return [
         {

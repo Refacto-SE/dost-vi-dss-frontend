@@ -1,13 +1,13 @@
 "use client";
 
 import { PredictionPageHeader } from "./prediction-header";
-import { ProjectSelector } from "@/components/project-summary";
+import { ProjectSelector } from "@/components/project-selector";
 import { ButtonsGroup } from "./buttons-group";
 import {
   getProjectData,
   getAIAnalysisSummary,
 } from "@/data/mockDataPrediction";
-import { useProject } from "@/components/project-summary/project-context/ProjectContext";
+import { useProject } from "@/components/project-selector/project-context/ProjectContext";
 import { PredictionCard } from "./prediction-card";
 import { AnalysisSummary } from "./project-analysis-summary";
 import { ContributionBar } from "./contribution-bar";

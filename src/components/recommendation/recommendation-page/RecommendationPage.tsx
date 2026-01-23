@@ -1,6 +1,6 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
-import { ProjectSelector } from "@/components/project-summary";
+import { ProjectSelector } from "@/components/project-selector";
 import { Download, Lightbulb } from "lucide-react";
 import { RecommendationsList } from "@/components/recommendation/recommendations-list";
 import { AISummarySection } from "@/components/recommendation/ai-summary-section";

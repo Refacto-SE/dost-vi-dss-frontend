@@ -8,7 +8,7 @@ import {
   Save,
   X,
 } from "lucide-react";
-import { getStatusColor } from "@/utils/prediction";
+import { getStatusColor, getSuccessRateColor } from "@/utils/prediction";
 import { useProject } from "../../project-context/ProjectContext";
 
 interface ProjectSummaryCardProps {
@@ -42,7 +42,7 @@ export function ProjectSummaryCard({
   handleSave,
   handleCancel,
 }: ProjectSummaryCardProps) {
-  const { selectedProject, getSuccessRateColor } = useProject();
+  const { selectedProject } = useProject();
 
   return (
     <div className="bg-white rounded-lg p-4 border border-[#0033A0]/20 relative">

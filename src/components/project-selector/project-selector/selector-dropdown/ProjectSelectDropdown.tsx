@@ -5,9 +5,10 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../../../ui/select";
-import { Badge } from "../../../ui/badge";
-import { useProject } from "../../project-context/ProjectContext";
+} from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
+import { useProject } from "@/components/project-selector/project-context/ProjectContext";
+import { getSuccessRateColor } from "@/utils/prediction";
 
 interface ProjectSelectDropdownProps {
   isSaving: boolean;
@@ -19,13 +20,6 @@ export function ProjectSelectDropdown({
   const { selectedProject, setSelectedProject, getAnalyzedProjects } =
     useProject();
   const analyzedProjects = getAnalyzedProjects();
-
-  const getSuccessRateColor = (rate: number) => {
-    if (rate >= 80) return "bg-green-100 text-green-700 border-green-200";
-    if (rate >= 60) return "bg-yellow-100 text-yellow-700 border-yellow-200";
-    if (rate >= 40) return "bg-orange-100 text-orange-700 border-orange-200";
-    return "bg-red-100 text-red-700 border-red-200";
-  };
 
   return (
     <div>
@@ -40,10 +34,10 @@ export function ProjectSelectDropdown({
         }}
         disabled={isSaving}
       >
-        <SelectTrigger className="bg-white w-full shadow-sm border-[#0033A0]/20">
+        <SelectTrigger className="bg-white w-full shadow-sm border-blue/20">
           <SelectValue placeholder="Choose a project proposal..." />
         </SelectTrigger>
-        <SelectContent className=" border-[#0033A0]/20">
+        <SelectContent className=" border-blue/20">
           {analyzedProjects.map((project) => (
             <SelectItem
               key={project.id}

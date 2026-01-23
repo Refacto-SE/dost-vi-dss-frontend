@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { RecommendationsPage } from "@/components/recommendation";
-import { ProjectProvider } from "@/components/project-summary";
+import { ProjectProvider } from "@/components/project-selector";
 
 export default function Recommendation() {
   const router = useRouter();

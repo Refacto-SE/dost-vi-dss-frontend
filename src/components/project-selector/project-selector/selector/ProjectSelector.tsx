@@ -1,9 +1,9 @@
 "use client";
 import React, { useState } from "react";
-import { Card, CardContent } from "../../../ui/card";
-import { ProjectSelectDropdown } from "../selector-dropdown/ProjectSelectDropdown";
-import { ProjectSummaryCard } from "../summary-card/ProjectSummaryCard";
-import { useProject } from "../../project-context/ProjectContext";
+import { Card, CardContent } from "@/components/ui/card";
+import { ProjectSelectDropdown } from "@/components/project-selector/project-selector/selector-dropdown/ProjectSelectDropdown";
+import { ProjectSummaryCard } from "@/components/project-selector/project-selector/summary-card/ProjectSummaryCard";
+import { useProject } from "@/components/project-selector/project-context/ProjectContext";
 import { toast } from "sonner";
 
 export function ProjectSelector() {
@@ -62,7 +62,7 @@ export function ProjectSelector() {
   };
 
   return (
-    <Card className="bg-linear-to-r from-[#5793f0]/10 to-[#f40404]/10 border-[#0033A0]/20">
+    <Card className="bg-linear-to-r from-[#5793f0]/10 to-[#f40404]/10 border-blue/20">
       <CardContent className="p-6">
         <div className="space-y-4">
           <ProjectSelectDropdown isSaving={isSaving} />

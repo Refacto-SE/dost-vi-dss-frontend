@@ -63,3 +63,10 @@ export function getStatusBgColor(rate: number) {
   if (rate >= riskVal) return "bg-accent/10 border-accent/30";
   return "bg-destructive/10 border-destructive/30";
 }
+
+export function getSuccessRateColor(rate: number): string {
+  if (rate >= 80) return "bg-green-100 text-green-700 border-green-200";
+  if (rate >= 60) return "bg-yellow-100 text-yellow-700 border-yellow-200";
+  if (rate >= 40) return "bg-orange-100 text-orange-700 border-orange-200";
+  return "bg-red-100 text-red-700 border-red-200";
+}
