@@ -16,9 +16,9 @@ Quick navigation to organized instruction guides.
 
 - **Framework:** Next.js 16 (App Router) + React 19 + TypeScript strict
 - **Styling:** Tailwind CSS 4 + shadcn/ui + custom theme (`#0033A0`, `#FCD116`)
-- **State:** React Context + mock data (TanStack Query installed but not integrated)
+- **State:** React Context + TanStack Query provider in root layout
 - **API:** Axios client with interceptors, centralized routes
-- **Auth:** JWT (access + refresh) in localStorage (⚠️ refresh logic not implemented)
+- **Auth:** Access token in memory via AuthContext, refresh token HttpOnly cookie with auto-refresh on 401
 - **UI:** shadcn/ui primitives + lucide-react icons + Recharts
 - **Architecture:** Services → Hooks (TanStack Query) → Pages (business logic) → Components (dumb/presentational)
 
@@ -35,16 +35,16 @@ Quick navigation to organized instruction guides.
 
 ## 📍 Module Locations
 
-| Area              | Purpose                      | Location                    |
-| ----------------- | ---------------------------- | --------------------------- |
-| **App routes**    | Pages, layouts, routing      | `src/app/`                  |
-| **Features**      | Colocated components         | `src/components/<feature>/` |
-| **UI primitives** | shadcn/ui components         | `src/components/ui/`        |
-| **Services**      | API calls (pure functions)   | `src/services/`             |
-| **Hooks**         | TanStack Query wrappers      | `src/hooks/`                |
-| **API utilities** | Axios client, routes, tokens | `src/lib/api/`              |
-| **Types**         | TypeScript definitions       | `src/types/`                |
-| **Mock data**     | Temporary data               | `src/data/`                 |
+| Area              | Purpose                    | Location                    |
+| ----------------- | -------------------------- | --------------------------- |
+| **App routes**    | Pages, layouts, routing    | `src/app/`                  |
+| **Features**      | Colocated components       | `src/components/<feature>/` |
+| **UI primitives** | shadcn/ui components       | `src/components/ui/`        |
+| **Services**      | API calls (pure functions) | `src/services/`             |
+| **Hooks**         | TanStack Query wrappers    | `src/hooks/`                |
+| **API utilities** | Axios client, routes       | `src/lib/api/`              |
+| **Types**         | TypeScript definitions     | `src/types/`                |
+| **Mock data**     | Temporary data             | `src/data/`                 |
 
 ## 🚀 Common Commands
 
@@ -58,18 +58,17 @@ npm run test         # Vitest unit tests
 
 ## 🔍 Key Files
 
-- **Root layout:** [src/app/layout.tsx](../src/app/layout.tsx) — global styles, fonts
+- **Root layout:** [src/app/layout.tsx](../src/app/layout.tsx) — global styles, fonts, QueryClient/Auth providers
 - **Auth layout:** [src/app/(authenticated)/layout.tsx](<../src/app/(authenticated)/layout.tsx>) — protected routes wrapper
-- **API client:** [src/lib/api/client.ts](../src/lib/api/client.ts) — Axios + interceptors
+- **API client:** [src/lib/api/client.ts](../src/lib/api/client.ts) — Axios + interceptors + refresh retry
 - **API routes:** [src/lib/api/routes.ts](../src/lib/api/routes.ts) — endpoint constants
-- **Token helpers:** [src/lib/api/token.ts](../src/lib/api/token.ts) — JWT management
 - **Sidebar config:** [src/components/app-sidebar/config/sidebar.config.ts](../src/components/app-sidebar/config/sidebar.config.ts) — nav items
 
 ## ⚠️ Important Notes
 
-- **Mock data is temporary** — backend integration pending, TanStack Query not yet used
-- **No route guards** — auth middleware needs implementation
-- **No token refresh** — interceptor needs refresh logic
+- **Mock data is temporary** — backend integration ongoing; real auth is wired
+- **Route guards enabled** — `(authenticated)/layout.tsx` redirects to `/login` when not authenticated
+- **Auto refresh** — axios interceptor retries once on 401 via refresh token cookie; access token held in memory
 - **TypeScript strict** — all types required, no `any`
 - **shadcn/ui managed** — don't edit `components/ui/` directly
 - **Feature-colocated** — pages + components + hooks + types together
