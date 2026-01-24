@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { PanelsLeftBottom, LogOut } from "lucide-react";
 import { useSidebar } from "@/components/ui/sidebar";
 import { UserProfile } from "./user-profile";
+import { LogoutDialog } from "./logout-dialog";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLogout } from "@/hooks/auth";
 
@@ -10,9 +12,15 @@ export default function Header() {
   const { state, toggleSidebar } = useSidebar();
   const { user, isLoading } = useAuth();
   const { mutate: logout, isPending: isLoggingOut } = useLogout();
+  const [showLogoutDialog, setShowLogoutDialog] = useState(false);
 
-  const handleLogout = () => {
+  const handleLogoutClick = () => {
+    setShowLogoutDialog(true);
+  };
+
+  const handleLogoutConfirm = () => {
     logout();
+    setShowLogoutDialog(false);
   };
 
   const getDisplayName = () => {
@@ -103,13 +111,20 @@ export default function Header() {
         <button
           className="p-2 rounded-full hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer disabled:opacity-50"
           aria-label="Log out"
-          onClick={handleLogout}
+          onClick={handleLogoutClick}
           disabled={isLoggingOut}
           title="Log out"
         >
           <LogOut className="h-6 w-6 text-red-500" />
         </button>
       </div>
+
+      <LogoutDialog
+        open={showLogoutDialog}
+        onOpenChange={setShowLogoutDialog}
+        onConfirm={handleLogoutConfirm}
+        isLoggingOut={isLoggingOut}
+      />
     </header>
   );
 }
