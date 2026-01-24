@@ -9,10 +9,13 @@ export default function Home() {
   const { isAuthenticated, ready } = useAuth();
 
   useEffect(() => {
-    if (isAuthenticated && ready) {
-      router.push("/dashboard");
+    // Wait for auth bootstrap to complete before redirecting
+    if (!ready) return;
+
+    if (isAuthenticated) {
+      router.replace("/dashboard");
     } else {
-      router.push("/login");
+      router.replace("/login");
     }
   }, [isAuthenticated, ready, router]);
 

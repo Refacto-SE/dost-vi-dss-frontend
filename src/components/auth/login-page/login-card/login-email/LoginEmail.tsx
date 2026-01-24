@@ -5,12 +5,14 @@ interface LoginEmailProps {
   email: string;
   setEmail: (value: string) => void;
   emailError: string;
+  onBlur?: () => void;
 }
 
 export default function LoginEmail({
   email,
   setEmail,
   emailError,
+  onBlur,
 }: LoginEmailProps) {
   const hasError = !!emailError;
 
@@ -25,6 +27,7 @@ export default function LoginEmail({
         placeholder="name@example.com"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
+        onBlur={onBlur}
         required
         autoComplete="email"
         aria-invalid={hasError}

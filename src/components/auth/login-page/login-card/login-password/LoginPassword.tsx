@@ -9,12 +9,14 @@ interface LoginPasswordProps {
   password: string;
   setPassword: (value: string) => void;
   passwordError: string;
+  onBlur?: () => void;
 }
 
 export default function LoginPassword({
   password,
   setPassword,
   passwordError,
+  onBlur,
 }: LoginPasswordProps) {
   const [showPassword, setShowPassword] = useState(false);
   const hasError = !!passwordError;
@@ -31,6 +33,7 @@ export default function LoginPassword({
           placeholder="Enter your password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          onBlur={onBlur}
           required
           autoComplete="current-password"
           aria-invalid={hasError}

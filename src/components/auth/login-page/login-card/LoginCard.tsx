@@ -86,21 +86,19 @@ export default function LoginCard() {
       </CardHeader>
       <CardContent>
         <form onSubmit={handleLogin} className="space-y-4" noValidate>
-          <div onBlur={handleEmailBlur}>
-            <LoginEmail
-              email={email}
-              setEmail={handleEmailChange}
-              emailError={touched.email ? emailError : ""}
-            />
-          </div>
+          <LoginEmail
+            email={email}
+            setEmail={handleEmailChange}
+            emailError={touched.email ? emailError : ""}
+            onBlur={handleEmailBlur}
+          />
 
-          <div onBlur={handlePasswordBlur}>
-            <LoginPassword
-              password={password}
-              setPassword={handlePasswordChange}
-              passwordError={touched.password ? passwordError : ""}
-            />
-          </div>
+          <LoginPassword
+            password={password}
+            setPassword={handlePasswordChange}
+            passwordError={touched.password ? passwordError : ""}
+            onBlur={handlePasswordBlur}
+          />
 
           {errorMessage && (
             <Alert className="border-destructive/50 bg-destructive/10">

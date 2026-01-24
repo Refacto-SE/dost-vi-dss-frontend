@@ -1,10 +1,21 @@
-import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
-
-type TokenGetter = () => string | null;
-type RefreshFunction = () => Promise<string>;
+import axios, {
+  AxiosError,
+  AxiosResponse,
+  InternalAxiosRequestConfig,
+} from "axios";
+import { API_TIMEOUT } from "@/constant/api";
+import { TokenGetter, RefreshFunction, RetryConfig } from "@/types/api";
+import {
+  isAuthEndpoint,
+  logRequestError,
+  redirectToLogin,
+  shouldRetryRequest,
+  updateRequestWithToken,
+} from "@/utils/api";
 
 let getAccessToken: TokenGetter | null = null;
 let refreshTokenFn: RefreshFunction | null = null;
+let refreshPromise: Promise<string> | null = null;
 
 export function configureAuth(
   tokenGetter: TokenGetter,
@@ -16,10 +27,19 @@ export function configureAuth(
 
 export const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
-  timeout: 10000,
+  timeout: API_TIMEOUT,
   headers: { "Content-Type": "application/json" },
   withCredentials: true,
 });
+
+async function getRefreshedToken(): Promise<string> {
+  if (!refreshPromise) {
+    refreshPromise = refreshTokenFn!().finally(() => {
+      refreshPromise = null;
+    });
+  }
+  return refreshPromise;
+}
 
 api.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
@@ -32,44 +52,36 @@ api.interceptors.request.use(
   (error: AxiosError) => Promise.reject(error)
 );
 
-interface RetryConfig extends InternalAxiosRequestConfig {
-  _retry?: boolean;
-}
-
 api.interceptors.response.use(
-  (response) => response,
+  (response: AxiosResponse) => response,
   async (error: AxiosError) => {
-    const originalRequest = error.config as RetryConfig;
+    const originalRequest = error.config as RetryConfig | undefined;
     const status = error.response?.status;
 
-    if (error.response) {
-      console.error(
-        `HTTP ${status}: ${originalRequest?.method?.toUpperCase()} ${originalRequest?.url}`
-      );
+    if (error.response && originalRequest) {
+      logRequestError(status!, originalRequest.method, originalRequest.url);
     }
 
     if (
-      status === 401 &&
-      !originalRequest?._retry &&
-      refreshTokenFn &&
-      originalRequest
+      !shouldRetryRequest(
+        status,
+        originalRequest,
+        refreshTokenFn,
+        isAuthEndpoint
+      )
     ) {
-      originalRequest._retry = true;
-
-      try {
-        const newAccessToken = await refreshTokenFn();
-        if (originalRequest.headers) {
-          originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-        }
-        return api(originalRequest);
-      } catch (refreshError) {
-        if (typeof window !== "undefined") {
-          window.location.href = "/login";
-        }
-        return Promise.reject(refreshError);
-      }
+      return Promise.reject(error);
     }
 
-    return Promise.reject(error);
+    originalRequest!._retry = true;
+
+    try {
+      const newAccessToken = await getRefreshedToken();
+      updateRequestWithToken(originalRequest!, newAccessToken);
+      return api(originalRequest!);
+    } catch (refreshError) {
+      redirectToLogin();
+      return Promise.reject(refreshError);
+    }
   }
 );
