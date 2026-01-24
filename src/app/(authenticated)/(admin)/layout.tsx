@@ -16,7 +16,7 @@ export default function AdminLayout({
   useEffect(() => {
     // Only ADMIN role can access admin routes
     if (ready && user && user.role !== "ADMIN") {
-      router.push("/dashboard");
+      router.replace("/dashboard");
     }
   }, [ready, user, router]);
 

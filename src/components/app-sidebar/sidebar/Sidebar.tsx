@@ -20,9 +20,7 @@ export default function Sidebar() {
   const { user } = useAuth();
   const expanded = state === "expanded";
 
-  // Role-based visibility: ADMIN sees both sections, EVALUATOR sees only evaluation tools
   const showAdministration = user?.role === "ADMIN";
-  const showEvaluationTools = true; // Both roles can see evaluation tools
 
   return (
     <ShadcnSidebar
@@ -61,13 +59,11 @@ export default function Sidebar() {
           </>
         )}
 
-        {showEvaluationTools && (
-          <SidebarSection
-            title="Evaluation Tools"
-            items={evaluationItems}
-            expanded={expanded}
-          />
-        )}
+        <SidebarSection
+          title="Evaluation Tools"
+          items={evaluationItems}
+          expanded={expanded}
+        />
       </SidebarContent>
     </ShadcnSidebar>
   );
