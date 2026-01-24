@@ -1,50 +1,130 @@
 "use client";
 
-import React from "react";
+import { useState } from "react";
+import { PanelsLeftBottom, LogOut } from "lucide-react";
+import { useSidebar } from "@/components/ui/sidebar";
 import { UserProfile } from "./user-profile";
+import { LogoutDialog } from "./logout-dialog";
+import { useAuth } from "@/contexts/AuthContext";
+import { useLogout } from "@/hooks/auth";
 
 export default function Header() {
+  const { state, toggleSidebar } = useSidebar();
+  const { user, isLoading } = useAuth();
+  const { mutate: logout, isPending: isLoggingOut } = useLogout();
+  const [showLogoutDialog, setShowLogoutDialog] = useState(false);
+
+  const handleLogoutClick = () => {
+    setShowLogoutDialog(true);
+  };
+
+  const handleLogoutConfirm = () => {
+    logout();
+    setShowLogoutDialog(false);
+  };
+
+  const getDisplayName = () => {
+    if (!user) return "Guest";
+    if (user.name?.trim()) return user.name.trim();
+
+    return "Guest";
+  };
+
+  const userName = getDisplayName();
+  const userRole = user?.role || "";
+
+  // Show loading skeleton while fetching profile
+  if (isLoading) {
+    return (
+      <header className="w-full flex items-center justify-between px-4 py-2 bg-white min-w-0">
+        <div className="flex items-center gap-3 min-w-0 flex-1 overflow-hidden">
+          <button
+            className="p-2 rounded-full hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer shrink-0"
+            aria-label={
+              state === "expanded" ? "Collapse sidebar" : "Expand sidebar"
+            }
+            onClick={toggleSidebar}
+          >
+            <PanelsLeftBottom
+              className={`h-6 w-6 text-blue-700 transition-transform ${state === "collapsed" ? "rotate-0" : "rotate-180"}`}
+            />
+          </button>
+          <div className="flex flex-col gap-0 min-w-0 overflow-hidden">
+            <span className="text-xl font-semibold text-gray-800 truncate">
+              DOST VI Decision Support System
+            </span>
+            <span className="mt-1 text-xs text-gray-500 truncate">
+              SETUP Program Evaluation Platform
+            </span>
+          </div>
+        </div>
+        <div className="flex items-center gap-3 shrink-0 ml-4">
+          <div className="flex items-center gap-2">
+            <div className="h-8 w-8 rounded-full bg-gray-200 animate-pulse"></div>
+            <div className="flex flex-col gap-1">
+              <div className="h-4 w-24 bg-gray-200 rounded animate-pulse"></div>
+              <div className="h-3 w-16 bg-gray-200 rounded animate-pulse"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+    );
+  }
+
   return (
-    <header className="w-full flex items-center justify-between px-4 py-2 bg-white shadow-sm">
-      <div className="flex flex-col gap-0">
-        <span className="text-xl font-semibold text-gray-800">
-          DOST VI Decision Support System
-        </span>
-        <span className="mt-1 text-xs text-gray-500">
-          SETUP Program Evaluation Platform
-        </span>
+    <header className="w-full flex items-center justify-between px-4 py-2 bg-white min-w-0">
+      <div className="flex items-center gap-3 min-w-0 flex-1 overflow-hidden">
+        <button
+          className="p-2 rounded-full hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer shrink-0"
+          aria-label={
+            state === "expanded" ? "Collapse sidebar" : "Expand sidebar"
+          }
+          onClick={toggleSidebar}
+        >
+          <PanelsLeftBottom
+            className={`h-6 w-6 text-blue-700 transition-transform ${state === "collapsed" ? "rotate-0" : "rotate-180"}`}
+          />
+        </button>
+        <div className="flex flex-col gap-0 min-w-0 overflow-hidden">
+          <span className="text-xl font-semibold text-gray-800 truncate">
+            DOST VI Decision Support System
+          </span>
+          <span className="mt-1 text-xs text-gray-500 truncate">
+            SETUP Program Evaluation Platform
+          </span>
+        </div>
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 shrink-0 ml-4">
         <div className="flex items-center gap-2">
-          <UserProfile name="Maria Santos" />
+          <UserProfile name={user ? userName : undefined} />
           <div className="flex flex-col leading-tight">
-            <span className="text-gray-800 font-medium">Maria Santos</span>
-            <span className="text-xs text-gray-500">Admin</span>
+            <span className="text-gray-800 font-medium" title={userName}>
+              {userName}
+            </span>
+            {userRole && (
+              <span className="text-xs text-gray-500 capitalize">
+                {userRole.toLowerCase()}
+              </span>
+            )}
           </div>
         </div>
         <button
-          className="p-2 rounded-full hover:bg-gray-100 focus:outline-none cursor-pointer"
+          className="p-2 rounded-full hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer disabled:opacity-50"
           aria-label="Log out"
-          onClick={() => {
-            // logout logic here
-          }}
+          onClick={handleLogoutClick}
+          disabled={isLoggingOut}
+          title="Log out"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            width="24"
-            height="24"
-            fill="none"
-            stroke="#EF4444"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            style={{ opacity: 1 }}
-          >
-            <path d="m16 17l5-5l-5-5m5 5H9m0 9H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-          </svg>
+          <LogOut className="h-6 w-6 text-red-500" />
         </button>
       </div>
+
+      <LogoutDialog
+        open={showLogoutDialog}
+        onOpenChange={setShowLogoutDialog}
+        onConfirm={handleLogoutConfirm}
+        isLoggingOut={isLoggingOut}
+      />
     </header>
   );
 }

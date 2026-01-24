@@ -1,5 +1,5 @@
 import React from "react";
-import { Label } from "../../ui/label";
+import { Label } from "@/components/ui/label";
 import { Upload, CheckCircle } from "lucide-react";
 
 interface FileUploadFieldProps {
@@ -20,13 +20,13 @@ export function FileUploadField({
   return (
     <div className="space-y-3">
       <Label className="text-base">{label}</Label>
-      <div className="border-2 border-dashed border-[#0033A0]/30 rounded-lg p-6 hover:border-[#0033A0] hover:bg-[#0033A0]/5 transition-all duration-200">
+      <div className="border-2 border-dashed border-primary/30 rounded-lg p-6 hover:border-primary hover:bg-primary/5 transition-all duration-200">
         <div className="flex flex-col items-center gap-3">
           <label
-            className="w-12 h-12 bg-[#0033A0]/10 rounded-full flex items-center justify-center cursor-pointer"
+            className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center cursor-pointer"
             htmlFor={id}
           >
-            <Upload className="w-6 h-6 text-[#0033A0]" />
+            <Upload className="w-6 h-6 text-primary" />
             <div aria-live="polite" aria-atomic="true" className="sr-only">
               {error && <span>{error}</span>}
             </div>
@@ -53,7 +53,7 @@ export function FileUploadField({
             />
           </label>
           <span
-            className="block px-4 py-2 text-[#0033A0] text-center select-none"
+            className="block px-4 py-2 text-primary text-center select-none"
             style={{ pointerEvents: "none" }}
           >
             {file ? file.name : "Choose File"}
