@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { emailRegex, passwordRegex } from "@/utils/login/loginValidators";
+import { getEmailError, validatePassword } from "@/utils/login/loginValidators";
 import {
   Alert,
   AlertDescription,
@@ -14,50 +14,67 @@ import {
 } from "@/components/ui";
 import { LoginEmail } from "./login-email";
 import { LoginPassword } from "./login-password";
-// import { useRouter } from "next/navigation";
+import { useLogin } from "@/hooks/auth";
+import { getErrorMessage } from "@/lib/errors";
+import { AlertCircle } from "lucide-react";
 
 export default function LoginCard() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState("");
   const [passwordError, setPasswordError] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [touched, setTouched] = useState({ email: false, password: false });
 
-  // const router = useRouter();
+  const { mutate: login, isPending, error: loginError } = useLogin();
+
+  const handleEmailBlur = () => {
+    setTouched((prev) => ({ ...prev, email: true }));
+    const error = getEmailError(email);
+    setEmailError(error);
+  };
+
+  const handlePasswordBlur = () => {
+    setTouched((prev) => ({ ...prev, password: true }));
+    const validation = validatePassword(password);
+    setPasswordError(validation.message);
+  };
+
+  const handleEmailChange = (value: string) => {
+    setEmail(value);
+    // Clear error when user starts typing
+    if (emailError && touched.email) {
+      const error = getEmailError(value);
+      setEmailError(error);
+    }
+  };
+
+  const handlePasswordChange = (value: string) => {
+    setPassword(value);
+    if (passwordError && touched.password) {
+      const validation = validatePassword(value);
+      setPasswordError(validation.message);
+    }
+  };
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError(null);
 
-    let valid = true;
-    if (email.trim() === "") {
-      setEmailError("Email is required.");
-      valid = false;
-    } else if (!emailRegex.test(email)) {
-      setEmailError("Please enter a valid email address.");
-      valid = false;
-    } else {
-      setEmailError("");
-    }
+    setTouched({ email: true, password: true });
 
-    if (password.trim() === "") {
-      setPasswordError("Password is required.");
-      valid = false;
-    } else if (!passwordRegex.test(password)) {
-      setPasswordError("Password must be at least 8 characters long.");
-      valid = false;
-    } else {
-      setPasswordError("");
-    }
+    const emailValidationError = getEmailError(email);
+    setEmailError(emailValidationError);
 
-    if (!valid) {
+    const passwordValidation = validatePassword(password);
+    setPasswordError(passwordValidation.message);
+
+    if (emailValidationError || !passwordValidation.isValid) {
       return;
     }
-    setIsLoading(true);
-    console.log("Log in button clicked. Add dashboard path here");
-    // router.push("/dashboard");
+
+    login({ email: email.trim(), password });
   };
+
+  const errorMessage = loginError ? getErrorMessage(loginError) : null;
 
   return (
     <Card className="shadow-2xl border-0">
@@ -71,20 +88,23 @@ export default function LoginCard() {
         <form onSubmit={handleLogin} className="space-y-4" noValidate>
           <LoginEmail
             email={email}
-            setEmail={setEmail}
-            emailError={emailError}
+            setEmail={handleEmailChange}
+            emailError={touched.email ? emailError : ""}
+            onBlur={handleEmailBlur}
           />
 
           <LoginPassword
             password={password}
-            setPassword={setPassword}
-            passwordError={passwordError}
+            setPassword={handlePasswordChange}
+            passwordError={touched.password ? passwordError : ""}
+            onBlur={handlePasswordBlur}
           />
 
-          {error && (
-            <Alert className="border-[#CE1126] bg-red-50">
-              <AlertDescription className="text-[#CE1126]">
-                {error}
+          {errorMessage && (
+            <Alert className="border-destructive/50 bg-destructive/10">
+              <AlertCircle className="h-4 w-4 text-destructive" />
+              <AlertDescription className="text-destructive">
+                {errorMessage}
               </AlertDescription>
             </Alert>
           )}
@@ -92,13 +112,43 @@ export default function LoginCard() {
           <Button
             type="submit"
             className="w-full h-11 bg-primary hover:bg-primary/90"
-            disabled={isLoading}
+            disabled={isPending}
           >
-            {isLoading ? "Logging in..." : "Log In"}
+            {isPending ? (
+              <>
+                <svg
+                  className="animate-spin -ml-1 mr-2 h-4 w-4 text-white"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                >
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  />
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  />
+                </svg>
+                Logging in...
+              </>
+            ) : (
+              "Log In"
+            )}
           </Button>
 
           <div className="text-center">
-            <Button variant="link" className="text-primary p-0">
+            <Button
+              type="button"
+              variant="link"
+              className="text-primary p-0 h-auto font-normal"
+              disabled={isPending}
+            >
               Forgot password?
             </Button>
           </div>

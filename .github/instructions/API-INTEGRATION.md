@@ -7,36 +7,82 @@
 **File:** `src/lib/api/client.ts`
 
 ```typescript
-import axios from "axios";
-import { getAccessToken } from "./token";
+import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
+
+type TokenGetter = () => string | null;
+type RefreshFunction = () => Promise<string>;
+
+let getAccessToken: TokenGetter | null = null;
+let refreshTokenFn: RefreshFunction | null = null;
+
+export function configureAuth(
+  tokenGetter: TokenGetter,
+  refreshFn: RefreshFunction
+): void {
+  getAccessToken = tokenGetter;
+  refreshTokenFn = refreshFn;
+}
 
 export const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
   timeout: 10000,
   headers: { "Content-Type": "application/json" },
+  withCredentials: true,
 });
 
-// Request interceptor - attach access token
-api.interceptors.request.use((config) => {
-  const token = getAccessToken();
-  if (token) {
-    config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
+api.interceptors.request.use(
+  (config: InternalAxiosRequestConfig) => {
+    const token = getAccessToken?.();
+    if (token && config.headers) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error: AxiosError) => Promise.reject(error)
+);
 
-// Response interceptor - log errors
+interface RetryConfig extends InternalAxiosRequestConfig {
+  _retry?: boolean;
+}
+
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
-    // Logs HTTP errors (401, 403, etc.)
-    console.error("HTTP Error:", error.response?.status);
+  async (error: AxiosError) => {
+    const originalRequest = error.config as RetryConfig;
+    const status = error.response?.status;
+
+    if (error.response) {
+      console.error(
+        `HTTP ${status}: ${originalRequest?.method?.toUpperCase()} ${originalRequest?.url}`
+      );
+    }
+
+    if (
+      status === 401 &&
+      !originalRequest?._retry &&
+      refreshTokenFn &&
+      originalRequest
+    ) {
+      originalRequest._retry = true;
+
+      try {
+        const newAccessToken = await refreshTokenFn();
+        if (originalRequest.headers) {
+          originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+        }
+        return api(originalRequest);
+      } catch (refreshError) {
+        if (typeof window !== "undefined") {
+          window.location.href = "/login";
+        }
+        return Promise.reject(refreshError);
+      }
+    }
+
     return Promise.reject(error);
   }
 );
 ```
-
-**⚠️ TODO:** Token refresh logic not implemented yet in response interceptor.
 
 ---
 
@@ -81,36 +127,18 @@ export const API_ROUTES = {
 
 ## Token Management
 
-**File:** `src/lib/api/token.ts`
+- Access token lives **in memory** inside `AuthContext` (not in localStorage).
+- Refresh token is an **HttpOnly cookie** set by the backend; axios uses `withCredentials: true`.
+- `configureAuth(getToken, refreshFn)` wires the axios client to the in-memory token and refresh flow.
+- On app load, `AuthContext` boots by calling `/auth/refresh`; if it succeeds, it stores the new access token and fetches the profile.
+- On 401 responses, the axios interceptor calls the refresh function once, retries the original request, and redirects to `/login` on failure.
 
-```typescript
-// localStorage helpers for JWT tokens
-export function getAccessToken(): string | null;
-export function setAccessToken(token: string): void;
-export function getRefreshToken(): string | null;
-export function setRefreshToken(token: string): void;
-export function clearTokens(): void;
-```
+**Key files:**
 
-**Usage pattern:**
-
-```typescript
-import { api } from "@/lib/api/client";
-import { API_ROUTES } from "@/lib/api/routes";
-import { setAccessToken, setRefreshToken } from "@/lib/api/token";
-
-// Login example
-const response = await api.post(API_ROUTES.AUTH.LOGIN, { email, password });
-const { accessToken, refreshToken } = response.data;
-setAccessToken(accessToken);
-setRefreshToken(refreshToken);
-```
-
-**⚠️ Critical Rules:**
-
-- Never access `localStorage` directly for tokens
-- Always use token helper functions
-- Tokens stored client-side (plan: move to httpOnly cookies)
+- Auth state & refresh: `src/contexts/AuthContext.tsx`
+- Axios client: `src/lib/api/client.ts`
+- Auth services: `src/services/authService.ts`
+- Auth hooks: `src/hooks/auth/useAuth.ts`
 
 ---
 
@@ -206,39 +234,9 @@ Components (src/components/)    ← Dumb/presentational components
 
 ## Migration to Real API (TODO)
 
-### Step 1: Setup TanStack Query Provider
+### Step 1: TanStack Query Provider (already configured)
 
-TanStack Query is **already installed** but not configured.
-
-**Add provider to root layout:**
-
-```tsx
-// src/app/layout.tsx
-"use client";
-
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState } from "react";
-
-export default function RootLayout({ children }) {
-  // Create client inside component to avoid sharing between requests
-  const [queryClient] = useState(
-    () =>
-      new QueryClient({
-        defaultOptions: {
-          queries: {
-            staleTime: 60 * 1000, // 1 minute
-            cacheTime: 5 * 60 * 1000, // 5 minutes
-            refetchOnWindowFocus: false,
-          },
-        },
-      })
-  );
-
-  return (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
-  );
-}
-```
+`src/app/layout.tsx` wraps the app with `QueryClientProvider` (staleTime 60s, gcTime 5m, retry 1) and `AuthProvider`. No additional setup needed.
 
 ### Step 2: Create Service Functions
 
