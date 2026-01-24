@@ -13,10 +13,16 @@ import {
   administrationItems,
   evaluationItems,
 } from "@/components/app-sidebar/config/sidebar.config";
+import { useAuth } from "@/contexts/AuthContext";
 
 export default function Sidebar() {
   const { state } = useSidebar();
+  const { user } = useAuth();
   const expanded = state === "expanded";
+
+  // Role-based visibility: ADMIN sees both sections, EVALUATOR sees only evaluation tools
+  const showAdministration = user?.role === "ADMIN";
+  const showEvaluationTools = true; // Both roles can see evaluation tools
 
   return (
     <ShadcnSidebar
@@ -37,25 +43,31 @@ export default function Sidebar() {
           <SidebarSeparator />
         </div>
 
-        <SidebarSection
-          title="Administration"
-          items={administrationItems}
-          expanded={expanded}
-        />
+        {showAdministration && (
+          <>
+            <SidebarSection
+              title="Administration"
+              items={administrationItems}
+              expanded={expanded}
+            />
 
-        <div
-          className={`transition-all duration-300 overflow-hidden ${
-            expanded ? "opacity-100 max-h-2" : "opacity-0 max-h-0"
-          }`}
-        >
-          <SidebarSeparator />
-        </div>
+            <div
+              className={`transition-all duration-300 overflow-hidden ${
+                expanded ? "opacity-100 max-h-2" : "opacity-0 max-h-0"
+              }`}
+            >
+              <SidebarSeparator />
+            </div>
+          </>
+        )}
 
-        <SidebarSection
-          title="Evaluation Tools"
-          items={evaluationItems}
-          expanded={expanded}
-        />
+        {showEvaluationTools && (
+          <SidebarSection
+            title="Evaluation Tools"
+            items={evaluationItems}
+            expanded={expanded}
+          />
+        )}
       </SidebarContent>
     </ShadcnSidebar>
   );

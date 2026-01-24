@@ -41,5 +41,7 @@ export default function AuthenticatedLayout({
     );
   }
 
+  // Both ADMIN and EVALUATOR can access authenticated routes
+  // Role-specific restrictions are handled in child layouts
   return <AppLayoutComponent>{children}</AppLayoutComponent>;
 }

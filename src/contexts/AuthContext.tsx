@@ -81,7 +81,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const response = await refreshAccessToken();
         if (!isActive) return;
         setAccessToken(response.access_token);
-      } catch (error) {
+      } catch {
         if (!isActive) return;
         setAccessToken(null);
         queryClient.removeQueries({ queryKey: ["user", "profile"] });
