@@ -3,5 +3,9 @@ export default function EvaluationsLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return children;
+  // Both ADMIN and EVALUATOR can access evaluations routes
+  // Parent (authenticated) layout already checks authentication
+  // No additional role check needed here
+
+  return <>{children}</>;
 }
