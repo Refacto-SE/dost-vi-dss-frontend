@@ -1,6 +1,6 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui";
 import { FileText } from "lucide-react";
-import { ProjectProposal } from "@/components/ai-prediction/ProjectContext";
+import { ProjectProposal } from "@/types/prediction";
 
 interface ProjectInfoProps {
   selectedProject: ProjectProposal;

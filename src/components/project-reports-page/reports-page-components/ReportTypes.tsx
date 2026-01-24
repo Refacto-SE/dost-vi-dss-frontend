@@ -28,10 +28,10 @@ export function ReportTypes({
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="border border-[#CE1126]/20 rounded-xl p-5 bg-linear-to-br from-white to-[#CE1126]/5 hover:shadow-lg transition-shadow">
+            <div className="border border-destructive/20 rounded-xl p-5 bg-linear-to-br from-white to-destructive/5 hover:shadow-lg transition-shadow">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 bg-[#CE1126]/10 rounded-xl flex items-center justify-center">
-                  <FileText className="w-6 h-6 text-[#CE1126]" />
+                <div className="w-12 h-12 bg-destructive/10 rounded-xl flex items-center justify-center">
+                  <FileText className="w-6 h-6 text-destructive" />
                 </div>
                 <div>
                   <h3 className="font-semibold">Executive Summary</h3>
@@ -44,7 +44,7 @@ export function ReportTypes({
               </p>
               <Button
                 onClick={handleExportPDF}
-                className="w-full bg-[#CE1126] hover:bg-[#CE1126]/90"
+                className="w-full bg-destructive hover:bg-destructive/90"
               >
                 <Download className="w-4 h-4 mr-2" />
                 Generate PDF

@@ -75,8 +75,8 @@ export function UploadPage({ onNavigate }: { onNavigate?: () => void }) {
               />
               {/* Error Message */}
               {error && (
-                <Alert className="border-[#CE1126] bg-red-50">
-                  <AlertDescription className="text-[#CE1126]">
+                <Alert className="border-destructive bg-red-50">
+                  <AlertDescription className="text-destructive">
                     {error}
                   </AlertDescription>
                 </Alert>

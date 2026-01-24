@@ -103,7 +103,7 @@ export function AssessmentCard() {
                   <Button
                     onClick={() => setFeedbackChoice("disagree")}
                     variant="outline"
-                    className="border-[#CE1126] text-[#CE1126] hover:bg-[#CE1126]/5 h-auto py-3 justify-start"
+                    className="border-destructive text-destructive hover:bg-destructive/5 h-auto py-3 justify-start"
                   >
                     <ThumbsDown className="w-4 h-4 mr-2 shrink-0" />
                     <div className="text-left">

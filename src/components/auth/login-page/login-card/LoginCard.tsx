@@ -100,6 +100,7 @@ export default function LoginCard() {
             onBlur={handlePasswordBlur}
           />
 
+
           {errorMessage && (
             <Alert className="border-destructive/50 bg-destructive/10">
               <AlertCircle className="h-4 w-4 text-destructive" />

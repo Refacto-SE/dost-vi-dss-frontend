@@ -1,71 +1,63 @@
 import { Button, Input, Badge } from "@/components/ui";
 import {
-  Edit2,
+  Calendar,
   Building2,
   DollarSign,
   Clock,
-  Calendar,
-  X,
+  Edit2,
   Save,
+  X,
 } from "lucide-react";
-import { useState } from "react";
-import { ProjectProposal } from "@/components/ai-prediction/ProjectContext";
-import { getStatus, getStatusColor } from "@/utils/prediction";
-import { toast } from "sonner";
+import { getStatusColor, getSuccessRateColor } from "@/utils/prediction";
+import { useProject } from "@/components/project-selector/project-context/ProjectContext";
 
-interface ProjectSummaryProps {
-  selectedProject: ProjectProposal;
-  getAnalyzedProjects: () => ProjectProposal[];
-  updateProject: (id: string, updates: Partial<ProjectProposal>) => void;
-  getSuccessRateColor: (rate: number) => string;
+interface ProjectSummaryCardProps {
+  isEditing: boolean;
+  isSaving: boolean;
+  editedValues: {
+    proponent: string;
+    budget: string;
+    duration: string;
+    submissionDate: string;
+  };
+  setEditedValues: React.Dispatch<
+    React.SetStateAction<{
+      proponent: string;
+      budget: string;
+      duration: string;
+      submissionDate: string;
+    }>
+  >;
+  handleEdit: () => void;
+  handleSave: () => void;
+  handleCancel: () => void;
 }
 
-export function ProjectSummary({
-  selectedProject,
-  updateProject,
-  getSuccessRateColor,
-}: ProjectSummaryProps) {
-  const [isEditing, setIsEditing] = useState(false);
-  const [editedValues, setEditedValues] = useState({
-    proponent: selectedProject.proponent,
-    budget: selectedProject.budget,
-    duration: selectedProject.duration,
-    submissionDate: selectedProject.submissionDate,
-  });
-
-  const handleEdit = () => {
-    setEditedValues({
-      proponent: selectedProject.proponent,
-      budget: selectedProject.budget,
-      duration: selectedProject.duration,
-      submissionDate: selectedProject.submissionDate,
-    });
-    setIsEditing(true);
-  };
-
-  const handleSave = () => {
-    updateProject(selectedProject.id, editedValues);
-    setIsEditing(false);
-    toast.success("Project details updated successfully");
-  };
-
-  const handleCancel = () => {
-    setEditedValues({
-      proponent: selectedProject.proponent,
-      budget: selectedProject.budget,
-      duration: selectedProject.duration,
-      submissionDate: selectedProject.submissionDate,
-    });
-    setIsEditing(false);
-  };
+export function ProjectSummaryCard({
+  isEditing,
+  isSaving,
+  editedValues,
+  setEditedValues,
+  handleEdit,
+  handleSave,
+  handleCancel,
+}: ProjectSummaryCardProps) {
+  const { selectedProject } = useProject();
 
   return (
-    <div className="bg-white/50 rounded-lg p-4 border border-primary/10">
-      <div className="flex items-start justify-between mb-3">
+    <div className="bg-white rounded-lg p-4 border border-primary/20 relative">
+      {isSaving && (
+        <div className="absolute inset-0 z-10 rounded-lg bg-white/70 backdrop-blur-sm flex items-center justify-center">
+          <div className="text-sm font-medium text-gray-700">
+            Saving changes...
+          </div>
+        </div>
+      )}
+      <div className="flex items-center justify-between mb-3">
         <h3 className="font-semibold text-primary">{selectedProject.title}</h3>
         <div className="flex items-center gap-2">
           <Badge
-            variant="static"
+            variant="outline"
             className={getSuccessRateColor(selectedProject.successRate)}
           >
             {selectedProject.successRate}% Success Rate
@@ -76,6 +68,7 @@ export function ProjectSummary({
               size="sm"
               onClick={handleEdit}
               className="h-7 text-xs"
+              disabled={isSaving}
             >
               <Edit2 className="w-3 h-3 mr-1" />
               Edit
@@ -83,7 +76,6 @@ export function ProjectSummary({
           )}
         </div>
       </div>
-
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
         <div className="flex items-center gap-2">
           <Building2 className="w-4 h-4 text-muted-foreground shrink-0" />
@@ -92,6 +84,7 @@ export function ProjectSummary({
             {isEditing ? (
               <Input
                 value={editedValues.proponent}
+                disabled={isSaving}
                 onChange={(e) =>
                   setEditedValues((prev) => ({
                     ...prev,
@@ -105,7 +98,6 @@ export function ProjectSummary({
             )}
           </div>
         </div>
-
         <div className="flex items-center gap-2">
           <DollarSign className="w-4 h-4 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
@@ -113,6 +105,7 @@ export function ProjectSummary({
             {isEditing ? (
               <Input
                 value={editedValues.budget}
+                disabled={isSaving}
                 onChange={(e) =>
                   setEditedValues((prev) => ({
                     ...prev,
@@ -126,7 +119,6 @@ export function ProjectSummary({
             )}
           </div>
         </div>
-
         <div className="flex items-center gap-2">
           <Clock className="w-4 h-4 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
@@ -134,6 +126,7 @@ export function ProjectSummary({
             {isEditing ? (
               <Input
                 value={editedValues.duration}
+                disabled={isSaving}
                 onChange={(e) =>
                   setEditedValues((prev) => ({
                     ...prev,
@@ -147,7 +140,6 @@ export function ProjectSummary({
             )}
           </div>
         </div>
-
         <div className="flex items-center gap-2">
           <Calendar className="w-4 h-4 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
@@ -156,6 +148,7 @@ export function ProjectSummary({
               <Input
                 type="date"
                 value={editedValues.submissionDate}
+                disabled={isSaving}
                 onChange={(e) =>
                   setEditedValues((prev) => ({
                     ...prev,
@@ -170,10 +163,14 @@ export function ProjectSummary({
           </div>
         </div>
       </div>
-
       {isEditing && (
         <div className="mt-3 pt-3 border-t border-primary/10 flex items-center justify-end gap-2">
-          <Button variant="outline" size="sm" onClick={handleCancel}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleCancel}
+            disabled={isSaving}
+          >
             <X className="w-3 h-3 mr-1" />
             Cancel
           </Button>
@@ -181,9 +178,10 @@ export function ProjectSummary({
             size="sm"
             onClick={handleSave}
             className="bg-primary hover:bg-primary/90"
+            disabled={isSaving}
           >
             <Save className="w-3 h-3 mr-1" />
-            Save Changes
+            {isSaving ? "Saving..." : "Save Changes"}
           </Button>
         </div>
       )}
@@ -194,7 +192,11 @@ export function ProjectSummary({
           <span
             className={`font-medium ${getStatusColor(selectedProject.successRate)}`}
           >
-            {getStatus(selectedProject.successRate)}
+            {selectedProject.successRate >= 70
+              ? "Likely Successful"
+              : selectedProject.successRate >= 40
+                ? "Moderate Risk"
+                : "High Risk - Likely to Fail"}
           </span>
         </div>
       </div>

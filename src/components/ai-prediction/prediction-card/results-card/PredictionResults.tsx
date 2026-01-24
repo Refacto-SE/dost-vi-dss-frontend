@@ -11,7 +11,7 @@ import {
   getStatusColor,
   getStatus,
 } from "@/utils/prediction";
-import { ProjectProposal } from "@/components/ai-prediction/ProjectContext";
+import { ProjectProposal } from "@/types/prediction";
 import { getProgressColor, StatusIcon } from "@/utils/prediction";
 
 interface PredictionResultsProps {

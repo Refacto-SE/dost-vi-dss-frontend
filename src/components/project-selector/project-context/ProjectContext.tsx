@@ -1,8 +1,7 @@
 "use client";
-
 import { createContext, useContext, useState, ReactNode } from "react";
 import { project } from "@/data/mockDataPrediction";
-import { ProjectContextType, ProjectProposal } from "@/types/prediction";
+import { ProjectProposal, ProjectContextType } from "@/types/prediction";
 
 const ProjectContext = createContext<ProjectContextType | undefined>(undefined);
 
@@ -62,4 +61,3 @@ export function useProject() {
   }
   return context;
 }
-export type { ProjectProposal };

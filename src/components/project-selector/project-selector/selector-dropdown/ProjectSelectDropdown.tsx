@@ -1,29 +1,29 @@
+import React from "react";
 import {
   Select,
-  SelectTrigger,
-  SelectValue,
   SelectContent,
   SelectItem,
-  Badge,
-} from "@/components/ui";
-import { ProjectProposal } from "@/components/ai-prediction/ProjectContext";
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
+import { useProject } from "@/components/project-selector/project-context/ProjectContext";
+import { getSuccessRateColor } from "@/utils/prediction";
 
-interface SelectorDropDownProps {
-  selectedProject: ProjectProposal;
-  analyzedProjects: ProjectProposal[];
-  setSelectedProject: (project: ProjectProposal) => void;
-  getSuccessRateColor: (rate: number) => string;
+interface ProjectSelectDropdownProps {
+  isSaving: boolean;
 }
 
-export function SelectorDropDown({
-  selectedProject,
-  analyzedProjects,
-  setSelectedProject,
-  getSuccessRateColor,
-}: SelectorDropDownProps) {
+export function ProjectSelectDropdown({
+  isSaving,
+}: ProjectSelectDropdownProps) {
+  const { selectedProject, setSelectedProject, getAnalyzedProjects } =
+    useProject();
+  const analyzedProjects = getAnalyzedProjects();
+
   return (
     <div>
-      <label className="text-sm font-medium text-muted-foreground mb-2 block">
+      <label className=" text-gray-600 text-sm font-medium mb-2 block -mt-8">
         Select Project Proposal to Analyze
       </label>
       <Select
@@ -32,14 +32,19 @@ export function SelectorDropDown({
           const project = analyzedProjects.find((p) => p.id === value);
           if (project) setSelectedProject(project);
         }}
+        disabled={isSaving}
       >
-        <SelectTrigger className="w-full">
+        <SelectTrigger className="bg-white w-full shadow-sm border-blue/20">
           <SelectValue placeholder="Choose a project proposal..." />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent className=" border-blue/20">
           {analyzedProjects.map((project) => (
-            <SelectItem key={project.id} value={project.id}>
-              <div className="flex items-center justify-between w-full">
+            <SelectItem
+              key={project.id}
+              value={project.id}
+              className="focus:bg-white focus:text-blue-800"
+            >
+              <div className=" flex items-center justify-between w-full">
                 <div className="flex flex-col">
                   <span className="font-medium">{project.title}</span>
                   <span className="text-xs text-muted-foreground">
@@ -47,7 +52,7 @@ export function SelectorDropDown({
                   </span>
                 </div>
                 <Badge
-                  variant="static"
+                  variant="outline"
                   className={`ml-2 ${getSuccessRateColor(project.successRate)}`}
                 >
                   {project.successRate}%
