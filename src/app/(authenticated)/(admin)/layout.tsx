@@ -1,5 +1,6 @@
 "use client";
 
+import { AuthLoadingScreen } from "@/components/auth/AuthLoadingScreen";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -21,26 +22,12 @@ export default function AdminLayout({
 
   // Show loading while checking role
   if (!ready || !user) {
-    return (
-      <div className="flex items-center justify-center min-h-screen bg-background">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-          <p className="mt-4 text-gray-600">Loading...</p>
-        </div>
-      </div>
-    );
+    return <AuthLoadingScreen />;
   }
 
   // Redirect non-admin users
   if (user.role !== "ADMIN") {
-    return (
-      <div className="flex items-center justify-center min-h-screen bg-background">
-        <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-          <p className="mt-4 text-gray-600">Access denied. Redirecting...</p>
-        </div>
-      </div>
-    );
+    return <AuthLoadingScreen message="Access denied. Redirecting..." />;
   }
 
   return <>{children}</>;
