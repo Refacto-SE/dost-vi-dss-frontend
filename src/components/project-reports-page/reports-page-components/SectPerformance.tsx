@@ -71,7 +71,7 @@ export function SectorPerformance() {
                             ? "bg-green-100 text-green-700 hover:bg-green-100 border-green-200"
                             : sector.success >= 70
                               ? "bg-accent/20 text-yellow-800 hover:bg-accent/20 border-accent/40"
-                              : "bg-[#CE1126]/10 text-[#CE1126] hover:bg-[#CE1126]/10 border-[#CE1126]/30"
+                              : "bg-destructive/10 text-destructive hover:bg-destructive/10 border-destructive/30"
                         }
                       >
                         {sector.success >= 80

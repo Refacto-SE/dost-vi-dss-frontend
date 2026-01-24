@@ -29,13 +29,13 @@ export const IMPACT_OPTIONS = [
 ] as const;
 
 export const impactColors: ImpactColors = {
-  High: "bg-[#CE1126]/10 text-[#CE1126] border-[#CE1126]/30",
-  Critical: "bg-[#CE1126]/10 text-[#CE1126] border-[#CE1126]/30",
+  High: "bg-destructive/10 text-destructive border-destructive/30",
+  Critical: "bg-destructive/10 text-destructive border-destructive/30",
   Urgent: "bg-orange-100 text-orange-700 border-orange-200",
   Medium: "bg-accent/20 text-yellow-800 border-accent/40",
   Low: "bg-green-100 text-green-700 border-green-200",
   Consideration: "bg-gray-100 text-gray-700 border-gray-200",
-  Emergency: "bg-[#CE1126]/10 text-[#CE1126] border-[#CE1126]/30",
+  Emergency: "bg-destructive/10 text-destructive border-destructive/30",
 };
 
 interface RecommendationHeaderProps {

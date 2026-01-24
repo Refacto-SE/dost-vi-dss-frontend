@@ -25,7 +25,7 @@ export function StatusBadge({ status }: StatusBadgeProps) {
     );
   } else if (status === "At Risk") {
     return (
-      <Badge className="bg-[#CE1126]/10 text-[#CE1126] hover:bg-[#CE1126]/10 border-[#CE1126]/30">
+      <Badge className="bg-destructive/10 text-destructive hover:bg-destructive/10 border-destructive/30">
         <AlertTriangle className="w-3 h-3 mr-1" />
         At Risk
       </Badge>
@@ -57,7 +57,7 @@ export function ClassificationBadge({
       );
     case "terminated":
       return (
-        <Badge className="bg-[#CE1126]/10 text-[#CE1126] hover:bg-[#CE1126]/10 border-[#CE1126]/30">
+        <Badge className="bg-destructive/10 text-destructive hover:bg-destructive/10 border-destructive/30">
           <XCircle className="w-3 h-3 mr-1" />
           Terminated (Failed)
         </Badge>

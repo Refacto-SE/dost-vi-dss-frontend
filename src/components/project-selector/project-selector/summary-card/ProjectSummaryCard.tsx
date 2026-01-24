@@ -9,7 +9,7 @@ import {
   X,
 } from "lucide-react";
 import { getStatusColor, getSuccessRateColor } from "@/utils/prediction";
-import { useProject } from "../../project-context/ProjectContext";
+import { useProject } from "@/components/project-selector/project-context/ProjectContext";
 
 interface ProjectSummaryCardProps {
   isEditing: boolean;
@@ -45,7 +45,7 @@ export function ProjectSummaryCard({
   const { selectedProject } = useProject();
 
   return (
-    <div className="bg-white rounded-lg p-4 border border-[#0033A0]/20 relative">
+    <div className="bg-white rounded-lg p-4 border border-primary/20 relative">
       {isSaving && (
         <div className="absolute inset-0 z-10 rounded-lg bg-white/70 backdrop-blur-sm flex items-center justify-center">
           <div className="text-sm font-medium text-gray-700">
@@ -54,9 +54,7 @@ export function ProjectSummaryCard({
         </div>
       )}
       <div className="flex items-center justify-between mb-3">
-        <h3 className="font-semibold text-[#0033A0]">
-          {selectedProject.title}
-        </h3>
+        <h3 className="font-semibold text-primary">{selectedProject.title}</h3>
         <div className="flex items-center gap-2">
           <Badge
             variant="outline"
@@ -166,7 +164,7 @@ export function ProjectSummaryCard({
         </div>
       </div>
       {isEditing && (
-        <div className="mt-3 pt-3 border-t border-[#0033A0]/10 flex items-center justify-end gap-2">
+        <div className="mt-3 pt-3 border-t border-primary/10 flex items-center justify-end gap-2">
           <Button
             variant="outline"
             size="sm"
@@ -179,7 +177,7 @@ export function ProjectSummaryCard({
           <Button
             size="sm"
             onClick={handleSave}
-            className="bg-[#0033A0] hover:bg-[#0033A0]/90"
+            className="bg-primary hover:bg-primary/90"
             disabled={isSaving}
           >
             <Save className="w-3 h-3 mr-1" />

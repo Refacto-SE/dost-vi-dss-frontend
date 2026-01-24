@@ -51,7 +51,7 @@ export function LabelWithTooltip({
   return (
     <div className="flex items-center gap-1.5">
       <Label className="text-sm font-medium text-gray-700">
-        {label} {required && <span className="text-[#CE1126]">*</span>}
+        {label} {required && <span className="text-destructive">*</span>}
       </Label>
       <TooltipProvider>
         <Tooltip>

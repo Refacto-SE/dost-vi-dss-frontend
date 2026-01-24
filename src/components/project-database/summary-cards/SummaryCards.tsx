@@ -23,66 +23,66 @@ export function SummaryCards({ projects }: SummaryCardsProps) {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
-      <Card className="border-0 shadow-md bg-[#eef4ff] h-20">
+      <Card className="border-0 shadow-md bg-primary/10 h-20">
         <CardContent className="p-3 h-full">
           <div className="flex items-center justify-between h-full">
             <div>
-              <div className="text-3xl font-bold text-[#2160d5] leading-tight">
+              <div className="text-3xl font-bold text-primary leading-tight">
                 {ongoingCount}
               </div>
               <div className="text-xs text-gray-600 mt-0.5">Ongoing</div>
             </div>
-            <div className="w-10 h-10 bg-[#d2e0ff] rounded-full flex items-center justify-center shrink-0">
-              <Clock className="w-5 h-5 text-[#2160d5]" />
+            <div className="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center shrink-0">
+              <Clock className="w-5 h-5 text-primary" />
             </div>
           </div>
         </CardContent>
       </Card>
 
-      <Card className="border-0 shadow-md bg-[#e9fbee] h-20">
+      <Card className="border-0 shadow-md bg-emerald-50 h-20">
         <CardContent className="p-3 h-full">
           <div className="flex items-center justify-between h-full">
             <div>
-              <div className="text-3xl font-bold text-[#28a745] leading-tight">
+              <div className="text-3xl font-bold text-emerald-600 leading-tight">
                 {graduatedCount}
               </div>
               <div className="text-xs text-gray-600 mt-0.5">Graduated</div>
             </div>
-            <div className="w-10 h-10 bg-[#c2f0d1] rounded-full flex items-center justify-center shrink-0">
-              <Award className="w-5 h-5 text-[#28a745]" />
+            <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center shrink-0">
+              <Award className="w-5 h-5 text-emerald-600" />
             </div>
           </div>
         </CardContent>
       </Card>
 
       {/* Terminated Card */}
-      <Card className="border-0 shadow-md bg-[#fff9e6] h-20">
+      <Card className="border-0 shadow-md bg-amber-50 h-20">
         <CardContent className="p-3 h-full">
           <div className="flex items-center justify-between h-full">
             <div>
-              <div className="text-3xl font-bold text-[#ff9f00] leading-tight">
+              <div className="text-3xl font-bold text-amber-500 leading-tight">
                 {terminatedCount}
               </div>
               <div className="text-xs text-gray-600 mt-0.5">Terminated</div>
             </div>
-            <div className="w-10 h-10 bg-[#ffe5b2] rounded-full flex items-center justify-center shrink-0">
-              <XCircle className="w-5 h-5 text-[#ff9f00]" />
+            <div className="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center shrink-0">
+              <XCircle className="w-5 h-5 text-amber-500" />
             </div>
           </div>
         </CardContent>
       </Card>
 
-      <Card className="border-0 shadow-md bg-[#fff0f0] h-20">
+      <Card className="border-0 shadow-md bg-destructive/10 h-20">
         <CardContent className="p-3 h-full">
           <div className="flex items-center justify-between h-full">
             <div>
-              <div className="text-3xl font-bold text-[#dc3545] leading-tight">
+              <div className="text-3xl font-bold text-destructive leading-tight">
                 {withdrawnCount}
               </div>
               <div className="text-xs text-gray-600 mt-0.5">Withdrawn</div>
             </div>
-            <div className="w-10 h-10 bg-[#ffcccb] rounded-full flex items-center justify-center shrink-0">
-              <LogOut className="w-5 h-5 text-[#dc3545]" />
+            <div className="w-10 h-10 bg-destructive/20 rounded-full flex items-center justify-center shrink-0">
+              <LogOut className="w-5 h-5 text-destructive" />
             </div>
           </div>
         </CardContent>

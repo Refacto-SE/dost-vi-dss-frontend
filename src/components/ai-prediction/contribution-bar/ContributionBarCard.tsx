@@ -86,7 +86,7 @@ export function ContributionBar({ contributingFactors }: ContributionBarProps) {
               <span className="text-gray-600">Moderate (60-74%)</span>
             </div>
             <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-[#CE1126] rounded"></div>
+              <div className="w-4 h-4 bg-destructive rounded"></div>
               <span className="text-gray-600">Weak (&lt;60%)</span>
             </div>
           </div>
