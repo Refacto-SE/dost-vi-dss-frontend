@@ -15,7 +15,6 @@ export * from "./select";
 export * from "./separator";
 export * from "./sheet";
 export * from "./sidebar";
-export * from "./skeleton-demo";
 export * from "./skeleton";
 export * from "./switch";
 export * from "./textarea";
