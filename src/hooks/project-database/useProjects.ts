@@ -37,16 +37,13 @@ export function useProject(id: string) {
 // update project classification
 export function useUpdateProjectClassification() {
   const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: (params: {
       projectId: string;
       classification: ProjectClassification;
     }) => projectService.updateProjectClassification(params),
     onSuccess: (updatedProject) => {
-      // Invalidate and refetch projects list
       queryClient.invalidateQueries({ queryKey: projectKeys.lists() });
-      // Update the specific project in cache
       queryClient.setQueryData(
         projectKeys.detail(updatedProject.id),
         updatedProject
@@ -56,19 +53,15 @@ export function useUpdateProjectClassification() {
 }
 
 // update project details
-
 export function useUpdateProject() {
   const queryClient = useQueryClient();
-
   return useMutation({
     mutationFn: (params: {
       id: string;
       data: Partial<Parameters<typeof projectService.updateProject>[1]>;
     }) => projectService.updateProject(params.id, params.data),
     onSuccess: (updatedProject) => {
-      // Invalidate projects list
       queryClient.invalidateQueries({ queryKey: projectKeys.lists() });
-      // Update the specific project in cache
       queryClient.setQueryData(
         projectKeys.detail(updatedProject.id),
         updatedProject

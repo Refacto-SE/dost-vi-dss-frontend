@@ -69,8 +69,8 @@ function mapProjectToUi(project: ProjectListItem): Project {
   };
 }
 
+// fetch all projects
 export const projectService = {
-  // fetch all projects
   getProjects: async (
     params?: GetProjectsParams
   ): Promise<GetProjectsResponse> => {
@@ -78,7 +78,6 @@ export const projectService = {
       params,
     });
 
-    // Backend may return either a paginated object or a raw array.
     const data = response.data as unknown;
     if (Array.isArray(data)) {
       const mapped = (data as ProjectListItem[]).map(mapProjectToUi);
@@ -90,7 +89,7 @@ export const projectService = {
       };
     }
 
-    // If backend returns a paginated object, map the list if present.
+    // for the pagination
     const paginated = data as Partial<GetProjectsResponse> & {
       data?: ProjectListItem[];
     };
@@ -122,7 +121,6 @@ export const projectService = {
     projectId,
     classification,
   }: UpdateProjectClassificationParams): Promise<Project> => {
-    // Backend uses a dedicated endpoint for status updates.
     const statusMap: Record<ProjectClassification, string> = {
       ongoing: "INPROGRESS",
       graduated: "GRADUATED",
@@ -142,7 +140,6 @@ export const projectService = {
     id: string,
     params: Partial<CreateProjectParams>
   ): Promise<Project> => {
-    // Map UI-ish fields into backend field names where applicable.
     const backendPayload: Record<string, unknown> = { ...params };
     if ("title" in backendPayload) {
       backendPayload.project_title = backendPayload.title;
@@ -156,7 +153,6 @@ export const projectService = {
       delete backendPayload.lastUpdated;
     }
     if ("classification" in backendPayload) {
-      // Prefer using updateProjectClassification for this; drop to avoid backend validation errors.
       delete backendPayload.classification;
     }
 
