@@ -26,7 +26,7 @@ import { getSuccessRateColor } from "@/utils/project-database";
 interface ProjectListItemProps {
   project: Project;
   onClassificationSelect: (
-    projectId: number,
+    projectId: string,
     projectTitle: string,
     newClassification: ProjectClassification
   ) => void;

@@ -1,25 +1,31 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Database } from "lucide-react";
 import {
-  Project,
   ProjectClassification,
   SimpleDatabasePageProps,
   ConfirmDialogState,
 } from "@/types/project-database/project.type";
-import { mockProjectsData } from "@/data/mockProjects";
 import { classificationLabels } from "@/utils/project-database";
 import { SearchCard } from "@/components/project-database/search-project";
 import { SummaryCards } from "@/components/project-database/summary-cards";
 import { ProjectList } from "@/components/project-database/project-list";
+import {
+  useProjects,
+  useUpdateProjectClassification,
+} from "@/hooks/project-database";
+
 export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const [searchTerm, setSearchTerm] = useState("");
-  const [projects, setProjects] = useState<Project[]>(mockProjectsData);
   const [confirmDialog, setConfirmDialog] = useState<ConfirmDialogState | null>(
     null
   );
 
+  const { data, isLoading, isError } = useProjects();
+  const updateClassification = useUpdateProjectClassification();
+  const projects = data?.data ?? [];
+
   const handleClassificationSelect = (
-    projectId: number,
+    projectId: string,
     projectTitle: string,
     newClassification: ProjectClassification
   ) => {
@@ -33,16 +39,13 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     }
   };
 
-  const confirmClassificationChange = () => {
+  const confirmClassificationChange = async () => {
     if (!confirmDialog) return;
 
-    setProjects((prev) =>
-      prev.map((p) =>
-        p.id === confirmDialog.projectId
-          ? { ...p, classification: confirmDialog.newClassification }
-          : p
-      )
-    );
+    await updateClassification.mutateAsync({
+      projectId: confirmDialog.projectId,
+      classification: confirmDialog.newClassification,
+    });
 
     setConfirmDialog(null);
   };
@@ -51,12 +54,16 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     setConfirmDialog(null);
   };
 
-  const filteredProjects = projects.filter(
-    (project) =>
-      project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      project.company.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      project.sector.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filteredProjects = useMemo(() => {
+    const term = searchTerm.trim().toLowerCase();
+    if (!term) return projects;
+    return projects.filter(
+      (project) =>
+        project.title.toLowerCase().includes(term) ||
+        project.company.toLowerCase().includes(term) ||
+        project.sector.toLowerCase().includes(term)
+    );
+  }, [projects, searchTerm]);
 
   const handleClearSearch = () => {
     setSearchTerm("");
@@ -77,6 +84,17 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
       <SearchCard searchTerm={searchTerm} onSearchChange={setSearchTerm} />
 
       <SummaryCards projects={filteredProjects} />
+
+      {isLoading && (
+        <div className="text-center text-muted-foreground">
+          Loading projects…
+        </div>
+      )}
+      {isError && (
+        <div className="text-center text-destructive">
+          Failed to load projects.
+        </div>
+      )}
 
       <ProjectList
         projects={filteredProjects}
@@ -108,9 +126,10 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
               </button>
               <button
                 onClick={confirmClassificationChange}
+                disabled={updateClassification.isPending}
                 className="px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-300 transition-colors"
               >
-                Confirm
+                {updateClassification.isPending ? "Saving..." : "Confirm"}
               </button>
             </div>
           </div>

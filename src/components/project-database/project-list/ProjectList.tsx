@@ -17,7 +17,7 @@ import { ProjectListItem } from "@/components/project-database/project-list-item
 interface ProjectListProps {
   projects: Project[];
   onClassificationSelect: (
-    projectId: number,
+    projectId: string,
     projectTitle: string,
     newClassification: ProjectClassification
   ) => void;
