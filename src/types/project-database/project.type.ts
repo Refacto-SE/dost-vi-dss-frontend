@@ -99,10 +99,6 @@ export interface ProjectListItem {
   proponent?: Proponent;
 }
 
-// -----------------------------
-// Service contracts (Project DB)
-// -----------------------------
-
 export interface GetProjectsParams {
   status?: string;
   proponent_id?: string;
