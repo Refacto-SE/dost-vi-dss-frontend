@@ -1,5 +1,5 @@
 import { LucideIcon } from "lucide-react";
-import type { ProjectProposal } from "@/types/project-proposal.type";
+export type { ProjectProposal } from "@/types/project-proposal.type";
 
 export interface Recommendation {
   id: number;
