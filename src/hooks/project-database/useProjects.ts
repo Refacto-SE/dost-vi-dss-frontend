@@ -1,6 +1,9 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { projectService, GetProjectsParams } from "@/services/project-database";
-import { ProjectClassification } from "@/types/project-database";
+import { projectService } from "@/services/project-database";
+import {
+  GetProjectsParams,
+  ProjectClassification,
+} from "@/types/project-database";
 
 // Query keys
 export const projectKeys = {
@@ -9,7 +12,7 @@ export const projectKeys = {
   list: (params?: GetProjectsParams) =>
     [...projectKeys.lists(), params] as const,
   details: () => [...projectKeys.all, "detail"] as const,
-  detail: (id: number) => [...projectKeys.details(), id] as const,
+  detail: (id: string) => [...projectKeys.details(), id] as const,
 };
 
 // fetch all projects with optional filters
@@ -22,7 +25,7 @@ export function useProjects(params?: GetProjectsParams) {
 }
 
 // fetch single project by id
-export function useProject(id: number) {
+export function useProject(id: string) {
   return useQuery({
     queryKey: projectKeys.detail(id),
     queryFn: () => projectService.getProjectById(id),
@@ -37,7 +40,7 @@ export function useUpdateProjectClassification() {
 
   return useMutation({
     mutationFn: (params: {
-      projectId: number;
+      projectId: string;
       classification: ProjectClassification;
     }) => projectService.updateProjectClassification(params),
     onSuccess: (updatedProject) => {
@@ -59,7 +62,7 @@ export function useUpdateProject() {
 
   return useMutation({
     mutationFn: (params: {
-      id: number;
+      id: string;
       data: Partial<Parameters<typeof projectService.updateProject>[1]>;
     }) => projectService.updateProject(params.id, params.data),
     onSuccess: (updatedProject) => {
