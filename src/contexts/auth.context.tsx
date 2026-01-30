@@ -10,16 +10,21 @@ import {
   useMemo,
 } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { AxiosError } from "axios";
 import {
   loginUser,
   signupUser,
   logoutUser,
   refreshAccessToken,
   getUserProfile,
-} from "@/services/authService";
-import { LoginCredentials, SignupData, UserProfile } from "@/types/auth";
+} from "@/services/auth.service";
+import {
+  LoginCredentials,
+  SignupData,
+  UserProfile,
+  ProfileResponse,
+} from "@/types/auth";
 import { configureAuth } from "@/lib/api/client";
-import { AxiosError } from "axios";
 
 interface AuthContextType {
   user: UserProfile | null;
@@ -38,12 +43,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const queryClient = useQueryClient();
 
-  const profileQuery = useQuery({
+  const profileQuery = useQuery<ProfileResponse, AxiosError>({
     queryKey: ["user", "profile"],
     queryFn: getUserProfile,
     enabled: !!accessToken,
     retry: (failureCount, error) => {
-      const status = (error as AxiosError)?.response?.status;
+      const status = error.response?.status;
       if (status === 401 || status === 403) return false;
       return failureCount < 1;
     },
@@ -58,9 +63,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const handleRefreshToken = useCallback(async (): Promise<string> => {
     try {
       const response = await refreshAccessToken();
-      setAccessToken(response.access_token);
+
+      const token = response.data.access_token;
+      setAccessToken(token);
       queryClient.invalidateQueries({ queryKey: ["user", "profile"] });
-      return response.access_token;
+      return token;
     } catch (error) {
       setAccessToken(null);
       queryClient.removeQueries({ queryKey: ["user", "profile"] });
@@ -72,7 +79,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     configureAuth(getToken, handleRefreshToken);
   }, [getToken, handleRefreshToken]);
 
-  // Bootstrap session on first load using refresh token cookie
   useEffect(() => {
     let isActive = true;
 
@@ -80,7 +86,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const response = await refreshAccessToken();
         if (!isActive) return;
-        setAccessToken(response.access_token);
+
+        setAccessToken(response.data.access_token);
       } catch {
         if (!isActive) return;
         setAccessToken(null);
@@ -100,14 +107,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = useCallback(
     async (credentials: LoginCredentials): Promise<void> => {
       const response = await loginUser(credentials);
-      setAccessToken(response.access_token);
+
+      setAccessToken(response.data.access_token);
     },
     []
   );
 
   const signup = useCallback(async (data: SignupData): Promise<void> => {
     const response = await signupUser(data);
-    setAccessToken(response.access_token);
+
+    setAccessToken(response.data.access_token);
   }, []);
 
   const logout = useCallback(async (): Promise<void> => {
@@ -122,13 +131,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [queryClient]);
 
   const contextValue = useMemo(() => {
-    const isAuthenticated = !!accessToken && profileQuery.isSuccess;
+    const userData = profileQuery.data?.data ?? null;
+
+    const isAuthenticated =
+      !!accessToken && profileQuery.isSuccess && !!userData;
     const isLoading =
       !!accessToken && (profileQuery.isLoading || profileQuery.isFetching);
     const isReady = ready && (!accessToken || profileQuery.isFetched);
 
     return {
-      user: profileQuery.data ?? null,
+      user: userData,
       login,
       signup,
       logout,

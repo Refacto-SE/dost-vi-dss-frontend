@@ -13,7 +13,7 @@ import {
   administrationItems,
   evaluationItems,
 } from "@/components/app-sidebar/config/sidebar.config";
-import { useAuth } from "@/contexts/AuthContext";
+import { useAuth } from "@/contexts/auth.context";
 
 export default function Sidebar() {
   const { state } = useSidebar();

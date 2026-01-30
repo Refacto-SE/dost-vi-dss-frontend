@@ -4,7 +4,12 @@ import axios, {
   InternalAxiosRequestConfig,
 } from "axios";
 import { API_TIMEOUT } from "@/constant/api";
-import { TokenGetter, RefreshFunction, RetryConfig } from "@/types/api";
+import {
+  TokenGetter,
+  RefreshFunction,
+  RetryConfig,
+  ApiResponse,
+} from "@/types/api";
 import {
   isAuthEndpoint,
   logRequestError,
@@ -54,9 +59,15 @@ api.interceptors.request.use(
 
 api.interceptors.response.use(
   (response: AxiosResponse) => response,
-  async (error: AxiosError) => {
+
+  async (error: AxiosError<ApiResponse<null>>) => {
     const originalRequest = error.config as RetryConfig | undefined;
     const status = error.response?.status;
+    const apiError = error.response?.data;
+
+    if (apiError?.correlationId) {
+      console.error(`[API Error] Trace ID: ${apiError.correlationId}`);
+    }
 
     if (error.response && originalRequest) {
       logRequestError(status!, originalRequest.method, originalRequest.url);
@@ -70,7 +81,7 @@ api.interceptors.response.use(
         isAuthEndpoint
       )
     ) {
-      return Promise.reject(error);
+      return Promise.reject(apiError || error);
     }
 
     originalRequest!._retry = true;
