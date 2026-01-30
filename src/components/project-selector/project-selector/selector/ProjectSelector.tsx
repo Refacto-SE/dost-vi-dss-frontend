@@ -1,8 +1,8 @@
 "use client";
 import React, { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
-import { ProjectSelectDropdown } from "@/components/project-selector/project-selector/selector-dropdown/ProjectSelectDropdown";
-import { ProjectSummaryCard } from "@/components/project-selector/project-selector/summary-card/ProjectSummaryCard";
+import { ProjectSelectDropdown } from "@/components/project-selector/project-selector/selector-dropdown";
+import { ProjectSummaryCard } from "@/components/project-selector/project-selector/summary-card";
 import { useProject } from "@/components/project-selector/project-context/ProjectContext";
 import { toast } from "sonner";
 
@@ -13,16 +13,16 @@ export function ProjectSelector() {
   const [editedValues, setEditedValues] = useState({
     proponent: selectedProject.proponent,
     budget: selectedProject.budget,
-    duration: selectedProject.duration,
-    submissionDate: selectedProject.submissionDate,
+    duration_months: selectedProject.duration_months,
+    evaluation_date: selectedProject.evaluation_date,
   });
 
   const handleEdit = () => {
     setEditedValues({
       proponent: selectedProject.proponent,
       budget: selectedProject.budget,
-      duration: selectedProject.duration,
-      submissionDate: selectedProject.submissionDate,
+      duration_months: selectedProject.duration_months,
+      evaluation_date: selectedProject.evaluation_date,
     });
     setIsEditing(true);
   };
@@ -43,7 +43,7 @@ export function ProjectSelector() {
 
     try {
       await savePromise;
-      updateProject(selectedProject.id, editedValues);
+      updateProject(selectedProject.project_id, editedValues);
       setIsEditing(false);
     } finally {
       setIsSaving(false);
@@ -55,8 +55,8 @@ export function ProjectSelector() {
     setEditedValues({
       proponent: selectedProject.proponent,
       budget: selectedProject.budget,
-      duration: selectedProject.duration,
-      submissionDate: selectedProject.submissionDate,
+      duration_months: selectedProject.duration_months,
+      evaluation_date: selectedProject.evaluation_date,
     });
     setIsEditing(false);
   };
@@ -74,6 +74,7 @@ export function ProjectSelector() {
             handleEdit={handleEdit}
             handleSave={handleSave}
             handleCancel={handleCancel}
+            selectedProject={selectedProject}
           />
         </div>
       </CardContent>

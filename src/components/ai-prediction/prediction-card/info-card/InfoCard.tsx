@@ -21,14 +21,14 @@ export function ProjectInfo({ selectedProject }: ProjectInfoProps) {
             <p className="text-sm font-medium text-muted-foreground mb-1">
               Project Title
             </p>
-            <p className="font-medium">{selectedProject.title}</p>
+            <p className="font-medium">{selectedProject.project_title}</p>
           </div>
 
           <div>
             <p className="text-sm font-medium text-muted-foreground mb-1">
               Proponent
             </p>
-            <p>{selectedProject.proponent}</p>
+            <p>{selectedProject.proponent.name}</p>
           </div>
 
           <div>
@@ -49,14 +49,14 @@ export function ProjectInfo({ selectedProject }: ProjectInfoProps) {
             <p className="text-sm font-medium text-muted-foreground mb-1">
               Duration
             </p>
-            <p>{selectedProject.duration}</p>
+            <p>{selectedProject.duration_months}</p>
           </div>
 
           <div className="pt-4 border-t">
             <p className="text-sm font-medium text-muted-foreground mb-1">
               Analysis Date
             </p>
-            <p>{selectedProject.analysisDate}</p>
+            <p>{selectedProject.last_updated}</p>
           </div>
         </CardContent>
       </Card>

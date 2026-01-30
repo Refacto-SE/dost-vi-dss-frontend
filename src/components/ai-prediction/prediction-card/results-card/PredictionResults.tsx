@@ -19,7 +19,9 @@ interface PredictionResultsProps {
 }
 
 export function PredictionResults({ selectedProject }: PredictionResultsProps) {
-  const progressColor = getProgressColor(selectedProject.successRate);
+  const progressColor = getProgressColor(
+    selectedProject.predicted_success_rate
+  );
 
   return (
     <div className="lg:col-span-2 border-primary/20">
@@ -32,7 +34,7 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
         </CardHeader>
         <CardContent className="space-y-6">
           <div
-            className={`text-center p-8 rounded-xl border-2 ${getStatusBgColor(selectedProject.successRate)}`}
+            className={`text-center p-8 rounded-xl border-2 ${getStatusBgColor(selectedProject.predicted_success_rate)}`}
           >
             <div className="mb-6">
               <div className="w-40 h-40 mx-auto relative">
@@ -56,7 +58,7 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
                     fill="none"
                     stroke={progressColor}
                     strokeWidth="2.5"
-                    strokeDasharray={`${selectedProject.successRate}, 100`}
+                    strokeDasharray={`${selectedProject.predicted_success_rate}, 100`}
                     strokeLinecap="round"
                     className="transition-all duration-1000 ease-out"
                   />
@@ -67,7 +69,7 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
                     className="text-4xl font-bold"
                     style={{ color: progressColor }}
                   >
-                    {selectedProject.successRate}%
+                    {selectedProject.predicted_success_rate}%
                   </span>
                   <span className="text-xs text-muted-foreground mt-1">
                     Success Rate
@@ -82,11 +84,11 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
                   Predicted Success Rate
                 </h3>
                 <Badge
-                  className={`text-sm px-4 py-2 ${getStatusColor(selectedProject.successRate)} border-2`}
+                  className={`text-sm px-4 py-2 ${getStatusColor(selectedProject.predicted_success_rate)} border-2`}
                   variant="outline"
                 >
-                  <StatusIcon rate={selectedProject.successRate} />
-                  {getStatus(selectedProject.successRate)}
+                  <StatusIcon rate={selectedProject.predicted_success_rate} />
+                  {getStatus(selectedProject.predicted_success_rate)}
                 </Badge>
               </div>
 

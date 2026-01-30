@@ -1,26 +1,42 @@
 "use client";
 import { createContext, useContext, useState, ReactNode } from "react";
-import { project } from "@/data/mockDataPrediction";
 import { ProjectProposal, ProjectContextType } from "@/types/prediction";
+import { useProjects } from "@/hooks/prediction/usePred";
 
 const ProjectContext = createContext<ProjectContextType | undefined>(undefined);
 
+const emptyProject: ProjectProposal = {
+  project_id: "",
+  project_title: "",
+  proponent: {
+    id: "",
+    name: "",
+    address: "",
+    email: "",
+    contact_number: "",
+  },
+  evaluation_date: "",
+  budget: "",
+  duration_months: "",
+  predicted_success_rate: 0,
+  sector: "",
+  status: "Under Review",
+  last_updated: "",
+  confidence: 0,
+};
+
 export function ProjectProvider({ children }: { children: ReactNode }) {
-  const analyzedProjects = project.filter(
-    (p: ProjectProposal) => p.status === "Analyzed"
-  );
-  const [projects, setProjects] = useState<ProjectProposal[]>(project);
-  const [selectedProject, setSelectedProject] = useState<ProjectProposal>(
-    analyzedProjects[0]
-  );
+  const { data: fetchedProjects = [] } = useProjects();
+  const [selectedProject, setSelectedProject] =
+    useState<ProjectProposal>(emptyProject);
 
   const getAnalyzedProjects = () => {
-    return projects
+    return fetchedProjects
       .filter((p) => p.status === "Analyzed")
       .sort(
         (a, b) =>
-          new Date(b.submissionDate).getTime() -
-          new Date(a.submissionDate).getTime()
+          new Date(b.evaluation_date).getTime() -
+          new Date(a.evaluation_date).getTime()
       );
   };
 
@@ -28,21 +44,15 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
     projectId: string,
     updates: Partial<ProjectProposal>
   ) => {
-    setProjects((prevProjects) =>
-      prevProjects.map((project) =>
-        project.id === projectId ? { ...project, ...updates } : project
-      )
+    setSelectedProject((prev) =>
+      prev && prev.project_id === projectId ? { ...prev, ...updates } : prev
     );
-
-    if (selectedProject.id === projectId) {
-      setSelectedProject((prev) => ({ ...prev, ...updates }));
-    }
   };
 
   return (
     <ProjectContext.Provider
       value={{
-        projects,
+        projects: fetchedProjects,
         selectedProject,
         setSelectedProject,
         getAnalyzedProjects,

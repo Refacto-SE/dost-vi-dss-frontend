@@ -18,11 +18,14 @@ export function PredictionPage() {
   const { selectedProject } = useProject();
   const { contributingFactors } = getProjectData(selectedProject);
   const aiAnalysis = getAIAnalysisSummary(selectedProject);
+
+  console.log("projects value:", selectedProject);
+
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
       <PredictionPageHeader />
       <ProjectSelector />
-      <PredictionCard selectedProject={selectedProject} />
+      {selectedProject && <PredictionCard selectedProject={selectedProject} />}
       <ContributionBar contributingFactors={contributingFactors} />
       <AnalysisSummary aiAnalysis={aiAnalysis} />
       <EvalFeedback />

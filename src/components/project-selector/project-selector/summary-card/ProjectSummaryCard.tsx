@@ -9,25 +9,26 @@ import {
   X,
 } from "lucide-react";
 import { getStatusColor, getSuccessRateColor } from "@/utils/prediction";
-import { useProject } from "@/components/project-selector/project-context/ProjectContext";
+import { ProjectProposal, Proponent } from "@/types/prediction";
 
 interface ProjectSummaryCardProps {
   isEditing: boolean;
   isSaving: boolean;
   editedValues: {
-    proponent: string;
+    proponent: Proponent;
     budget: string;
-    duration: string;
-    submissionDate: string;
+    duration_months: string;
+    evaluation_date: string;
   };
   setEditedValues: React.Dispatch<
     React.SetStateAction<{
-      proponent: string;
+      proponent: Proponent;
       budget: string;
-      duration: string;
-      submissionDate: string;
+      duration_months: string;
+      evaluation_date: string;
     }>
   >;
+  selectedProject: ProjectProposal;
   handleEdit: () => void;
   handleSave: () => void;
   handleCancel: () => void;
@@ -38,29 +39,33 @@ export function ProjectSummaryCard({
   isSaving,
   editedValues,
   setEditedValues,
+  selectedProject,
   handleEdit,
   handleSave,
   handleCancel,
 }: ProjectSummaryCardProps) {
-  const { selectedProject } = useProject();
-
   return (
     <div className="bg-white rounded-lg p-4 border border-primary/20 relative">
       {isSaving && (
-        <div className="absolute inset-0 z-10 rounded-lg bg-white/70 backdrop-blur-sm flex items-center justify-center">
+        <div className="absolute inset-0 z-10 bg-white/70 backdrop-blur-sm flex items-center justify-center">
           <div className="text-sm font-medium text-gray-700">
             Saving changes...
           </div>
         </div>
       )}
+
       <div className="flex items-center justify-between mb-3">
-        <h3 className="font-semibold text-primary">{selectedProject.title}</h3>
+        <h3 className="font-semibold text-primary">
+          {selectedProject.project_title}
+        </h3>
         <div className="flex items-center gap-2">
           <Badge
             variant="outline"
-            className={getSuccessRateColor(selectedProject.successRate)}
+            className={getSuccessRateColor(
+              selectedProject.predicted_success_rate
+            )}
           >
-            {selectedProject.successRate}% Success Rate
+            {selectedProject.predicted_success_rate}% Success Rate
           </Badge>
           {!isEditing && (
             <Button
@@ -76,6 +81,7 @@ export function ProjectSummaryCard({
           )}
         </div>
       </div>
+
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
         <div className="flex items-center gap-2">
           <Building2 className="w-4 h-4 text-muted-foreground shrink-0" />
@@ -83,21 +89,22 @@ export function ProjectSummaryCard({
             <p className="text-muted-foreground">Proponent</p>
             {isEditing ? (
               <Input
-                value={editedValues.proponent}
+                value={editedValues.proponent.name}
                 disabled={isSaving}
                 onChange={(e) =>
                   setEditedValues((prev) => ({
                     ...prev,
-                    proponent: e.target.value,
+                    proponent: { ...prev.proponent, name: e.target.value },
                   }))
                 }
                 className="h-7 mt-1"
               />
             ) : (
-              <p className="font-medium">{selectedProject.proponent}</p>
+              <p className="font-medium">{selectedProject.proponent.name}</p>
             )}
           </div>
         </div>
+
         <div className="flex items-center gap-2">
           <DollarSign className="w-4 h-4 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
@@ -119,27 +126,29 @@ export function ProjectSummaryCard({
             )}
           </div>
         </div>
+
         <div className="flex items-center gap-2">
           <Clock className="w-4 h-4 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
-            <p className="text-muted-foreground">Duration</p>
+            <p className="text-muted-foreground">Duration (months)</p>
             {isEditing ? (
               <Input
-                value={editedValues.duration}
+                value={editedValues.duration_months}
                 disabled={isSaving}
                 onChange={(e) =>
                   setEditedValues((prev) => ({
                     ...prev,
-                    duration: e.target.value,
+                    duration_months: e.target.value,
                   }))
                 }
                 className="h-7 mt-1"
               />
             ) : (
-              <p className="font-medium">{selectedProject.duration}</p>
+              <p className="font-medium">{selectedProject.duration_months}</p>
             )}
           </div>
         </div>
+
         <div className="flex items-center gap-2">
           <Calendar className="w-4 h-4 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
@@ -147,22 +156,23 @@ export function ProjectSummaryCard({
             {isEditing ? (
               <Input
                 type="date"
-                value={editedValues.submissionDate}
+                value={editedValues.evaluation_date}
                 disabled={isSaving}
                 onChange={(e) =>
                   setEditedValues((prev) => ({
                     ...prev,
-                    submissionDate: e.target.value,
+                    evaluation_date: e.target.value,
                   }))
                 }
                 className="h-7 mt-1"
               />
             ) : (
-              <p className="font-medium">{selectedProject.submissionDate}</p>
+              <p className="font-medium">{selectedProject.evaluation_date}</p>
             )}
           </div>
         </div>
       </div>
+
       {isEditing && (
         <div className="mt-3 pt-3 border-t border-primary/10 flex items-center justify-end gap-2">
           <Button
@@ -190,11 +200,11 @@ export function ProjectSummaryCard({
         <div className="flex items-center justify-between text-sm">
           <span className="text-muted-foreground">Analysis Status:</span>
           <span
-            className={`font-medium ${getStatusColor(selectedProject.successRate)}`}
+            className={`font-medium ${getStatusColor(selectedProject.predicted_success_rate)}`}
           >
-            {selectedProject.successRate >= 70
+            {selectedProject.predicted_success_rate >= 70
               ? "Likely Successful"
-              : selectedProject.successRate >= 40
+              : selectedProject.predicted_success_rate >= 40
                 ? "Moderate Risk"
                 : "High Risk - Likely to Fail"}
           </span>

@@ -17,9 +17,7 @@ interface ProjectSelectDropdownProps {
 export function ProjectSelectDropdown({
   isSaving,
 }: ProjectSelectDropdownProps) {
-  const { selectedProject, setSelectedProject, getAnalyzedProjects } =
-    useProject();
-  const analyzedProjects = getAnalyzedProjects();
+  const { projects, selectedProject, setSelectedProject } = useProject();
 
   return (
     <div>
@@ -27,35 +25,33 @@ export function ProjectSelectDropdown({
         Select Project Proposal to Analyze
       </label>
       <Select
-        value={selectedProject.id}
+        value={selectedProject?.project_id}
         onValueChange={(value) => {
-          const project = analyzedProjects.find((p) => p.id === value);
+          const project = projects.find((p) => p.project_id === value);
           if (project) setSelectedProject(project);
         }}
         disabled={isSaving}
       >
-        <SelectTrigger className="bg-white w-full shadow-sm border-blue/20">
-          <SelectValue placeholder="Choose a project proposal..." />
+        <SelectTrigger className="w-full bg-white shadow-sm border border-blue/20 rounded-md">
+          <SelectValue placeholder="Select a project" />
         </SelectTrigger>
-        <SelectContent className=" border-blue/20">
-          {analyzedProjects.map((project) => (
-            <SelectItem
-              key={project.id}
-              value={project.id}
-              className="focus:bg-white focus:text-blue-800"
-            >
+        <SelectContent>
+          {projects.map((project) => (
+            <SelectItem key={project.project_id} value={project.project_id}>
+              {project.project_title}
+
               <div className=" flex items-center justify-between w-full">
                 <div className="flex flex-col">
-                  <span className="font-medium">{project.title}</span>
+                  <span className="font-medium">{project.project_title}</span>
                   <span className="text-xs text-muted-foreground">
-                    {project.proponent} • {project.submissionDate}
+                    {project.proponent.name} • {project.evaluation_date}
                   </span>
                 </div>
                 <Badge
                   variant="outline"
-                  className={`ml-2 ${getSuccessRateColor(project.successRate)}`}
+                  className={`ml-2 ${getSuccessRateColor(project.predicted_success_rate)}`}
                 >
-                  {project.successRate}%
+                  {project.predicted_success_rate}%
                 </Badge>
               </div>
             </SelectItem>
