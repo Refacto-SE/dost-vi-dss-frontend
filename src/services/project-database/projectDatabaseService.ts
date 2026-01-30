@@ -10,6 +10,18 @@ import {
 import { api } from "@/lib/api/client";
 import { API_ROUTES } from "@/lib/api/routes";
 
+// checks if a value is a non-null object
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null;
+}
+
+// unwraps API envelope data
+function unwrapEnvelopeData<T>(value: unknown): T | undefined {
+  if (!isRecord(value)) return undefined;
+  return value.data as T | undefined;
+}
+
+// formats a number as PHP currency (₱)
 function formatPhpCurrency(value: number): string {
   try {
     return new Intl.NumberFormat("en-PH", {
@@ -22,6 +34,7 @@ function formatPhpCurrency(value: number): string {
   }
 }
 
+// formats a date string to a readable format (e.g., Jan 31, 2026).
 function formatDate(value?: string): string {
   if (!value) return "";
   const d = new Date(value);
@@ -47,6 +60,7 @@ function riskLabelFromScore(score: number): string {
   return "At Risk";
 }
 
+// maps a raw ProjectListItem from the backend to a UI-friendly Project object.
 function mapProjectToUi(project: ProjectListItem): Project {
   const successRate =
     typeof project.overall_success_score === "number"
@@ -78,42 +92,31 @@ export const projectService = {
       params,
     });
 
-    const data = response.data as unknown;
-    if (Array.isArray(data)) {
-      const mapped = (data as ProjectListItem[]).map(mapProjectToUi);
-      return {
-        data: mapped,
-        total: mapped.length,
-        page: 1,
-        limit: mapped.length,
-      };
-    }
+    const body = response.data as unknown;
 
-    // for the pagination
-    const paginated = data as Partial<GetProjectsResponse> & {
-      data?: ProjectListItem[];
+    // Supports: array response or standardized envelope { data: [...] }.
+    const unwrapped = unwrapEnvelopeData<unknown>(body);
+    const list = Array.isArray(body)
+      ? (body as ProjectListItem[])
+      : Array.isArray(unwrapped)
+        ? (unwrapped as ProjectListItem[])
+        : [];
+
+    const mapped = list.map(mapProjectToUi);
+    return {
+      data: mapped,
     };
-    if (Array.isArray(paginated.data)) {
-      const mapped = paginated.data.map(mapProjectToUi);
-      return {
-        data: mapped,
-        total:
-          typeof paginated.total === "number" ? paginated.total : mapped.length,
-        page: typeof paginated.page === "number" ? paginated.page : 1,
-        limit:
-          typeof paginated.limit === "number" ? paginated.limit : mapped.length,
-      };
-    }
-
-    return data as GetProjectsResponse;
   },
 
   // fetch single project by id
   getProjectById: async (id: string): Promise<Project> => {
-    const response = await api.get<ProjectListItem>(
+    const response = await api.get<unknown>(
       API_ROUTES.PROJECT.BY_ID(String(id))
     );
-    return mapProjectToUi(response.data);
+    const body = response.data as unknown;
+    const unwrapped = unwrapEnvelopeData<ProjectListItem>(body);
+    const item = unwrapped ?? (body as ProjectListItem);
+    return mapProjectToUi(item);
   },
 
   // update project classification
@@ -128,11 +131,14 @@ export const projectService = {
       withdrawn: "WITHDRAWN",
     };
 
-    const response = await api.patch<ProjectListItem>(
+    const response = await api.patch<unknown>(
       API_ROUTES.PROJECT.UPDATE_STATUS(String(projectId)),
       { status: statusMap[classification] }
     );
-    return mapProjectToUi(response.data);
+    const body = response.data as unknown;
+    const unwrapped = unwrapEnvelopeData<ProjectListItem>(body);
+    const item = unwrapped ?? (body as ProjectListItem);
+    return mapProjectToUi(item);
   },
 
   // update project details
@@ -156,10 +162,14 @@ export const projectService = {
       delete backendPayload.classification;
     }
 
-    const response = await api.patch<ProjectListItem>(
+    const response = await api.patch<unknown>(
       API_ROUTES.PROJECT.UPDATE(String(id)),
       backendPayload
     );
-    return mapProjectToUi(response.data);
+
+    const body = response.data as unknown;
+    const unwrapped = unwrapEnvelopeData<ProjectListItem>(body);
+    const item = unwrapped ?? (body as ProjectListItem);
+    return mapProjectToUi(item);
   },
 };
