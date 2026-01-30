@@ -150,9 +150,6 @@ export interface GetProjectsParams {
 
 export interface GetProjectsResponse {
   data: Project[];
-  total: number;
-  page: number;
-  limit: number;
 }
 
 export interface UpdateProjectClassificationParams {
