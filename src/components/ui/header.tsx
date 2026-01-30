@@ -5,7 +5,7 @@ import { PanelsLeftBottom, LogOut } from "lucide-react";
 import { useSidebar } from "@/components/ui/sidebar";
 import { UserProfile } from "./user-profile";
 import { LogoutDialog } from "./logout-dialog";
-import { useAuth } from "@/contexts/AuthContext";
+import { useAuth } from "@/contexts/auth.context";
 import { useLogout } from "@/hooks/auth";
 
 export default function Header() {

@@ -1,3 +1,5 @@
+import { ApiResponse } from "@/types/api";
+
 export interface LoginCredentials {
   email: string;
   password: string;
@@ -11,8 +13,9 @@ export interface SignupData {
   role: "ADMIN" | "EVALUATOR";
 }
 
-export interface AuthResponse {
+export interface AuthData {
   access_token: string;
+  user?: UserProfile;
 }
 
 export interface UserProfile {
@@ -23,8 +26,5 @@ export interface UserProfile {
   status: "ACTIVE" | "INACTIVE" | "SUSPENDED";
 }
 
-export interface AuthErrorResponse {
-  message: string;
-  statusCode: number;
-  error?: string;
-}
+export type AuthResponse = ApiResponse<AuthData>;
+export type ProfileResponse = ApiResponse<UserProfile>;
