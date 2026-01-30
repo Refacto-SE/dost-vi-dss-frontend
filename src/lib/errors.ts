@@ -31,6 +31,26 @@ export class ValidationError extends Error {
 }
 
 /**
+ * Robust type guard to check if an object is an ApiResponse envelope.
+ * Checks for all required ApiResponse properties to prevent false positives.
+ */
+function isApiResponse(error: unknown): error is ApiResponse<null> {
+  if (typeof error !== "object" || error === null) {
+    return false;
+  }
+
+  const obj = error as Record<string, unknown>;
+  return (
+    typeof obj.success === "boolean" &&
+    typeof obj.statusCode === "number" &&
+    typeof obj.message === "string" &&
+    typeof obj.correlationId === "string" &&
+    typeof obj.timestamp === "string" &&
+    typeof obj.path === "string"
+  );
+}
+
+/**
  * Enhanced to handle both AxiosError and our Standard ApiResponse envelope
  */
 export function getErrorMessage(error: unknown): string {
@@ -42,9 +62,8 @@ export function getErrorMessage(error: unknown): string {
     return "Unable to connect to the server. Please check your connection.";
   }
 
-  const potentialApiError = error as ApiResponse<null>;
-  if (potentialApiError?.message && potentialApiError?.correlationId) {
-    return potentialApiError.message;
+  if (isApiResponse(error)) {
+    return error.message;
   }
 
   if (error instanceof AxiosError) {
@@ -64,9 +83,8 @@ export function getErrorMessage(error: unknown): string {
  * Extracts the correlationId so it can be shown in the UI/Toasts
  */
 export function getErrorCorrelationId(error: unknown): string | null {
-  const potentialApiError = error as ApiResponse<null>;
-  if (potentialApiError?.correlationId) {
-    return potentialApiError.correlationId;
+  if (isApiResponse(error)) {
+    return error.correlationId;
   }
 
   if (error instanceof AxiosError) {
@@ -81,9 +99,8 @@ export function getErrorStatusCode(error: unknown): number | null {
     return error.statusCode ?? null;
   }
 
-  const potentialApiError = error as ApiResponse<null>;
-  if (potentialApiError?.statusCode) {
-    return potentialApiError.statusCode;
+  if (isApiResponse(error)) {
+    return error.statusCode;
   }
 
   if (error instanceof AxiosError) {
