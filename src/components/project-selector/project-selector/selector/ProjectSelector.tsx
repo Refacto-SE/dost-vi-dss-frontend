@@ -1,8 +1,8 @@
 "use client";
 import React, { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
-import { ProjectSelectDropdown } from "@/components/project-selector/project-selector/selector-dropdown";
-import { ProjectSummaryCard } from "@/components/project-selector/project-selector/summary-card";
+import { ProjectSelectDropdown } from "@/components/project-selector/project-selector/selector-dropdown/ProjectSelectDropdown";
+import { ProjectSummaryCard } from "@/components/project-selector/project-selector/summary-card/ProjectSummaryCard";
 import { useProject } from "@/components/project-selector/project-context/ProjectContext";
 import { toast } from "sonner";
 
@@ -74,7 +74,6 @@ export function ProjectSelector() {
             handleEdit={handleEdit}
             handleSave={handleSave}
             handleCancel={handleCancel}
-            selectedProject={selectedProject}
           />
         </div>
       </CardContent>

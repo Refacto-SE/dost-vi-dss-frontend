@@ -9,7 +9,8 @@ import {
   X,
 } from "lucide-react";
 import { getStatusColor, getSuccessRateColor } from "@/utils/prediction";
-import { ProjectProposal, Proponent } from "@/types/prediction";
+import { useProject } from "@/components/project-selector/project-context/ProjectContext";
+import { Proponent } from "@/types/prediction";
 
 interface ProjectSummaryCardProps {
   isEditing: boolean;
@@ -28,7 +29,6 @@ interface ProjectSummaryCardProps {
       evaluation_date: string;
     }>
   >;
-  selectedProject: ProjectProposal;
   handleEdit: () => void;
   handleSave: () => void;
   handleCancel: () => void;
@@ -39,21 +39,21 @@ export function ProjectSummaryCard({
   isSaving,
   editedValues,
   setEditedValues,
-  selectedProject,
   handleEdit,
   handleSave,
   handleCancel,
 }: ProjectSummaryCardProps) {
+  const { selectedProject } = useProject();
+
   return (
     <div className="bg-white rounded-lg p-4 border border-primary/20 relative">
       {isSaving && (
-        <div className="absolute inset-0 z-10 bg-white/70 backdrop-blur-sm flex items-center justify-center">
+        <div className="absolute inset-0 z-10 rounded-lg bg-white/70 backdrop-blur-sm flex items-center justify-center">
           <div className="text-sm font-medium text-gray-700">
             Saving changes...
           </div>
         </div>
       )}
-
       <div className="flex items-center justify-between mb-3">
         <h3 className="font-semibold text-primary">
           {selectedProject.project_title}
@@ -81,7 +81,6 @@ export function ProjectSummaryCard({
           )}
         </div>
       </div>
-
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
         <div className="flex items-center gap-2">
           <Building2 className="w-4 h-4 text-muted-foreground shrink-0" />
@@ -104,7 +103,6 @@ export function ProjectSummaryCard({
             )}
           </div>
         </div>
-
         <div className="flex items-center gap-2">
           <DollarSign className="w-4 h-4 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
@@ -126,11 +124,10 @@ export function ProjectSummaryCard({
             )}
           </div>
         </div>
-
         <div className="flex items-center gap-2">
           <Clock className="w-4 h-4 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
-            <p className="text-muted-foreground">Duration (months)</p>
+            <p className="text-muted-foreground">Duration</p>
             {isEditing ? (
               <Input
                 value={editedValues.duration_months}
@@ -138,7 +135,7 @@ export function ProjectSummaryCard({
                 onChange={(e) =>
                   setEditedValues((prev) => ({
                     ...prev,
-                    duration_months: e.target.value,
+                    duration: e.target.value,
                   }))
                 }
                 className="h-7 mt-1"
@@ -148,7 +145,6 @@ export function ProjectSummaryCard({
             )}
           </div>
         </div>
-
         <div className="flex items-center gap-2">
           <Calendar className="w-4 h-4 text-muted-foreground shrink-0" />
           <div className="flex-1 min-w-0">
@@ -161,7 +157,7 @@ export function ProjectSummaryCard({
                 onChange={(e) =>
                   setEditedValues((prev) => ({
                     ...prev,
-                    evaluation_date: e.target.value,
+                    submissionDate: e.target.value,
                   }))
                 }
                 className="h-7 mt-1"
@@ -172,7 +168,6 @@ export function ProjectSummaryCard({
           </div>
         </div>
       </div>
-
       {isEditing && (
         <div className="mt-3 pt-3 border-t border-primary/10 flex items-center justify-end gap-2">
           <Button
