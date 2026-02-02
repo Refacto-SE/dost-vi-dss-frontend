@@ -1,11 +1,11 @@
 import React, { useMemo, useState } from "react";
 import { Database } from "lucide-react";
 import {
-  ProjectClassification,
+  ProjectStatus,
   SimpleDatabasePageProps,
   ConfirmDialogState,
+  ProjectListItem,
 } from "@/types/project-database/project.type";
-import { classificationLabels } from "@/utils/project-database";
 import { SearchCard } from "@/components/project-database/search-project";
 import { SummaryCards } from "@/components/project-database/summary-cards";
 import { ProjectList } from "@/components/project-database/project-list";
@@ -22,19 +22,18 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
 
   const { data, isLoading, isError } = useProjects();
   const updateClassification = useUpdateProjectClassification();
-  const projects = data?.data ?? [];
 
   const handleClassificationSelect = (
     projectId: string,
     projectTitle: string,
-    newClassification: ProjectClassification
+    newClassification: ProjectStatus
   ) => {
-    if (newClassification !== "ongoing") {
+    if (newClassification !== "INPROGRESS") {
       setConfirmDialog({
         open: true,
         projectId,
         projectTitle,
-        newClassification,
+        newStatus: newClassification,
       });
     }
   };
@@ -44,7 +43,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
 
     await updateClassification.mutateAsync({
       projectId: confirmDialog.projectId,
-      classification: confirmDialog.newClassification,
+      classification: confirmDialog.newStatus,
     });
 
     setConfirmDialog(null);
@@ -54,16 +53,17 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     setConfirmDialog(null);
   };
 
-  const filteredProjects = useMemo(() => {
+  const searchProject = useMemo(() => {
+    const projects = data ?? [];
     const term = searchTerm.trim().toLowerCase();
     if (!term) return projects;
     return projects.filter(
-      (project) =>
-        project.title.toLowerCase().includes(term) ||
-        project.company.toLowerCase().includes(term) ||
-        project.sector.toLowerCase().includes(term)
+      (project: ProjectListItem) =>
+        (project.project_title?.toLowerCase().includes(term) ?? false) ||
+        (project.proponent?.name?.toLowerCase().includes(term) ?? false) ||
+        (project.sector?.toLowerCase().includes(term) ?? false)
     );
-  }, [projects, searchTerm]);
+  }, [data, searchTerm]);
 
   const handleClearSearch = () => {
     setSearchTerm("");
@@ -83,7 +83,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
 
       <SearchCard searchTerm={searchTerm} onSearchChange={setSearchTerm} />
 
-      <SummaryCards projects={filteredProjects} />
+      <SummaryCards projects={searchProject} />
 
       {isLoading && (
         <div className="text-center text-muted-foreground">
@@ -97,7 +97,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
       )}
 
       <ProjectList
-        projects={filteredProjects}
+        projects={searchProject}
         onClassificationSelect={handleClassificationSelect}
         onNavigate={onNavigate}
         onClearSearch={handleClearSearch}
@@ -112,10 +112,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
             <p className="text-gray-600 mb-6">
               Are you sure you want to change{" "}
               <strong>&quot;{confirmDialog.projectTitle}&quot;</strong> to{" "}
-              <strong>
-                {classificationLabels[confirmDialog.newClassification]}
-              </strong>
-              ?
+              <strong>{confirmDialog.newStatus}</strong>?
             </p>
             <div className="flex justify-end gap-3">
               <button

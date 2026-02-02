@@ -4,9 +4,27 @@ export const getSuccessRateColor = (rate: number): string => {
   return "text-[#CE1126]";
 };
 
-export const classificationLabels = {
-  ongoing: "Ongoing",
-  graduated: "Graduated",
-  terminated: "Terminated",
-  withdrawn: "Withdrawn",
-} as const;
+// formats a number as PHP currency (₱)
+export function formatPhpCurrency(value: number): string {
+  try {
+    return new Intl.NumberFormat("en-PH", {
+      style: "currency",
+      currency: "PHP",
+      maximumFractionDigits: 0,
+    }).format(value);
+  } catch {
+    return `₱${Math.round(value).toLocaleString()}`;
+  }
+}
+
+// formats a date string to a readable format (e.g., Jan 31, 2026).
+export function formatDate(value?: string): string {
+  if (!value) return "";
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "2-digit",
+  });
+}

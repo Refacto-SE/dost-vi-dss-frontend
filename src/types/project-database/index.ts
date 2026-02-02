@@ -1,9 +1,8 @@
 export type {
-  ProjectClassification,
+  ProjectStatus,
   Project,
   SimpleDatabasePageProps,
   ConfirmDialogState,
-  ProjectStatus,
   Proponent,
   ProjectListItem,
   GetProjectsParams,

@@ -9,17 +9,17 @@ import {
 import { Button } from "@/components/ui/button";
 import { Database } from "lucide-react";
 import {
-  Project,
-  ProjectClassification,
+  ProjectListItem,
+  ProjectStatus,
 } from "@/types/project-database/project.type";
-import { ProjectListItem } from "@/components/project-database/project-list-item/ProjectListItem";
+import { ProjectListItemComponent } from "@/components/project-database/project-list-item/ProjectListItem";
 
 interface ProjectListProps {
-  projects: Project[];
+  projects: ProjectListItem[];
   onClassificationSelect: (
     projectId: string,
     projectTitle: string,
-    newClassification: ProjectClassification
+    newClassification: ProjectStatus
   ) => void;
   onNavigate: (page: string) => void;
   onClearSearch: () => void;
@@ -47,7 +47,7 @@ export function ProjectList({
       <CardContent>
         <div className="space-y-3 -mt-4">
           {projects.map((project) => (
-            <ProjectListItem
+            <ProjectListItemComponent
               key={project.id}
               project={project}
               onClassificationSelect={onClassificationSelect}

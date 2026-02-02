@@ -1,9 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { projectService } from "@/services/project-database";
-import {
-  GetProjectsParams,
-  ProjectClassification,
-} from "@/types/project-database";
+import { GetProjectsParams, ProjectStatus } from "@/types/project-database";
 
 // Query keys
 export const projectKeys = {
@@ -20,48 +17,18 @@ export const projectKeys = {
   });
 }
 
-// fetch single project by id
-export function useProject(id: string) {
-  return useQuery({
-    queryKey: projectKeys.detail(id),
-    queryFn: () => projectService.getProjectById(id),
-    enabled: !!id,
-    staleTime: 1000 * 60 * 5, // 5 minutes
-  });
-}
-
 // update project classification
 export function useUpdateProjectClassification() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (params: {
       projectId: string;
-      classification: ProjectClassification;
+      classification: ProjectStatus;
     }) => projectService.updateProjectClassification(params),
     onSuccess: (updatedProject) => {
       queryClient.invalidateQueries({ queryKey: projectKeys.lists() });
-      queryClient.setQueryData(
-        projectKeys.detail(updatedProject.id),
-        updatedProject
-      );
-    },
-  });
-}
-
-// update project details
-export function useUpdateProject() {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (params: {
-      id: string;
-      data: Partial<Parameters<typeof projectService.updateProject>[1]>;
-    }) => projectService.updateProject(params.id, params.data),
-    onSuccess: (updatedProject) => {
-      queryClient.invalidateQueries({ queryKey: projectKeys.lists() });
-      queryClient.setQueryData(
-        projectKeys.detail(updatedProject.id),
-        updatedProject
-      );
+      const project = updatedProject as { id: string };
+      queryClient.setQueryData(projectKeys.detail(project.id), project);
     },
   });
 }

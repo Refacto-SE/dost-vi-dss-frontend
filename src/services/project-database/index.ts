@@ -1,1 +1,1 @@
-export * from "./projectDatabaseService";
+export * as projectService from "./project.service";

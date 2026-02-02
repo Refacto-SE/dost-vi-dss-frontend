@@ -1,19 +1,18 @@
-export type ProjectClassification =
-  | "ongoing"
-  | "graduated"
-  | "terminated"
-  | "withdrawn";
+export type ProjectStatus =
+  | "INPROGRESS"
+  | "GRADUATED"
+  | "TERMINATED"
+  | "WITHDRAWN";
 
 export interface Project {
   id: string;
   title: string;
   company: string;
   sector: string;
-  status: string;
+  status: ProjectStatus;
   successRate: number;
   lastUpdated: string;
   budget: string;
-  classification: ProjectClassification;
 }
 
 export interface SimpleDatabasePageProps {
@@ -24,10 +23,8 @@ export interface ConfirmDialogState {
   open: boolean;
   projectId: string;
   projectTitle: string;
-  newClassification: ProjectClassification;
+  newStatus: ProjectStatus;
 }
-
-export type ProjectStatus = string;
 
 export interface Proponent {
   id: string;
@@ -61,15 +58,14 @@ export interface GetProjectsResponse {
 
 export interface UpdateProjectClassificationParams {
   projectId: string;
-  classification: ProjectClassification;
+  classification: ProjectStatus;
 }
 
 export interface CreateProjectParams {
   title: string;
   company: string;
   sector: string;
-  status: string;
+  status: ProjectStatus;
   successRate: number;
   budget: string;
-  classification: ProjectClassification;
 }
