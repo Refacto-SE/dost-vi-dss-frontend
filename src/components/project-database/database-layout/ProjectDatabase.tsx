@@ -17,7 +17,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     null
   );
 
-  const { data } = useProjects();
+  const { data, isLoading, isError } = useProjects();
   const updateStatus = useUpdateProjectStatus();
 
   const handleClassificationSelect = (

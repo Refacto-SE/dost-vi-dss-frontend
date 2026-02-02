@@ -123,7 +123,7 @@ export function ProjectListItemComponent({
                     value as ProjectStatus
                   )
                 }
-                disabled={(project.status ?? "INPROGRESS") !== "INPROGRESS"}
+                disabled={project.status !== "INPROGRESS"}
               >
                 <SelectTrigger
                   id={selectId}

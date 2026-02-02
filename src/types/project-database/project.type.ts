@@ -76,8 +76,6 @@ export interface ProjectSearchResult {
   sector?: string;
 }
 
-export type ProjectStatus = string;
-
 export interface Proponent {
   id: string;
   name: string;
@@ -110,15 +108,14 @@ export interface GetProjectsResponse {
 
 export interface UpdateProjectClassificationParams {
   projectId: string;
-  classification: ProjectClassification;
+  classification: ProjectStatus;
 }
 
 export interface CreateProjectParams {
   title: string;
   company: string;
   sector: string;
-  status: string;
+  status: ProjectStatus;
   successRate: number;
   budget: string;
-  classification: ProjectClassification;
 }
