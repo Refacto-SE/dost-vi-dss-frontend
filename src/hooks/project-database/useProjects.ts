@@ -12,8 +12,11 @@ export const projectKeys = {
   detail: (id: string) => [...projectKeys.details(), id] as const,
 };
 
-// fetch all projects with optional filters
+// fetch all projects
+export function useProjects(params?: GetProjectsParams) {
   return useQuery({
+    queryKey: projectKeys.list(params),
+    queryFn: () => projectService.getProjects(params),
   });
 }
 
