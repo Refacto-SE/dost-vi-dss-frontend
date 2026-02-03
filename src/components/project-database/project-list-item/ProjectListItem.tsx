@@ -62,7 +62,7 @@ export function ProjectListItemComponent({
             <div className="flex items-center gap-2 mb-1">
               <h3 className="font-semibold text-lg">{project.project_title}</h3>
               <StatusBadge
-                status={project.status ?? "INPROGRESS"}
+                status={""}
                 successRate={project.overall_success_score ?? 0}
               />
             </div>
