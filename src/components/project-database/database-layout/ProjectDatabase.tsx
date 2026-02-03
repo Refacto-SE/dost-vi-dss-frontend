@@ -96,6 +96,17 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
         </div>
       )}
 
+      {isLoading && (
+        <div className="text-center text-muted-foreground">
+          Loading projects…
+        </div>
+      )}
+      {isError && (
+        <div className="text-center text-destructive">
+          Failed to load projects.
+        </div>
+      )}
+
       <ProjectList
         projects={searchProject}
         onClassificationSelect={handleClassificationSelect}
