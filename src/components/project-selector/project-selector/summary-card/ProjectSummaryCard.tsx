@@ -62,10 +62,10 @@ export function ProjectSummaryCard({
           <Badge
             variant="outline"
             className={getSuccessRateColor(
-              selectedProject.predicted_success_rate
+              selectedProject.overall_success_score
             )}
           >
-            {selectedProject.predicted_success_rate}% Success Rate
+            {selectedProject.overall_success_score}% Success Rate
           </Badge>
           {!isEditing && (
             <Button
@@ -195,11 +195,11 @@ export function ProjectSummaryCard({
         <div className="flex items-center justify-between text-sm">
           <span className="text-muted-foreground">Analysis Status:</span>
           <span
-            className={`font-medium ${getStatusColor(selectedProject.predicted_success_rate)}`}
+            className={`font-medium ${getStatusColor(selectedProject.overall_success_score)}`}
           >
-            {selectedProject.predicted_success_rate >= 70
+            {selectedProject.overall_success_score >= 70
               ? "Likely Successful"
-              : selectedProject.predicted_success_rate >= 40
+              : selectedProject.overall_success_score >= 40
                 ? "Moderate Risk"
                 : "High Risk - Likely to Fail"}
           </span>

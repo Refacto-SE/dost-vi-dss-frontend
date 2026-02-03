@@ -5,10 +5,9 @@ export interface ProjectProposal {
   evaluation_date: string;
   budget: string;
   duration_months: string;
-  predicted_success_rate: number;
+  overall_success_score: number;
   sector: string;
   status: "Under Review" | "Analyzed" | "Approved" | "Rejected";
-  //pred_summary
   last_updated: string;
   confidence: number;
 }
@@ -44,7 +43,7 @@ export interface AIAnalysisSummary {
 export interface ProjectContextType {
   projects: ProjectProposal[];
   selectedProject: ProjectProposal;
+  activeProject: ProjectProposal;
   setSelectedProject: (project: ProjectProposal) => void;
-  getAnalyzedProjects: () => ProjectProposal[];
   updateProject: (projectId: string, updates: Partial<ProjectProposal>) => void;
 }

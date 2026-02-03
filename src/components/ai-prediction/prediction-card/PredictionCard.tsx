@@ -3,14 +3,14 @@ import { ProjectInfo } from "./info-card";
 import { PredictionResults } from "./results-card";
 
 interface PredictionCardProps {
-  selectedProject: ProjectProposal;
+  activeProject: ProjectProposal;
 }
 
-export function PredictionCard({ selectedProject }: PredictionCardProps) {
+export function PredictionCard({ activeProject }: PredictionCardProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <ProjectInfo selectedProject={selectedProject} />
-      <PredictionResults selectedProject={selectedProject} />
+      <ProjectInfo activeProject={activeProject} />
+      <PredictionResults activeProject={activeProject} />
     </div>
   );
 }

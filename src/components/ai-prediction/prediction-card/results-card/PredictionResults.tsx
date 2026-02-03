@@ -15,13 +15,11 @@ import { ProjectProposal } from "@/types/prediction";
 import { getProgressColor, StatusIcon } from "@/utils/prediction";
 
 interface PredictionResultsProps {
-  selectedProject: ProjectProposal;
+  activeProject: ProjectProposal;
 }
 
-export function PredictionResults({ selectedProject }: PredictionResultsProps) {
-  const progressColor = getProgressColor(
-    selectedProject.predicted_success_rate
-  );
+export function PredictionResults({ activeProject }: PredictionResultsProps) {
+  const progressColor = getProgressColor(activeProject.overall_success_score);
 
   return (
     <div className="lg:col-span-2 border-primary/20">
@@ -34,7 +32,7 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
         </CardHeader>
         <CardContent className="space-y-6">
           <div
-            className={`text-center p-8 rounded-xl border-2 ${getStatusBgColor(selectedProject.predicted_success_rate)}`}
+            className={`text-center p-8 rounded-xl border-2 ${getStatusBgColor(activeProject.overall_success_score)}`}
           >
             <div className="mb-6">
               <div className="w-40 h-40 mx-auto relative">
@@ -58,7 +56,7 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
                     fill="none"
                     stroke={progressColor}
                     strokeWidth="2.5"
-                    strokeDasharray={`${selectedProject.predicted_success_rate}, 100`}
+                    strokeDasharray={`${activeProject.overall_success_score}, 100`}
                     strokeLinecap="round"
                     className="transition-all duration-1000 ease-out"
                   />
@@ -69,7 +67,7 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
                     className="text-4xl font-bold"
                     style={{ color: progressColor }}
                   >
-                    {selectedProject.predicted_success_rate}%
+                    {activeProject.overall_success_score}%
                   </span>
                   <span className="text-xs text-muted-foreground mt-1">
                     Success Rate
@@ -84,11 +82,11 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
                   Predicted Success Rate
                 </h3>
                 <Badge
-                  className={`text-sm px-4 py-2 ${getStatusColor(selectedProject.predicted_success_rate)} border-2`}
+                  className={`text-sm px-4 py-2 ${getStatusColor(activeProject.overall_success_score)} border-2`}
                   variant="outline"
                 >
-                  <StatusIcon rate={selectedProject.predicted_success_rate} />
-                  {getStatus(selectedProject.predicted_success_rate)}
+                  <StatusIcon rate={activeProject.overall_success_score} />
+                  {getStatus(activeProject.overall_success_score)}
                 </Badge>
               </div>
 
@@ -98,14 +96,14 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
                     Model Confidence
                   </span>
                   <span className="font-medium text-primary">
-                    {selectedProject.confidence}%
+                    {activeProject.confidence}%
                   </span>
                 </div>
                 <div className="relative">
                   <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
                     <div
                       className="h-full bg-primary rounded-full transition-all duration-1000 ease-out"
-                      style={{ width: `${selectedProject.confidence}%` }}
+                      style={{ width: `${activeProject.confidence}%` }}
                     ></div>
                   </div>
                 </div>

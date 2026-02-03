@@ -5,6 +5,7 @@ import { useProjects } from "@/hooks/prediction/usePred";
 
 const ProjectContext = createContext<ProjectContextType | undefined>(undefined);
 
+//fallback empty project
 const emptyProject: ProjectProposal = {
   project_id: "",
   project_title: "",
@@ -18,7 +19,7 @@ const emptyProject: ProjectProposal = {
   evaluation_date: "",
   budget: "",
   duration_months: "",
-  predicted_success_rate: 0,
+  overall_success_score: 0,
   sector: "",
   status: "Under Review",
   last_updated: "",
@@ -26,20 +27,30 @@ const emptyProject: ProjectProposal = {
 };
 
 export function ProjectProvider({ children }: { children: ReactNode }) {
-  const { data: fetchedProjects = [] } = useProjects();
-  const [selectedProject, setSelectedProject] =
-    useState<ProjectProposal>(emptyProject);
+  const { data: projects = [] } = useProjects();
+  const [selectedProject, setSelectedProject] = useState<ProjectProposal>(
+    projects.length > 0
+      ? [...projects].sort(
+          (a, b) =>
+            new Date(b.evaluation_date).getTime() -
+            new Date(a.evaluation_date).getTime()
+        )[0]
+      : emptyProject
+  );
 
-  const getAnalyzedProjects = () => {
-    return fetchedProjects
-      .filter((p) => p.status === "Analyzed")
-      .sort(
-        (a, b) =>
-          new Date(b.evaluation_date).getTime() -
-          new Date(a.evaluation_date).getTime()
-      );
+  const activeProject: ProjectProposal = {
+    project_id: selectedProject.project_id,
+    project_title: selectedProject.project_title,
+    proponent: selectedProject.proponent,
+    evaluation_date: selectedProject.evaluation_date,
+    budget: selectedProject.budget,
+    duration_months: selectedProject.duration_months,
+    overall_success_score: selectedProject.overall_success_score,
+    sector: selectedProject.sector,
+    status: selectedProject.status,
+    last_updated: selectedProject.last_updated,
+    confidence: selectedProject.confidence,
   };
-
   const updateProject = (
     projectId: string,
     updates: Partial<ProjectProposal>
@@ -52,11 +63,11 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
   return (
     <ProjectContext.Provider
       value={{
-        projects: fetchedProjects,
+        projects,
         selectedProject,
         setSelectedProject,
-        getAnalyzedProjects,
         updateProject,
+        activeProject,
       }}
     >
       {children}
