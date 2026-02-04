@@ -4,10 +4,10 @@ import { useProject } from "@/components/project-selector/project-context/Projec
 import { Recommendation } from "@/types/recommendation/recommendation.type";
 
 export function useRecommendations(): Recommendation[] {
-  const { selectedProject } = useProject();
+  const { activeProject } = useProject();
 
   return useMemo(() => {
-    if (selectedProject.id === "1") {
+    if (activeProject.project_id === "1") {
       // Critical recommendations for failing crypto project
       return [
         {
@@ -68,7 +68,7 @@ export function useRecommendations(): Recommendation[] {
           ],
         },
       ];
-    } else if (selectedProject.id === "2") {
+    } else if (activeProject.project_id === "2") {
       // Moderate risk aquaculture project
       return [
         {
@@ -191,5 +191,5 @@ export function useRecommendations(): Recommendation[] {
         },
       ];
     }
-  }, [selectedProject.id]);
+  }, [activeProject.project_id]);
 }

@@ -11,7 +11,7 @@ import { Brain } from "lucide-react";
 import { useProject } from "@/components/project-selector/project-context/ProjectContext";
 
 export function AISummarySection() {
-  const { selectedProject } = useProject();
+  const { activeProject } = useProject();
   const [aiSummary, setAiSummary] = useState("");
   const [isGeneratingSummary, setIsGeneratingSummary] = useState(false);
 
@@ -21,8 +21,8 @@ export function AISummarySection() {
     // Simulate AI summary generation
     await new Promise((resolve) => setTimeout(resolve, 2000));
 
-    if (selectedProject.id === "proj-006") {
-      setAiSummary(`CRITICAL RISK ALERT: Your ${selectedProject.title} project shows extremely high failure probability (${selectedProject.successRate}%) with multiple critical risk factors:
+    if (activeProject.project_id === "proj-006") {
+      setAiSummary(`CRITICAL RISK ALERT: Your ${activeProject.project_title} project shows extremely high failure probability (${activeProject.overall_success_score}%) with multiple critical risk factors:
 
 IMMEDIATE ACTIONS REQUIRED:
 
@@ -33,8 +33,8 @@ IMMEDIATE ACTIONS REQUIRED:
 3. Legal Compliance Emergency: Operating without proper crypto regulations clearance could result in immediate shutdown. Legal consultation is required within 1 week.
 
 RECOMMENDATION: Strongly consider project termination and proposal of alternative project. If proceeding, implementing ALL critical recommendations might increase success probability to 45-50%, but risk remains extremely high. Expected timeline for basic viability: 3-6 months with significant pivoting.`);
-    } else if (selectedProject.id === "proj-002") {
-      setAiSummary(`Based on the analysis of your ${selectedProject.title} project proposal (${selectedProject.successRate}% success rate), the AI identifies moderate risks that can be effectively mitigated:
+    } else if (activeProject.project_id === "proj-002") {
+      setAiSummary(`Based on the analysis of your ${activeProject.project_title} project proposal (${activeProject.overall_success_score}% success rate), the AI identifies moderate risks that can be effectively mitigated:
 
 PRIORITY FOCUS AREAS:
 
@@ -44,9 +44,9 @@ PRIORITY FOCUS AREAS:
 
 3. Regulatory Preparedness: Environmental permits and compliance requirements are complex in aquaculture. Proactive engagement with DENR and early permit applications can prevent costly delays.
 
-Implementing these recommendations is projected to increase your success probability from ${selectedProject.successRate}% to approximately 85-90%, while reducing project risk exposure by 50%. Timeline for implementation: 6-8 weeks.`);
+Implementing these recommendations is projected to increase your success probability from ${activeProject.overall_success_score}% to approximately 85-90%, while reducing project risk exposure by 50%. Timeline for implementation: 6-8 weeks.`);
     } else {
-      setAiSummary(`Based on the comprehensive analysis of your ${selectedProject.title} project proposal, our AI recommends focusing on three key optimization areas:
+      setAiSummary(`Based on the comprehensive analysis of your ${activeProject.project_title} project proposal, our AI recommends focusing on three key optimization areas:
 
 1. Financial Optimization: Implement a phased procurement strategy to reduce initial capital requirements by approximately 25-30%. This approach will significantly improve your project's financial viability score.
 
@@ -54,7 +54,7 @@ Implementing these recommendations is projected to increase your success probabi
 
 3. Team Capability Enhancement: Invest in specialized training and consulting to strengthen project execution confidence. This directly impacts the management score which currently shows room for improvement.
 
-Implementing these recommendations is projected to increase your success probability from ${selectedProject.successRate}% to approximately ${Math.min(95, selectedProject.successRate + 6)}%, while reducing overall project risk exposure by 40%.`);
+Implementing these recommendations is projected to increase your success probability from ${activeProject.overall_success_score}% to approximately ${Math.min(95, activeProject.overall_success_score + 6)}%, while reducing overall project risk exposure by 40%.`);
     }
 
     setIsGeneratingSummary(false);
