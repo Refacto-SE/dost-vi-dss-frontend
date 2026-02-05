@@ -1,4 +1,6 @@
-import React, { useMemo, useState } from "react";
+"use client";
+
+import React, { useMemo, useState, useTransition } from "react";
 import { Database } from "lucide-react";
 import {
   ProjectStatus,
@@ -9,6 +11,7 @@ import {
 import { SearchCard } from "@/components/project-database/search-project";
 import { SummaryCards } from "@/components/project-database/summary-cards";
 import { ProjectList } from "@/components/project-database/project-list";
+import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import {
   useProjects,
   useUpdateProjectClassification,
@@ -20,8 +23,14 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     null
   );
 
-  const { data, isLoading, isError } = useProjects();
+  const [isPending, startTransition] = useTransition();
+  const { data, isLoading, isError, isFetching, isFetched } = useProjects();
   const updateClassification = useUpdateProjectClassification();
+
+  // Loader should trigger only during status updates or the refetch they cause.
+  // Avoid showing it on the very first load (before we have any data).
+  const isSummaryCountLoading =
+    updateClassification.isPending || isPending || (isFetched && isFetching);
 
   const handleClassificationSelect = (
     projectId: string,
@@ -41,12 +50,15 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const confirmClassificationChange = async () => {
     if (!confirmDialog) return;
 
-    await updateClassification.mutateAsync({
-      projectId: confirmDialog.projectId,
-      classification: confirmDialog.newStatus,
+    // Keep the rest of the UI visible; only counts will show skeletons.
+    // `startTransition` scopes this as a low-priority UI update.
+    startTransition(async () => {
+      await updateClassification.mutateAsync({
+        projectId: confirmDialog.projectId,
+        classification: confirmDialog.newStatus,
+      });
+      setConfirmDialog(null);
     });
-
-    setConfirmDialog(null);
   };
 
   const cancelClassificationChange = () => {
@@ -83,11 +95,15 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
 
       <SearchCard searchTerm={searchTerm} onSearchChange={setSearchTerm} />
 
-      <SummaryCards projects={searchProject} />
+      <SummaryCards
+        projects={searchProject}
+        isCountLoading={isSummaryCountLoading}
+      />
 
       <ProjectList
         projects={searchProject}
         totalProjectsCount={data?.length ?? 0}
+        isProjectsLoading={isLoading}
         hasSearchTerm={searchTerm.trim().length > 0}
         onClassificationSelect={handleClassificationSelect}
         onNavigate={onNavigate}
@@ -95,33 +111,26 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
       />
 
       {confirmDialog && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 max-w-md mx-4 shadow-xl">
-            <h3 className="text-lg font-semibold mb-2">
-              Confirm Classification Change
-            </h3>
-            <p className="text-gray-600 mb-6">
+        <ConfirmationDialog
+          open={confirmDialog.open}
+          onOpenChange={(open) => {
+            if (!open) cancelClassificationChange();
+          }}
+          title="Confirm Classification Change"
+          description={
+            <>
               Are you sure you want to change{" "}
               <strong>&quot;{confirmDialog.projectTitle}&quot;</strong> to{" "}
               <strong>{confirmDialog.newStatus}</strong>?
-            </p>
-            <div className="flex justify-end gap-3">
-              <button
-                onClick={cancelClassificationChange}
-                className="px-4 py-2 text-white bg-red-500 hover:bg-red-300 rounded-md transition-colors"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={confirmClassificationChange}
-                disabled={updateClassification.isPending}
-                className="px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-300 transition-colors"
-              >
-                {updateClassification.isPending ? "Saving..." : "Confirm"}
-              </button>
-            </div>
-          </div>
-        </div>
+            </>
+          }
+          onConfirm={confirmClassificationChange}
+          isConfirming={updateClassification.isPending}
+          confirmText="Confirm"
+          confirmLoadingText="Saving..."
+          cancelText="Cancel"
+          closeOnConfirm={false}
+        />
       )}
     </div>
   );

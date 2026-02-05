@@ -32,6 +32,19 @@ export async function getProjects(
   return [];
 }
 
+// fetch project by id
+export async function getProjectById(id: string): Promise<ProjectListItem> {
+  const response = await api.get<ProjectListItem | { data: ProjectListItem }>(
+    API_ROUTES.PROJECT.BY_ID(String(id))
+  );
+
+  const body = response.data;
+  if (typeof body === "object" && body !== null && "data" in body) {
+    return (body as { data: ProjectListItem }).data;
+  }
+  return body as ProjectListItem;
+}
+
 // search projects
 export async function searchProjects(
   params?: SearchProjectsParams

@@ -1,3 +1,5 @@
+import React from "react";
+
 export const getSuccessRateColor = (rate: number): string => {
   if (rate >= 70) return "text-green-600";
   if (rate >= 40) return "text-[#FCD116]";
@@ -27,4 +29,33 @@ export function formatDate(value?: string): string {
     month: "short",
     day: "2-digit",
   });
+}
+
+// Lightweight numeric loader used in summary cards.
+export function CountValue({
+  value,
+  isLoading,
+  skeletonClassName,
+}: {
+  value: number;
+  isLoading: boolean;
+  skeletonClassName: string;
+}) {
+  const widthCh = Math.max(String(value).length, 1);
+
+  return React.createElement(
+    "span",
+    {
+      className: "inline-block tabular-nums",
+      style: { minWidth: `${widthCh}ch` },
+      "aria-live": "polite",
+      "aria-busy": isLoading,
+    },
+    isLoading
+      ? React.createElement("span", {
+          className: `inline-block rounded-sm animate-pulse ${skeletonClassName}`,
+          style: { width: `${widthCh}ch`, height: "1em" },
+        })
+      : value
+  );
 }
