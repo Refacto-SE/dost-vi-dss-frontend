@@ -98,7 +98,7 @@ export interface ProjectListItem {
 }
 
 export interface GetProjectsParams {
-  status?: string;
+  status?: "INPROGRESS" | "TERMINATED" | "GRADUATED" | "WITHDRAWN";
   proponent_id?: string;
 }
 
@@ -118,4 +118,21 @@ export interface CreateProjectParams {
   status: ProjectStatus;
   successRate: number;
   budget: string;
+}
+
+export interface SearchProjectsParams {
+  query?: string;
+}
+
+export interface ProjectSearchResult {
+  id: string;
+  proponent_id?: string;
+  project_title?: string;
+  status?: ProjectStatus;
+  created_at?: string;
+  prediction_summary?: string | null;
+  overall_success_score?: number;
+  budget?: number;
+  duration_months?: number;
+  sector?: string;
 }
