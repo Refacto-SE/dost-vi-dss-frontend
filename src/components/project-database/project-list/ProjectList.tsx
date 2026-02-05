@@ -16,6 +16,8 @@ import { ProjectListItemComponent } from "@/components/project-database/project-
 
 interface ProjectListProps {
   projects: ProjectListItem[];
+  totalProjectsCount: number;
+  hasSearchTerm: boolean;
   onClassificationSelect: (
     projectId: string,
     projectTitle: string,
@@ -27,10 +29,15 @@ interface ProjectListProps {
 
 export function ProjectList({
   projects,
+  totalProjectsCount,
+  hasSearchTerm,
   onClassificationSelect,
   onNavigate,
   onClearSearch,
 }: ProjectListProps) {
+  const isDatabaseEmpty = totalProjectsCount === 0;
+  const isSearchEmpty =
+    !isDatabaseEmpty && projects.length === 0 && hasSearchTerm;
   return (
     <Card className=" shadow-md max-w-5xl mx-auto">
       <CardHeader>
@@ -56,7 +63,19 @@ export function ProjectList({
           ))}
         </div>
 
-        {projects.length === 0 && (
+        {isDatabaseEmpty && (
+          <div className="text-center py-12">
+            <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
+            <p className="text-muted-foreground text-lg font-medium">
+              No projects in the database yet
+            </p>
+            <p className="text-muted-foreground text-sm mt-2">
+              Add your first project to get started.
+            </p>
+          </div>
+        )}
+
+        {isSearchEmpty && (
           <div className="text-center py-12">
             <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
             <p className="text-muted-foreground">

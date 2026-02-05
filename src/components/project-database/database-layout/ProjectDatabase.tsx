@@ -85,19 +85,10 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
 
       <SummaryCards projects={searchProject} />
 
-      {isLoading && (
-        <div className="text-center text-muted-foreground">
-          Loading projects…
-        </div>
-      )}
-      {isError && (
-        <div className="text-center text-destructive">
-          Failed to load projects.
-        </div>
-      )}
-
       <ProjectList
         projects={searchProject}
+        totalProjectsCount={data?.length ?? 0}
+        hasSearchTerm={searchTerm.trim().length > 0}
         onClassificationSelect={handleClassificationSelect}
         onNavigate={onNavigate}
         onClearSearch={handleClearSearch}

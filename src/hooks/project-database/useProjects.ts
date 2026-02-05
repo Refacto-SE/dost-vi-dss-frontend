@@ -1,6 +1,10 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { projectService } from "@/services/project-database";
-import { GetProjectsParams, ProjectStatus } from "@/types/project-database";
+import {
+  GetProjectsParams,
+  ProjectStatus,
+  SearchProjectsParams,
+} from "@/types/project-database";
 
 // Query keys
 export const projectKeys = {
@@ -10,6 +14,8 @@ export const projectKeys = {
     [...projectKeys.lists(), params] as const,
   details: () => [...projectKeys.all, "detail"] as const,
   detail: (id: string) => [...projectKeys.details(), id] as const,
+  search: (params?: SearchProjectsParams) =>
+    [...projectKeys.all, "search", params] as const,
 };
 
 // fetch all projects
@@ -17,6 +23,15 @@ export function useProjects(params?: GetProjectsParams) {
   return useQuery({
     queryKey: projectKeys.list(params),
     queryFn: () => projectService.getProjects(params),
+  });
+}
+
+// search projects
+export function useSearchProjects(params?: SearchProjectsParams) {
+  return useQuery({
+    queryKey: projectKeys.search(params),
+    queryFn: () => projectService.searchProjects(params),
+    enabled: !!params?.query,
   });
 }
 

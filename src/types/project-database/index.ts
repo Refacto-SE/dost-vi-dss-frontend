@@ -9,4 +9,6 @@ export type {
   GetProjectsResponse,
   UpdateProjectClassificationParams,
   CreateProjectParams,
+  SearchProjectsParams,
+  ProjectSearchResult,
 } from "./project.type";
