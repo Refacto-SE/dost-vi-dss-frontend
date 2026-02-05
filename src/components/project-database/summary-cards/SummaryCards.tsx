@@ -2,12 +2,17 @@ import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Clock, Award, XCircle, LogOut } from "lucide-react";
 import { ProjectListItem } from "@/types/project-database";
+import { CountValue } from "@/utils/project-database/projectDatabaseHelper";
 
 interface SummaryCardsProps {
   projects: ProjectListItem[];
+  isCountLoading?: boolean;
 }
 
-export function SummaryCards({ projects }: SummaryCardsProps) {
+export function SummaryCards({
+  projects,
+  isCountLoading = false,
+}: SummaryCardsProps) {
   const ongoingCount = projects.filter((p) => p.status === "INPROGRESS").length;
   const graduatedCount = projects.filter(
     (p) => p.status === "GRADUATED"
@@ -26,7 +31,11 @@ export function SummaryCards({ projects }: SummaryCardsProps) {
           <div className="flex items-center justify-between h-full">
             <div>
               <div className="text-3xl font-bold text-primary leading-tight">
-                {ongoingCount}
+                <CountValue
+                  value={ongoingCount}
+                  isLoading={isCountLoading}
+                  skeletonClassName="bg-primary/30"
+                />
               </div>
               <div className="text-xs text-gray-600 mt-0.5">Ongoing</div>
             </div>
@@ -42,7 +51,11 @@ export function SummaryCards({ projects }: SummaryCardsProps) {
           <div className="flex items-center justify-between h-full">
             <div>
               <div className="text-3xl font-bold text-emerald-600 leading-tight">
-                {graduatedCount}
+                <CountValue
+                  value={graduatedCount}
+                  isLoading={isCountLoading}
+                  skeletonClassName="bg-emerald-600/20"
+                />
               </div>
               <div className="text-xs text-gray-600 mt-0.5">Graduated</div>
             </div>
@@ -59,7 +72,11 @@ export function SummaryCards({ projects }: SummaryCardsProps) {
           <div className="flex items-center justify-between h-full">
             <div>
               <div className="text-3xl font-bold text-amber-500 leading-tight">
-                {terminatedCount}
+                <CountValue
+                  value={terminatedCount}
+                  isLoading={isCountLoading}
+                  skeletonClassName="bg-amber-500/20"
+                />
               </div>
               <div className="text-xs text-gray-600 mt-0.5">Terminated</div>
             </div>
@@ -75,7 +92,11 @@ export function SummaryCards({ projects }: SummaryCardsProps) {
           <div className="flex items-center justify-between h-full">
             <div>
               <div className="text-3xl font-bold text-destructive leading-tight">
-                {withdrawnCount}
+                <CountValue
+                  value={withdrawnCount}
+                  isLoading={isCountLoading}
+                  skeletonClassName="bg-destructive/30"
+                />
               </div>
               <div className="text-xs text-gray-600 mt-0.5">Withdrawn</div>
             </div>

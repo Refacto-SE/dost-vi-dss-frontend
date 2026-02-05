@@ -1,3 +1,4 @@
+import React from "react";
 import type { ApiResponse } from "@/types/api";
 
 export const DEFAULT_SUCCESS_RATE = 70;
@@ -88,4 +89,33 @@ export function formatDate(value?: string): string {
     month: "short",
     day: "2-digit",
   });
+}
+
+// Lightweight numeric loader used in summary cards.
+export function CountValue({
+  value,
+  isLoading,
+  skeletonClassName,
+}: {
+  value: number;
+  isLoading: boolean;
+  skeletonClassName: string;
+}) {
+  const widthCh = Math.max(String(value).length, 1);
+
+  return React.createElement(
+    "span",
+    {
+      className: "inline-block tabular-nums",
+      style: { minWidth: `${widthCh}ch` },
+      "aria-live": "polite",
+      "aria-busy": isLoading,
+    },
+    isLoading
+      ? React.createElement("span", {
+          className: `inline-block rounded-sm animate-pulse ${skeletonClassName}`,
+          style: { width: `${widthCh}ch`, height: "1em" },
+        })
+      : value
+  );
 }
