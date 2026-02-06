@@ -7,7 +7,7 @@ export type {
   ProjectListItem,
   GetProjectsParams,
   GetProjectsResponse,
-  UpdateProjectClassificationParams,
+  UpdateProjectStatusParams,
   CreateProjectParams,
   SearchProjectsParams,
   ProjectSearchResult,

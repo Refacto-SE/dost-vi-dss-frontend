@@ -9,10 +9,7 @@ import {
 import { SearchCard } from "@/components/project-database/search-project";
 import { SummaryCards } from "@/components/project-database/summary-cards";
 import { ProjectList } from "@/components/project-database/project-list";
-import {
-  useProjects,
-  useUpdateProjectClassification,
-} from "@/hooks/project-database";
+import { useProjects, useUpdateProjectStatus } from "@/hooks/project-database";
 
 export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const [searchTerm, setSearchTerm] = useState("");
@@ -20,8 +17,8 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     null
   );
 
-  const { data, isLoading, isError } = useProjects();
-  const updateClassification = useUpdateProjectClassification();
+  const { data } = useProjects();
+  const updateStatus = useUpdateProjectStatus();
 
   const handleClassificationSelect = (
     projectId: string,
@@ -41,9 +38,9 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const confirmClassificationChange = async () => {
     if (!confirmDialog) return;
 
-    await updateClassification.mutateAsync({
+    await updateStatus.mutateAsync({
       projectId: confirmDialog.projectId,
-      classification: confirmDialog.newStatus,
+      status: confirmDialog.newStatus,
     });
 
     setConfirmDialog(null);
@@ -114,10 +111,10 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
               </button>
               <button
                 onClick={confirmClassificationChange}
-                disabled={updateClassification.isPending}
+                disabled={updateStatus.isPending}
                 className="px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-300 transition-colors"
               >
-                {updateClassification.isPending ? "Saving..." : "Confirm"}
+                {updateStatus.isPending ? "Saving..." : "Confirm"}
               </button>
             </div>
           </div>

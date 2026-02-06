@@ -53,12 +53,12 @@ export interface GetProjectsParams {
 }
 
 export interface GetProjectsResponse {
-  data: Project[];
+  data: ProjectListItem[];
 }
 
-export interface UpdateProjectClassificationParams {
+export interface UpdateProjectStatusParams {
   projectId: string;
-  classification: ProjectStatus;
+  status: ProjectStatus;
 }
 
 export interface CreateProjectParams {
