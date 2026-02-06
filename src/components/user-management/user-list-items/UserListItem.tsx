@@ -1,0 +1,94 @@
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { CheckCircle, XCircle, Mail, Shield, Trash2 } from "lucide-react";
+import type { User } from "@/types/user-management";
+
+interface UserListItemProps {
+  user: User;
+  onToggleStatus: (userId: string) => void;
+  onDelete: (userId: string) => void;
+}
+
+export function UserListItem({
+  user,
+  onToggleStatus,
+  onDelete,
+}: UserListItemProps) {
+  return (
+    <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-[#F5F6FA] transition-colors">
+      <div className="flex items-center gap-4 flex-1">
+        <div
+          className={`w-10 h-10 rounded-full ${user.role === "admin" ? "bg-[#CE1126]" : "bg-[#0033A0]"} text-white flex items-center justify-center`}
+        >
+          {user.name
+            .split(" ")
+            .map((n) => n[0])
+            .join("")}
+        </div>
+        <div className="flex-1">
+          <div className="flex items-center gap-2">
+            <p className="font-medium">{user.name}</p>
+            {user.role === "admin" && (
+              <Badge
+                variant="secondary"
+                className="bg-[#CE1126] text-white hover:bg-[#CE1126]"
+              >
+                <Shield className="w-3 h-3 mr-1" /> Admin
+              </Badge>
+            )}
+            <Badge
+              variant="outline"
+              className={
+                user.status === "active"
+                  ? "border-green-200 text-green-700 bg-green-50"
+                  : "border-gray-200 text-gray-700 bg-gray-50"
+              }
+            >
+              {user.status === "active" ? (
+                <CheckCircle className="w-3 h-3 mr-1" />
+              ) : (
+                <XCircle className="w-3 h-3 mr-1" />
+              )}
+              {user.status}
+            </Badge>
+          </div>
+          <div className="flex items-center gap-4 mt-1">
+            <p className="text-sm text-muted-foreground flex items-center gap-1">
+              <Mail className="w-3 h-3" />
+              {user.email}
+            </p>
+            {user.evaluations > 0 && (
+              <>
+                <span className="text-muted-foreground">•</span>
+                <p className="text-sm text-muted-foreground">
+                  {user.evaluations} evaluations
+                </p>
+              </>
+            )}
+            <span className="text-muted-foreground">•</span>
+            <p className="text-sm text-muted-foreground">
+              Last active: {user.lastActive}
+            </p>
+          </div>
+        </div>
+      </div>
+      <div className="flex items-center gap-2">
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => onToggleStatus(user.id)}
+        >
+          {user.status === "active" ? "Deactivate" : "Activate"}
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon"
+          className="text-[#CE1126] hover:text-[#CE1126] hover:bg-red-50"
+          onClick={() => onDelete(user.id)}
+        >
+          <Trash2 className="w-4 h-4" />
+        </Button>
+      </div>
+    </div>
+  );
+}
