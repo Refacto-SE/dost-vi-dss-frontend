@@ -1,13 +1,21 @@
 export interface DashboardData {
   id: string;
   title: string;
-  proponent: string;
+  proponent: Proponent;
   status: "Successful" | "Pending" | "At Risk";
   overall_success_score: number;
   evaluation_date: "2024-10-07";
 
   successRate: SuccessRateGraph;
   successFactors: SuccessFactorsGraph;
+}
+
+export interface Proponent {
+  id: string;
+  name: string;
+  address: string;
+  email: string;
+  contact_number: string;
 }
 
 export interface SuccessRateGraph {
