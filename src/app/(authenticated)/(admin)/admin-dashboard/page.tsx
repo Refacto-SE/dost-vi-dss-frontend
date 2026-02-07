@@ -1,7 +1,10 @@
-export default function AdminDashboardPage() {
-  return (
-    <div className="flex min-h-screen items-center justify-center">
-      <p className="text-xl font-semibold">Admin Dashboard</p>
-    </div>
-  );
+"use client";
+
+import { useRouter } from "next/navigation";
+import { AdminDashboard } from "@/components/admin-dashboard";
+
+export default function Page() {
+  const router = useRouter();
+
+  return <AdminDashboard onNavigate={router.push} />;
 }
