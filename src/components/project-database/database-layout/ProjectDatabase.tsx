@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState, useTransition } from "react";
+import React, { useMemo, useState, useTransition, Suspense } from "react";
 import { Database } from "lucide-react";
 import {
   ProjectStatus,
@@ -10,7 +10,10 @@ import {
 } from "@/types/project-database/project.type";
 import { SearchCard } from "@/components/project-database/search-project";
 import { SummaryCards } from "@/components/project-database/summary-cards";
-import { ProjectList } from "@/components/project-database/project-list";
+import {
+  ProjectListContainer,
+  ProjectListSkeleton,
+} from "@/components/project-database/project-list";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import {
   useProjects,
@@ -100,15 +103,14 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
         isCountLoading={isSummaryCountLoading}
       />
 
-      <ProjectList
-        projects={searchProject}
-        totalProjectsCount={data?.length ?? 0}
-        isProjectsLoading={isLoading}
-        hasSearchTerm={searchTerm.trim().length > 0}
-        onClassificationSelect={handleClassificationSelect}
-        onNavigate={onNavigate}
-        onClearSearch={handleClearSearch}
-      />
+      <Suspense fallback={<ProjectListSkeleton items={3} />}>
+        <ProjectListContainer
+          searchTerm={searchTerm}
+          onClassificationSelect={handleClassificationSelect}
+          onNavigate={onNavigate}
+          onClearSearch={handleClearSearch}
+        />
+      </Suspense>
 
       {confirmDialog && (
         <ConfirmationDialog
