@@ -1,4 +1,6 @@
-import React, { useMemo, useState } from "react";
+"use client";
+
+import React, { useMemo, useState, useTransition, Suspense } from "react";
 import { Database } from "lucide-react";
 import {
   ProjectStatus,
@@ -8,8 +10,15 @@ import {
 } from "@/types/project-database/project.type";
 import { SearchCard } from "@/components/project-database/search-project";
 import { SummaryCards } from "@/components/project-database/summary-cards";
-import { ProjectList } from "@/components/project-database/project-list";
-import { useProjects, useUpdateProjectStatus } from "@/hooks/project-database";
+import {
+  ProjectListContainer,
+  ProjectListSkeleton,
+} from "@/components/project-database/project-list";
+import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
+import {
+  useProjects,
+  useUpdateProjectClassification,
+} from "@/hooks/project-database";
 
 export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const [searchTerm, setSearchTerm] = useState("");
@@ -104,14 +113,14 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
         </div>
       )}
 
-      <ProjectList
-        projects={searchProject}
-        totalProjectsCount={data?.length ?? 0}
-        hasSearchTerm={searchTerm.trim().length > 0}
-        onClassificationSelect={handleClassificationSelect}
-        onNavigate={onNavigate}
-        onClearSearch={handleClearSearch}
-      />
+      <Suspense fallback={<ProjectListSkeleton items={3} />}>
+        <ProjectListContainer
+          searchTerm={searchTerm}
+          onClassificationSelect={handleClassificationSelect}
+          onNavigate={onNavigate}
+          onClearSearch={handleClearSearch}
+        />
+      </Suspense>
 
       {confirmDialog && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">

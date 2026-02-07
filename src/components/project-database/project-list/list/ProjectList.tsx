@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React from "react";
 import {
   Card,
   CardContent,
@@ -12,15 +12,11 @@ import {
   ProjectListItem,
   ProjectStatus,
 } from "@/types/project-database/project.type";
-import {
-  ProjectSkeleton,
-  ProjectListItemSuspense,
-} from "@/components/project-database/project-list-item";
+import { ProjectListItemComponent } from "@/components/project-database/project-list-item";
 
 interface ProjectListProps {
   projects: ProjectListItem[];
   totalProjectsCount: number;
-  isProjectsLoading: boolean;
   hasSearchTerm: boolean;
   onClassificationSelect: (
     projectId: string,
@@ -34,7 +30,6 @@ interface ProjectListProps {
 export function ProjectList({
   projects,
   totalProjectsCount,
-  isProjectsLoading,
   hasSearchTerm,
   onClassificationSelect,
   onNavigate,
@@ -59,17 +54,16 @@ export function ProjectList({
       <CardContent>
         <div className="space-y-3 -mt-4">
           {projects.map((project) => (
-            <Suspense key={project.id} fallback={<ProjectSkeleton />}>
-              <ProjectListItemSuspense
-                projectId={project.id}
-                onClassificationSelect={onClassificationSelect}
-                onNavigate={onNavigate}
-              />
-            </Suspense>
+            <ProjectListItemComponent
+              key={project.id}
+              project={project}
+              onClassificationSelect={onClassificationSelect}
+              onNavigate={onNavigate}
+            />
           ))}
         </div>
 
-        {!isProjectsLoading && isDatabaseEmpty && (
+        {isDatabaseEmpty && (
           <div className="text-center py-12">
             <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
             <p className="text-muted-foreground text-lg font-medium">
@@ -81,7 +75,7 @@ export function ProjectList({
           </div>
         )}
 
-        {!isProjectsLoading && isSearchEmpty && (
+        {isSearchEmpty && (
           <div className="text-center py-12">
             <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
             <p className="text-muted-foreground">
