@@ -1,8 +1,5 @@
 "use client";
 
-import React, { useMemo, useState, useTransition } from "react";
-"use client";
-
 import React, { useMemo, useState, useTransition, Suspense } from "react";
 import { Database } from "lucide-react";
 import {
@@ -17,8 +14,6 @@ import {
   ProjectListContainer,
   ProjectListSkeleton,
 } from "@/components/project-database/project-list";
-import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
-import { ProjectList } from "@/components/project-database/project-list";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import {
   useProjects,
@@ -114,28 +109,6 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
         projects={searchProject}
         isCountLoading={isSummaryCountLoading}
       />
-
-      {isLoading && (
-        <div className="text-center text-muted-foreground">
-          Loading projects…
-        </div>
-      )}
-      {isError && (
-        <div className="text-center text-destructive">
-          Failed to load projects.
-        </div>
-      )}
-
-      {isLoading && (
-        <div className="text-center text-muted-foreground">
-          Loading projects…
-        </div>
-      )}
-      {isError && (
-        <div className="text-center text-destructive">
-          Failed to load projects.
-        </div>
-      )}
 
       <Suspense fallback={<ProjectListSkeleton items={3} />}>
         <ProjectListContainer
