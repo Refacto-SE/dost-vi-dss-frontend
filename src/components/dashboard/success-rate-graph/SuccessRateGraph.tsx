@@ -18,7 +18,7 @@ import {
 import { DashboardData } from "@/types/dashboard";
 
 interface SuccessRateGraphProps {
-  graphData: DashboardData[];
+  graphData: DashboardData;
 }
 
 export function SuccessRateGraph({ graphData }: SuccessRateGraphProps) {
@@ -36,7 +36,7 @@ export function SuccessRateGraph({ graphData }: SuccessRateGraphProps) {
         </CardHeader>
         <CardContent>
           <ResponsiveContainer width="100%" height={250}>
-            <LineChart data={graphData}>
+            <LineChart data={graphData.successRate}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="month" />
               <YAxis />

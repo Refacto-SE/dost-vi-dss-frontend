@@ -1,13 +1,18 @@
 export interface DashboardData {
+  evaluation: ProjectEvaluation[];
+  successRate: SuccessRateGraph[];
+  topFactors: TopFactorsGraph[];
+  sectorData: SectorData[];
+  statsData: StatsData;
+}
+
+export interface ProjectEvaluation {
   id: string;
   title: string;
   proponent: Proponent;
   status: "Successful" | "Pending" | "At Risk";
   overall_success_score: number;
-  evaluation_date: "2024-10-07";
-
-  successRate: SuccessRateGraph;
-  successFactors: SuccessFactorsGraph;
+  evaluation_date: string;
 }
 
 export interface Proponent {
@@ -23,7 +28,7 @@ export interface SuccessRateGraph {
   rate: number;
 }
 
-export interface SuccessFactorsGraph {
+export interface TopFactorsGraph {
   factor: string;
   impact: number;
 }
@@ -31,4 +36,38 @@ export interface SuccessFactorsGraph {
 export interface SectorData {
   factor: string;
   impact: number;
+}
+
+export interface StatsData {
+  successRate: number;
+  totalProjects: number;
+}
+
+export function allDashboardData(data: DashboardData): DashboardData {
+  return {
+    evaluation: data.evaluation.map((projEval) => ({
+      id: projEval.id,
+      title: projEval.title,
+      proponent: projEval.proponent,
+      status: projEval.status,
+      evaluation_date: projEval.evaluation_date,
+      overall_success_score: projEval.overall_success_score,
+    })),
+    successRate: data.successRate.map((rate) => ({
+      month: rate.month,
+      rate: rate.rate,
+    })),
+    topFactors: data.topFactors.map((factor) => ({
+      factor: factor.factor,
+      impact: factor.impact,
+    })),
+    sectorData: data.sectorData.map((sector) => ({
+      factor: sector.factor,
+      impact: sector.impact,
+    })),
+    statsData: {
+      successRate: data.statsData.successRate,
+      totalProjects: data.statsData.totalProjects,
+    },
+  };
 }

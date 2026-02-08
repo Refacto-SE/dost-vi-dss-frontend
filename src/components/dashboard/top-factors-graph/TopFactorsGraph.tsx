@@ -5,7 +5,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui";
-import { factorsData } from "@/data/mockDataDashboard";
 import {
   ResponsiveContainer,
   CartesianGrid,
@@ -14,9 +13,16 @@ import {
   Bar,
   BarChart,
   Tooltip,
+  Cell,
 } from "recharts";
 import { BarChart3 } from "lucide-react";
-export function TopFactorsGraph() {
+import { DashboardData } from "@/types/dashboard";
+
+interface TopFactorsProps {
+  factorsList: DashboardData;
+}
+
+export function TopFactorsGraph({ factorsList }: TopFactorsProps) {
   return (
     <div>
       <Card>
@@ -26,17 +32,42 @@ export function TopFactorsGraph() {
             Top Success Factors
           </CardTitle>
           <CardDescription>
-            Factors with highest impact on project success
+            Average factor scores across all successful projects
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={250}>
-            <BarChart data={factorsData} layout="horizontal">
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart
+              data={factorsList.topFactors}
+              layout="vertical"
+              margin={{ left: 10, right: 10 }}
+            >
               <CartesianGrid strokeDasharray="3 3" />
-              <XAxis type="number" />
-              <YAxis dataKey="factor" type="category" width={180} />
-              <Tooltip formatter={(value) => [`${value}%`, "Impact Score"]} />
-              <Bar dataKey="impact" fill="#0033A0" radius={[0, 4, 4, 0]} />
+              <XAxis type="number" domain={[0, 100]} />
+              <YAxis
+                dataKey="factor"
+                type="category"
+                width={150}
+                tick={{ fontSize: 11 }}
+              />
+              <Tooltip
+                formatter={(value) => [`${value}%`, "Average Score"]}
+                contentStyle={{ fontSize: "12px" }}
+              />
+              <Bar dataKey="score" fill="#0033A0" radius={[0, 4, 4, 0]}>
+                {factorsList.topFactors.map((entry, index) => (
+                  <Cell
+                    key={`cell-${index}`}
+                    fill={
+                      entry.impact >= 85
+                        ? "#10b981"
+                        : entry.impact >= 75
+                          ? "#0033A0"
+                          : "#FCD116"
+                    }
+                  />
+                ))}
+              </Bar>
             </BarChart>
           </ResponsiveContainer>
         </CardContent>

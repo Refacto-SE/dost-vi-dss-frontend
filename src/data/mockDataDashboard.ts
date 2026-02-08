@@ -1,4 +1,6 @@
-export const successRateData = [
+import { DashboardData, StatsData } from "@/types/dashboard";
+
+const successRateData = [
   { month: "Jan", rate: 75 },
   { month: "Feb", rate: 78 },
   { month: "Mar", rate: 82 },
@@ -7,7 +9,7 @@ export const successRateData = [
   { month: "Jun", rate: 88 },
 ];
 
-export const factorsData = [
+const factorsData = [
   { factor: "Technical Viability", impact: 89 },
   { factor: "Market Potential", impact: 78 },
   { factor: "Financial Viability", impact: 92 },
@@ -19,7 +21,7 @@ export const factorsData = [
   },
 ];
 
-export const sectorData = [
+const sectorData = [
   { name: "Manufacturing", value: 35, color: "#0033A0" },
   { name: "Agriculture", value: 25, color: "#CE1126" },
   { name: "ICT", value: 20, color: "#FCD116" },
@@ -27,7 +29,7 @@ export const sectorData = [
   { name: "Others", value: 8, color: "#a78bfa" },
 ];
 
-export const recentEvaluations = [
+const recentEvaluations = [
   {
     id: 1,
     title: "Smart Irrigation System",
@@ -62,7 +64,7 @@ export const recentEvaluations = [
   },
 ];
 
-export const flaggedProjects = [
+const flaggedProjects = [
   {
     title: "Solar Panel Manufacturing",
     company: "GreenEnergy Corp.",
@@ -76,3 +78,46 @@ export const flaggedProjects = [
     risk: "medium",
   },
 ];
+
+const statsData: StatsData = {
+  successRate: 88,
+  totalProjects: 247,
+};
+
+export const mockDashboardData: DashboardData = {
+  evaluation: recentEvaluations.map((e) => ({
+    id: String(e.id),
+    title: e.title,
+    proponent: {
+      id: String(e.id),
+      name: e.company,
+      address: "",
+      email: "",
+      contact_number: "",
+    },
+    status:
+      e.status === "successful"
+        ? "Successful"
+        : e.status === "at-risk"
+          ? "At Risk"
+          : "Pending",
+    overall_success_score: e.score ?? 0,
+    evaluation_date: e.date,
+  })),
+  successRate: successRateData.map((s) => ({
+    month: s.month,
+    rate: s.rate,
+  })),
+  topFactors: factorsData.map((f) => ({
+    factor: f.factor,
+    impact: f.impact,
+  })),
+  sectorData: sectorData.map((s) => ({
+    factor: s.name,
+    impact: s.value,
+  })),
+  statsData: {
+    successRate: statsData.successRate,
+    totalProjects: statsData.totalProjects,
+  },
+};
