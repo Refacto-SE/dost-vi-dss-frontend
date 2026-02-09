@@ -6,10 +6,22 @@ import { SuccessRate, TotalProjects } from "./success-rate-total-projects";
 import { RecentEvaluations } from "./recent-evaluations";
 import { allDashboardData } from "@/types/dashboard";
 import { useProjects } from "@/hooks/dashboard/useDashboard";
+import { DashboardSkeleton } from "./DashboardSkeleton";
 
 export function Dashboard() {
-  const { data } = useProjects();
-  if (!data) return null;
+  const { data, isLoading } = useProjects();
+
+  if (isLoading) {
+    return <DashboardSkeleton />;
+  }
+
+  if (!data) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        No project data available.
+      </p>
+    );
+  }
 
   const projectData = allDashboardData(data);
 
