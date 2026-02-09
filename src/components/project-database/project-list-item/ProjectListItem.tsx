@@ -26,7 +26,7 @@ import type {
 import { StatusBadge } from "@/components/project-database/project-status/StatusBadges";
 import {
   getSuccessRateColor,
-  formatPhpCurrency,
+  formatBudget,
   formatDate,
 } from "@/utils/project-database/projectDatabaseHelper";
 
@@ -47,11 +47,10 @@ export function ProjectListItemComponent({
 }: ProjectListItemProps) {
   const selectId = useId();
   const successRate =
-    typeof project.overall_success_score === "number"
-      ? project.overall_success_score
+    typeof project.overall_success_rate === "number"
+      ? project.overall_success_rate
       : 0;
-  const budget =
-    typeof project.budget === "number" ? formatPhpCurrency(project.budget) : "";
+  const budget = formatBudget(project.budget);
   const lastUpdated = formatDate(project.created_at);
 
   return (
@@ -63,7 +62,7 @@ export function ProjectListItemComponent({
               <h3 className="font-semibold text-lg">{project.project_title}</h3>
               <StatusBadge
                 status={""}
-                successRate={project.overall_success_score ?? 0}
+                successRate={project.overall_success_rate ?? 0}
               />
             </div>
             <p className="text-sm text-muted-foreground">

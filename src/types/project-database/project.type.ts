@@ -4,17 +4,6 @@ export type ProjectStatus =
   | "TERMINATED"
   | "WITHDRAWN";
 
-export interface Project {
-  id: string;
-  title: string;
-  company: string;
-  sector: string;
-  status: ProjectStatus;
-  successRate: number;
-  lastUpdated: string;
-  budget: string;
-}
-
 export interface SimpleDatabasePageProps {
   onNavigate: (page: string) => void;
 }
@@ -40,7 +29,7 @@ export interface ProjectListItem {
   project_title?: string;
   status?: ProjectStatus;
   created_at?: string;
-  overall_success_score?: number;
+  overall_success_rate?: number;
   budget?: number;
   duration_months?: number;
   sector?: string;
@@ -81,7 +70,7 @@ export interface ProjectSearchResult {
   status?: ProjectStatus;
   created_at?: string;
   prediction_summary?: string | null;
-  overall_success_score?: number;
+  overall_success_rate?: number;
   budget?: number;
   duration_months?: number;
   sector?: string;

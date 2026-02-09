@@ -8,93 +8,55 @@ import {
 import { api } from "@/lib/api/client";
 import { API_ROUTES } from "@/lib/api/routes";
 import type { ApiResponse } from "@/types/api";
+import {
+  unwrapApiResponse,
+  unwrapSingleApiResponse,
+  ensureSuccessRate,
+} from "@/utils/project-database/projectDatabaseHelper";
 
-// fetch all projects
+// Fetch all projects
 export async function getProjects(
   params?: GetProjectsParams
 ): Promise<ProjectListItem[]> {
-  type ProjectsListResponse =
+  const response = await api.get<
     | ProjectListItem[]
     | { data: ProjectListItem[] }
-    | ApiResponse<ProjectListItem[]>;
-  const response = await api.get<ProjectsListResponse>(
-    API_ROUTES.PROJECT.LIST,
-    {
-      params,
-    }
-  );
-  const body = response.data;
-  if (Array.isArray(body)) {
-    return body;
-  }
-  if (typeof body === "object" && body !== null) {
-    const wrappedData = (body as { data?: ProjectListItem[] }).data;
-    if (Array.isArray(wrappedData)) {
-      return wrappedData;
-    }
-  }
-  const correlationId = (body as { correlationId?: string }).correlationId;
-  console.error(
-    `[${API_ROUTES.PROJECT.LIST}] Unexpected API response shape`,
-    body
-  );
-  throw new Error(
-    `Invalid API response for ${API_ROUTES.PROJECT.LIST}${
-      correlationId ? ` (correlationId: ${correlationId})` : ""
-    }`
-  );
+    | ApiResponse<ProjectListItem[]>
+  >(API_ROUTES.PROJECT.LIST, { params });
+
+  const projects = unwrapApiResponse(response.data, API_ROUTES.PROJECT.LIST);
+  return projects.map(ensureSuccessRate);
 }
 
-// search projects
+// Search projects
 export async function searchProjects(
   params?: SearchProjectsParams
 ): Promise<ProjectSearchResult[]> {
-  type ProjectsSearchResponse =
+  const response = await api.get<
     | ProjectSearchResult[]
     | { data: ProjectSearchResult[] }
-    | ApiResponse<ProjectSearchResult[]>;
+    | ApiResponse<ProjectSearchResult[]>
+  >(API_ROUTES.PROJECT.SEARCH, { params });
 
-  const response = await api.get<ProjectsSearchResponse>(
-    API_ROUTES.PROJECT.SEARCH,
-    {
-      params,
-    }
-  );
-  const body = response.data;
-  if (Array.isArray(body)) {
-    return body;
-  }
-  if (typeof body === "object" && body !== null) {
-    const wrappedData = (body as { data?: ProjectSearchResult[] }).data;
-    if (Array.isArray(wrappedData)) {
-      return wrappedData;
-    }
-  }
-  const correlationId = (body as { correlationId?: string }).correlationId;
-  console.error(
-    `[${API_ROUTES.PROJECT.SEARCH}] Unexpected API response shape`,
-    body
-  );
-
-  throw new Error(
-    `Invalid API response for ${API_ROUTES.PROJECT.SEARCH}${
-      correlationId ? ` (correlationId: ${correlationId})` : ""
-    }`
-  );
+  const results = unwrapApiResponse(response.data, API_ROUTES.PROJECT.SEARCH);
+  return results.map(ensureSuccessRate);
 }
 
-// update project status
+// Update project status
 export async function updateProjectStatus({
   projectId,
   status,
 }: UpdateProjectStatusParams): Promise<ProjectListItem> {
+  const id = Number(projectId);
+  if (!projectId || id <= 0) {
+    throw new Error("Invalid projectId");
+  }
+
   const response = await api.patch<ProjectListItem | { data: ProjectListItem }>(
     API_ROUTES.PROJECT.UPDATE_STATUS(String(projectId)),
     { status }
   );
-  const body = response.data;
-  if (typeof body === "object" && body !== null && "data" in body) {
-    return (body as { data: ProjectListItem }).data;
-  }
-  return body as ProjectListItem;
+
+  const project = unwrapSingleApiResponse(response.data);
+  return ensureSuccessRate(project);
 }
