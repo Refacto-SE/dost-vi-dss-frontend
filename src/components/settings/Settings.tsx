@@ -1,7 +1,7 @@
 "use client";
 
 import { User, Shield, Sliders as SlidersIcon } from "lucide-react";
-import { useAuth } from "@/contexts/auth.context";
+// import { useAuth } from "@/contexts/auth.context";
 import { Tabs, TabsList, TabsTrigger } from "../ui";
 import { SettingsHeader } from "./settings-header";
 import { GeneralTab } from "./general-tab";
@@ -16,31 +16,31 @@ import {
 import { useState } from "react";
 import { UserProfile } from "@/types/auth";
 import {
-  emptyProfile,
-  emptySystemSettings,
-  emptyThresholdSettings,
-  emptyPasswordData,
-} from "@/utils/settings";
+  mockPasswordData,
+  mockSystemSettings,
+  mockThresholdSettings,
+  mockUserProfile,
+} from "@/data/mockDataSettings";
 
 export function Settings() {
   const isAdmin = true;
   // const { isAdmin } = useAuth();
   const { data: settingsData } = useSettings();
   const [userProfile, setUserProfile] = useState<UserProfile>(
-    settingsData?.profile ?? emptyProfile
+    settingsData?.profile ?? mockUserProfile
   );
   const [systemSettings, setSystemSettings] = useState(
-    settingsData?.system ?? emptySystemSettings
+    settingsData?.system ?? mockSystemSettings
   );
   const [thresholdSettings, setThresholdSettings] = useState(
-    settingsData?.threshold ?? emptyThresholdSettings
+    settingsData?.threshold ?? mockThresholdSettings
   );
   const [passwordData, setPasswordData] = useState(
-    settingsData?.password ?? emptyPasswordData
+    settingsData?.password ?? mockPasswordData
   );
 
   return (
-    <div className="space-y-6">
+    <div className=" max-w-5xl mx-auto mt-10 space-y-6">
       <SettingsHeader />
 
       <Tabs

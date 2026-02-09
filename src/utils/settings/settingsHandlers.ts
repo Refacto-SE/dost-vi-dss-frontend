@@ -1,9 +1,4 @@
-import { UserProfile } from "@/types/auth";
-import {
-  PasswordData,
-  SystemSettings,
-  ThresholdSettings,
-} from "@/types/settings";
+import { PasswordData, ThresholdSettings } from "@/types/settings";
 import { toast } from "sonner";
 
 export const handleSaveProfile = () => {
@@ -70,37 +65,4 @@ export const handleSaveThresholds = (thresholdSettings: ThresholdSettings) => {
     return;
   }
   toast.success("Success rate thresholds updated successfully");
-};
-
-export const emptyProfile: UserProfile = {
-  id: "",
-  email: "",
-  role: "EVALUATOR",
-  name: null,
-  status: "INACTIVE",
-  position: null,
-  department: null,
-};
-
-export const emptySystemSettings: SystemSettings = {
-  successThreshold: 0,
-  riskThreshold: 0,
-  autoRefreshData: false,
-  enableNotifications: false,
-  defaultPredictionModel: "",
-  maxFileSize: 0,
-  sessionTimeout: 0,
-};
-
-export const emptyThresholdSettings: ThresholdSettings = {
-  highSuccessMin: 0,
-  moderateSuccessMin: 0,
-  atRiskMax: 0,
-  confidenceMin: 0,
-};
-
-export const emptyPasswordData: PasswordData = {
-  currentPassword: "",
-  newPassword: "",
-  confirmPassword: "",
 };

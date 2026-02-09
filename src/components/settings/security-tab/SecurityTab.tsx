@@ -14,7 +14,7 @@ import {
   SelectValue,
   TabsContent,
 } from "@/components/ui";
-import { PasswordData, SettingsData, SystemSettings } from "@/types/settings";
+import { PasswordData, SystemSettings } from "@/types/settings";
 
 interface SecurityTabProps {
   passwordData: PasswordData;

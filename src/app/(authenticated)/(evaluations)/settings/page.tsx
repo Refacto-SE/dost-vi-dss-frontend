@@ -1,11 +1,14 @@
 import { Settings } from "@/components/settings";
 import { AuthProvider } from "@/contexts/auth.context";
+import { Toaster } from "sonner";
+
 export default function SettingsPage() {
   return (
-    <div className="m-15">
+    <div>
       <AuthProvider>
         <Settings />
       </AuthProvider>
+      <Toaster />
     </div>
   );
 }

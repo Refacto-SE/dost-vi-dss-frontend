@@ -4,9 +4,7 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
-  Label,
   Separator,
-  Slider,
   TabsContent,
 } from "@/components/ui";
 import { TrendingUp, Save } from "lucide-react";
