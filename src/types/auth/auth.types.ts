@@ -24,6 +24,9 @@ export interface UserProfile {
   role: "ADMIN" | "EVALUATOR";
   name: string | null;
   status: "ACTIVE" | "INACTIVE" | "SUSPENDED";
+
+  position?: string | null;
+  department?: string | null;
 }
 
 export type AuthResponse = ApiResponse<AuthData>;
