@@ -113,7 +113,7 @@ export interface MetaEvaluationInfo {
 
 export interface AISummaryInfo {
   content: string;
-  generated_at: Date;
+  generated_at: string;
 }
 
 export interface EvaluationDetails {
@@ -122,7 +122,7 @@ export interface EvaluationDetails {
   budget?: number;
   duration_months?: number;
   sector?: string;
-  evaluated_at: Date;
+  evaluated_at: string;
   evaluator: EvaluatorInfo;
   proponent: ProponentInfo;
   meta_evaluation: MetaEvaluationInfo;

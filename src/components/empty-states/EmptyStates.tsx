@@ -106,20 +106,12 @@ export function NoProjectSelectedState() {
 
         {/* Heading & Description */}
         <h3 className="text-2xl font-bold text-gray-900 mb-3">
-          No Evaluated Projects Yet
+          Select a Project to View Details
         </h3>
         <p className="text-gray-600 text-center max-w-md mb-6">
-          Upload your project proposal and TNA report to get AI-generated
-          predictions and insights.
+          Choose a project from the dropdown above to view AI predictions,
+          analysis, and recommendations.
         </p>
-
-        {/* CTA */}
-        <Button size="lg" className="gap-2 shadow-md cursor-pointer" asChild>
-          <Link href="/upload-project">
-            <Upload className="w-4 h-4" />
-            Upload Project
-          </Link>
-        </Button>
       </CardContent>
     </Card>
   );

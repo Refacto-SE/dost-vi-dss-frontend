@@ -9,14 +9,7 @@ import {
   Upload,
   Brain,
 } from "lucide-react";
-
-type UploadStep = "idle" | "uploading" | "evaluating" | "success" | "error";
-
-interface UploadStepInfo {
-  step: UploadStep;
-  progress: number;
-  message: string;
-}
+import type { UploadStepInfo } from "./types";
 
 interface UploadStatusAlertsProps {
   uploadStepInfo: UploadStepInfo;

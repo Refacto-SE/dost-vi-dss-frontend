@@ -189,14 +189,17 @@ export function adaptEvaluationToRecommendations(
     // Map action items to both suggestedActions and details for compatibility
     const actionItems = rec.action_items.map((item) => item.description);
 
+    // Normalize impact level first to handle formats like "High Impact"
+    const normalizedImpact = mapImpactLevel(rec.impact_level);
+
     return {
       id: numericId,
       title: rec.title,
       category: sectionResult.section_name,
       priority:
-        rec.impact_level === "high" || rec.impact_level === "critical"
+        normalizedImpact === "high" || normalizedImpact === "critical"
           ? "high"
-          : rec.impact_level === "medium"
+          : normalizedImpact === "medium"
             ? "medium"
             : "low",
       icon: iconConfig.icon,
@@ -205,7 +208,7 @@ export function adaptEvaluationToRecommendations(
       borderColor: iconConfig.borderColor,
       score: Math.round(sectionResult.success_score),
       description: rec.description,
-      impact: mapImpactLevel(rec.impact_level),
+      impact: normalizedImpact,
       suggestedActions: actionItems,
       details: actionItems,
     };

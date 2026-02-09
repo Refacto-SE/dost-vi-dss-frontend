@@ -105,6 +105,12 @@ export function UploadPage() {
         (f) => f.document_type === "PROJECT_PROPOSAL"
       );
 
+      if (!tnaFile || !proposalFile) {
+        throw new Error(
+          "Upload response did not include both required files. Please try again."
+        );
+      }
+
       setUploadProgress(50);
       setUploadStepInfo({
         step: "uploading",
@@ -122,8 +128,8 @@ export function UploadPage() {
 
       const evaluateResponse = await evaluateMutation.mutateAsync({
         evaluator_id: user.id,
-        tna_file_token: tnaFile!.file_token,
-        proposal_file_token: proposalFile!.file_token,
+        tna_file_token: tnaFile.file_token,
+        proposal_file_token: proposalFile.file_token,
       });
 
       if (!evaluateResponse.success || !evaluateResponse.data) {

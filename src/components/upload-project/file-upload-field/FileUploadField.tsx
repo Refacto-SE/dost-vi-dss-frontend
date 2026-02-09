@@ -53,7 +53,7 @@ export function FileUploadField({
           onChange={(e) => {
             const file = e.target.files?.[0];
             if (file) {
-              const maxSizeInMB = 100; // Maximum file size
+              const maxSizeInMB = 35; // Maximum file size
               const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
               if (file.size > maxSizeInBytes) {
                 setError(
