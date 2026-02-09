@@ -29,6 +29,7 @@ import {
   formatBudget,
   formatDate,
 } from "@/utils/project-database/projectDatabaseHelper";
+import { useProjectSelection } from "@/stores";
 
 interface ProjectListItemProps {
   project: ProjectListItemType;
@@ -45,6 +46,7 @@ export function ProjectListItemComponent({
   onClassificationSelect,
   onNavigate,
 }: ProjectListItemProps) {
+  const { setSelectedProjectId } = useProjectSelection();
   const selectId = useId();
   const successRate =
     typeof project.overall_success_rate === "number"
@@ -52,6 +54,11 @@ export function ProjectListItemComponent({
       : 0;
   const budget = formatBudget(project.budget);
   const lastUpdated = formatDate(project.created_at);
+
+  const handleViewDetails = () => {
+    setSelectedProjectId(project.id);
+    onNavigate("prediction");
+  };
 
   return (
     <div className="border rounded-xl p-4 hover:shadow-md transition-shadow">
@@ -164,7 +171,7 @@ export function ProjectListItemComponent({
         <div className="flex flex-col gap-2">
           <Button
             size="sm"
-            onClick={() => onNavigate("prediction")}
+            onClick={handleViewDetails}
             className="bg-blue-500 text-white hover:bg-blue-300"
           >
             <Eye className="w-4 h-4 mr-2" />
