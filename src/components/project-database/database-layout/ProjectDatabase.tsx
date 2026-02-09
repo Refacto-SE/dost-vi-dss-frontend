@@ -33,14 +33,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
 
   const isSummaryCountLoading =
     updateStatus.isPending || isPending || (isFetched && isFetching);
-  const [isPending, startTransition] = useTransition();
-  const { data, isLoading, isError, isFetching, isFetched } = useProjects();
-  const updateClassification = useUpdateProjectClassification();
 
-  // Loader should trigger only during status updates or the refetch they cause.
-  // Avoid showing it on the very first load (before we have any data).
-  const isSummaryCountLoading =
-    updateClassification.isPending || isPending || (isFetched && isFetching);
 
   const handleClassificationSelect = (
     projectId: string,
@@ -63,9 +56,9 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     // Keep the rest of the UI visible; only counts will show skeletons.
     // `startTransition` scopes this as a low-priority UI update.
     startTransition(async () => {
-      await updateClassification.mutateAsync({
+      await updateStatus.mutateAsync({
         projectId: confirmDialog.projectId,
-        classification: confirmDialog.newStatus,
+        status: confirmDialog.newStatus,
       });
       setConfirmDialog(null);
     });
@@ -134,7 +127,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
             </>
           }
           onConfirm={confirmClassificationChange}
-          isConfirming={updateClassification.isPending}
+          isConfirming={updateStatus.isPending}
           confirmText="Confirm"
           confirmLoadingText="Saving..."
           cancelText="Cancel"
