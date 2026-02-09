@@ -26,7 +26,7 @@ export function Dashboard() {
   const projectData = allDashboardData(data);
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <SuccessRate successRateVal={projectData} />
         <TotalProjects totalProj={projectData} />
