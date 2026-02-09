@@ -1,15 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { RecommendationsPage } from "@/components/recommendation";
-import { ProjectProvider } from "@/components/project-selector";
+import { RecommendationPage } from "@/components/recommendation";
 
 export default function Recommendation() {
-  const router = useRouter();
-
-  return (
-    <ProjectProvider>
-      <RecommendationsPage onNavigate={router.push} />
-    </ProjectProvider>
-  );
+  return <RecommendationPage />;
 }
