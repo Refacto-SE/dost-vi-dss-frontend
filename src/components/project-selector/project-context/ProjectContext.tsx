@@ -1,63 +1,42 @@
 "use client";
 import { createContext, useContext, useState, ReactNode } from "react";
+import { project } from "@/data/mockDataPrediction";
 import { ProjectProposal, ProjectContextType } from "@/types/prediction";
-import { useProjects } from "@/hooks/dashboard/";
 
 const ProjectContext = createContext<ProjectContextType | undefined>(undefined);
 
-//fallback empty project
-const emptyProject: ProjectProposal = {
-  project_id: "",
-  project_title: "",
-  proponent: {
-    id: "",
-    name: "",
-    address: "",
-    email: "",
-    contact_number: "",
-  },
-  evaluation_date: "",
-  budget: "",
-  duration_months: "",
-  overall_success_score: 0,
-  sector: "",
-  status: "Under Review",
-  last_updated: "",
-  confidence: 0,
-};
-
 export function ProjectProvider({ children }: { children: ReactNode }) {
-  const { data: projects = [] } = useProjects();
+  const analyzedProjects = project.filter(
+    (p: ProjectProposal) => p.status === "Analyzed"
+  );
+  const [projects, setProjects] = useState<ProjectProposal[]>(project);
   const [selectedProject, setSelectedProject] = useState<ProjectProposal>(
-    projects.length > 0
-      ? [...projects].sort(
-          (a, b) =>
-            new Date(b.evaluation_date).getTime() -
-            new Date(a.evaluation_date).getTime()
-        )[0]
-      : emptyProject
+    analyzedProjects[0]
   );
 
-  const activeProject: ProjectProposal = {
-    project_id: selectedProject.project_id,
-    project_title: selectedProject.project_title,
-    proponent: selectedProject.proponent,
-    evaluation_date: selectedProject.evaluation_date,
-    budget: selectedProject.budget,
-    duration_months: selectedProject.duration_months,
-    overall_success_score: selectedProject.overall_success_score,
-    sector: selectedProject.sector,
-    status: selectedProject.status,
-    last_updated: selectedProject.last_updated,
-    confidence: selectedProject.confidence,
+  const getAnalyzedProjects = () => {
+    return projects
+      .filter((p) => p.status === "Analyzed")
+      .sort(
+        (a, b) =>
+          new Date(b.submissionDate).getTime() -
+          new Date(a.submissionDate).getTime()
+      );
   };
+
   const updateProject = (
     projectId: string,
     updates: Partial<ProjectProposal>
   ) => {
-    setSelectedProject((prev) =>
-      prev && prev.project_id === projectId ? { ...prev, ...updates } : prev
+    setProjects((prevProjects) =>
+      prevProjects.map((project) =>
+        project.id === projectId ? { ...project, ...updates } : project
+      )
     );
+
+    if (selectedProject.id === projectId) {
+      setSelectedProject((prev) => ({ ...prev, ...updates }));
+    }
   };
 
   return (
@@ -66,8 +45,8 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
         projects,
         selectedProject,
         setSelectedProject,
+        getAnalyzedProjects,
         updateProject,
-        activeProject,
       }}
     >
       {children}

@@ -1,15 +1,15 @@
 export interface ProjectProposal {
-  project_id: string;
-  project_title: string;
-  proponent: Proponent;
-  evaluation_date: string;
-  budget: string;
-  duration_months: string;
-  overall_success_score: number;
+  id: string;
+  title: string;
+  proponent: string;
   sector: string;
+  budget: string;
+  duration: string;
+  submissionDate: string;
   status: "Under Review" | "Analyzed" | "Approved" | "Rejected";
-  last_updated: string;
+  successRate: number;
   confidence: number;
+  analysisDate?: string;
 }
 
 export interface Proponent {
@@ -43,7 +43,7 @@ export interface AIAnalysisSummary {
 export interface ProjectContextType {
   projects: ProjectProposal[];
   selectedProject: ProjectProposal;
-  activeProject: ProjectProposal;
   setSelectedProject: (project: ProjectProposal) => void;
+  getAnalyzedProjects: () => ProjectProposal[];
   updateProject: (projectId: string, updates: Partial<ProjectProposal>) => void;
 }
