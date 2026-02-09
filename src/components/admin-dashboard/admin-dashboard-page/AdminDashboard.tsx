@@ -1,20 +1,9 @@
 import React from "react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "../ui/card";
 import { Users, Brain, Activity } from "lucide-react";
-import { MetricCard } from "./metric-card";
-import { ModelPerformanceCard } from "./model-performance-card";
+import { MetricCard } from "@/components/admin-dashboard/metric-card";
+import { ModelPerformanceCard } from "@/components/admin-dashboard/model-performance-card";
 
-interface AdminDashboardProps {
-  onNavigate: (page: string) => void;
-}
-
-export function AdminDashboard({}: AdminDashboardProps) {
+export function AdminDashboard() {
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       {/* Header */}
