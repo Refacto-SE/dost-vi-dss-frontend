@@ -6,16 +6,7 @@ import { UserStatsCards } from "@/components/user-management/user-stats";
 import { AddUserDialog } from "@/components/ui/";
 import { mockUsers } from "@/data/mockUsers";
 import { SignupData } from "@/types/auth/auth.types";
-
-interface User {
-  id: string;
-  name: string;
-  email: string;
-  role: "admin" | "evaluator";
-  status: "active" | "inactive";
-  evaluations: number;
-  lastActive: string;
-}
+import type { User } from "@/types/user-management";
 
 export function UserManagement() {
   const [users, setUsers] = useState<User[]>(mockUsers);
@@ -80,13 +71,17 @@ export function UserManagement() {
       )
     );
     const user = users.find((u) => u.id === userId);
-    toast.success(`${user?.name} status updated`);
+    if (user) {
+      toast.success(`${user.name} status updated`);
+    }
   };
 
   const handleDeleteUser = (userId: string) => {
     const user = users.find((u) => u.id === userId);
     setUsers(users.filter((u) => u.id !== userId));
-    toast.success(`${user?.name} removed from system`);
+    if (user) {
+      toast.success(`${user.name} removed from system`);
+    }
   };
 
   return (
