@@ -1,4 +1,5 @@
 import { LucideIcon } from "lucide-react";
+export type { ProjectProposal } from "@/types/prediction/prediction.type";
 
 export interface Recommendation {
   id: number;
@@ -29,18 +30,4 @@ export interface ImpactColors {
   Low: string;
   Consideration: string;
   Emergency: string;
-}
-
-export interface ProjectProposal {
-  id: string;
-  title: string;
-  proponent: string;
-  sector: string;
-  budget: string;
-  duration: string;
-  submissionDate: string;
-  status: "Under Review" | "Analyzed" | "Approved" | "Rejected";
-  successRate: number;
-  confidence: number;
-  analysisDate?: string;
 }

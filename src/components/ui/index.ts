@@ -21,3 +21,4 @@ export * from "./textarea";
 export * from "./tooltip";
 export * from "./tabs";
 export * from "./slider";
+export * from "./add-user-dialog";

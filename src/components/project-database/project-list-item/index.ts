@@ -1,1 +1,1 @@
-export { ProjectListItem } from "./ProjectListItem";
+export { ProjectListItemComponent } from "./ProjectListItem";
