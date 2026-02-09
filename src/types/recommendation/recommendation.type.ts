@@ -1,5 +1,4 @@
 import { LucideIcon } from "lucide-react";
-export type { ProjectProposal } from "@/types/prediction/prediction.type";
 
 // Match backend impact_level values exactly
 export type ImpactLevel = "low" | "medium" | "high" | "critical";
