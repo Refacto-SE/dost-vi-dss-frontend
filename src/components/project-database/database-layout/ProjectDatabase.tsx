@@ -17,7 +17,7 @@ import {
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import {
   useProjects,
-  useUpdateProjectClassification,
+  useUpdateProjectStatus,
 } from "@/hooks/project-database";
 
 export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
@@ -26,8 +26,13 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     null
   );
 
-  const { data, isLoading, isError } = useProjects();
+  const [isPending, startTransition] = useTransition();
+  const { data, isLoading, isError, isFetching, isFetched } = useProjects();
   const updateStatus = useUpdateProjectStatus();
+
+
+  const isSummaryCountLoading =
+    updateStatus.isPending || isPending || (isFetched && isFetching);
 
   const handleClassificationSelect = (
     projectId: string,
