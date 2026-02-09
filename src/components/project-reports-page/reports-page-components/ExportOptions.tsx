@@ -18,7 +18,7 @@ export function ExportFileOptions({
 }: ExportFileProps) {
   return (
     <div>
-      <Card className="border-primary/20 shadow-md">
+      <Card className="bg-linear-to-r from-blue-50 to-red-50 border-blue/20 shadow-md">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-primary">
             <Download className="w-5 h-5" />
