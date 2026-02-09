@@ -1,0 +1,134 @@
+import { ApiResponse } from "@/types/api";
+
+// ==================== File Upload Types ====================
+
+export interface UploadedFile {
+  file_token: string;
+  original_filename: string;
+  file_size: number;
+  uploaded_at: string;
+  document_type: "TNA" | "PROJECT_PROPOSAL";
+}
+
+export interface UploadFilesRequest {
+  tna: File;
+  projectProposal: File;
+}
+
+export type UploadFilesResponse = ApiResponse<UploadedFile[]>;
+
+// ==================== Evaluation Types ====================
+
+export interface EvaluateRequest {
+  evaluator_id: string;
+  tna_file_token: string;
+  proposal_file_token: string;
+}
+
+export interface EvaluateData {
+  projectId: string;
+  message: string;
+}
+
+export type EvaluateResponse = ApiResponse<EvaluateData>;
+
+// ==================== Projects List Types ====================
+
+export interface ProjectMinimal {
+  id: string;
+  project_title: string;
+  proponent_name: string;
+  overall_success_rate?: number;
+  created_at: string;
+  overall_confidence?: number;
+  evaluated_at?: string;
+  sector?: string;
+}
+
+export type ProjectsListResponse = ApiResponse<ProjectMinimal[]>;
+
+// ==================== Evaluation Details Types ====================
+
+export interface EvaluatorInfo {
+  id: string;
+  name: string;
+  email: string;
+}
+
+export interface ProponentInfo {
+  id: string;
+  name: string;
+  email: string;
+  contact_number: string;
+}
+
+export interface ActionItemInfo {
+  description: string;
+  display_order: number;
+}
+
+export interface RecommendationInfo {
+  id: string;
+  category: string;
+  impact_level: string;
+  title: string;
+  description: string;
+  display_order: number;
+  action_items: ActionItemInfo[];
+}
+
+export interface ExplanationInfo {
+  id: string;
+  reasoning: string;
+  key_insights: string;
+}
+
+export interface ModelVersionInfo {
+  model_name: string;
+  version_tag: string;
+  storage_path: string;
+}
+
+export interface SectionResult {
+  evaluation_id: string;
+  section_name: string;
+  success_score: number;
+  confidence_score: number;
+  explanation: ExplanationInfo;
+  recommendation: RecommendationInfo;
+  model_version: ModelVersionInfo;
+}
+
+export interface AnalysisSummaryInfo {
+  strengths: string;
+  areas_for_attention: string;
+  market_assessment: string;
+}
+
+export interface MetaEvaluationInfo {
+  overall_success_rate: number;
+  overall_confidence: number;
+  status_label: string;
+}
+
+export interface AISummaryInfo {
+  content: string;
+  generated_at: Date;
+}
+
+export interface EvaluationDetails {
+  project_id: string;
+  project_title: string;
+  budget?: number;
+  duration_months?: number;
+  sector?: string;
+  evaluated_at: Date;
+  evaluator: EvaluatorInfo;
+  proponent: ProponentInfo;
+  meta_evaluation: MetaEvaluationInfo;
+  analysis_summary: AnalysisSummaryInfo;
+  ai_summary: AISummaryInfo;
+  section_results: SectionResult[];
+}
+
+export type EvaluationDetailsResponse = ApiResponse<EvaluationDetails>;

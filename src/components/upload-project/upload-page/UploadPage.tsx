@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Card,
   CardContent,
@@ -7,23 +7,66 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { FileText, Brain } from "lucide-react";
+import { FileText } from "lucide-react";
 import { FileUploadField } from "@/components/upload-project/file-upload-field/FileUploadField";
+import { UploadPageHeader } from "@/components/upload-project/upload-header";
+import { UploadStatusAlerts } from "@/components/upload-project/upload-status";
+import { UploadSubmitButton } from "@/components/upload-project/upload-submit-button";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { useUploadFiles, useEvaluateProject } from "@/hooks/evaluation";
+import { useAuth } from "@/contexts/auth.context";
+import { useUpload } from "@/contexts/upload.context";
+import { useProjectSelection } from "@/stores";
+import { useQueryClient } from "@tanstack/react-query";
+import type { UploadStepInfo } from "@/components/upload-project/upload-status";
 
-export function UploadPage({ onNavigate }: { onNavigate?: () => void }) {
+interface Files {
+  tna?: File;
+  proposal?: File;
+}
+
+export function UploadPage() {
   const router = useRouter();
-  const [files, setFiles] = useState<{ [key: string]: File }>({});
-  const [error, setError] = useState("");
+  const { user } = useAuth();
+  const { setIsUploading, setUploadProgress } = useUpload();
+  const { setSelectedProjectId } = useProjectSelection();
+  const queryClient = useQueryClient();
 
-  const handleFileUpload = (fileKey: string, file: File) => {
+  const [files, setFiles] = useState<Files>({});
+  const [error, setError] = useState("");
+  const [uploadStepInfo, setUploadStepInfo] = useState<UploadStepInfo>({
+    step: "idle",
+    progress: 0,
+    message: "",
+  });
+
+  const uploadFilesMutation = useUploadFiles();
+  const evaluateMutation = useEvaluateProject();
+
+  // Block navigation during upload/evaluation
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (
+        uploadStepInfo.step === "uploading" ||
+        uploadStepInfo.step === "evaluating"
+      ) {
+        e.preventDefault();
+        e.returnValue =
+          "Upload/evaluation in progress. Are you sure you want to leave?";
+      }
+    };
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [uploadStepInfo.step]);
+
+  const handleFileUpload = (fileKey: keyof Files, file: File) => {
     setFiles((prev) => ({ ...prev, [fileKey]: file }));
     setError("");
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!files.proposal || !files.tna) {
@@ -31,24 +74,127 @@ export function UploadPage({ onNavigate }: { onNavigate?: () => void }) {
       return;
     }
 
-    if (onNavigate) {
-      onNavigate();
-    } else {
+    if (!user?.id) {
+      setError("User authentication required. Please log in again.");
+      return;
+    }
+
+    try {
+      // Step 1: Upload files
+      setIsUploading(true);
+      setUploadProgress(20);
+      setUploadStepInfo({
+        step: "uploading",
+        progress: 20,
+        message: "Uploading files...",
+      });
+
+      const uploadResponse = await uploadFilesMutation.mutateAsync({
+        tna: files.tna,
+        projectProposal: files.proposal,
+      });
+
+      if (!uploadResponse.success || !uploadResponse.data) {
+        throw new Error(uploadResponse.message || "File upload failed");
+      }
+
+      const uploadedFiles = uploadResponse.data;
+
+      const tnaFile = uploadedFiles.find((f) => f.document_type === "TNA");
+      const proposalFile = uploadedFiles.find(
+        (f) => f.document_type === "PROJECT_PROPOSAL"
+      );
+
+      setUploadProgress(50);
+      setUploadStepInfo({
+        step: "uploading",
+        progress: 50,
+        message: "Files uploaded successfully. Starting evaluation...",
+      });
+
+      // Step 2: Trigger evaluation
+      setUploadProgress(60);
+      setUploadStepInfo({
+        step: "evaluating",
+        progress: 60,
+        message: "Evaluating project... This may take 5-10 seconds.",
+      });
+
+      const evaluateResponse = await evaluateMutation.mutateAsync({
+        evaluator_id: user.id,
+        tna_file_token: tnaFile!.file_token,
+        proposal_file_token: proposalFile!.file_token,
+      });
+
+      if (!evaluateResponse.success || !evaluateResponse.data) {
+        throw new Error(
+          evaluateResponse.message || "Evaluation failed. Please try again."
+        );
+      }
+
+      const { projectId } = evaluateResponse.data;
+
+      setUploadProgress(100);
+      setUploadStepInfo({
+        step: "success",
+        progress: 100,
+        message: "Evaluation complete! Redirecting...",
+      });
+
+      // Store project ID for auto-selection
+      setSelectedProjectId(projectId);
+
+      // Invalidate projects cache so the new project appears in dropdown
+      await queryClient.invalidateQueries({ queryKey: ["projects"] });
+
+      // Wait for the query to refetch and store to update
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+
+      toast.success("Project evaluated successfully!");
+      setIsUploading(false);
+      setUploadProgress(0);
       router.push("/prediction");
+    } catch (err) {
+      let errorMessage = "An unexpected error occurred";
+
+      if (err && typeof err === "object" && "statusCode" in err) {
+        const apiError = err as { statusCode: number; message: string };
+
+        if (apiError.statusCode >= 500) {
+          errorMessage =
+            "A technical error occurred. Please try again later or contact support.";
+        } else {
+          // For other errors (400, 401, 403, 404, etc.), show backend message
+          errorMessage =
+            apiError.message || "An error occurred. Please try again.";
+        }
+      } else if (err instanceof Error) {
+        errorMessage = err.message;
+      }
+
+      setIsUploading(false);
+      setUploadProgress(0);
+      setUploadStepInfo({
+        step: "error",
+        progress: 0,
+        message: "",
+      });
+
+      setError(errorMessage);
+      toast.error(errorMessage);
+
+      console.error("Upload/Evaluation error:", err);
     }
   };
 
+  const isProcessing =
+    uploadStepInfo.step === "uploading" || uploadStepInfo.step === "evaluating";
+
   return (
-    <div className="max-w-5xl mx-auto py-8">
+    <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
+      <UploadPageHeader />
+
       <div className="w-full max-w-2xl mx-auto px-4">
-        <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-primary mb-2">
-            Upload Project Proposal
-          </h1>
-          <p className="text-muted-foreground">
-            Upload your SETUP program documents for AI evaluation
-          </p>
-        </div>
         <form onSubmit={handleSubmit}>
           <Card className="shadow-lg border-primary/10">
             <CardHeader>
@@ -66,37 +212,30 @@ export function UploadPage({ onNavigate }: { onNavigate?: () => void }) {
                 label="Upload Project Proposal (PDF/DOCX)"
                 file={files.proposal}
                 onFileChange={(file) => handleFileUpload("proposal", file)}
+                disabled={isProcessing}
               />
               <FileUploadField
                 id="tna-upload"
                 label="Upload TNA Report (PDF/DOCX)"
                 file={files.tna}
                 onFileChange={(file) => handleFileUpload("tna", file)}
+                disabled={isProcessing}
               />
-              {/* Error Message */}
-              {error && (
-                <Alert className="border-destructive bg-red-50">
-                  <AlertDescription className="text-destructive">
-                    {error}
-                  </AlertDescription>
-                </Alert>
-              )}
-              {/* Info Alert */}
-              <Alert className="border-accent/40 bg-accent/10">
-                <FileText className="w-4 h-4 text-accent" />
-                <AlertDescription className="text-sm">
-                  Supported formats: PDF, DOCX
-                </AlertDescription>
-              </Alert>
-              {/* Submit Button */}
-              <Button
-                type="submit"
-                className="w-full h-12 bg-primary hover:bg-primary/90 text-white shadow-lg hover:shadow-xl transition-all cursor-pointer"
-                size="lg"
-              >
-                <Brain className="w-5 h-5 mr-2" />
-                Submit for AI Analysis
-              </Button>
+
+              <UploadStatusAlerts
+                uploadStepInfo={uploadStepInfo}
+                error={error}
+                isProcessing={isProcessing}
+                fileNames={{
+                  proposal: files.proposal?.name,
+                  tna: files.tna?.name,
+                }}
+              />
+
+              <UploadSubmitButton
+                isProcessing={isProcessing}
+                uploadStep={uploadStepInfo.step}
+              />
             </CardContent>
           </Card>
         </form>
