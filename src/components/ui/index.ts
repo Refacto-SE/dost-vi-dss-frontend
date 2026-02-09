@@ -19,3 +19,5 @@ export * from "./skeleton";
 export * from "./switch";
 export * from "./textarea";
 export * from "./tooltip";
+export * from "./tabs";
+export * from "./slider";
