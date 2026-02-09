@@ -13,9 +13,10 @@ import {
   ProjectStatus,
 } from "@/types/project-database/project.type";
 import { ProjectListItemComponent } from "@/components/project-database/project-list-item/ProjectListItem";
-
+import { ProjectListSkeleton } from "../list-skeleton";
 interface ProjectListProps {
   projects: ProjectListItem[];
+  isLoading: boolean;
   totalProjectsCount: number;
   hasSearchTerm: boolean;
   onClassificationSelect: (
@@ -29,12 +30,30 @@ interface ProjectListProps {
 
 export function ProjectList({
   projects,
+  isLoading,
   totalProjectsCount,
   hasSearchTerm,
   onClassificationSelect,
   onNavigate,
   onClearSearch,
 }: ProjectListProps) {
+  if (isLoading) {
+    return (
+      <Card className="shadow-md max-w-5xl mx-auto">
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle className=" text-lg font-bold text-primary">
+              Project Proposals
+            </CardTitle>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <ProjectListSkeleton />
+        </CardContent>
+      </Card>
+    );
+  }
+
   const isDatabaseEmpty = totalProjectsCount === 0;
   const isSearchEmpty =
     !isDatabaseEmpty && projects.length === 0 && hasSearchTerm;

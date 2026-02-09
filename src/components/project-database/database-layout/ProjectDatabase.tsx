@@ -8,8 +8,9 @@ import {
 } from "@/types/project-database/project.type";
 import { SearchCard } from "@/components/project-database/search-project";
 import { SummaryCards } from "@/components/project-database/summary-cards";
-import { ProjectList } from "@/components/project-database/project-list";
+import { ProjectList } from "@/components/project-database/project-list/list";
 import { useProjects, useUpdateProjectStatus } from "@/hooks/project-database";
+import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 
 export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const [searchTerm, setSearchTerm] = useState("");
@@ -17,7 +18,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     null
   );
 
-  const { data } = useProjects();
+  const { data, isLoading } = useProjects();
   const updateStatus = useUpdateProjectStatus();
 
   const handleClassificationSelect = (
@@ -43,10 +44,6 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
       status: confirmDialog.newStatus,
     });
 
-    setConfirmDialog(null);
-  };
-
-  const cancelClassificationChange = () => {
     setConfirmDialog(null);
   };
 
@@ -80,10 +77,11 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
 
       <SearchCard searchTerm={searchTerm} onSearchChange={setSearchTerm} />
 
-      <SummaryCards projects={searchProject} />
+      <SummaryCards projects={searchProject} isLoading={isLoading} />
 
       <ProjectList
         projects={searchProject}
+        isLoading={isLoading}
         totalProjectsCount={data?.length ?? 0}
         hasSearchTerm={searchTerm.trim().length > 0}
         onClassificationSelect={handleClassificationSelect}
@@ -91,35 +89,20 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
         onClearSearch={handleClearSearch}
       />
 
-      {confirmDialog && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 max-w-md mx-4 shadow-xl">
-            <h3 className="text-lg font-semibold mb-2">
-              Confirm Classification Change
-            </h3>
-            <p className="text-gray-600 mb-6">
-              Are you sure you want to change{" "}
-              <strong>&quot;{confirmDialog.projectTitle}&quot;</strong> to{" "}
-              <strong>{confirmDialog.newStatus}</strong>?
-            </p>
-            <div className="flex justify-end gap-3">
-              <button
-                onClick={cancelClassificationChange}
-                className="px-4 py-2 text-white bg-red-500 hover:bg-red-300 rounded-md transition-colors"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={confirmClassificationChange}
-                disabled={updateStatus.isPending}
-                className="px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-300 transition-colors"
-              >
-                {updateStatus.isPending ? "Saving..." : "Confirm"}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmationDialog
+        open={!!confirmDialog}
+        onOpenChange={(open) => !open && setConfirmDialog(null)}
+        title="Confirm Classification Change"
+        description={
+          <>
+            Are you sure you want to change{" "}
+            <strong>&quot;{confirmDialog?.projectTitle}&quot;</strong> to{" "}
+            <strong>{confirmDialog?.newStatus}</strong>?
+          </>
+        }
+        onConfirm={confirmClassificationChange}
+        isLoading={updateStatus.isPending}
+      />
     </div>
   );
 }
