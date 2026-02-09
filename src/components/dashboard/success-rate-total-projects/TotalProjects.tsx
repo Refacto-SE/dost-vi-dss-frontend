@@ -7,6 +7,8 @@ interface TotalProjectProps {
 }
 
 export function TotalProjects({ totalProj }: TotalProjectProps) {
+  const { totalProjects } = totalProj.statsData;
+
   return (
     <Card>
       <CardContent className="p-4">
@@ -14,9 +16,7 @@ export function TotalProjects({ totalProj }: TotalProjectProps) {
           <div>
             <div>
               <p className="text-sm text-muted-foreground">Total Projects</p>
-              <p className="text-2xl font-bold">
-                {totalProj.statsData.totalProjects}
-              </p>
+              <p className="text-2xl font-bold">{totalProjects}</p>
               <p className="text-xs text-[#0033A0]">
                 All-time analyzed projects
               </p>

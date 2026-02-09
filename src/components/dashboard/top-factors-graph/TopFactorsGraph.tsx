@@ -54,7 +54,7 @@ export function TopFactorsGraph({ factorsList }: TopFactorsProps) {
                 formatter={(value) => [`${value}%`, "Average Score"]}
                 contentStyle={{ fontSize: "12px" }}
               />
-              <Bar dataKey="score" fill="#0033A0" radius={[0, 4, 4, 0]}>
+              <Bar dataKey="impact" fill="#0033A0" radius={[0, 4, 4, 0]}>
                 {factorsList.topFactors.map((entry, index) => (
                   <Cell
                     key={`cell-${index}`}

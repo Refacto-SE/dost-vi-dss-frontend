@@ -7,6 +7,9 @@ interface SuccessRateProps {
 }
 
 export function SuccessRate({ successRateVal }: SuccessRateProps) {
+  const { successRate, totalProjects } = successRateVal.statsData;
+  const successfulProjects = Math.round((successRate / 100) * totalProjects);
+
   return (
     <div>
       <Card>
@@ -15,11 +18,10 @@ export function SuccessRate({ successRateVal }: SuccessRateProps) {
             <div>
               <p className="text-sm text-muted-foreground">Success Rate</p>
               <p className="text-2xl font-bold text-[#0033A0]">
-                {successRateVal.statsData.successRate}%
+                {successRate}%
               </p>
               <p className="text-xs text-muted-foreground">
-                {successRateVal.statsData.successRate} of{" "}
-                {successRateVal.statsData.totalProjects} projects successful
+                {successfulProjects} of {totalProjects} projects successful
               </p>
             </div>
             <div className="w-12 h-12 bg-[#0033A0]/10 rounded-lg flex items-center justify-center">
