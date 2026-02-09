@@ -1,4 +1,4 @@
-import { User } from "../components/user-management/user-list-items/UserListItem";
+import type { User } from "@/types/user-management";
 
 export const mockUsers: User[] = [
   {
