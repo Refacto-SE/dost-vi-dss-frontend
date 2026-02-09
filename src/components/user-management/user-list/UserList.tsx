@@ -50,14 +50,20 @@ export function UserList({
       </CardHeader>
       <CardContent>
         <div className="space-y-2">
-          {users.map((user) => (
-            <UserListItem
-              key={user.id}
-              user={user}
-              onToggleStatus={onToggleStatus}
-              onDelete={onDelete}
-            />
-          ))}
+          {users.length === 0 ? (
+            <div className="text-center text-muted-foreground py-6">
+              No user found matching your search.
+            </div>
+          ) : (
+            users.map((user) => (
+              <UserListItem
+                key={user.id}
+                user={user}
+                onToggleStatus={onToggleStatus}
+                onDelete={onDelete}
+              />
+            ))
+          )}
         </div>
       </CardContent>
     </Card>

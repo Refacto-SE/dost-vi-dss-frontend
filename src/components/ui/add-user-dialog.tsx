@@ -10,16 +10,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { UserPlus } from "lucide-react";
+import { SignupData } from "@/types/auth/auth.types";
 
 interface AddUserDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  newUser: { name: string; email: string; role: "admin" | "evaluator" };
-  setNewUser: (user: {
-    name: string;
-    email: string;
-    role: "admin" | "evaluator";
-  }) => void;
+  newUser: SignupData;
+  setNewUser: (user: SignupData) => void;
   onAddUser: () => void;
 }
 
@@ -46,42 +43,77 @@ export function AddUserDialog({
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label htmlFor="name">Full Name *</Label>
+            <Label htmlFor="firstName">
+              First Name <span className="text-red-500">*</span>
+            </Label>
             <Input
-              id="name"
-              placeholder="Enter full name"
-              value={newUser.name}
-              onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
+              id="firstName"
+              placeholder="Enter first name"
+              value={newUser.firstName || ""}
+              onChange={(e) =>
+                setNewUser({ ...newUser, firstName: e.target.value })
+              }
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="email">Email Address *</Label>
+            <Label htmlFor="lastName">
+              Last Name <span className="text-red-500">*</span>
+            </Label>
+            <Input
+              id="lastName"
+              placeholder="Enter last name"
+              value={newUser.lastName || ""}
+              onChange={(e) =>
+                setNewUser({ ...newUser, lastName: e.target.value })
+              }
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="email">
+              Email Address <span className="text-red-500">*</span>
+            </Label>
             <Input
               id="email"
               type="email"
               placeholder="name@dost.gov.ph"
-              value={newUser.email}
+              value={newUser.email || ""}
               onChange={(e) =>
                 setNewUser({ ...newUser, email: e.target.value })
               }
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="role">User Role *</Label>
+            <Label htmlFor="role">
+              User Role <span className="text-red-500">*</span>
+            </Label>
             <select
               id="role"
-              value={newUser.role}
+              value={newUser.role || "EVALUATOR"}
               onChange={(e) =>
                 setNewUser({
                   ...newUser,
-                  role: e.target.value as "admin" | "evaluator",
+                  role: e.target.value as "ADMIN" | "EVALUATOR",
                 })
               }
               className="w-full h-10 px-3 py-2 text-sm border border-input bg-background rounded-md"
             >
-              <option value="evaluator">Evaluator</option>
-              <option value="admin">Administrator</option>
+              <option value="EVALUATOR">Evaluator</option>
+              <option value="ADMIN">Administrator</option>
             </select>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="password">
+              Password <span className="text-red-500">*</span>
+            </Label>
+            <Input
+              id="password"
+              type="password"
+              placeholder="Enter password"
+              value={newUser.password || ""}
+              onChange={(e) =>
+                setNewUser({ ...newUser, password: e.target.value })
+              }
+            />
           </div>
         </div>
         <div className="flex gap-2">

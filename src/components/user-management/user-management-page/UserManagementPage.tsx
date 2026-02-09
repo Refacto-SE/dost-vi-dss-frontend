@@ -5,6 +5,7 @@ import { UserList } from "@/components/user-management/user-list";
 import { UserStatsCards } from "@/components/user-management/user-stats";
 import { AddUserDialog } from "@/components/ui/";
 import { mockUsers } from "@/data/mockUsers";
+import { SignupData } from "@/types/auth/auth.types";
 
 interface User {
   id: string;
@@ -20,10 +21,12 @@ export function UserManagement() {
   const [users, setUsers] = useState<User[]>(mockUsers);
   const [searchQuery, setSearchQuery] = useState("");
   const [isAddUserOpen, setIsAddUserOpen] = useState(false);
-  const [newUser, setNewUser] = useState({
-    name: "",
+  const [newUser, setNewUser] = useState<SignupData>({
     email: "",
-    role: "evaluator" as "admin" | "evaluator",
+    password: "",
+    firstName: "",
+    lastName: "",
+    role: "EVALUATOR",
   });
 
   const filteredUsers = users.filter(
@@ -33,25 +36,36 @@ export function UserManagement() {
   );
 
   const handleAddUser = () => {
-    if (!newUser.name || !newUser.email) {
+    if (
+      !newUser.firstName ||
+      !newUser.lastName ||
+      !newUser.email ||
+      !newUser.password
+    ) {
       toast.error("Please fill in all required fields");
       return;
     }
 
     const user: User = {
       id: `user-${Date.now()}`,
-      name: newUser.name,
+      name: `${newUser.firstName} ${newUser.lastName}`,
       email: newUser.email,
-      role: newUser.role,
+      role: newUser.role === "ADMIN" ? "admin" : "evaluator",
       status: "active",
       evaluations: 0,
       lastActive: "Just now",
     };
 
     setUsers([...users, user]);
-    setNewUser({ name: "", email: "", role: "evaluator" });
+    setNewUser({
+      email: "",
+      password: "",
+      firstName: "",
+      lastName: "",
+      role: "EVALUATOR",
+    });
     setIsAddUserOpen(false);
-    toast.success(`User ${newUser.name} added successfully`);
+    toast.success(`User ${user.name} added successfully`);
   };
 
   const handleToggleStatus = (userId: string) => {
