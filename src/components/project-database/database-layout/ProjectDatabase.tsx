@@ -1,48 +1,47 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Database } from "lucide-react";
 import {
-  Project,
-  ProjectClassification,
+  ProjectStatus,
   SimpleDatabasePageProps,
   ConfirmDialogState,
+  ProjectListItem,
 } from "@/types/project-database/project.type";
-import { mockProjectsData } from "@/data/mockProjects";
-import { classificationLabels } from "@/utils/project-database";
 import { SearchCard } from "@/components/project-database/search-project";
 import { SummaryCards } from "@/components/project-database/summary-cards";
 import { ProjectList } from "@/components/project-database/project-list";
+import { useProjects, useUpdateProjectStatus } from "@/hooks/project-database";
+
 export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const [searchTerm, setSearchTerm] = useState("");
-  const [projects, setProjects] = useState<Project[]>(mockProjectsData);
   const [confirmDialog, setConfirmDialog] = useState<ConfirmDialogState | null>(
     null
   );
 
+  const { data } = useProjects();
+  const updateStatus = useUpdateProjectStatus();
+
   const handleClassificationSelect = (
-    projectId: number,
+    projectId: string,
     projectTitle: string,
-    newClassification: ProjectClassification
+    newClassification: ProjectStatus
   ) => {
-    if (newClassification !== "ongoing") {
+    if (newClassification !== "INPROGRESS") {
       setConfirmDialog({
         open: true,
         projectId,
         projectTitle,
-        newClassification,
+        newStatus: newClassification,
       });
     }
   };
 
-  const confirmClassificationChange = () => {
+  const confirmClassificationChange = async () => {
     if (!confirmDialog) return;
 
-    setProjects((prev) =>
-      prev.map((p) =>
-        p.id === confirmDialog.projectId
-          ? { ...p, classification: confirmDialog.newClassification }
-          : p
-      )
-    );
+    await updateStatus.mutateAsync({
+      projectId: confirmDialog.projectId,
+      status: confirmDialog.newStatus,
+    });
 
     setConfirmDialog(null);
   };
@@ -51,12 +50,17 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     setConfirmDialog(null);
   };
 
-  const filteredProjects = projects.filter(
-    (project) =>
-      project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      project.company.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      project.sector.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const searchProject = useMemo(() => {
+    const projects = data ?? [];
+    const term = searchTerm.trim().toLowerCase();
+    if (!term) return projects;
+    return projects.filter(
+      (project: ProjectListItem) =>
+        (project.project_title?.toLowerCase().includes(term) ?? false) ||
+        (project.proponent?.name?.toLowerCase().includes(term) ?? false) ||
+        (project.sector?.toLowerCase().includes(term) ?? false)
+    );
+  }, [data, searchTerm]);
 
   const handleClearSearch = () => {
     setSearchTerm("");
@@ -76,10 +80,12 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
 
       <SearchCard searchTerm={searchTerm} onSearchChange={setSearchTerm} />
 
-      <SummaryCards projects={filteredProjects} />
+      <SummaryCards projects={searchProject} />
 
       <ProjectList
-        projects={filteredProjects}
+        projects={searchProject}
+        totalProjectsCount={data?.length ?? 0}
+        hasSearchTerm={searchTerm.trim().length > 0}
         onClassificationSelect={handleClassificationSelect}
         onNavigate={onNavigate}
         onClearSearch={handleClearSearch}
@@ -94,10 +100,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
             <p className="text-gray-600 mb-6">
               Are you sure you want to change{" "}
               <strong>&quot;{confirmDialog.projectTitle}&quot;</strong> to{" "}
-              <strong>
-                {classificationLabels[confirmDialog.newClassification]}
-              </strong>
-              ?
+              <strong>{confirmDialog.newStatus}</strong>?
             </p>
             <div className="flex justify-end gap-3">
               <button
@@ -108,9 +111,10 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
               </button>
               <button
                 onClick={confirmClassificationChange}
+                disabled={updateStatus.isPending}
                 className="px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-300 transition-colors"
               >
-                Confirm
+                {updateStatus.isPending ? "Saving..." : "Confirm"}
               </button>
             </div>
           </div>

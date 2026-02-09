@@ -19,26 +19,39 @@ import {
   Gauge,
   Calendar,
 } from "lucide-react";
-import { Project, ProjectClassification } from "@/types/project-database";
+import type {
+  ProjectListItem as ProjectListItemType,
+  ProjectStatus,
+} from "@/types/project-database";
 import { StatusBadge } from "@/components/project-database/project-status/StatusBadges";
-import { getSuccessRateColor } from "@/utils/project-database";
+import {
+  getSuccessRateColor,
+  formatBudget,
+  formatDate,
+} from "@/utils/project-database/projectDatabaseHelper";
 
 interface ProjectListItemProps {
-  project: Project;
+  project: ProjectListItemType;
   onClassificationSelect: (
-    projectId: number,
+    projectId: string,
     projectTitle: string,
-    newClassification: ProjectClassification
+    newClassification: ProjectStatus
   ) => void;
   onNavigate: (page: string) => void;
 }
 
-export function ProjectListItem({
+export function ProjectListItemComponent({
   project,
   onClassificationSelect,
   onNavigate,
 }: ProjectListItemProps) {
   const selectId = useId();
+  const successRate =
+    typeof project.overall_success_rate === "number"
+      ? project.overall_success_rate
+      : 0;
+  const budget = formatBudget(project.budget);
+  const lastUpdated = formatDate(project.created_at);
 
   return (
     <div className="border rounded-xl p-4 hover:shadow-md transition-shadow">
@@ -46,13 +59,15 @@ export function ProjectListItem({
         <div className="flex-1">
           <div className="mb-2">
             <div className="flex items-center gap-2 mb-1">
-              <h3 className="font-semibold text-lg">{project.title}</h3>
+              <h3 className="font-semibold text-lg">{project.project_title}</h3>
               <StatusBadge
-                status={project.status}
-                successRate={project.successRate}
+                status={""}
+                successRate={project.overall_success_rate ?? 0}
               />
             </div>
-            <p className="text-sm text-muted-foreground">{project.company}</p>
+            <p className="text-sm text-muted-foreground">
+              {project.proponent?.name ?? ""}
+            </p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mt-3">
             <div className="flex items-center gap-2">
@@ -70,7 +85,7 @@ export function ProjectListItem({
               </div>
               <div>
                 <p className="text-xs text-muted-foreground">Budget</p>
-                <p className="text-sm font-medium">{project.budget}</p>
+                <p className="text-sm font-medium">{budget}</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -80,9 +95,9 @@ export function ProjectListItem({
               <div>
                 <p className="text-xs text-muted-foreground">Success Rate</p>
                 <p
-                  className={`text-sm font-bold ${getSuccessRateColor(project.successRate)}`}
+                  className={`text-sm font-bold ${getSuccessRateColor(successRate)}`}
                 >
-                  {project.successRate}%
+                  {successRate}%
                 </p>
               </div>
             </div>
@@ -92,7 +107,7 @@ export function ProjectListItem({
               </div>
               <div>
                 <p className="text-xs text-muted-foreground">Last Updated</p>
-                <p className="text-sm font-medium">{project.lastUpdated}</p>
+                <p className="text-sm font-medium">{lastUpdated}</p>
               </div>
             </div>
             <div>
@@ -100,15 +115,15 @@ export function ProjectListItem({
                 Project Status
               </p>
               <Select
-                value={project.classification}
+                value={project.status ?? "INPROGRESS"}
                 onValueChange={(value) =>
                   onClassificationSelect(
                     project.id,
-                    project.title,
-                    value as ProjectClassification
+                    project.project_title ?? "",
+                    value as ProjectStatus
                   )
                 }
-                disabled={project.classification !== "ongoing"}
+                disabled={(project.status ?? "INPROGRESS") !== "INPROGRESS"}
               >
                 <SelectTrigger
                   id={selectId}
@@ -117,25 +132,25 @@ export function ProjectListItem({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="ongoing">
+                  <SelectItem value="INPROGRESS">
                     <div className="flex items-center gap-2">
                       <Clock className="w-3 h-3 text-blue-700" />
-                      <span>Ongoing</span>
+                      <span>In Progress</span>
                     </div>
                   </SelectItem>
-                  <SelectItem value="graduated">
+                  <SelectItem value="GRADUATED">
                     <div className="flex items-center gap-2">
                       <Award className="w-3 h-3 text-green-700" />
                       <span>Graduated</span>
                     </div>
                   </SelectItem>
-                  <SelectItem value="terminated">
+                  <SelectItem value="TERMINATED">
                     <div className="flex items-center gap-2">
                       <XCircle className="w-3 h-3 text-[#CE1126]" />
                       <span>Terminated</span>
                     </div>
                   </SelectItem>
-                  <SelectItem value="withdrawn">
+                  <SelectItem value="WITHDRAWN">
                     <div className="flex items-center gap-2">
                       <XCircle className="w-3 h-3 text-orange-700" />
                       <span>Withdrawn</span>

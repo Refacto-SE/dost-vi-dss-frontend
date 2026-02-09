@@ -1,24 +1,22 @@
 import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Clock, Award, XCircle, LogOut } from "lucide-react";
-import { Project } from "@/types/project-database";
+import { ProjectListItem } from "@/types/project-database";
 
 interface SummaryCardsProps {
-  projects: Project[];
+  projects: ProjectListItem[];
 }
 
 export function SummaryCards({ projects }: SummaryCardsProps) {
-  const ongoingCount = projects.filter(
-    (p) => p.classification === "ongoing"
-  ).length;
+  const ongoingCount = projects.filter((p) => p.status === "INPROGRESS").length;
   const graduatedCount = projects.filter(
-    (p) => p.classification === "graduated"
+    (p) => p.status === "GRADUATED"
   ).length;
   const terminatedCount = projects.filter(
-    (p) => p.classification === "terminated"
+    (p) => p.status === "TERMINATED"
   ).length;
   const withdrawnCount = projects.filter(
-    (p) => p.classification === "withdrawn"
+    (p) => p.status === "WITHDRAWN"
   ).length;
 
   return (
