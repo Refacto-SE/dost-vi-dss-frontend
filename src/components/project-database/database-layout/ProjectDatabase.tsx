@@ -27,7 +27,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   );
 
   const [isPending, startTransition] = useTransition();
-  const { data, isLoading, isError, isFetching, isFetched } = useProjects();
+  const { data, isFetching, isFetched } = useProjects();
   const updateClassification = useUpdateProjectClassification();
 
   // Loader should trigger only during status updates or the refetch they cause.

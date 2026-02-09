@@ -1,14 +1,6 @@
 import React from "react";
 import { Badge } from "@/components/ui/badge";
-import {
-  CheckCircle,
-  AlertTriangle,
-  TrendingUp,
-  Clock,
-  Award,
-  XCircle,
-} from "lucide-react";
-import { ProjectStatus } from "@/types/project-database";
+import { CheckCircle, AlertTriangle, TrendingUp } from "lucide-react";
 
 interface StatusBadgeProps {
   status: string;
@@ -49,8 +41,4 @@ export function StatusBadge({ status, successRate }: StatusBadgeProps) {
       </Badge>
     );
   }
-}
-
-interface ClassificationBadgeProps {
-  classification: ProjectStatus;
 }
