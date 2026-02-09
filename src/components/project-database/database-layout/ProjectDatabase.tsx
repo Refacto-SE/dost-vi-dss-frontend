@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useTransition } from "react";
+import React, { useMemo, useState } from "react";
 import { Database } from "lucide-react";
 import {
   ProjectStatus,
@@ -18,9 +18,8 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     null
   );
 
-  const { data, isFetching, isLoading } = useProjects();
+  const { data, isLoading } = useProjects();
   const updateStatus = useUpdateProjectStatus();
-  const [isPending, startTransition] = useTransition();
 
   const handleClassificationSelect = (
     projectId: string,
@@ -45,10 +44,6 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
       status: confirmDialog.newStatus,
     });
 
-    setConfirmDialog(null);
-  };
-
-  const cancelClassificationChange = () => {
     setConfirmDialog(null);
   };
 
