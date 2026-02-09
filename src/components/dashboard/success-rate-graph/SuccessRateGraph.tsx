@@ -1,0 +1,57 @@
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+} from "@/components/ui";
+import { TrendingUp } from "lucide-react";
+import {
+  ResponsiveContainer,
+  LineChart,
+  CartesianGrid,
+  XAxis,
+  YAxis,
+  Tooltip,
+  Line,
+} from "recharts";
+import { DashboardData } from "@/types/dashboard";
+
+interface SuccessRateGraphProps {
+  graphData: DashboardData;
+}
+
+export function SuccessRateGraph({ graphData }: SuccessRateGraphProps) {
+  return (
+    <div className="grid grid-cols-1 gap-6">
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <TrendingUp className="w-5 h-5 text-[#0033A0]" />
+            Success Rate Trend
+          </CardTitle>
+          <CardDescription>
+            Monthly success rate over the past 6 months
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={250}>
+            <LineChart data={graphData.successRate}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="month" />
+              <YAxis />
+              <Tooltip formatter={(value) => [`${value}%`, "Success Rate"]} />
+              <Line
+                type="monotone"
+                dataKey="rate"
+                stroke="#0033A0"
+                strokeWidth={3}
+                dot={{ fill: "#0033A0", strokeWidth: 2, r: 4 }}
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
