@@ -15,10 +15,7 @@ import {
   ProjectListSkeleton,
 } from "@/components/project-database/project-list";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
-import {
-  useProjects,
-  useUpdateProjectStatus,
-} from "@/hooks/project-database";
+import { useProjects, useUpdateProjectStatus } from "@/hooks/project-database";
 
 export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const [searchTerm, setSearchTerm] = useState("");
@@ -27,13 +24,13 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   );
 
   const [isPending, startTransition] = useTransition();
-  const { data, isLoading, isError, isFetching, isFetched } = useProjects();
+  const { data, isFetching, isFetched } = useProjects();
   const updateStatus = useUpdateProjectStatus();
 
-
+  // Loader should trigger only during status updates or the refetch they cause.
+  // Avoid showing it on the very first load (before we have any data).
   const isSummaryCountLoading =
     updateStatus.isPending || isPending || (isFetched && isFetching);
-
 
   const handleClassificationSelect = (
     projectId: string,
