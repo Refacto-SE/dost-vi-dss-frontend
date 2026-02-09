@@ -21,11 +21,13 @@ import {
   mockThresholdSettings,
   mockUserProfile,
 } from "@/data/mockDataSettings";
+import { SettingsSkeleton } from "./SettingsSkeleton";
 
 export function Settings() {
   const isAdmin = true;
   // const { isAdmin } = useAuth();
-  const { data: settingsData } = useSettings();
+  const { data: settingsData, isLoading } = useSettings();
+
   const [userProfile, setUserProfile] = useState<UserProfile>(
     settingsData?.profile ?? mockUserProfile
   );
@@ -38,6 +40,10 @@ export function Settings() {
   const [passwordData, setPasswordData] = useState(
     settingsData?.password ?? mockPasswordData
   );
+
+  if (isLoading) {
+    return <SettingsSkeleton />;
+  }
 
   return (
     <div className=" max-w-5xl mx-auto mt-10 space-y-6">
