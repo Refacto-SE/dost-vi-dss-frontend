@@ -7,13 +7,9 @@ import { ProjectProvider } from "@/components/project-selector";
 export default function Recommendation() {
   const router = useRouter();
 
-  const handleNavigate = (page: string) => {
-    router.push(page);
-  };
-
   return (
     <ProjectProvider>
-      <RecommendationsPage onNavigate={handleNavigate} />
+      <RecommendationsPage onNavigate={router.push} />
     </ProjectProvider>
   );
 }

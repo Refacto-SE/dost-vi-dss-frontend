@@ -12,6 +12,14 @@ export interface ProjectProposal {
   analysisDate?: string;
 }
 
+export interface Proponent {
+  id: string;
+  name: string;
+  address: string;
+  email: string;
+  contact_number: string;
+}
+
 export interface ContributingFactor {
   factor: string;
   score: number;

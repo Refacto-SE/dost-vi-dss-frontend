@@ -1,24 +1,23 @@
-import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Clock, Award, XCircle, LogOut } from "lucide-react";
-import { Project } from "@/types/project-database";
+import { ProjectListItem } from "@/types/project-database";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface SummaryCardsProps {
-  projects: Project[];
+  projects: ProjectListItem[];
+  isLoading?: boolean;
 }
 
-export function SummaryCards({ projects }: SummaryCardsProps) {
-  const ongoingCount = projects.filter(
-    (p) => p.classification === "ongoing"
-  ).length;
+export function SummaryCards({ projects, isLoading }: SummaryCardsProps) {
+  const ongoingCount = projects.filter((p) => p.status === "INPROGRESS").length;
   const graduatedCount = projects.filter(
-    (p) => p.classification === "graduated"
+    (p) => p.status === "GRADUATED"
   ).length;
   const terminatedCount = projects.filter(
-    (p) => p.classification === "terminated"
+    (p) => p.status === "TERMINATED"
   ).length;
   const withdrawnCount = projects.filter(
-    (p) => p.classification === "withdrawn"
+    (p) => p.status === "WITHDRAWN"
   ).length;
 
   return (
@@ -28,7 +27,11 @@ export function SummaryCards({ projects }: SummaryCardsProps) {
           <div className="flex items-center justify-between h-full">
             <div>
               <div className="text-3xl font-bold text-primary leading-tight">
-                {ongoingCount}
+                {isLoading ? (
+                  <Skeleton className="h-7 w-8 rounded-md" />
+                ) : (
+                  ongoingCount
+                )}
               </div>
               <div className="text-xs text-gray-600 mt-0.5">Ongoing</div>
             </div>
@@ -44,7 +47,11 @@ export function SummaryCards({ projects }: SummaryCardsProps) {
           <div className="flex items-center justify-between h-full">
             <div>
               <div className="text-3xl font-bold text-emerald-600 leading-tight">
-                {graduatedCount}
+                {isLoading ? (
+                  <Skeleton className="h-7 w-8 rounded-md" />
+                ) : (
+                  graduatedCount
+                )}
               </div>
               <div className="text-xs text-gray-600 mt-0.5">Graduated</div>
             </div>
@@ -61,7 +68,11 @@ export function SummaryCards({ projects }: SummaryCardsProps) {
           <div className="flex items-center justify-between h-full">
             <div>
               <div className="text-3xl font-bold text-amber-500 leading-tight">
-                {terminatedCount}
+                {isLoading ? (
+                  <Skeleton className="h-7 w-8 rounded-md" />
+                ) : (
+                  terminatedCount
+                )}
               </div>
               <div className="text-xs text-gray-600 mt-0.5">Terminated</div>
             </div>
@@ -77,7 +88,11 @@ export function SummaryCards({ projects }: SummaryCardsProps) {
           <div className="flex items-center justify-between h-full">
             <div>
               <div className="text-3xl font-bold text-destructive leading-tight">
-                {withdrawnCount}
+                {isLoading ? (
+                  <Skeleton className="h-7 w-8 rounded-md" />
+                ) : (
+                  withdrawnCount
+                )}
               </div>
               <div className="text-xs text-gray-600 mt-0.5">Withdrawn</div>
             </div>
