@@ -14,6 +14,7 @@ import {
   ProjectListContainer,
   ProjectListSkeleton,
 } from "@/components/project-database/project-list";
+import { ProjectList } from "@/components/project-database/project-list";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import { useProjects, useUpdateProjectStatus } from "@/hooks/project-database";
 
@@ -26,11 +27,6 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const [isPending, startTransition] = useTransition();
   const { data, isFetching, isFetched } = useProjects();
   const updateStatus = useUpdateProjectStatus();
-
-  // Loader should trigger only during status updates or the refetch they cause.
-  // Avoid showing it on the very first load (before we have any data).
-  const isSummaryCountLoading =
-    updateStatus.isPending || isPending || (isFetched && isFetching);
 
   const handleClassificationSelect = (
     projectId: string,
@@ -46,12 +42,12 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
       });
     }
   };
+  const isSummaryCountLoading =
+    updateStatus.isPending || isPending || (isFetched && isFetching);
 
   const confirmClassificationChange = async () => {
     if (!confirmDialog) return;
 
-    // Keep the rest of the UI visible; only counts will show skeletons.
-    // `startTransition` scopes this as a low-priority UI update.
     startTransition(async () => {
       await updateStatus.mutateAsync({
         projectId: confirmDialog.projectId,
