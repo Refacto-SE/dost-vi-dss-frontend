@@ -1,6 +1,6 @@
 import { Card, CardContent } from "@/components/ui";
 import { DashboardData } from "@/types/dashboard";
-import { TrendingUp, CheckCircle } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 
 interface SuccessRateProps {
   successRateVal: DashboardData;

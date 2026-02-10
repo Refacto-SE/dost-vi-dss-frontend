@@ -7,6 +7,7 @@ interface FileUploadFieldProps {
   label: string;
   file?: File;
   onFileChange: (file: File) => void;
+  disabled?: boolean;
 }
 
 export function FileUploadField({
@@ -14,50 +15,31 @@ export function FileUploadField({
   label,
   file,
   onFileChange,
+  disabled = false,
 }: FileUploadFieldProps) {
   const [error, setError] = React.useState<string | null>(null);
 
   return (
     <div className="space-y-3">
       <Label className="text-base">{label}</Label>
-      <div className="border-2 border-dashed border-primary/30 rounded-lg p-6 hover:border-primary hover:bg-primary/5 transition-all duration-200">
+      <label
+        htmlFor={id}
+        className={`block border-2 border-dashed border-primary/30 rounded-lg p-6 transition-all duration-200 ${
+          disabled
+            ? "opacity-60 cursor-not-allowed bg-gray-50"
+            : "hover:border-primary hover:bg-primary/5 cursor-pointer"
+        }`}
+      >
         <div className="flex flex-col items-center gap-3">
-          <label
-            className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center cursor-pointer"
-            htmlFor={id}
-          >
+          <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
             <Upload className="w-6 h-6 text-primary" />
-            <div aria-live="polite" aria-atomic="true" className="sr-only">
-              {error && <span>{error}</span>}
-            </div>
-            <input
-              type="file"
-              accept=".pdf,.docx"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) {
-                  const maxSizeInMB = 100; // Maximum file size
-                  const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
-                  if (file.size > maxSizeInBytes) {
-                    setError(
-                      `File size exceeds ${maxSizeInMB}MB. Please upload a smaller file.`
-                    );
-                    return;
-                  }
-                  setError(null); // Clear error if file is valid
-                  onFileChange(file);
-                }
-              }}
-              className="hidden"
-              id={id}
-            />
-          </label>
-          <span
-            className="block px-4 py-2 text-primary text-center select-none"
-            style={{ pointerEvents: "none" }}
-          >
+          </div>
+          <span className="block px-4 py-2 text-primary text-center">
             {file ? file.name : "Choose File"}
           </span>
+          <div aria-live="polite" aria-atomic="true" className="sr-only">
+            {error && <span>{error}</span>}
+          </div>
         </div>
         {file && (
           <div className="mt-4 flex items-center gap-2 text-green-600 bg-green-50 p-3 rounded-lg">
@@ -65,7 +47,29 @@ export function FileUploadField({
             <span className="text-sm font-medium flex-1">{file.name}</span>
           </div>
         )}
-      </div>
+        <input
+          type="file"
+          accept=".pdf,.docx"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            if (file) {
+              const maxSizeInMB = 35; // Maximum file size
+              const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
+              if (file.size > maxSizeInBytes) {
+                setError(
+                  `File size exceeds ${maxSizeInMB}MB. Please upload a smaller file.`
+                );
+                return;
+              }
+              setError(null); // Clear error if file is valid
+              onFileChange(file);
+            }
+          }}
+          className="hidden"
+          id={id}
+          disabled={disabled}
+        />
+      </label>
     </div>
   );
 }

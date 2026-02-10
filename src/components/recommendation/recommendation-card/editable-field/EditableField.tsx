@@ -39,7 +39,7 @@ export function EditableField({
         >
           {options.map((opt) => (
             <option key={opt} value={opt}>
-              {opt}
+              {opt.charAt(0).toUpperCase() + opt.slice(1)}
             </option>
           ))}
         </select>

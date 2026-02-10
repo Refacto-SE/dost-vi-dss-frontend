@@ -1,0 +1,33 @@
+import { Button } from "@/components/ui/button";
+import { Brain, Loader2 } from "lucide-react";
+
+interface UploadSubmitButtonProps {
+  isProcessing: boolean;
+  uploadStep: "idle" | "uploading" | "evaluating" | "success" | "error";
+}
+
+export function UploadSubmitButton({
+  isProcessing,
+  uploadStep,
+}: UploadSubmitButtonProps) {
+  return (
+    <Button
+      type="submit"
+      className="w-full h-12 bg-primary hover:bg-primary/90 text-white shadow-lg hover:shadow-xl transition-all"
+      size="lg"
+      disabled={isProcessing || uploadStep === "success"}
+    >
+      {isProcessing ? (
+        <>
+          <Loader2 className="w-5 h-5 mr-2 animate-spin" />
+          {uploadStep === "uploading" ? "Uploading..." : "Evaluating..."}
+        </>
+      ) : (
+        <>
+          <Brain className="w-5 h-5 mr-2" />
+          Submit for AI Analysis
+        </>
+      )}
+    </Button>
+  );
+}

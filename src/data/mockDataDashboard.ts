@@ -64,20 +64,20 @@ const recentEvaluations = [
   },
 ];
 
-const flaggedProjects = [
-  {
-    title: "Solar Panel Manufacturing",
-    company: "GreenEnergy Corp.",
-    issue: "High equipment cost ratio",
-    risk: "high",
-  },
-  {
-    title: "Food Processing Automation",
-    company: "FoodTech Solutions",
-    issue: "Insufficient market research",
-    risk: "medium",
-  },
-];
+// const flaggedProjects = [
+//   {
+//     title: "Solar Panel Manufacturing",
+//     company: "GreenEnergy Corp.",
+//     issue: "High equipment cost ratio",
+//     risk: "high",
+//   },
+//   {
+//     title: "Food Processing Automation",
+//     company: "FoodTech Solutions",
+//     issue: "Insufficient market research",
+//     risk: "medium",
+//   },
+// ];
 
 const statsData: StatsData = {
   successRate: 88,

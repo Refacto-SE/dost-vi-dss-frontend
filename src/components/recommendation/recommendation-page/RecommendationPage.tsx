@@ -1,63 +1,128 @@
-import React from "react";
-import { Button } from "@/components/ui/button";
+"use client";
+
+import { useMemo } from "react";
+import { useRouter } from "next/navigation";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { AlertCircle } from "lucide-react";
+import { useEvaluationDetails, useProjectsMinimal } from "@/hooks/evaluation";
+import { useProjectSelection } from "@/stores";
+import { adaptEvaluationToRecommendations } from "@/utils/evaluation";
+import {
+  NoProjectSelectedState,
+  NoProjectsEmptyState,
+} from "@/components/empty-states";
+import { RecommendationsContentSkeleton } from "@/components/recommendation/RecommendationsPageStates";
+import { RecommendationPageHeader } from "@/components/recommendation/recommendation-header";
 import { ProjectSelector } from "@/components/project-selector";
-import { Download, Lightbulb } from "lucide-react";
+import { RecommendationActions } from "@/components/recommendation/recommendation-actions";
 import { RecommendationsList } from "@/components/recommendation/recommendations-list";
 import { AISummarySection } from "@/components/recommendation/ai-summary-section";
 import { RecommendationFeedback } from "@/components/recommendation/recommendation-feedback";
-import { useRecommendations } from "@/hooks/recommendation/useRecommendations";
 
-interface RecommendationsPageProps {
-  onNavigate: (page: string) => void;
-}
+/**
+ * RecommendationPage - Displays AI-generated recommendations for project improvement
+ */
+export function RecommendationPage() {
+  const router = useRouter();
+  const { selectedProjectId } = useProjectSelection();
+  const { data: projectsResponse, isLoading: isLoadingProjects } =
+    useProjectsMinimal();
+  const {
+    data: evaluationResponse,
+    isLoading,
+    error,
+  } = useEvaluationDetails(selectedProjectId);
 
-export function RecommendationsPage({ onNavigate }: RecommendationsPageProps) {
-  const recommendations = useRecommendations();
+  const hasProjects = (projectsResponse?.data?.length || 0) > 0;
+
+  const recommendations = useMemo(() => {
+    if (!evaluationResponse?.data) return [];
+    return adaptEvaluationToRecommendations(evaluationResponse.data);
+  }, [evaluationResponse]);
+
+  const adaptedProject = useMemo(() => {
+    if (!evaluationResponse?.data) {
+      return {
+        id: selectedProjectId || "",
+        title: "Unknown Project",
+        successRate: 0,
+      };
+    }
+
+    const evaluation = evaluationResponse.data;
+    return {
+      id: evaluation.project_id,
+      title: evaluation.project_title || "Unknown Project",
+      successRate: Math.round(evaluation.meta_evaluation.overall_success_rate),
+    };
+  }, [evaluationResponse, selectedProjectId]);
+
+  const onNavigate = (page: "prediction" | "reports") => {
+    router.push(page === "prediction" ? "/prediction" : "/reports");
+  };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
-      {/* Header */}
-      <div className="text-center mt-7">
-        <div className="flex items-center justify-center gap-2 mb-2">
-          <Lightbulb className="w-8 h-8 text-accent" />
-          <h1 className="text-3xl font-bold text-primary">
-            AI-Generated Recommendations
-          </h1>
+    <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
+      <RecommendationPageHeader />
+
+      {/* Loading State - page-level skeleton */}
+      {isLoadingProjects && (
+        <div className="animate-in fade-in-50 duration-300">
+          <div className="h-24 bg-linear-to-r from-blue-50 to-red-50 rounded-lg border border-blue-200/20 flex items-center justify-center">
+            <div className="flex items-center gap-2 text-gray-600">
+              <div
+                className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"
+                style={{ animationDelay: "0ms" }}
+              />
+              <div
+                className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"
+                style={{ animationDelay: "150ms" }}
+              />
+              <div
+                className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"
+                style={{ animationDelay: "300ms" }}
+              />
+            </div>
+          </div>
         </div>
-        <p className="text-muted-foreground">
-          Actionable insights to improve your project&apos;s success probability
-        </p>
-      </div>
+      )}
 
-      {/* Project Selector */}
-      <ProjectSelector />
+      {/* Show ProjectSelector only when projects exist */}
+      {!isLoadingProjects && hasProjects && <ProjectSelector />}
 
-      {/* Recommendations List */}
-      <RecommendationsList recommendations={recommendations} />
+      {/* Empty State - show when no projects exist */}
+      {!isLoadingProjects && !hasProjects && (
+        <div className="animate-in fade-in-50 duration-500">
+          <NoProjectsEmptyState />
+        </div>
+      )}
 
-      {/* AI Summary Section */}
-      <AISummarySection />
-
-      {/* Recommendation Feedback Section */}
-      <RecommendationFeedback recommendations={recommendations} />
-
-      {/* Action Buttons */}
-      <div className="flex gap-3 justify-center mb-6">
-        <Button
-          variant="outline"
-          onClick={() => onNavigate("prediction")}
-          className="border-primary text-primary hover:bg-primary/10"
-        >
-          Back to Predictions
-        </Button>
-        <Button
-          className="bg-primary hover:bg-primary/90"
-          onClick={() => onNavigate("reports")}
-        >
-          <Download className="w-4 h-4 mr-2" />
-          Export Full Report
-        </Button>
-      </div>
+      {/* Content area - only show when projects exist */}
+      {!isLoadingProjects && hasProjects && (
+        <>
+          {!selectedProjectId ? (
+            <NoProjectSelectedState />
+          ) : error ? (
+            <Alert className="border-destructive bg-red-50">
+              <AlertCircle className="w-4 h-4 text-destructive" />
+              <AlertDescription className="text-destructive">
+                <strong>Failed to load evaluation data.</strong>
+                <br />
+                {error.message}
+              </AlertDescription>
+            </Alert>
+          ) : isLoading || !evaluationResponse?.data ? (
+            <RecommendationsContentSkeleton />
+          ) : (
+            <>
+              <RecommendationsList recommendations={recommendations} />
+              <AISummarySection selectedProject={adaptedProject} />
+              <RecommendationFeedback recommendations={recommendations} />
+              <RecommendationActions onNavigate={onNavigate} />
+            </>
+          )}
+        </>
+      )}
     </div>
   );
 }

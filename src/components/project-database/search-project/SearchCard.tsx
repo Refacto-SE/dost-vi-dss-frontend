@@ -16,7 +16,7 @@ interface SearchCardProps {
 
 export function SearchCard({ searchTerm, onSearchChange }: SearchCardProps) {
   return (
-    <Card className=" shadow-md max-w-5xl mx-auto">
+    <Card className="bg-linear-to-r from-blue-50 to-red-50 border-blue/20 shadow-md max-w-5xl mx-auto">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-primary">
           <Search className="w-5 h-5" />

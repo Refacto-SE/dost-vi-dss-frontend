@@ -1,7 +1,6 @@
 "use client";
 
 import { User, Shield, Sliders as SlidersIcon } from "lucide-react";
-// import { useAuth } from "@/contexts/auth.context";
 import { Tabs, TabsList, TabsTrigger } from "../ui";
 import { SettingsHeader } from "./settings-header";
 import { GeneralTab } from "./general-tab";
@@ -46,7 +45,7 @@ export function Settings() {
   }
 
   return (
-    <div className=" max-w-5xl mx-auto mt-10 space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
       <SettingsHeader />
 
       <Tabs
@@ -54,7 +53,7 @@ export function Settings() {
         className="space-y-6"
       >
         <TabsList
-          className={`grid w-full ${isAdmin ? "grid-cols-3" : "grid-cols-2"} bg-gradient-to-r from-[#0033A0]/5 to-[#FCD116]/5 p-1`}
+          className={`grid w-full ${isAdmin ? "grid-cols-3" : "grid-cols-2"} bg-linear-to-r from-[#0033A0]/5 to-[#FCD116]/5 p-1`}
         >
           {isAdmin && (
             <TabsTrigger

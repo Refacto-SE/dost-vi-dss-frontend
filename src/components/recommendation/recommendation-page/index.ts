@@ -1,1 +1,1 @@
-export { RecommendationsPage } from "./RecommendationPage";
+export { RecommendationPage } from "./RecommendationPage";
