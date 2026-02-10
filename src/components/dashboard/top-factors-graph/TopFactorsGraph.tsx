@@ -62,8 +62,8 @@ export function TopFactorsGraph({ factorsList }: TopFactorsProps) {
                       entry.impact >= 85
                         ? "#10b981"
                         : entry.impact >= 75
-                          ? "#0033A0"
-                          : "#FCD116"
+                          ? "#FCD116"
+                          : "#CE1126"
                     }
                   />
                 ))}
