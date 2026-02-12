@@ -49,16 +49,6 @@ export function unwrapSingleApiResponse<T>(body: T | { data: T }): T {
   return body as T;
 }
 
-// successrate fallback
-export function ensureSuccessRate<T extends { overall_success_rate?: number }>(
-  item: T
-): T & { overall_success_rate: number } {
-  return {
-    ...item,
-    overall_success_rate: item.overall_success_rate ?? DEFAULT_SUCCESS_RATE,
-  };
-}
-
 export const getSuccessRateColor = (rate: number): string => {
   if (rate >= 70) return "text-green-600";
   if (rate >= 40) return "text-[#FCD116]";
@@ -68,6 +58,9 @@ export const getSuccessRateColor = (rate: number): string => {
 // formats budget (number or string) as PHP currency with 2 decimal places
 export function formatBudget(budget: number | string | undefined): string {
   if (!budget) return "";
+  if (typeof budget === "string" && /₱|PHP|,/.test(budget)) {
+    return budget;
+  }
   const numValue = typeof budget === "string" ? parseFloat(budget) : budget;
   if (isNaN(numValue)) return "";
   return new Intl.NumberFormat("en-PH", {

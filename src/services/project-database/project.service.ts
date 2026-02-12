@@ -11,7 +11,6 @@ import type { ApiResponse } from "@/types/api";
 import {
   unwrapApiResponse,
   unwrapSingleApiResponse,
-  ensureSuccessRate,
 } from "@/utils/project-database/projectDatabaseHelper";
 
 // Fetch all projects
@@ -25,7 +24,7 @@ export async function getProjects(
   >(API_ROUTES.PROJECT.LIST, { params });
 
   const projects = unwrapApiResponse(response.data, API_ROUTES.PROJECT.LIST);
-  return projects.map(ensureSuccessRate);
+  return projects;
 }
 
 // Search projects
@@ -39,7 +38,7 @@ export async function searchProjects(
   >(API_ROUTES.PROJECT.SEARCH, { params });
 
   const results = unwrapApiResponse(response.data, API_ROUTES.PROJECT.SEARCH);
-  return results.map(ensureSuccessRate);
+  return results;
 }
 
 // Update project status
@@ -58,5 +57,5 @@ export async function updateProjectStatus({
   );
 
   const project = unwrapSingleApiResponse(response.data);
-  return ensureSuccessRate(project);
+  return project;
 }

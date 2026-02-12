@@ -53,7 +53,7 @@ export function ProjectListItemComponent({
       ? project.overall_success_rate
       : 0;
   const budget = formatBudget(project.budget);
-  const lastUpdated = formatDate(project.created_at);
+  const lastUpdated = formatDate(project.last_updated);
 
   const handleViewDetails = () => {
     setSelectedProjectId(project.id);
