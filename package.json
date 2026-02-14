@@ -10,6 +10,7 @@
     "prepare": "husky",
     "format": "prettier --write .",
     "test": "vitest",
+    "test:run": "vitest run",
     "test:ui": "vitest --ui",
     "coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit"
@@ -71,10 +72,6 @@
     "*.{js,jsx,ts,tsx,json,css,md}": [
       "prettier --write",
       "eslint --fix"
-    ],
-    "jsdom": "^27.3.0",
-    "tailwindcss": "^4",
-    "typescript": "^5",
-    "vitest": "^4.0.15"
+    ]
   }
 }
