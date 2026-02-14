@@ -7,15 +7,14 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { getSuccessRateColor } from "@/utils/prediction";
-import { useProjectsMinimal } from "@/hooks/evaluation";
+import { useReconciledProjectSelection } from "@/hooks/evaluation";
 import { useProjectSelection } from "@/stores";
 import { NoProjectsInDropdown } from "@/components/empty-states";
 
 export function ProjectSelectDropdown() {
-  const { data: projectsResponse, isLoading } = useProjectsMinimal();
+  const { projects, isLoadingProjects } = useReconciledProjectSelection();
   const { selectedProjectId, setSelectedProjectId } = useProjectSelection();
-
-  const projects = projectsResponse?.data || [];
+  const isLoading = isLoadingProjects;
 
   // Get the selected project to display its title
   const selectedProject = projects.find((p) => p.id === selectedProjectId);
