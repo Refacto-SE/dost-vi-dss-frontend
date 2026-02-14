@@ -4,8 +4,10 @@ import { useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
-import { useEvaluationDetails, useProjectsMinimal } from "@/hooks/evaluation";
-import { useProjectSelection } from "@/stores";
+import {
+  useEvaluationDetails,
+  useReconciledProjectSelection,
+} from "@/hooks/evaluation";
 import { adaptEvaluationToRecommendations } from "@/utils/evaluation";
 import {
   NoProjectSelectedState,
@@ -24,16 +26,13 @@ import { RecommendationFeedback } from "@/components/recommendation/recommendati
  */
 export function RecommendationPage() {
   const router = useRouter();
-  const { selectedProjectId } = useProjectSelection();
-  const { data: projectsResponse, isLoading: isLoadingProjects } =
-    useProjectsMinimal();
+  const { hasProjects, isLoadingProjects, reconciledProjectId } =
+    useReconciledProjectSelection();
   const {
     data: evaluationResponse,
     isLoading,
     error,
-  } = useEvaluationDetails(selectedProjectId);
-
-  const hasProjects = (projectsResponse?.data?.length || 0) > 0;
+  } = useEvaluationDetails(reconciledProjectId);
 
   const recommendations = useMemo(() => {
     if (!evaluationResponse?.data) return [];
@@ -43,7 +42,7 @@ export function RecommendationPage() {
   const adaptedProject = useMemo(() => {
     if (!evaluationResponse?.data) {
       return {
-        id: selectedProjectId || "",
+        id: reconciledProjectId || "",
         title: "Unknown Project",
         successRate: 0,
       };
@@ -55,7 +54,7 @@ export function RecommendationPage() {
       title: evaluation.project_title || "Unknown Project",
       successRate: Math.round(evaluation.meta_evaluation.overall_success_rate),
     };
-  }, [evaluationResponse, selectedProjectId]);
+  }, [evaluationResponse, reconciledProjectId]);
 
   const onNavigate = (page: "prediction" | "reports") => {
     router.push(page === "prediction" ? "/prediction" : "/reports");
@@ -100,7 +99,7 @@ export function RecommendationPage() {
       {/* Content area - only show when projects exist */}
       {!isLoadingProjects && hasProjects && (
         <>
-          {!selectedProjectId ? (
+          {!reconciledProjectId ? (
             <NoProjectSelectedState />
           ) : error ? (
             <Alert className="border-destructive bg-red-50">

@@ -4,8 +4,10 @@ import { useMemo } from "react";
 import { Toaster } from "sonner";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { AlertCircle } from "lucide-react";
-import { useEvaluationDetails, useProjectsMinimal } from "@/hooks/evaluation";
-import { useProjectSelection } from "@/stores";
+import {
+  useEvaluationDetails,
+  useReconciledProjectSelection,
+} from "@/hooks/evaluation";
 import {
   adaptEvaluationToProjectProposal,
   adaptSectionScoresToContributingFactors,
@@ -28,16 +30,13 @@ import { ButtonsGroup } from "./buttons-group";
  * PredictionPage - Displays AI evaluation results with success predictions
  */
 export function PredictionPage() {
-  const { selectedProjectId } = useProjectSelection();
-  const { data: projectsResponse, isLoading: isLoadingProjects } =
-    useProjectsMinimal();
+  const { hasProjects, isLoadingProjects, reconciledProjectId } =
+    useReconciledProjectSelection();
   const {
     data: evaluationResponse,
     isLoading,
     error,
-  } = useEvaluationDetails(selectedProjectId);
-
-  const hasProjects = (projectsResponse?.data?.length || 0) > 0;
+  } = useEvaluationDetails(reconciledProjectId);
 
   const { selectedProject, contributingFactors, aiAnalysis } = useMemo(() => {
     if (!evaluationResponse?.data) {
@@ -95,7 +94,7 @@ export function PredictionPage() {
       {/* Content area - only show when projects exist */}
       {!isLoadingProjects && hasProjects && (
         <>
-          {!selectedProjectId ? (
+          {!reconciledProjectId ? (
             <NoProjectSelectedState />
           ) : error ? (
             <Alert className="border-destructive bg-red-50">
