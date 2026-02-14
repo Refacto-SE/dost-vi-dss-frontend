@@ -129,7 +129,7 @@ export function UploadStatusAlerts({
       )}
 
       {/* Error Message - More Actionable */}
-      {error && (
+      {error && !isProcessing && uploadStepInfo.step !== "success" && (
         <Alert className="border-red-500 bg-red-50 shadow-sm animate-in fade-in-50 duration-300">
           <AlertCircle className="w-5 h-5 text-red-600" />
           <AlertDescription className="space-y-2">

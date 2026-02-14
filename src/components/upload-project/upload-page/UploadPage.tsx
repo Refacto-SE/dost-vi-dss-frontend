@@ -68,6 +68,7 @@ export function UploadPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
 
     if (!files.proposal || !files.tna) {
       setError("Please upload both required documents");
@@ -146,6 +147,7 @@ export function UploadPage() {
         progress: 100,
         message: "Evaluation complete! Redirecting...",
       });
+      setError("");
 
       // Store project ID for auto-selection
       setSelectedProjectId(projectId);
