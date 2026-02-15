@@ -62,19 +62,19 @@ export function ActionItemsSection({
   const displayData = isEditing && editedData ? editedData : recommendation;
 
   const handleDetailChange = (index: number, value: string) => {
-    if (!editedData) return;
+    if (!editedData || !editedData.details) return;
     const newDetails = [...editedData.details];
     newDetails[index] = value;
     onEditedDataChange({ ...editedData, details: newDetails });
   };
 
   const handleAddDetail = () => {
-    if (!editedData) return;
+    if (!editedData || !editedData.details) return;
     onEditedDataChange({ ...editedData, details: [...editedData.details, ""] });
   };
 
   const handleRemoveDetail = (index: number) => {
-    if (!editedData) return;
+    if (!editedData || !editedData.details) return;
     const newDetails = editedData.details.filter((_, i) => i !== index);
     onEditedDataChange({ ...editedData, details: newDetails });
   };
@@ -87,7 +87,7 @@ export function ActionItemsSection({
       </h4>
       {isEditing ? (
         <div className="space-y-2">
-          {displayData.details.map((detail: string, index: number) => (
+          {displayData.details?.map((detail: string, index: number) => (
             <ActionItem
               key={index}
               detail={detail}
@@ -108,7 +108,7 @@ export function ActionItemsSection({
         </div>
       ) : (
         <ul className="space-y-2">
-          {displayData.details.map((detail: string, index: number) => (
+          {displayData.details?.map((detail: string, index: number) => (
             <ActionItem
               key={index}
               detail={detail}

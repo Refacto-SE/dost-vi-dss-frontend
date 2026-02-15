@@ -8,39 +8,24 @@ export const API_ROUTES = {
   },
   ANALYTICS: {
     DASHBOARD: "/analytics/dashboard",
-    EVALUATED_PROJECTS: "/analytics/evaluated-projects",
-    RECOMMENDATIONS: (projectId: string) =>
-      `/analytics/recommendations/${projectId}`,
   },
   EVALUATION: {
-    TRIGGER: (projectId: string) => `/projects/${projectId}/evaluate`,
-    GET_PROJECT: (projectId: string) => `/projects/${projectId}/evaluation`,
-    SUBMIT_FEEDBACK: (projectId: string) =>
-      `/projects/${projectId}/evaluation/feedback`,
-    GET_HISTORY: (projectId: string) => `/projects/${projectId}/evaluations`,
+    EVALUATE: "/evaluate",
+    GET_EVALUATION: (projectId: string) => `/evaluation/${projectId}`,
   },
   FILES: {
-    UPLOAD: (projectId: string) => `/projects/${projectId}/files`,
-    LIST: (projectId: string) => `/projects/${projectId}/files`,
-    DELETE: (projectId: string, fileId: string) =>
-      `/projects/${projectId}/files/${fileId}`,
-    CHECK_STATUS: (projectId: string) => `/projects/${projectId}/files/status`,
+    UPLOAD_FILES: "/files/upload",
   },
   HEALTH: {
     MAIN: "/health",
     ML_SERVICE: "/health/ml-service",
   },
   PROJECT: {
-    CREATE: "/project-proposals",
-    LIST: "/project-proposals",
-    BY_ID: (id: string) => `/project-proposals/${id}`,
-    UPDATE: (id: string) => `/project-proposals/${id}`,
-    DELETE: (id: string) => `/project-proposals/${id}`,
-    GET_FILE_METADATA: (id: string, documentType: string) =>
-      `/project-proposals/${id}/files/${documentType}`,
-    CHECK_FILES_STATUS: (id: string) => `/project-proposals/${id}/files/status`,
-    ASSIGN_SECTIONS: (id: string) => `/project-proposals/${id}/sections`,
-    UPDATE_STATUS: (id: string) => `/project-proposals/${id}/status`,
+    CREATE: "/projects",
+    LIST: "/projects",
+    SEARCH: "/projects/search",
+    UPDATE_STATUS: (id: string) => `/projects/${id}/status`,
+    LIST_MINIMAL: "/projects?view=minimal",
   },
   USERS: {
     LIST_ALL_ADMIN: "/users/admin/all",

@@ -1,0 +1,79 @@
+import { api } from "@/lib/api/client";
+import { API_ROUTES } from "@/lib/api/routes";
+import {
+  UploadFilesResponse,
+  EvaluateRequest,
+  EvaluateResponse,
+  ProjectsListResponse,
+  EvaluationDetailsResponse,
+} from "@/types/evaluation";
+
+/**
+ * Upload TNA and Project Proposal files
+ * @param tna - TNA file
+ * @param projectProposal - Project Proposal file
+ * @returns Array of uploaded file metadata with file tokens
+ */
+export async function uploadFiles(
+  tna: File,
+  projectProposal: File
+): Promise<UploadFilesResponse> {
+  const formData = new FormData();
+  formData.append("project_proposal", projectProposal);
+  formData.append("tna", tna);
+
+  const response = await api.post<UploadFilesResponse>(
+    API_ROUTES.FILES.UPLOAD_FILES,
+    formData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    }
+  );
+
+  return response.data;
+}
+
+/**
+ * Trigger evaluation for uploaded files
+ * @param request - Evaluation request with evaluator ID and file tokens
+ * @returns Project ID and success message
+ */
+export async function evaluateProject(
+  request: EvaluateRequest
+): Promise<EvaluateResponse> {
+  const response = await api.post<EvaluateResponse>(
+    API_ROUTES.EVALUATION.EVALUATE,
+    request
+  );
+
+  return response.data;
+}
+
+/**
+ * Fetch minimal project list for dropdown
+ * @returns Array of projects with basic info
+ */
+export async function fetchProjectsMinimal(): Promise<ProjectsListResponse> {
+  const response = await api.get<ProjectsListResponse>(
+    API_ROUTES.PROJECT.LIST_MINIMAL
+  );
+
+  return response.data;
+}
+
+/**
+ * Fetch complete evaluation details for a project
+ * @param projectId - Project ID
+ * @returns Complete evaluation data including sections and recommendations
+ */
+export async function fetchEvaluationDetails(
+  projectId: string
+): Promise<EvaluationDetailsResponse> {
+  const response = await api.get<EvaluationDetailsResponse>(
+    API_ROUTES.EVALUATION.GET_EVALUATION(projectId)
+  );
+
+  return response.data;
+}

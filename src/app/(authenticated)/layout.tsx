@@ -2,7 +2,7 @@
 
 import { AppLayoutComponent } from "@/components/app-layout";
 import { AuthLoadingScreen } from "@/components/auth/AuthLoadingScreen";
-import { useAuth } from "@/contexts/AuthContext";
+import { useAuth } from "@/contexts/auth.context";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 

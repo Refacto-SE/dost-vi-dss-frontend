@@ -8,10 +8,18 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Brain } from "lucide-react";
-import { useProject } from "@/components/project-selector/project-context/ProjectContext";
 
-export function AISummarySection() {
-  const { selectedProject } = useProject();
+interface ProjectMinimal {
+  id: string;
+  title: string;
+  successRate: number;
+}
+
+interface AISummarySectionProps {
+  selectedProject: ProjectMinimal;
+}
+
+export function AISummarySection({ selectedProject }: AISummarySectionProps) {
   const [aiSummary, setAiSummary] = useState("");
   const [isGeneratingSummary, setIsGeneratingSummary] = useState(false);
 

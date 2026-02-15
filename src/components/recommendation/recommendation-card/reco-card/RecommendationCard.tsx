@@ -12,30 +12,27 @@ import { Edit, Save, X } from "lucide-react";
 import {
   ImpactColors,
   Recommendation,
+  ImpactLevel,
 } from "@/types/recommendation/recommendation.type";
 import { toast } from "sonner";
 import { EditableField } from "@/components/recommendation/recommendation-card/editable-field/EditableField";
 import { TooltipButton } from "@/components/recommendation/recommendation-card/tooltip/TooltipButton";
 import { ActionItemsSection } from "@/components/recommendation/recommendation-card/action-items/ActionItemsSection";
 
-export const IMPACT_OPTIONS = [
-  "Low",
-  "Medium",
-  "High",
-  "Critical",
-  "Urgent",
-  "Emergency",
-  "Consideration",
-] as const;
+// Impact level options matching backend exactly
+export const IMPACT_OPTIONS: ImpactLevel[] = [
+  "low",
+  "medium",
+  "high",
+  "critical",
+];
 
+// Colors based on actual impact level, not section
 export const impactColors: ImpactColors = {
-  High: "bg-destructive/10 text-destructive border-destructive/30",
-  Critical: "bg-destructive/10 text-destructive border-destructive/30",
-  Urgent: "bg-orange-100 text-orange-700 border-orange-200",
-  Medium: "bg-accent/20 text-yellow-800 border-accent/40",
-  Low: "bg-green-100 text-green-700 border-green-200",
-  Consideration: "bg-gray-100 text-gray-700 border-gray-200",
-  Emergency: "bg-destructive/10 text-destructive border-destructive/30",
+  critical: "bg-red-100 text-red-800 border-red-300",
+  high: "bg-orange-100 text-orange-800 border-orange-300",
+  medium: "bg-yellow-100 text-yellow-800 border-yellow-300",
+  low: "bg-green-100 text-green-800 border-green-300",
 };
 
 interface RecommendationHeaderProps {
@@ -124,7 +121,9 @@ function RecommendationHeader({
                   variant="outline"
                   className={`text-xs ${impactColors[displayData.impact]}`}
                 >
-                  {displayData.impact} Impact
+                  {displayData.impact.charAt(0).toUpperCase() +
+                    displayData.impact.slice(1)}{" "}
+                  Impact
                 </Badge>
               </div>
               <CardTitle className="text-lg">{displayData.title}</CardTitle>
