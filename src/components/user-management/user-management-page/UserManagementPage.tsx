@@ -18,6 +18,8 @@ export function UserManagement() {
     firstName: "",
     lastName: "",
     role: "EVALUATOR",
+    office: "",
+    position: "",
   });
 
   const filteredUsers = users.filter(
@@ -45,6 +47,8 @@ export function UserManagement() {
       status: "active",
       evaluations: 0,
       lastActive: "Just now",
+      office: newUser.office,
+      position: newUser.position,
     };
 
     setUsers([...users, user]);
@@ -54,6 +58,8 @@ export function UserManagement() {
       firstName: "",
       lastName: "",
       role: "EVALUATOR",
+      office: "",
+      position: "",
     });
     setIsAddUserOpen(false);
     toast.success(`User ${user.name} added successfully`);

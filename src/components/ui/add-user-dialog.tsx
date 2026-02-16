@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -9,8 +12,16 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { UserPlus } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { UserPlus, ChevronRight, ChevronLeft, Check } from "lucide-react";
 import { SignupData } from "@/types/auth/auth.types";
+import { cn } from "@/lib/utils";
 
 interface AddUserDialogProps {
   open: boolean;
@@ -27,109 +38,253 @@ export function AddUserDialog({
   setNewUser,
   onAddUser,
 }: AddUserDialogProps) {
+  const [step, setStep] = useState(1);
+  const totalSteps = 3;
+
+  const handleOpenChange = (newOpen: boolean) => {
+    if (newOpen) setStep(1);
+    onOpenChange(newOpen);
+  };
+
+  const nextStep = () => setStep((s) => Math.min(s + 1, totalSteps));
+  const prevStep = () => setStep((s) => Math.max(s - 1, 1));
+
+  const isStepValid = () => {
+    if (step === 1) {
+      return (
+        newUser.firstName?.trim() &&
+        newUser.lastName?.trim() &&
+        newUser.email?.trim()
+      );
+    }
+    if (step === 2) {
+      return newUser.office?.trim() && newUser.position?.trim();
+    }
+    if (step === 3) {
+      return newUser.password?.trim();
+    }
+    return true;
+  };
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         <Button className="bg-[#0033A0] hover:bg-[#0033A0]/90">
           <UserPlus className="w-4 h-4 mr-2" /> Add New User
         </Button>
       </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Add New User</DialogTitle>
+      <DialogContent className="sm:max-w-[500px]">
+        <DialogHeader className="pr-12">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#0033A0]">
+              Step {step} of {totalSteps}
+            </span>
+            <div className="flex gap-1.5 pr-2">
+              {[1, 2, 3].map((s) => (
+                <div
+                  key={s}
+                  className={cn(
+                    "h-1.5 w-8 rounded-full transition-colors",
+                    s <= step ? "bg-[#0033A0]" : "bg-[#0033A0]/10"
+                  )}
+                />
+              ))}
+            </div>
+          </div>
+          <DialogTitle>
+            {step === 1 && "Personal Information"}
+            {step === 2 && "Office & Role"}
+            {step === 3 && "Account Security"}
+          </DialogTitle>
           <DialogDescription>
-            Create a new user account for the evaluation system
+            {step === 1 && "Start by identifying the new user"}
+            {step === 2 && "Specify their workspace and permissions"}
+            {step === 3 && "Set up their access credentials"}
           </DialogDescription>
         </DialogHeader>
-        <div className="space-y-4 py-4">
-          <div className="space-y-2">
-            <Label htmlFor="firstName">
-              First Name <span className="text-red-500">*</span>
-            </Label>
-            <Input
-              id="firstName"
-              placeholder="Enter first name"
-              value={newUser.firstName || ""}
-              onChange={(e) =>
-                setNewUser({ ...newUser, firstName: e.target.value })
-              }
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="lastName">
-              Last Name <span className="text-red-500">*</span>
-            </Label>
-            <Input
-              id="lastName"
-              placeholder="Enter last name"
-              value={newUser.lastName || ""}
-              onChange={(e) =>
-                setNewUser({ ...newUser, lastName: e.target.value })
-              }
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="email">
-              Email Address <span className="text-red-500">*</span>
-            </Label>
-            <Input
-              id="email"
-              type="email"
-              placeholder="name@dost.gov.ph"
-              value={newUser.email || ""}
-              onChange={(e) =>
-                setNewUser({ ...newUser, email: e.target.value })
-              }
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="role">
-              User Role <span className="text-red-500">*</span>
-            </Label>
-            <select
-              id="role"
-              value={newUser.role || "EVALUATOR"}
-              onChange={(e) =>
-                setNewUser({
-                  ...newUser,
-                  role: e.target.value as "ADMIN" | "EVALUATOR",
-                })
-              }
-              className="w-full h-10 px-3 py-2 text-sm border border-input bg-background rounded-md"
-            >
-              <option value="EVALUATOR">Evaluator</option>
-              <option value="ADMIN">Administrator</option>
-            </select>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="password">
-              Password <span className="text-red-500">*</span>
-            </Label>
-            <Input
-              id="password"
-              type="password"
-              placeholder="Enter password"
-              value={newUser.password || ""}
-              onChange={(e) =>
-                setNewUser({ ...newUser, password: e.target.value })
-              }
-            />
-          </div>
+
+        <div className="py-6 min-h-[280px]">
+          {step === 1 && (
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="firstName">
+                  First Name <span className="text-red-500">*</span>
+                </Label>
+                <Input
+                  id="firstName"
+                  placeholder="John"
+                  value={newUser.firstName || ""}
+                  onChange={(e) =>
+                    setNewUser({ ...newUser, firstName: e.target.value })
+                  }
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="lastName">
+                  Last Name <span className="text-red-500">*</span>
+                </Label>
+                <Input
+                  id="lastName"
+                  placeholder="Doe"
+                  value={newUser.lastName || ""}
+                  onChange={(e) =>
+                    setNewUser({ ...newUser, lastName: e.target.value })
+                  }
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="email">
+                  Email Address <span className="text-red-500">*</span>
+                </Label>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="john.doe@dost.gov.ph"
+                  value={newUser.email || ""}
+                  onChange={(e) =>
+                    setNewUser({ ...newUser, email: e.target.value })
+                  }
+                />
+              </div>
+            </div>
+          )}
+
+          {step === 2 && (
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="office">
+                  Office / Department <span className="text-red-500">*</span>
+                </Label>
+                <Input
+                  id="office"
+                  placeholder="e.g., Regional Office"
+                  value={newUser.office || ""}
+                  onChange={(e) =>
+                    setNewUser({ ...newUser, office: e.target.value })
+                  }
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="position">
+                  Position <span className="text-red-500">*</span>
+                </Label>
+                <Input
+                  id="position"
+                  placeholder="e.g., Regional Director"
+                  value={newUser.position || ""}
+                  onChange={(e) =>
+                    setNewUser({ ...newUser, position: e.target.value })
+                  }
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="role">
+                  User Role <span className="text-red-500">*</span>
+                </Label>
+                <Select
+                  value={newUser.role || "EVALUATOR"}
+                  onValueChange={(value) =>
+                    setNewUser({
+                      ...newUser,
+                      role: value as "ADMIN" | "EVALUATOR",
+                    })
+                  }
+                >
+                  <SelectTrigger id="role" className="w-full">
+                    <SelectValue placeholder="Select a role" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="EVALUATOR">Evaluator</SelectItem>
+                    <SelectItem value="ADMIN">Administrator</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          )}
+
+          {step === 3 && (
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="password">
+                  Login Password <span className="text-red-500">*</span>
+                </Label>
+                <Input
+                  id="password"
+                  type="password"
+                  placeholder="Create a strong password"
+                  value={newUser.password || ""}
+                  onChange={(e) =>
+                    setNewUser({ ...newUser, password: e.target.value })
+                  }
+                />
+                <p className="text-[10px] text-muted-foreground mt-1">
+                  Ensure the user changes this password upon their first login
+                  for security.
+                </p>
+              </div>
+              <div className="pt-4 p-4 rounded-lg bg-blue-50 border border-blue-100 dark:bg-blue-900/10 dark:border-blue-900/20">
+                <div className="flex gap-3">
+                  <div className="shrink-0 h-5 w-5 rounded-full bg-blue-500 flex items-center justify-center text-white">
+                    <Check className="h-3 w-3" />
+                  </div>
+                  <div>
+                    <h5 className="text-xs font-semibold text-blue-900 dark:text-blue-200">
+                      Ready to Create
+                    </h5>
+                    <p className="text-[10px] text-blue-700/80 dark:text-blue-300/80">
+                      All required information for{" "}
+                      <strong>
+                        {newUser.firstName} {newUser.lastName}
+                      </strong>{" "}
+                      has been collected.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
-        <div className="flex gap-2">
-          <Button
-            onClick={onAddUser}
-            className="flex-1 bg-[#0033A0] hover:bg-[#0033A0]/90"
-          >
-            <UserPlus className="w-4 h-4 mr-2" /> Add User
-          </Button>
-          <Button
-            onClick={() => onOpenChange(false)}
-            variant="outline"
-            className="flex-1"
-          >
-            Cancel
-          </Button>
+
+        <div className="flex items-center justify-between gap-3 pt-2">
+          {step > 1 ? (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={prevStep}
+              className="px-4"
+              size="sm"
+            >
+              <ChevronLeft className="w-4 h-4 mr-1" /> Back
+            </Button>
+          ) : (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => onOpenChange(false)}
+              className="px-4 border-muted-foreground/20"
+            >
+              Cancel
+            </Button>
+          )}
+
+          {step < totalSteps ? (
+            <Button
+              type="button"
+              onClick={nextStep}
+              disabled={!isStepValid()}
+              className="px-6 bg-[#0033A0] hover:bg-[#0033A0]/90 ml-auto"
+            >
+              Next Step <ChevronRight className="w-4 h-4 ml-2" />
+            </Button>
+          ) : (
+            <Button
+              onClick={onAddUser}
+              disabled={!isStepValid()}
+              className="px-6 bg-[#0033A0] hover:bg-[#0033A0]/90 ml-auto shadow-md"
+            >
+              <UserPlus className="w-4 h-4 mr-2" /> Complete Registration
+            </Button>
+          )}
         </div>
       </DialogContent>
     </Dialog>

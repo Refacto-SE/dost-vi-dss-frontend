@@ -6,4 +6,6 @@ export interface User {
   status: "active" | "inactive";
   evaluations: number;
   lastActive: string;
+  office?: string;
+  position?: string;
 }
