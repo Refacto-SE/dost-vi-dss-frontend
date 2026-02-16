@@ -21,10 +21,13 @@ import {
   mockUserProfile,
 } from "@/data/mockDataSettings";
 import { SettingsSkeleton } from "./SettingsSkeleton";
+import { useAuth } from "@/contexts/auth.context";
 
 export function Settings() {
-  const isAdmin = true;
-  // const { isAdmin } = useAuth();
+  const { user } = useAuth();
+
+  const isAdmin = user?.role === "ADMIN";
+
   const { data: settingsData, isLoading } = useSettings();
 
   const [userProfile, setUserProfile] = useState<UserProfile>(
@@ -96,6 +99,7 @@ export function Settings() {
           handleChangePassword={handleChangePassword}
           systemSettings={systemSettings}
           setSystemSettings={setSystemSettings}
+          isAdmin={isAdmin}
         />
       </Tabs>
     </div>
