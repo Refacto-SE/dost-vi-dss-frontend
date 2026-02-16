@@ -60,7 +60,7 @@ export function ProfileTab({
               </div>
               <div className="space-y-4">
                 <div>
-                  <Label htmlFor="department">Department</Label>
+                  <Label htmlFor="department">Office</Label>
                   <Input
                     id="department"
                     value={userProfile.department ?? ""}
