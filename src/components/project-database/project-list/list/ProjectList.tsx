@@ -6,7 +6,7 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+
 import { Database } from "lucide-react";
 import {
   ProjectListItem,
@@ -25,7 +25,7 @@ interface ProjectListProps {
     newClassification: ProjectStatus
   ) => void;
   onNavigate: (page: string) => void;
-  onClearSearch: () => void;
+  currentStatus?: ProjectStatus | null;
 }
 
 export function ProjectList({
@@ -35,7 +35,7 @@ export function ProjectList({
   hasSearchTerm,
   onClassificationSelect,
   onNavigate,
-  onClearSearch,
+  currentStatus,
 }: ProjectListProps) {
   if (isLoading) {
     return (
@@ -55,8 +55,22 @@ export function ProjectList({
   }
 
   const isDatabaseEmpty = totalProjectsCount === 0;
-  const isSearchEmpty =
+  const isFilteredEmpty =
     !isDatabaseEmpty && projects.length === 0 && hasSearchTerm;
+
+  const getEmptyStateMessage = () => {
+    if (currentStatus) {
+      const statusLabels: Record<ProjectStatus, string> = {
+        INPROGRESS: "Ongoing",
+        GRADUATED: "Graduated",
+        TERMINATED: "Terminated",
+        WITHDRAWN: "Withdrawn",
+      };
+      return `No ${statusLabels[currentStatus]} projects found.`;
+    }
+    return "No projects found matching your search criteria.";
+  };
+
   return (
     <Card className=" shadow-md max-w-5xl mx-auto">
       <CardHeader>
@@ -94,15 +108,12 @@ export function ProjectList({
           </div>
         )}
 
-        {isSearchEmpty && (
+        {isFilteredEmpty && (
           <div className="text-center py-12">
             <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
-            <p className="text-muted-foreground">
-              No projects found matching your search criteria.
+            <p className="text-muted-foreground text-lg">
+              {getEmptyStateMessage()}
             </p>
-            <Button variant="outline" className="mt-4" onClick={onClearSearch}>
-              Clear Search
-            </Button>
           </div>
         )}
       </CardContent>

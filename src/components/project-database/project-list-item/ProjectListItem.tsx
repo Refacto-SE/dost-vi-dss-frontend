@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId } from "react";
+import React, { useId, useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -18,6 +18,9 @@ import {
   Wallet,
   Gauge,
   Calendar,
+  MoreVertical,
+  Download,
+  Trash2,
 } from "lucide-react";
 import type {
   ProjectListItem as ProjectListItemType,
@@ -30,6 +33,7 @@ import {
   formatDate,
 } from "@/utils/project-database/projectDatabaseHelper";
 import { useProjectSelection } from "@/stores";
+import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 
 interface ProjectListItemProps {
   project: ProjectListItemType;
@@ -48,6 +52,23 @@ export function ProjectListItemComponent({
 }: ProjectListItemProps) {
   const { setSelectedProjectId } = useProjectSelection();
   const selectId = useId();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+        setIsMenuOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
+
   const successRate =
     typeof project.overall_success_rate === "number"
       ? project.overall_success_rate
@@ -60,13 +81,27 @@ export function ProjectListItemComponent({
     onNavigate("prediction");
   };
 
+  const handleConfirmDelete = async () => {
+    setIsDeleting(true);
+    // Simulate API call
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    console.log("Delete confirmed for project ID:", project.id);
+    setIsDeleting(false);
+    setIsDeleteDialogOpen(false);
+  };
+
   return (
-    <div className="border rounded-xl p-4 hover:shadow-md transition-shadow">
+    <div className="border rounded-xl p-5 hover:shadow-md transition-shadow">
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1">
-          <div className="mb-2">
+          <div className="mb-4">
             <div className="flex items-center gap-2 mb-1">
-              <h3 className="font-semibold text-lg">{project.project_title}</h3>
+              <h3
+                className="font-semibold text-lg truncate flex-1"
+                title={project.project_title}
+              >
+                {project.project_title}
+              </h3>
               <StatusBadge
                 status={""}
                 successRate={project.overall_success_rate ?? 0}
@@ -76,7 +111,7 @@ export function ProjectListItemComponent({
               {project.proponent?.name ?? ""}
             </p>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mt-3">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mt-5">
             <div className="flex items-center gap-2">
               <div className="h-8 px-3 bg-purple-100 rounded-full flex items-center justify-center shrink-0">
                 <Leaf className="w-4 h-4 text-purple-600" />
@@ -168,7 +203,7 @@ export function ProjectListItemComponent({
             </div>
           </div>
         </div>
-        <div className="flex flex-col gap-2">
+        <div className="flex gap-2 items-center">
           <Button
             size="sm"
             onClick={handleViewDetails}
@@ -177,8 +212,55 @@ export function ProjectListItemComponent({
             <Eye className="w-4 h-4 mr-2" />
             View Details
           </Button>
+
+          <div className="relative" ref={menuRef}>
+            <Button
+              size="icon"
+              variant="ghost"
+              className="h-8 w-8 bg-slate-100 hover:bg-slate-200 rounded-lg"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              <MoreVertical className="w-4 h-4 text-slate-600" />
+            </Button>
+
+            {isMenuOpen && (
+              <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border p-1 z-10 animate-in fade-in zoom-in-95 slide-in-from-top-2 duration-200">
+                <div className="flex flex-col gap-1">
+                  <button
+                    className="flex items-center w-full px-3 py-2 text-sm text-slate-600 hover:bg-slate-50 hover:text-blue-600 rounded-md transition-colors group text-left"
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      // Add export logic here
+                    }}
+                  >
+                    <Download className="w-4 h-4 mr-2 text-slate-400 group-hover:text-blue-600" />
+                    Export
+                  </button>
+                  <button
+                    className="flex items-center w-full px-3 py-2 text-sm text-red-600 hover:bg-red-50 rounded-md transition-colors group text-left"
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                      setIsDeleteDialogOpen(true);
+                    }}
+                  >
+                    <Trash2 className="w-4 h-4 mr-2 text-red-400 group-hover:text-red-600" />
+                    Delete
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
+
+      <ConfirmationDialog
+        open={isDeleteDialogOpen}
+        onOpenChange={setIsDeleteDialogOpen}
+        title="Delete Project"
+        description="Are you sure you want to delete this project?"
+        onConfirm={handleConfirmDelete}
+        isLoading={isDeleting}
+      />
     </div>
   );
 }

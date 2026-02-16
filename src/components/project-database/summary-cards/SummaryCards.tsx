@@ -1,14 +1,25 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Clock, Award, XCircle, LogOut } from "lucide-react";
-import { ProjectListItem } from "@/types/project-database";
+import {
+  ProjectListItem,
+  ProjectStatus,
+} from "@/types/project-database/project.type";
 import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
 
 interface SummaryCardsProps {
   projects: ProjectListItem[];
   isLoading?: boolean;
+  selectedStatus: ProjectStatus | null;
+  onStatusSelect: (status: ProjectStatus) => void;
 }
 
-export function SummaryCards({ projects, isLoading }: SummaryCardsProps) {
+export function SummaryCards({
+  projects,
+  isLoading,
+  selectedStatus,
+  onStatusSelect,
+}: SummaryCardsProps) {
   const ongoingCount = projects.filter((p) => p.status === "INPROGRESS").length;
   const graduatedCount = projects.filter(
     (p) => p.status === "GRADUATED"
@@ -22,7 +33,15 @@ export function SummaryCards({ projects, isLoading }: SummaryCardsProps) {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
-      <Card className="border-0 shadow-md bg-primary/10 h-20">
+      <Card
+        className={cn(
+          "border-0 shadow-md transition-all duration-200 cursor-pointer h-20",
+          selectedStatus === "INPROGRESS"
+            ? "ring-2 ring-primary bg-primary/20 scale-105"
+            : "bg-primary/10 hover:bg-primary/15"
+        )}
+        onClick={() => onStatusSelect("INPROGRESS")}
+      >
         <CardContent className="p-3 h-full">
           <div className="flex items-center justify-between h-full">
             <div>
@@ -42,7 +61,15 @@ export function SummaryCards({ projects, isLoading }: SummaryCardsProps) {
         </CardContent>
       </Card>
 
-      <Card className="border-0 shadow-md bg-emerald-50 h-20">
+      <Card
+        className={cn(
+          "border-0 shadow-md transition-all duration-200 cursor-pointer h-20",
+          selectedStatus === "GRADUATED"
+            ? "ring-2 ring-emerald-600 bg-emerald-100 scale-105"
+            : "bg-emerald-50 hover:bg-emerald-100/50"
+        )}
+        onClick={() => onStatusSelect("GRADUATED")}
+      >
         <CardContent className="p-3 h-full">
           <div className="flex items-center justify-between h-full">
             <div>
@@ -63,7 +90,15 @@ export function SummaryCards({ projects, isLoading }: SummaryCardsProps) {
       </Card>
 
       {/* Terminated Card */}
-      <Card className="border-0 shadow-md bg-amber-50 h-20">
+      <Card
+        className={cn(
+          "border-0 shadow-md transition-all duration-200 cursor-pointer h-20",
+          selectedStatus === "TERMINATED"
+            ? "ring-2 ring-amber-500 bg-amber-100 scale-105"
+            : "bg-amber-50 hover:bg-amber-100/50"
+        )}
+        onClick={() => onStatusSelect("TERMINATED")}
+      >
         <CardContent className="p-3 h-full">
           <div className="flex items-center justify-between h-full">
             <div>
@@ -83,7 +118,15 @@ export function SummaryCards({ projects, isLoading }: SummaryCardsProps) {
         </CardContent>
       </Card>
 
-      <Card className="border-0 shadow-md bg-destructive/10 h-20">
+      <Card
+        className={cn(
+          "border-0 shadow-md transition-all duration-200 cursor-pointer h-20",
+          selectedStatus === "WITHDRAWN"
+            ? "ring-2 ring-destructive bg-destructive/20 scale-105"
+            : "bg-destructive/10 hover:bg-destructive/15"
+        )}
+        onClick={() => onStatusSelect("WITHDRAWN")}
+      >
         <CardContent className="p-3 h-full">
           <div className="flex items-center justify-between h-full">
             <div>

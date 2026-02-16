@@ -18,6 +18,8 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     null
   );
 
+  const [statusFilter, setStatusFilter] = useState<ProjectStatus | null>(null);
+
   const { data, isLoading } = useProjects();
   const updateStatus = useUpdateProjectStatus();
 
@@ -47,20 +49,27 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     setConfirmDialog(null);
   };
 
-  const searchProject = useMemo(() => {
-    const projects = data ?? [];
+  const filteredProjects = useMemo(() => {
+    let projects = data ?? [];
+
+    // Filter by status if a filter is selected
+    if (statusFilter) {
+      projects = projects.filter((project) => project.status === statusFilter);
+    }
+
     const term = searchTerm.trim().toLowerCase();
     if (!term) return projects;
+
     return projects.filter(
       (project: ProjectListItem) =>
         (project.project_title?.toLowerCase().includes(term) ?? false) ||
         (project.proponent?.name?.toLowerCase().includes(term) ?? false) ||
         (project.sector?.toLowerCase().includes(term) ?? false)
     );
-  }, [data, searchTerm]);
+  }, [data, searchTerm, statusFilter]);
 
-  const handleClearSearch = () => {
-    setSearchTerm("");
+  const handleStatusSelect = (status: ProjectStatus) => {
+    setStatusFilter((prev) => (prev === status ? null : status));
   };
 
   return (
@@ -77,16 +86,21 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
 
       <SearchCard searchTerm={searchTerm} onSearchChange={setSearchTerm} />
 
-      <SummaryCards projects={searchProject} isLoading={isLoading} />
+      <SummaryCards
+        projects={data ?? []}
+        isLoading={isLoading}
+        selectedStatus={statusFilter}
+        onStatusSelect={handleStatusSelect}
+      />
 
       <ProjectList
-        projects={searchProject}
+        projects={filteredProjects}
         isLoading={isLoading}
         totalProjectsCount={data?.length ?? 0}
-        hasSearchTerm={searchTerm.trim().length > 0}
+        hasSearchTerm={searchTerm.trim().length > 0 || !!statusFilter}
         onClassificationSelect={handleClassificationSelect}
         onNavigate={onNavigate}
-        onClearSearch={handleClearSearch}
+        currentStatus={statusFilter}
       />
 
       <ConfirmationDialog
