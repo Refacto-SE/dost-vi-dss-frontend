@@ -67,13 +67,7 @@ export const mockDashboardData: DashboardData = {
   evaluation: recentEvaluations.map((e) => ({
     id: String(e.id),
     title: e.title,
-    proponent: {
-      id: String(e.id),
-      name: e.company,
-      address: "",
-      email: "",
-      contact_number: "",
-    },
+    proponent: e.company,
     status:
       e.status === "successful"
         ? "Successful"
