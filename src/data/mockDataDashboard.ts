@@ -21,14 +21,6 @@ const factorsData = [
   },
 ];
 
-const sectorData = [
-  { name: "Manufacturing", value: 35, color: "#0033A0" },
-  { name: "Agriculture", value: 25, color: "#CE1126" },
-  { name: "ICT", value: 20, color: "#FCD116" },
-  { name: "Healthcare", value: 12, color: "#34d399" },
-  { name: "Others", value: 8, color: "#a78bfa" },
-];
-
 const recentEvaluations = [
   {
     id: 1,
@@ -64,24 +56,11 @@ const recentEvaluations = [
   },
 ];
 
-// const flaggedProjects = [
-//   {
-//     title: "Solar Panel Manufacturing",
-//     company: "GreenEnergy Corp.",
-//     issue: "High equipment cost ratio",
-//     risk: "high",
-//   },
-//   {
-//     title: "Food Processing Automation",
-//     company: "FoodTech Solutions",
-//     issue: "Insufficient market research",
-//     risk: "medium",
-//   },
-// ];
-
 const statsData: StatsData = {
   successRate: 88,
   totalProjects: 247,
+  evaluatedProjects: 247,
+  successfulProjects: 217,
 };
 
 export const mockDashboardData: DashboardData = {
@@ -112,12 +91,10 @@ export const mockDashboardData: DashboardData = {
     factor: f.factor,
     impact: f.impact,
   })),
-  sectorData: sectorData.map((s) => ({
-    factor: s.name,
-    impact: s.value,
-  })),
   statsData: {
     successRate: statsData.successRate,
     totalProjects: statsData.totalProjects,
+    evaluatedProjects: 0,
+    successfulProjects: 0,
   },
 };

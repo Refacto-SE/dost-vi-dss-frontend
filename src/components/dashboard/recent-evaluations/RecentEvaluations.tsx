@@ -30,7 +30,7 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
                 <div className="flex-1">
                   <h4 className="font-medium text-sm">{evaluation.title}</h4>
                   <p className="text-xs text-muted-foreground">
-                    {evaluation.proponent.name}
+                    {evaluation.proponent}
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {evaluation.evaluation_date}
