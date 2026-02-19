@@ -3,25 +3,26 @@
 import { User, Shield, Sliders as SlidersIcon } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "../ui";
 import { SettingsHeader } from "./settings-header";
-import { GeneralTab } from "./general-tab";
+// import { GeneralTab } from "./general-tab";
 import { ProfileTab } from "./profile-tab";
-import { SecurityTab } from "./security-tab";
+// import { SecurityTab } from "./security-tab";
 import { useSettings } from "@/hooks/settings";
 import {
-  handleChangePassword,
+  // handleChangePassword,
   handleSaveProfile,
-  handleSaveThresholds,
+  // handleSaveThresholds,
 } from "@/utils/settings";
 import { useState } from "react";
 import { UserProfile } from "@/types/auth";
 import {
-  mockPasswordData,
-  mockSystemSettings,
-  mockThresholdSettings,
+  // mockPasswordData,
+  // mockSystemSettings,
+  // mockThresholdSettings,
   mockUserProfile,
 } from "@/data/mockDataSettings";
 import { SettingsSkeleton } from "./SettingsSkeleton";
 import { useAuth } from "@/contexts/auth.context";
+import { allSettingsData } from "@/types/settings";
 
 export function Settings() {
   const { user } = useAuth();
@@ -30,18 +31,18 @@ export function Settings() {
 
   const { data: settingsData, isLoading } = useSettings();
 
-  const [userProfile, setUserProfile] = useState<UserProfile>(
-    settingsData?.profile ?? mockUserProfile
-  );
-  const [systemSettings, setSystemSettings] = useState(
-    settingsData?.system ?? mockSystemSettings
-  );
-  const [thresholdSettings, setThresholdSettings] = useState(
-    settingsData?.threshold ?? mockThresholdSettings
-  );
-  const [passwordData, setPasswordData] = useState(
-    settingsData?.password ?? mockPasswordData
-  );
+  const userData = allSettingsData(settingsData ?? mockUserProfile);
+
+  const [userProfile, setUserProfile] = useState<UserProfile>(userData.profile);
+  // const [systemSettings, setSystemSettings] = useState(
+  //   settingsData?.system ?? mockSystemSettings
+  // );
+  // const [thresholdSettings, setThresholdSettings] = useState(
+  //   settingsData?.threshold ?? mockThresholdSettings
+  // );
+  // const [passwordData, setPasswordData] = useState(
+  //   settingsData?.password ?? mockPasswordData
+  // );
 
   if (isLoading) {
     return <SettingsSkeleton />;
@@ -82,25 +83,25 @@ export function Settings() {
             Security
           </TabsTrigger>
         </TabsList>
-        <GeneralTab
+        {/* <GeneralTab
           isAdmin={isAdmin}
           handleSaveThresholds={handleSaveThresholds}
           thresholdSettings={thresholdSettings}
           setThresholdSettings={setThresholdSettings}
-        />
+        /> */}
         <ProfileTab
           userProfile={userProfile}
           setUserProfile={setUserProfile}
           handleSaveProfile={handleSaveProfile}
         />
-        <SecurityTab
+        {/* <SecurityTab
           passwordData={passwordData}
           setPasswordData={setPasswordData}
           handleChangePassword={handleChangePassword}
           systemSettings={systemSettings}
           setSystemSettings={setSystemSettings}
           isAdmin={isAdmin}
-        />
+        /> */}
       </Tabs>
     </div>
   );
