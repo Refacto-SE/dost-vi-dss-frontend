@@ -1,3 +1,5 @@
+import type { ApiPaginationMeta } from "@/types/api";
+
 export type ProjectStatus =
   | "INPROGRESS"
   | "GRADUATED"
@@ -40,10 +42,14 @@ export interface ProjectListItem {
 export interface GetProjectsParams {
   status?: "INPROGRESS" | "TERMINATED" | "GRADUATED" | "WITHDRAWN";
   proponent_id?: string;
+  page?: number;
+  limit?: number;
+  view?: "minimal";
 }
 
 export interface GetProjectsResponse {
   data: ProjectListItem[];
+  meta?: ApiPaginationMeta;
 }
 
 export interface UpdateProjectStatusParams {
@@ -62,6 +68,11 @@ export interface CreateProjectParams {
 
 export interface SearchProjectsParams {
   query?: string;
+  status?: "INPROGRESS" | "TERMINATED" | "GRADUATED" | "WITHDRAWN";
+  proponent_id?: string;
+  page?: number;
+  limit?: number;
+  view?: "minimal";
 }
 
 export interface ProjectSearchResult {
@@ -75,4 +86,14 @@ export interface ProjectSearchResult {
   budget?: number;
   duration_months?: number;
   sector?: string;
+}
+
+export interface PaginatedProjectsResponse {
+  data: ProjectListItem[];
+  meta: ApiPaginationMeta;
+}
+
+export interface PaginatedProjectSearchResponse {
+  data: ProjectSearchResult[];
+  meta: ApiPaginationMeta;
 }

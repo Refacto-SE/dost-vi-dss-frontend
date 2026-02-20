@@ -1,44 +1,44 @@
 import {
   GetProjectsParams,
+  PaginatedProjectSearchResponse,
+  PaginatedProjectsResponse,
   ProjectListItem,
-  UpdateProjectStatusParams,
-  SearchProjectsParams,
   ProjectSearchResult,
+  SearchProjectsParams,
+  UpdateProjectStatusParams,
 } from "@/types/project-database";
 import { api } from "@/lib/api/client";
 import { API_ROUTES } from "@/lib/api/routes";
-import type { ApiResponse } from "@/types/api";
+import type { ApiPaginationMeta, ApiResponse } from "@/types/api";
 import {
-  unwrapApiResponse,
+  unwrapPaginatedApiResponse,
   unwrapSingleApiResponse,
 } from "@/utils/project-database/projectDatabaseHelper";
 
 // Fetch all projects
 export async function getProjects(
   params?: GetProjectsParams
-): Promise<ProjectListItem[]> {
+): Promise<PaginatedProjectsResponse> {
   const response = await api.get<
     | ProjectListItem[]
-    | { data: ProjectListItem[] }
-    | ApiResponse<ProjectListItem[]>
+    | { data: ProjectListItem[]; meta?: ApiPaginationMeta }
+    | ApiResponse<ProjectListItem[], ApiPaginationMeta>
   >(API_ROUTES.PROJECT.LIST, { params });
 
-  const projects = unwrapApiResponse(response.data, API_ROUTES.PROJECT.LIST);
-  return projects;
+  return unwrapPaginatedApiResponse(response.data, API_ROUTES.PROJECT.LIST);
 }
 
 // Search projects
 export async function searchProjects(
   params?: SearchProjectsParams
-): Promise<ProjectSearchResult[]> {
+): Promise<PaginatedProjectSearchResponse> {
   const response = await api.get<
     | ProjectSearchResult[]
-    | { data: ProjectSearchResult[] }
-    | ApiResponse<ProjectSearchResult[]>
+    | { data: ProjectSearchResult[]; meta?: ApiPaginationMeta }
+    | ApiResponse<ProjectSearchResult[], ApiPaginationMeta>
   >(API_ROUTES.PROJECT.SEARCH, { params });
 
-  const results = unwrapApiResponse(response.data, API_ROUTES.PROJECT.SEARCH);
-  return results;
+  return unwrapPaginatedApiResponse(response.data, API_ROUTES.PROJECT.SEARCH);
 }
 
 // Update project status
@@ -58,4 +58,13 @@ export async function updateProjectStatus({
 
   const project = unwrapSingleApiResponse(response.data);
   return project;
+}
+
+// Delete a project
+export async function deleteProject(projectId: string): Promise<void> {
+  if (!projectId) {
+    throw new Error("Invalid projectId");
+  }
+
+  await api.delete(API_ROUTES.PROJECT.DELETE(projectId));
 }

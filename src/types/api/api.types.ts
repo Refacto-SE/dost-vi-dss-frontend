@@ -1,6 +1,6 @@
 import { InternalAxiosRequestConfig } from "axios";
 
-export interface ApiResponse<T> {
+export interface ApiResponse<T, M = Record<string, unknown>> {
   success: boolean;
   statusCode: number;
   message: string;
@@ -8,7 +8,7 @@ export interface ApiResponse<T> {
   timestamp: string;
   path: string;
   data: T;
-  meta?: Record<string, unknown>;
+  meta?: M;
 }
 
 export interface ApiPaginationMeta {

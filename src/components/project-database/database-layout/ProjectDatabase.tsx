@@ -4,12 +4,15 @@ import {
   ProjectStatus,
   SimpleDatabasePageProps,
   ConfirmDialogState,
-  ProjectListItem,
 } from "@/types/project-database/project.type";
 import { SearchCard } from "@/components/project-database/search-project";
 import { SummaryCards } from "@/components/project-database/summary-cards";
 import { ProjectList } from "@/components/project-database/project-list/list";
-import { useProjects, useUpdateProjectStatus } from "@/hooks/project-database";
+import {
+  useProjects,
+  useSearchProjects,
+  useUpdateProjectStatus,
+} from "@/hooks/project-database";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 
 export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
@@ -17,11 +20,44 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const [confirmDialog, setConfirmDialog] = useState<ConfirmDialogState | null>(
     null
   );
-
   const [statusFilter, setStatusFilter] = useState<ProjectStatus | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const pageLimit = 10;
+  const normalizedSearchTerm = searchTerm.trim();
+  const isSearching = normalizedSearchTerm.length > 0;
 
-  const { data, isLoading } = useProjects();
+  const listParams = useMemo(
+    () => ({
+      status: statusFilter ?? undefined,
+      page: currentPage,
+      limit: pageLimit,
+    }),
+    [statusFilter, currentPage]
+  );
+
+  const searchParams = useMemo(
+    () => ({
+      query: normalizedSearchTerm,
+      status: statusFilter ?? undefined,
+      page: currentPage,
+      limit: pageLimit,
+    }),
+    [normalizedSearchTerm, statusFilter, currentPage]
+  );
+
+  const listQuery = useProjects(listParams);
+  const searchQuery = useSearchProjects(searchParams);
+  const activeQuery = isSearching ? searchQuery : listQuery;
+  const projects = activeQuery.data?.data ?? [];
+  const paginationMeta = activeQuery.data?.meta;
+  const isLoading = activeQuery.isLoading;
+  const isFetching = activeQuery.isFetching;
   const updateStatus = useUpdateProjectStatus();
+
+  const handleSearchChange = (value: string) => {
+    setSearchTerm(value);
+    setCurrentPage(1);
+  };
 
   const handleClassificationSelect = (
     projectId: string,
@@ -49,27 +85,9 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     setConfirmDialog(null);
   };
 
-  const filteredProjects = useMemo(() => {
-    let projects = data ?? [];
-
-    // Filter by status if a filter is selected
-    if (statusFilter) {
-      projects = projects.filter((project) => project.status === statusFilter);
-    }
-
-    const term = searchTerm.trim().toLowerCase();
-    if (!term) return projects;
-
-    return projects.filter(
-      (project: ProjectListItem) =>
-        (project.project_title?.toLowerCase().includes(term) ?? false) ||
-        (project.proponent?.name?.toLowerCase().includes(term) ?? false) ||
-        (project.sector?.toLowerCase().includes(term) ?? false)
-    );
-  }, [data, searchTerm, statusFilter]);
-
   const handleStatusSelect = (status: ProjectStatus) => {
     setStatusFilter((prev) => (prev === status ? null : status));
+    setCurrentPage(1);
   };
 
   return (
@@ -84,20 +102,27 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
         </p>
       </div>
 
-      <SearchCard searchTerm={searchTerm} onSearchChange={setSearchTerm} />
+      <SearchCard searchTerm={searchTerm} onSearchChange={handleSearchChange} />
 
       <SummaryCards
-        projects={data ?? []}
-        isLoading={isLoading}
+        projects={projects}
+        isLoading={isLoading || isFetching}
         selectedStatus={statusFilter}
         onStatusSelect={handleStatusSelect}
       />
 
       <ProjectList
-        projects={filteredProjects}
+        projects={projects}
         isLoading={isLoading}
-        totalProjectsCount={data?.length ?? 0}
-        hasSearchTerm={searchTerm.trim().length > 0 || !!statusFilter}
+        isFetching={isFetching}
+        totalProjectsCount={paginationMeta?.totalCount ?? projects.length}
+        itemCount={paginationMeta?.itemCount ?? projects.length}
+        currentPage={paginationMeta?.page ?? currentPage}
+        pageCount={paginationMeta?.pageCount ?? 1}
+        hasNextPage={paginationMeta?.hasNextPage ?? false}
+        hasPreviousPage={paginationMeta?.hasPreviousPage ?? currentPage > 1}
+        onPageChange={setCurrentPage}
+        hasSearchTerm={normalizedSearchTerm.length > 0 || !!statusFilter}
         onClassificationSelect={handleClassificationSelect}
         onNavigate={onNavigate}
         currentStatus={statusFilter}

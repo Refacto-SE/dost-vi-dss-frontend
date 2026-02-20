@@ -6,18 +6,26 @@ import {
   CardTitle,
   CardDescription,
 } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 import { Database } from "lucide-react";
 import {
   ProjectListItem,
   ProjectStatus,
 } from "@/types/project-database/project.type";
-import { ProjectListItemComponent } from "@/components/project-database/project-list-item/ProjectListItem";
+import { ProjectListItemComponent } from "@/components/project-database/project-list-item/project-list-item/ProjectListItem";
 import { ProjectListSkeleton } from "../list-skeleton";
 interface ProjectListProps {
   projects: ProjectListItem[];
   isLoading: boolean;
+  isFetching?: boolean;
   totalProjectsCount: number;
+  itemCount: number;
+  currentPage: number;
+  pageCount: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+  onPageChange: (page: number) => void;
   hasSearchTerm: boolean;
   onClassificationSelect: (
     projectId: string,
@@ -31,7 +39,14 @@ interface ProjectListProps {
 export function ProjectList({
   projects,
   isLoading,
+  isFetching,
   totalProjectsCount,
+  itemCount,
+  currentPage,
+  pageCount,
+  hasNextPage,
+  hasPreviousPage,
+  onPageChange,
   hasSearchTerm,
   onClassificationSelect,
   onNavigate,
@@ -54,9 +69,8 @@ export function ProjectList({
     );
   }
 
-  const isDatabaseEmpty = totalProjectsCount === 0;
-  const isFilteredEmpty =
-    !isDatabaseEmpty && projects.length === 0 && hasSearchTerm;
+  const isDatabaseEmpty = totalProjectsCount === 0 && !hasSearchTerm;
+  const isFilteredEmpty = projects.length === 0 && hasSearchTerm;
 
   const getEmptyStateMessage = () => {
     if (currentStatus) {
@@ -79,8 +93,7 @@ export function ProjectList({
             Project Proposals
           </CardTitle>
           <CardDescription className="text-right">
-            {projects.length} {projects.length === 1 ? "project" : "projects"}{" "}
-            found
+            {itemCount} on this page • {totalProjectsCount} total
           </CardDescription>
         </div>
       </CardHeader>
@@ -114,6 +127,30 @@ export function ProjectList({
             <p className="text-muted-foreground text-lg">
               {getEmptyStateMessage()}
             </p>
+          </div>
+        )}
+
+        {pageCount > 1 && projects.length > 0 && (
+          <div className="flex items-center justify-between pt-6">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => onPageChange(currentPage - 1)}
+              disabled={!hasPreviousPage || isFetching}
+            >
+              Previous
+            </Button>
+            <p className="text-sm text-muted-foreground">
+              Page {currentPage} of {pageCount}
+            </p>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => onPageChange(currentPage + 1)}
+              disabled={!hasNextPage || isFetching}
+            >
+              Next
+            </Button>
           </div>
         )}
       </CardContent>

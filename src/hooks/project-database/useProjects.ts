@@ -1,5 +1,10 @@
 "use client";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { projectService } from "@/services/project-database";
 import {
   GetProjectsParams,
@@ -24,6 +29,7 @@ export function useProjects(params?: GetProjectsParams) {
   return useQuery({
     queryKey: projectKeys.list(params),
     queryFn: () => projectService.getProjects(params),
+    placeholderData: keepPreviousData,
   });
 }
 
@@ -32,7 +38,8 @@ export function useSearchProjects(params?: SearchProjectsParams) {
   return useQuery({
     queryKey: projectKeys.search(params),
     queryFn: () => projectService.searchProjects(params),
-    enabled: !!params?.query,
+    enabled: !!params?.query?.trim(),
+    placeholderData: keepPreviousData,
   });
 }
 
@@ -48,6 +55,17 @@ export function useUpdateProjectStatus() {
         projectKeys.detail(updatedProject.id),
         updatedProject
       );
+    },
+  });
+}
+
+// delete project
+export function useDeleteProject() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (projectId: string) => projectService.deleteProject(projectId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: projectKeys.lists() });
     },
   });
 }
