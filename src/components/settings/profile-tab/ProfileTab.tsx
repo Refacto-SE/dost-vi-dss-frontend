@@ -48,18 +48,12 @@ export function ProfileTab({
                   />
                 </div>
                 <div>
-                  <Label htmlFor="email">
-                    Email Address{" "}
-                    <p className="text-red-700 text-xs">
-                      *This field is not editable*
-                    </p>
-                  </Label>
+                  <Label htmlFor="email">Email Address </Label>
                   <Input
                     id="email"
                     type="email"
                     value={profile.email}
-                    readOnly
-                    className="text-[#0033A0]"
+                    disabled
                   />
                 </div>
               </div>
