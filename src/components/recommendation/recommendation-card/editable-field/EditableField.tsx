@@ -7,8 +7,9 @@ interface EditableFieldProps {
   value: string;
   onChange: (value: string) => void;
   type?: "input" | "textarea" | "select";
-  options?: readonly string[];
+  options?: readonly (string | { label: string; value: string })[];
   rows?: number;
+  maxLength?: number;
   inputClassName?: string;
 }
 
@@ -19,27 +20,44 @@ export function EditableField({
   type = "input",
   options,
   rows = 2,
+  maxLength,
   inputClassName = "",
 }: EditableFieldProps) {
+  const shouldShowCounter =
+    typeof maxLength === "number" && (type === "input" || type === "textarea");
+
+  const normalizedOptions =
+    options?.map((option) =>
+      typeof option === "string"
+        ? {
+            label: option.charAt(0).toUpperCase() + option.slice(1),
+            value: option,
+          }
+        : option
+    ) ?? [];
+
   return (
-    <div>
-      <Label className="text-xs text-muted-foreground mb-1">{label}</Label>
+    <div className="space-y-1.5 min-w-0 max-w-full">
+      <Label className="text-xs font-medium text-muted-foreground">
+        {label}
+      </Label>
       {type === "textarea" ? (
         <Textarea
           value={value}
           onChange={(e) => onChange(e.target.value)}
           rows={rows}
-          className={`text-sm resize-none ${inputClassName}`}
+          maxLength={maxLength}
+          className={`text-sm min-w-0 max-w-full bg-background/90 border-border/80 focus-visible:ring-1 focus-visible:ring-primary/40 ${inputClassName}`}
         />
       ) : type === "select" && options ? (
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full h-8 text-sm border border-input bg-background px-3 py-1 rounded-md"
+          className="w-full h-9 text-sm border border-border/80 bg-background/90 px-3 rounded-md focus:outline-none focus:ring-1 focus:ring-primary/40"
         >
-          {options.map((opt) => (
-            <option key={opt} value={opt}>
-              {opt.charAt(0).toUpperCase() + opt.slice(1)}
+          {normalizedOptions.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
             </option>
           ))}
         </select>
@@ -47,8 +65,14 @@ export function EditableField({
         <Input
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className={`h-8 text-sm ${inputClassName}`}
+          maxLength={maxLength}
+          className={`h-9 min-w-0 max-w-full text-sm bg-background/90 border-border/80 focus-visible:ring-1 focus-visible:ring-primary/40 ${inputClassName}`}
         />
+      )}
+      {shouldShowCounter && (
+        <p className="text-[11px] text-muted-foreground text-right">
+          {value.length}/{maxLength}
+        </p>
       )}
     </div>
   );
