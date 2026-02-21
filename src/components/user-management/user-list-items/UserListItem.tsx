@@ -30,10 +30,13 @@ export function UserListItem({
   onToggleStatus,
   onDelete,
 }: UserListItemProps) {
-  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
+  const [confirmStatusOpen, setConfirmStatusOpen] = useState(false);
+  const isDeactivating = user.status === "active";
   return (
     <>
-      <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+      {/* Delete Confirmation Dialog */}
+      <Dialog open={confirmDeleteOpen} onOpenChange={setConfirmDeleteOpen}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Confirm Delete</DialogTitle>
@@ -46,7 +49,7 @@ export function UserListItem({
             <Button
               className="bg-[#CE1126] text-white flex-1"
               onClick={() => {
-                setConfirmOpen(false);
+                setConfirmDeleteOpen(false);
                 onDelete(user.id);
               }}
             >
@@ -55,7 +58,54 @@ export function UserListItem({
             <Button
               variant="outline"
               className="flex-1"
-              onClick={() => setConfirmOpen(false)}
+              onClick={() => setConfirmDeleteOpen(false)}
+            >
+              Cancel
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Status Toggle Confirmation Dialog */}
+      <Dialog open={confirmStatusOpen} onOpenChange={setConfirmStatusOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              {isDeactivating ? "Deactivate User" : "Activate User"}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="py-2">
+            <p className="mb-3">
+              Are you sure you want to{" "}
+              <span className="font-semibold">
+                {isDeactivating ? "deactivate" : "activate"}
+              </span>{" "}
+              <span className="font-semibold">{user.name}</span>?
+            </p>
+            {isDeactivating && (
+              <p className="text-sm text-muted-foreground">
+                This user will be unable to access the system.
+              </p>
+            )}
+          </div>
+          <div className="flex gap-2 mt-4">
+            <Button
+              className={`flex-1 ${
+                isDeactivating
+                  ? "bg-[#CE1126] hover:bg-[#CE1126]/90"
+                  : "bg-[#0033A0] hover:bg-[#0033A0]/90"
+              } text-white`}
+              onClick={() => {
+                setConfirmStatusOpen(false);
+                onToggleStatus(user.id);
+              }}
+            >
+              {isDeactivating ? "Deactivate" : "Activate"}
+            </Button>
+            <Button
+              variant="outline"
+              className="flex-1"
+              onClick={() => setConfirmStatusOpen(false)}
             >
               Cancel
             </Button>
@@ -134,7 +184,7 @@ export function UserListItem({
           <Button
             variant="outline"
             size="sm"
-            onClick={() => onToggleStatus(user.id)}
+            onClick={() => setConfirmStatusOpen(true)}
           >
             {user.status === "active" ? "Deactivate" : "Activate"}
           </Button>
@@ -142,7 +192,7 @@ export function UserListItem({
             variant="ghost"
             size="icon"
             className="text-[#CE1126] hover:text-[#CE1126] hover:bg-red-50"
-            onClick={() => setConfirmOpen(true)}
+            onClick={() => setConfirmDeleteOpen(true)}
           >
             <Trash2 className="w-4 h-4" />
           </Button>
