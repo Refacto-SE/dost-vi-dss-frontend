@@ -145,7 +145,6 @@ export function UserManagement() {
       ) : (
         <UserStatsCards
           totalUsers={effectiveSummary.totalUsers}
-          activeUsers={effectiveSummary.activeUsers}
           adminCount={effectiveSummary.adminCount}
           evaluatorCount={effectiveSummary.evaluatorCount}
           totalEvaluations={effectiveSummary.totalEvaluations}

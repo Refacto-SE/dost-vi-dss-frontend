@@ -3,7 +3,6 @@ import { BarChart3, ClipboardCheck, ShieldCheck, Users } from "lucide-react";
 
 export interface UserStatsCardsProps {
   totalUsers: number;
-  activeUsers: number;
   adminCount: number;
   evaluatorCount: number;
   totalEvaluations: number;
