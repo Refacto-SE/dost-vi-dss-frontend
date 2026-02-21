@@ -57,49 +57,30 @@ export function ProjectListItemComponent({
   };
 
   return (
-    <div className="border rounded-xl p-5 hover:shadow-md transition-shadow">
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex-1">
+    <div className="border rounded-xl p-4 hover:shadow-md transition-shadow">
+      <div className="flex items-start justify-between gap-4 mb-3">
+        <div className="flex-1 min-w-0">
           {/* Header Section */}
-          <div className="mb-4">
-            <div className="flex items-center gap-2 mb-1">
-              <h3
-                className="font-semibold text-lg truncate flex-1"
-                title={project.project_title}
-              >
-                {project.project_title}
-              </h3>
-              <StatusBadge status={""} successRate={successRate} />
-            </div>
+          <div>
+            <h3
+              className="font-semibold text-base line-clamp-2 leading-snug mb-1 h-12 min-w-0"
+              title={project.project_title}
+            >
+              {project.project_title}
+            </h3>
             <p className="text-sm text-muted-foreground">
               {project.proponent?.name ?? ""}
             </p>
           </div>
-
-          {/* Info Grid Section */}
-          <ProjectInfoGrid
-            sector={project.sector ?? ""}
-            budget={project.budget ?? 0}
-            lastUpdated={project.last_updated ?? ""}
-            successRate={successRate}
-            status={project.status ?? "INPROGRESS"}
-            onStatusChange={(value) =>
-              onClassificationSelect(
-                project.id,
-                project.project_title ?? "",
-                value
-              )
-            }
-            isStatusDisabled={(project.status ?? "INPROGRESS") !== "INPROGRESS"}
-          />
         </div>
 
         {/* Action Buttons Section */}
         <div className="flex gap-2 items-center">
+          <StatusBadge status={""} successRate={successRate} />
           <Button
             size="sm"
             onClick={handleViewDetails}
-            className="bg-blue-500 text-white hover:bg-blue-300"
+            className="bg-primary text-white hover:bg-blue-300"
           >
             <Eye className="w-4 h-4 mr-2" />
             View Details
@@ -110,6 +91,19 @@ export function ProjectListItemComponent({
           />
         </div>
       </div>
+
+      {/* Info Grid Section */}
+      <ProjectInfoGrid
+        sector={project.sector ?? ""}
+        budget={project.budget ?? 0}
+        lastUpdated={project.last_updated ?? ""}
+        successRate={successRate}
+        status={project.status ?? "INPROGRESS"}
+        onStatusChange={(value) =>
+          onClassificationSelect(project.id, project.project_title ?? "", value)
+        }
+        isStatusDisabled={(project.status ?? "INPROGRESS") !== "INPROGRESS"}
+      />
 
       {/* Delete Confirmation Dialog */}
       <ConfirmationDialog
