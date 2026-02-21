@@ -1,6 +1,13 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { CheckCircle, XCircle, Mail, Shield, Trash2 } from "lucide-react";
+import {
+  CheckCircle,
+  XCircle,
+  Mail,
+  Shield,
+  Trash2,
+  Clock3,
+} from "lucide-react";
 import type { User } from "@/types/user-management";
 import { useState } from "react";
 import {
@@ -12,12 +19,14 @@ import {
 
 interface UserListItemProps {
   user: User;
+  isPendingVerification?: boolean;
   onToggleStatus: (userId: string) => void;
   onDelete: (userId: string) => void;
 }
 
 export function UserListItem({
   user,
+  isPendingVerification = false,
   onToggleStatus,
   onDelete,
 }: UserListItemProps) {
@@ -74,21 +83,36 @@ export function UserListItem({
                   <Shield className="w-3 h-3 mr-1" /> Admin
                 </Badge>
               )}
-              <Badge
-                variant="outline"
-                className={
-                  user.status === "active"
-                    ? "border-green-200 text-green-700 bg-green-50"
-                    : "border-gray-200 text-gray-700 bg-gray-50"
-                }
-              >
-                {user.status === "active" ? (
-                  <CheckCircle className="w-3 h-3 mr-1" />
-                ) : (
-                  <XCircle className="w-3 h-3 mr-1" />
-                )}
-                {user.status}
-              </Badge>
+              {!isPendingVerification && (
+                <Badge
+                  variant="outline"
+                  className={
+                    user.status === "active"
+                      ? "border-green-200 text-green-700 bg-green-50"
+                      : user.status === "suspended"
+                        ? "border-red-200 text-red-700 bg-red-50"
+                        : "border-gray-200 text-gray-700 bg-gray-50"
+                  }
+                >
+                  {user.status === "active" ? (
+                    <CheckCircle className="w-3 h-3 mr-1" />
+                  ) : user.status === "suspended" ? (
+                    <XCircle className="w-3 h-3 mr-1" />
+                  ) : (
+                    <XCircle className="w-3 h-3 mr-1" />
+                  )}
+                  {user.status}
+                </Badge>
+              )}
+              {isPendingVerification && (
+                <Badge
+                  variant="outline"
+                  className="border-amber-200 text-amber-700 bg-amber-50"
+                >
+                  <Clock3 className="w-3 h-3 mr-1" />
+                  Pending Verification
+                </Badge>
+              )}
             </div>
             <div className="flex items-center gap-4 mt-1">
               <p className="text-sm text-muted-foreground flex items-center gap-1">
@@ -103,10 +127,6 @@ export function UserListItem({
                   </p>
                 </>
               )}
-              <span className="text-muted-foreground">•</span>
-              <p className="text-sm text-muted-foreground">
-                Last active: {user.lastActive}
-              </p>
             </div>
           </div>
         </div>

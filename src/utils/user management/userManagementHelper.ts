@@ -55,9 +55,10 @@ export const toUiUser = (user: BackendUser): User => {
     status:
       user.status?.toUpperCase() === "ACTIVE"
         ? "active"
-        : ("inactive" as const),
+        : user.status?.toUpperCase() === "SUSPENDED"
+          ? "suspended"
+          : ("inactive" as const),
     evaluations: user.evaluations ?? user.evaluationsCount ?? 0,
-    lastActive: user.lastActive ?? user.lastActiveAt ?? "N/A",
     office: user.office ?? user.department ?? "",
     position: user.position ?? "",
   };

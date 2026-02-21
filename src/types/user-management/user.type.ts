@@ -3,9 +3,8 @@ export interface User {
   name: string;
   email: string;
   role: "admin" | "evaluator";
-  status: "active" | "inactive";
+  status: "active" | "inactive" | "suspended";
   evaluations: number;
-  lastActive: string;
   office?: string;
   position?: string;
 }
@@ -27,8 +26,6 @@ export interface BackendUser {
   position?: string | null;
   evaluations?: number | null;
   evaluationsCount?: number | null;
-  lastActive?: string | null;
-  lastActiveAt?: string | null;
 }
 
 export interface SummaryEnvelope {

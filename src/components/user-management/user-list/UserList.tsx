@@ -12,6 +12,7 @@ import type { User } from "@/types/user-management";
 
 interface UserListProps {
   users: User[];
+  pendingVerificationUserIds: string[];
   searchQuery: string;
   onSearchQueryChange: (query: string) => void;
   onToggleStatus: (userId: string) => void;
@@ -20,6 +21,7 @@ interface UserListProps {
 
 export function UserList({
   users,
+  pendingVerificationUserIds,
   searchQuery,
   onSearchQueryChange,
   onToggleStatus,
@@ -59,6 +61,9 @@ export function UserList({
               <UserListItem
                 key={user.id}
                 user={user}
+                isPendingVerification={pendingVerificationUserIds.includes(
+                  user.id
+                )}
                 onToggleStatus={onToggleStatus}
                 onDelete={onDelete}
               />

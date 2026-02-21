@@ -37,13 +37,16 @@ export async function getUsersSummary(): Promise<UsersSummary> {
 }
 
 export async function createUserByAdmin(payload: SignupData): Promise<User> {
+  const name = [payload.firstName?.trim(), payload.lastName?.trim()]
+    .filter(Boolean)
+    .join(" ");
+
   const response = await api.post(API_ROUTES.USERS.CREATE_NEW, {
+    name,
     email: payload.email,
     password: payload.password,
-    firstName: payload.firstName,
-    lastName: payload.lastName,
     role: payload.role,
-    ...(payload.office?.trim() ? { department: payload.office.trim() } : {}),
+    ...(payload.office?.trim() ? { office: payload.office.trim() } : {}),
     ...(payload.position?.trim() ? { position: payload.position.trim() } : {}),
   });
   const user = unwrapSingleApiResponse<BackendUser>(response.data);

@@ -11,7 +11,6 @@ export interface UserStatsCardsProps {
 
 export function UserStatsCards({
   totalUsers,
-  activeUsers,
   adminCount,
   evaluatorCount,
   totalEvaluations,
@@ -21,7 +20,7 @@ export function UserStatsCards({
       key: "totalUsers",
       label: "Total Users",
       value: totalUsers,
-      subtitle: `${activeUsers} active users`,
+      subtitle: `Active users`,
       icon: Users,
       iconBgClass: "bg-gradient-to-br from-blue-500 to-indigo-500",
     },

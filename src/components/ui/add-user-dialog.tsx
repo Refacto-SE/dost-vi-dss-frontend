@@ -19,9 +19,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { UserPlus, ChevronRight, ChevronLeft, Check } from "lucide-react";
+import {
+  UserPlus,
+  ChevronRight,
+  ChevronLeft,
+  Check,
+  Eye,
+  EyeOff,
+} from "lucide-react";
 import { SignupData } from "@/types/auth/auth.types";
 import { cn } from "@/lib/utils";
+import {
+  getPasswordChecks,
+  isPasswordValid as validatePassword,
+} from "@/utils/user management/passwordValidation";
+import { PASSWORD_VALIDATION_HINTS } from "@/constant/user-management";
 
 interface AddUserDialogProps {
   open: boolean;
@@ -39,10 +51,17 @@ export function AddUserDialog({
   onAddUser,
 }: AddUserDialogProps) {
   const [step, setStep] = useState(1);
+  const [showPassword, setShowPassword] = useState(false);
   const totalSteps = 3;
+  const password = newUser.password ?? "";
+  const passwordChecks = getPasswordChecks(password);
+  const isPasswordValid = validatePassword(password);
 
   const handleOpenChange = (newOpen: boolean) => {
     if (newOpen) setStep(1);
+    if (!newOpen) {
+      setShowPassword(false);
+    }
     onOpenChange(newOpen);
   };
 
@@ -61,7 +80,7 @@ export function AddUserDialog({
       return newUser.office?.trim() && newUser.position?.trim();
     }
     if (step === 3) {
-      return newUser.password?.trim();
+      return isPasswordValid;
     }
     return true;
   };
@@ -208,19 +227,57 @@ export function AddUserDialog({
                 <Label htmlFor="password">
                   Login Password <span className="text-red-500">*</span>
                 </Label>
-                <Input
-                  id="password"
-                  type="password"
-                  placeholder="Create a strong password"
-                  value={newUser.password || ""}
-                  onChange={(e) =>
-                    setNewUser({ ...newUser, password: e.target.value })
-                  }
-                />
+                <div className="relative">
+                  <Input
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Create a strong password"
+                    value={newUser.password || ""}
+                    maxLength={8}
+                    className="pr-10"
+                    onChange={(e) => {
+                      setNewUser({
+                        ...newUser,
+                        password: e.target.value,
+                      });
+                    }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((previous) => !previous)}
+                    className="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground hover:text-foreground"
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
+                  >
+                    {showPassword ? (
+                      <EyeOff className="w-4 h-4" />
+                    ) : (
+                      <Eye className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
                 <p className="text-[10px] text-muted-foreground mt-1">
-                  Ensure the user changes this password upon their first login
-                  for security.
+                  Must be exactly 8 characters with at least one letter and one
+                  number. Special characters allowed.
                 </p>
+                <div className="mt-2 space-y-1">
+                  <p
+                    className={`text-[10px] ${passwordChecks.isExactLength ? "text-green-600" : "text-muted-foreground"}`}
+                  >
+                    • {PASSWORD_VALIDATION_HINTS[0]}
+                  </p>
+                  <p
+                    className={`text-[10px] ${passwordChecks.hasLetter ? "text-green-600" : "text-muted-foreground"}`}
+                  >
+                    • {PASSWORD_VALIDATION_HINTS[1]}
+                  </p>
+                  <p
+                    className={`text-[10px] ${passwordChecks.hasNumber ? "text-green-600" : "text-muted-foreground"}`}
+                  >
+                    • {PASSWORD_VALIDATION_HINTS[2]}
+                  </p>
+                </div>
               </div>
               <div className="pt-4 p-4 rounded-lg bg-blue-50 border border-blue-100 dark:bg-blue-900/10 dark:border-blue-900/20">
                 <div className="flex gap-3">

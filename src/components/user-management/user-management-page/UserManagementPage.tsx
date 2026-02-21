@@ -13,19 +13,22 @@ import {
   useUsers,
   useUserSummary,
 } from "@/hooks/user-management";
+import {
+  INITIAL_USER_FORM_STATE,
+  USER_MANAGEMENT_MESSAGES,
+} from "@/constant/user-management";
+import {
+  isPasswordValid,
+  calculateUsersSummary,
+} from "@/utils/user management";
 
 export function UserManagement() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isAddUserOpen, setIsAddUserOpen] = useState(false);
-  const [newUser, setNewUser] = useState<SignupData>({
-    email: "",
-    password: "",
-    firstName: "",
-    lastName: "",
-    role: "EVALUATOR",
-    office: "",
-    position: "",
-  });
+  const [pendingVerificationUserIds, setPendingVerificationUserIds] = useState<
+    string[]
+  >([]);
+  const [newUser, setNewUser] = useState<SignupData>(INITIAL_USER_FORM_STATE);
 
   const {
     data: users = [],
@@ -49,15 +52,7 @@ export function UserManagement() {
       user.email.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const fallbackSummary = useMemo(() => {
-    return {
-      totalUsers: users.length,
-      activeUsers: users.filter((u) => u.status === "active").length,
-      adminCount: users.filter((u) => u.role === "admin").length,
-      evaluatorCount: users.filter((u) => u.role === "evaluator").length,
-      totalEvaluations: users.reduce((sum, user) => sum + user.evaluations, 0),
-    };
-  }, [users]);
+  const fallbackSummary = useMemo(() => calculateUsersSummary(users), [users]);
 
   const effectiveSummary = summary ?? fallbackSummary;
 
@@ -68,23 +63,27 @@ export function UserManagement() {
       !newUser.email ||
       !newUser.password
     ) {
-      toast.error("Please fill in all required fields");
+      toast.error(USER_MANAGEMENT_MESSAGES.MISSING_REQUIRED_FIELDS);
+      return;
+    }
+
+    if (!isPasswordValid(newUser.password)) {
+      toast.error(USER_MANAGEMENT_MESSAGES.INVALID_PASSWORD);
       return;
     }
 
     try {
       const createdUser = await createUserMutation.mutateAsync(newUser);
-      setNewUser({
-        email: "",
-        password: "",
-        firstName: "",
-        lastName: "",
-        role: "EVALUATOR",
-        office: "",
-        position: "",
-      });
+      setPendingVerificationUserIds((previous) =>
+        previous.includes(createdUser.id)
+          ? previous
+          : [...previous, createdUser.id]
+      );
+      setNewUser(INITIAL_USER_FORM_STATE);
       setIsAddUserOpen(false);
-      toast.success(`User ${createdUser.name} added successfully`);
+      toast.success(
+        USER_MANAGEMENT_MESSAGES.ADD_USER_SUCCESS(createdUser.name)
+      );
     } catch (error) {
       toast.error(getErrorMessage(error));
     }
@@ -95,12 +94,12 @@ export function UserManagement() {
     if (!user) return;
 
     try {
-      const nextStatus = user.status === "active" ? "INACTIVE" : "ACTIVE";
+      const nextStatus = user.status === "active" ? "SUSPENDED" : "ACTIVE";
       await updateUserStatusMutation.mutateAsync({
         userId,
         status: nextStatus,
       });
-      toast.success(`${user.name} status updated`);
+      toast.success(USER_MANAGEMENT_MESSAGES.UPDATE_STATUS_SUCCESS(user.name));
     } catch (error) {
       toast.error(getErrorMessage(error));
     }
@@ -110,8 +109,11 @@ export function UserManagement() {
     const user = users.find((u) => u.id === userId);
     try {
       await deleteUserMutation.mutateAsync(userId);
+      setPendingVerificationUserIds((previous) =>
+        previous.filter((id) => id !== userId)
+      );
       if (user) {
-        toast.success(`${user.name} removed from system`);
+        toast.success(USER_MANAGEMENT_MESSAGES.DELETE_USER_SUCCESS(user.name));
       }
     } catch (error) {
       toast.error(getErrorMessage(error));
@@ -153,6 +155,7 @@ export function UserManagement() {
       {/* Users List */}
       <UserList
         users={filteredUsers}
+        pendingVerificationUserIds={pendingVerificationUserIds}
         searchQuery={searchQuery}
         onSearchQueryChange={setSearchQuery}
         onToggleStatus={handleToggleStatus}
