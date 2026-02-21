@@ -36,7 +36,7 @@ describe("recommendation edit services", () => {
       success: true,
       statusCode: 200,
       message: "Recommendation updated successfully",
-      timestamp: "2026-02-03T10:00:00.000Z",
+      timestamp: "2024-02-03T10:00:00.000Z",
       path: `/api/v1/recommendations/${recommendationId}`,
       correlationId: "550e8400-e29b-41d4-a716-446655440000",
       data: {
@@ -75,7 +75,7 @@ describe("recommendation edit services", () => {
       success: true,
       statusCode: 200,
       message: "Recommendation action items updated successfully",
-      timestamp: "2026-02-03T10:00:00.000Z",
+      timestamp: "2024-02-03T10:00:00.000Z",
       path: `/api/v1/recommendations/${recommendationId}/action-items`,
       correlationId: "550e8400-e29b-41d4-a716-446655440000",
       data: [

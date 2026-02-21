@@ -12,9 +12,7 @@ export function sanitizeRecommendationForEditing(
 ): Recommendation {
   return {
     ...recommendation,
-    actionItems: recommendation.actionItems.map((actionItem) => ({
-      ...actionItem,
-    })),
+    actionItems: cloneActionItems(recommendation.actionItems),
   };
 }
 

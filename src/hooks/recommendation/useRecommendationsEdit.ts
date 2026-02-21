@@ -150,6 +150,7 @@ export function useRecommendationsEdit({
       setEditedData(null);
     } catch (error) {
       console.error("Failed to save recommendation changes:", error);
+      toast.error("Failed to save recommendation changes. Please try again.");
     } finally {
       setIsSavingRecommendationId(null);
     }

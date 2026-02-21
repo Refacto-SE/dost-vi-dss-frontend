@@ -5,8 +5,7 @@ import {
   Recommendation,
   RecommendationActionItem,
 } from "@/types/recommendation/recommendation.type";
-
-const MAX_ACTION_ITEM_LENGTH = 180;
+import { MAX_ACTION_ITEM_LENGTH } from "@/utils/recommendation";
 
 interface ActionItemProps {
   actionItem: RecommendationActionItem;
@@ -52,7 +51,7 @@ function ActionItem({
   return (
     <li className="flex items-start gap-2 text-sm">
       <CheckCircle className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
-      <span className="break-all line-clamp-2">{actionItem.description}</span>
+      <span className="break-words line-clamp-2">{actionItem.description}</span>
     </li>
   );
 }

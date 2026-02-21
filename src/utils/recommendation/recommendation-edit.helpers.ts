@@ -134,10 +134,12 @@ export async function executeRecommendationSaveOperation({
     ...editedData,
     title: trimmedTitle,
     description: trimmedDescription,
-    actionItems: normalizedActionItems.map((actionItem, index) => ({
-      description: actionItem.description,
-      displayOrder: index + 1,
-    })),
+    actionItems: actionItemsChanged
+      ? normalizedActionItems.map((actionItem, index) => ({
+          description: actionItem.description,
+          displayOrder: index + 1,
+        }))
+      : editedData.actionItems,
   };
 
   if (Object.keys(recommendationPayload).length > 0) {

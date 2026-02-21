@@ -14,12 +14,13 @@ import {
   Recommendation,
   ImpactLevel,
 } from "@/types/recommendation/recommendation.type";
+import {
+  MAX_RECOMMENDATION_DESCRIPTION_LENGTH,
+  MAX_RECOMMENDATION_TITLE_LENGTH,
+} from "@/utils/recommendation";
 import { EditableField } from "@/components/recommendation/recommendation-card/editable-field/EditableField";
 import { TooltipButton } from "@/components/recommendation/recommendation-card/tooltip/TooltipButton";
 import { ActionItemsSection } from "@/components/recommendation/recommendation-card/action-items/ActionItemsSection";
-
-const MAX_RECOMMENDATION_TITLE_LENGTH = 120;
-const MAX_RECOMMENDATION_DESCRIPTION_LENGTH = 500;
 
 const IMPACT_OPTIONS: ReadonlyArray<{ label: string; value: ImpactLevel }> = [
   { label: "Critical Impact", value: "Critical Impact" },
@@ -169,10 +170,10 @@ function RecommendationHeader({
                   {displayData.impact}
                 </Badge>
               </div>
-              <CardTitle className="text-lg break-all line-clamp-2">
+              <CardTitle className="text-lg break-words line-clamp-2">
                 {displayData.title}
               </CardTitle>
-              <CardDescription className="mt-1 break-all">
+              <CardDescription className="mt-1 break-words">
                 {displayData.description}
               </CardDescription>
             </>
