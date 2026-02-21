@@ -23,6 +23,11 @@ interface TopFactorsProps {
 }
 
 export function TopFactorsGraph({ factorsList }: TopFactorsProps) {
+  const formattedFactors = factorsList.topFactors.map((entry) => ({
+    ...entry,
+    impact: Number(entry.impact.toFixed(2)),
+  }));
+
   return (
     <div>
       <Card>
@@ -38,7 +43,7 @@ export function TopFactorsGraph({ factorsList }: TopFactorsProps) {
         <CardContent>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart
-              data={factorsList.topFactors}
+              data={formattedFactors}
               layout="vertical"
               margin={{ left: 10, right: 10 }}
             >

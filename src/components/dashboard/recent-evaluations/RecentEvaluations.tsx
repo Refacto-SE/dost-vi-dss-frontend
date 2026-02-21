@@ -13,6 +13,26 @@ interface RecentEvalProps {
 }
 
 export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
+  function FormatDate(date: string | Date) {
+    const dbDate = new Date(date);
+
+    const readableDateFormat = new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    }).format(dbDate);
+
+    return readableDateFormat;
+  }
+
+  function FormatTitle(str: string): string {
+    if (!str) return "";
+    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+  }
+
   return (
     <div>
       <Card>
@@ -28,12 +48,14 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
                 className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
               >
                 <div className="flex-1">
-                  <h4 className="font-medium text-sm">{evaluation.title}</h4>
+                  <h4 className="font-medium text-sm">
+                    {FormatTitle(evaluation.title)}
+                  </h4>
                   <p className="text-xs text-muted-foreground">
                     {evaluation.proponent}
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {evaluation.evaluation_date}
+                    {FormatDate(evaluation.evaluation_date)}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
