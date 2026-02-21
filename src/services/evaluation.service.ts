@@ -6,6 +6,10 @@ import {
   EvaluateResponse,
   ProjectsListResponse,
   EvaluationDetailsResponse,
+  UpdateRecommendationRequest,
+  UpdateRecommendationResponse,
+  ReplaceRecommendationActionItemsRequest,
+  ReplaceRecommendationActionItemsResponse,
 } from "@/types/evaluation";
 
 /**
@@ -73,6 +77,36 @@ export async function fetchEvaluationDetails(
 ): Promise<EvaluationDetailsResponse> {
   const response = await api.get<EvaluationDetailsResponse>(
     API_ROUTES.EVALUATION.GET_EVALUATION(projectId)
+  );
+
+  return response.data;
+}
+
+/**
+ * Update editable recommendation fields
+ */
+export async function updateRecommendation(
+  recommendationId: string,
+  payload: UpdateRecommendationRequest
+): Promise<UpdateRecommendationResponse> {
+  const response = await api.patch<UpdateRecommendationResponse>(
+    API_ROUTES.RECOMMENDATION.UPDATE(recommendationId),
+    payload
+  );
+
+  return response.data;
+}
+
+/**
+ * Replace full action items array for a recommendation
+ */
+export async function replaceRecommendationActionItems(
+  recommendationId: string,
+  payload: ReplaceRecommendationActionItemsRequest
+): Promise<ReplaceRecommendationActionItemsResponse> {
+  const response = await api.patch<ReplaceRecommendationActionItemsResponse>(
+    API_ROUTES.RECOMMENDATION.REPLACE_ACTION_ITEMS(recommendationId),
+    payload
   );
 
   return response.data;
