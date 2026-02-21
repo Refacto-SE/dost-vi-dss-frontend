@@ -45,7 +45,7 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
             {evaluationList.evaluation.map((evaluation) => (
               <div
                 key={evaluation.id}
-                className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
+                className="flex items-center justify-between p-3 gap-2 bg-gray-50 rounded-lg"
               >
                 <div className="flex-1 min-w-0">
                   <h4 className="font-medium text-sm">
