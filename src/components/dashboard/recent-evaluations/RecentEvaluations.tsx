@@ -28,7 +28,7 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
     return readableDateFormat;
   }
 
-  function FormatTitle(str: string): string {
+  function FormatStr(str: string): string {
     if (!str) return "";
     return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
   }
@@ -47,12 +47,16 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
                 key={evaluation.id}
                 className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
               >
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <h4 className="font-medium text-sm">
-                    {FormatTitle(evaluation.title)}
+                    <span className="break-words whitespace-normal block">
+                      {FormatStr(evaluation.title)}
+                    </span>
                   </h4>
                   <p className="text-xs text-muted-foreground">
-                    {evaluation.proponent}
+                    <span className="break-words whitespace-normal block">
+                      {FormatStr(evaluation.proponent)}
+                    </span>
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {FormatDate(evaluation.evaluation_date)}
