@@ -2,14 +2,13 @@ export interface DashboardData {
   evaluation: ProjectEvaluation[];
   successRate: SuccessRateGraph[];
   topFactors: TopFactorsGraph[];
-  sectorData: SectorData[];
   statsData: StatsData;
 }
 
 export interface ProjectEvaluation {
   id: string;
   title: string;
-  proponent: Proponent;
+  proponent: string;
   status: "Successful" | "Pending" | "At Risk";
   overall_success_score: number;
   evaluation_date: string;
@@ -33,41 +32,60 @@ export interface TopFactorsGraph {
   impact: number;
 }
 
-export interface SectorData {
-  factor: string;
-  impact: number;
-}
-
 export interface StatsData {
+  evaluatedProjects: number;
+  successfulProjects: number;
   successRate: number;
   totalProjects: number;
 }
 
-export function allDashboardData(data: DashboardData): DashboardData {
+// Database response format
+export interface DashboardDBFormat {
+  dashboard_stats: {
+    evaluated_projects: number;
+    successful_projects: number;
+    success_rate: number;
+    total_projects: number;
+  };
+  monthly_success_rate: { month: string; average_success_rate: number }[];
+  recent_evaluations: {
+    id?: string;
+    project_title: string;
+    proponent: string;
+    evaluation_status: string;
+    created_at: string;
+    success_rate: number;
+  }[];
+  top_success_factors: { factor: string; impact_score: number }[];
+}
+
+// maps Database data to UI format
+export function allDashboardData(data: DashboardDBFormat): DashboardData {
   return {
-    evaluation: data.evaluation.map((projEval) => ({
-      id: projEval.id,
-      title: projEval.title,
+    evaluation: (data.recent_evaluations ?? []).map((projEval) => ({
+      id: projEval.id ?? "",
+      title: projEval.project_title,
       proponent: projEval.proponent,
-      status: projEval.status,
-      evaluation_date: projEval.evaluation_date,
-      overall_success_score: projEval.overall_success_score,
+      status: projEval.evaluation_status as
+        | "Successful"
+        | "Pending"
+        | "At Risk",
+      evaluation_date: projEval.created_at,
+      overall_success_score: projEval.success_rate,
     })),
-    successRate: data.successRate.map((rate) => ({
+    successRate: (data.monthly_success_rate ?? []).map((rate) => ({
       month: rate.month,
-      rate: rate.rate,
+      rate: rate.average_success_rate,
     })),
-    topFactors: data.topFactors.map((factor) => ({
+    topFactors: (data.top_success_factors ?? []).map((factor) => ({
       factor: factor.factor,
-      impact: factor.impact,
-    })),
-    sectorData: data.sectorData.map((sector) => ({
-      factor: sector.factor,
-      impact: sector.impact,
+      impact: factor.impact_score,
     })),
     statsData: {
-      successRate: data.statsData.successRate,
-      totalProjects: data.statsData.totalProjects,
+      evaluatedProjects: data.dashboard_stats?.evaluated_projects ?? 0,
+      successfulProjects: data.dashboard_stats?.successful_projects ?? 0,
+      successRate: data.dashboard_stats?.success_rate ?? 0,
+      totalProjects: data.dashboard_stats?.total_projects ?? 0,
     },
   };
 }

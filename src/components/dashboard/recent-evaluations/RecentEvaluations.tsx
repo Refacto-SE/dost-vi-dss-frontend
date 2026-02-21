@@ -13,6 +13,26 @@ interface RecentEvalProps {
 }
 
 export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
+  function FormatDate(date: string | Date) {
+    const dbDate = new Date(date);
+
+    const readableDateFormat = new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+    }).format(dbDate);
+
+    return readableDateFormat;
+  }
+
+  function FormatStr(str: string): string {
+    if (!str) return "";
+    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+  }
+
   return (
     <div>
       <Card>
@@ -25,15 +45,21 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
             {evaluationList.evaluation.map((evaluation) => (
               <div
                 key={evaluation.id}
-                className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
+                className="flex items-center justify-between p-3 gap-2 bg-gray-50 rounded-lg"
               >
-                <div className="flex-1">
-                  <h4 className="font-medium text-sm">{evaluation.title}</h4>
+                <div className="flex-1 min-w-0">
+                  <h4 className="font-medium text-sm">
+                    <span className="break-words whitespace-normal block">
+                      {FormatStr(evaluation.title)}
+                    </span>
+                  </h4>
                   <p className="text-xs text-muted-foreground">
-                    {evaluation.proponent.name}
+                    <span className="break-words whitespace-normal block">
+                      {FormatStr(evaluation.proponent)}
+                    </span>
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    {evaluation.evaluation_date}
+                    {FormatDate(evaluation.evaluation_date)}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
