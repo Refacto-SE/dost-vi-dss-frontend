@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React from "react";
 import { RecommendationCard } from "@/components/recommendation/recommendation-card";
 import { Recommendation } from "@/types/recommendation/recommendation.type";
+import { useRecommendationsEdit } from "@/hooks/recommendation";
 
 interface RecommendationsListProps {
   recommendations: Recommendation[];
@@ -11,59 +12,18 @@ export function RecommendationsList({
   recommendations,
   onEditSave,
 }: RecommendationsListProps) {
-  const [localRecommendations, setLocalRecommendations] =
-    useState<Recommendation[]>(recommendations);
-  const [expandedCard, setExpandedCard] = useState<number | null>(null);
-  const [editingRecommendation, setEditingRecommendation] = useState<
-    number | null
-  >(null);
-  const [editedData, setEditedData] = useState<Recommendation | null>(null);
-
-  React.useEffect(() => {
-    setLocalRecommendations(recommendations);
-  }, [recommendations]);
-
-  const handleToggleExpand = (id: number) => {
-    setExpandedCard(expandedCard === id ? null : id);
-  };
-
-  const handleEditClick = (
-    e: React.MouseEvent,
-    recommendation: Recommendation
-  ) => {
-    e.stopPropagation();
-    setEditingRecommendation(recommendation.id);
-    setEditedData({ ...recommendation });
-    setExpandedCard(recommendation.id);
-  };
-
-  const handleCancelEdit = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setEditingRecommendation(null);
-    setEditedData(null);
-  };
-
-  const handleEditedDataChange = (data: Recommendation) => {
-    setEditedData(data);
-  };
-
-  const handleSaveEdit = async () => {
-    if (editedData) {
-      const index = localRecommendations.findIndex(
-        (r) => r.id === editedData.id
-      );
-      if (index !== -1) {
-        const updated = [...localRecommendations];
-        updated[index] = editedData;
-        setLocalRecommendations(updated);
-      }
-      if (onEditSave) {
-        onEditSave(editedData);
-      }
-    }
-    setEditingRecommendation(null);
-    setEditedData(null);
-  };
+  const {
+    editedData,
+    editingRecommendation,
+    expandedCard,
+    handleCancelEdit,
+    handleEditClick,
+    handleEditedDataChange,
+    handleSaveEdit,
+    handleToggleExpand,
+    isSavingRecommendationId,
+    localRecommendations,
+  } = useRecommendationsEdit({ recommendations, onEditSave });
 
   return (
     <div className="space-y-4">
@@ -77,6 +37,7 @@ export function RecommendationsList({
             recommendation={recommendation}
             isExpanded={isExpanded}
             isEditing={isEditing}
+            isSaving={isSavingRecommendationId === recommendation.id}
             onToggleExpand={() => handleToggleExpand(recommendation.id)}
             onEditClick={(e) => handleEditClick(e, recommendation)}
             onCancelEdit={handleCancelEdit}

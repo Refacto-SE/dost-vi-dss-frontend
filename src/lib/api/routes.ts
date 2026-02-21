@@ -13,6 +13,10 @@ export const API_ROUTES = {
     EVALUATE: "/evaluate",
     GET_EVALUATION: (projectId: string) => `/evaluation/${projectId}`,
   },
+  RECOMMENDATION: {
+    UPDATE: (id: string) => `/recommendations/${id}`,
+    REPLACE_ACTION_ITEMS: (id: string) => `/recommendations/${id}/action-items`,
+  },
   FILES: {
     UPLOAD_FILES: "/files/upload",
   },

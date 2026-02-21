@@ -1,10 +1,14 @@
 import { Target, CheckCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Recommendation } from "@/types/recommendation/recommendation.type";
+import {
+  Recommendation,
+  RecommendationActionItem,
+} from "@/types/recommendation/recommendation.type";
+import { MAX_ACTION_ITEM_LENGTH } from "@/utils/recommendation";
 
 interface ActionItemProps {
-  detail: string;
+  actionItem: RecommendationActionItem;
   index: number;
   isEditing: boolean;
   onChange?: (index: number, value: string) => void;
@@ -12,7 +16,7 @@ interface ActionItemProps {
 }
 
 function ActionItem({
-  detail,
+  actionItem,
   index,
   isEditing,
   onChange,
@@ -20,28 +24,34 @@ function ActionItem({
 }: ActionItemProps) {
   if (isEditing) {
     return (
-      <div className="flex items-start gap-2">
-        <Input
-          value={detail}
-          onChange={(e) => onChange?.(index, e.target.value)}
-          className="flex-1 text-sm"
-          placeholder="Action item..."
-        />
-        <Button
-          size="sm"
-          variant="ghost"
-          className="h-9 w-9 p-0 text-red-600 hover:text-red-700 hover:bg-red-50"
-          onClick={() => onRemove?.(index)}
-        >
-          <X className="w-4 h-4" />
-        </Button>
+      <div className="space-y-1">
+        <div className="flex items-start gap-2">
+          <Input
+            value={actionItem.description}
+            onChange={(e) => onChange?.(index, e.target.value)}
+            maxLength={MAX_ACTION_ITEM_LENGTH}
+            className="flex-1 text-sm"
+            placeholder="Action item..."
+          />
+          <Button
+            size="sm"
+            variant="ghost"
+            className="h-9 w-9 p-0 text-red-600 hover:text-red-700 hover:bg-red-50"
+            onClick={() => onRemove?.(index)}
+          >
+            <X className="w-4 h-4" />
+          </Button>
+        </div>
+        <p className="text-[11px] text-muted-foreground text-right">
+          {actionItem.description.length}/{MAX_ACTION_ITEM_LENGTH}
+        </p>
       </div>
     );
   }
   return (
     <li className="flex items-start gap-2 text-sm">
       <CheckCircle className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
-      <span>{detail}</span>
+      <span className="break-words line-clamp-2">{actionItem.description}</span>
     </li>
   );
 }
@@ -61,22 +71,52 @@ export function ActionItemsSection({
 }: ActionItemsSectionProps) {
   const displayData = isEditing && editedData ? editedData : recommendation;
 
+  const withDisplayOrder = (
+    actionItems: RecommendationActionItem[]
+  ): RecommendationActionItem[] =>
+    actionItems.map((actionItem, index) => ({
+      ...actionItem,
+      displayOrder: index + 1,
+    }));
+
   const handleDetailChange = (index: number, value: string) => {
-    if (!editedData || !editedData.details) return;
-    const newDetails = [...editedData.details];
-    newDetails[index] = value;
-    onEditedDataChange({ ...editedData, details: newDetails });
+    if (!editedData) return;
+    const nextValue = value.slice(0, MAX_ACTION_ITEM_LENGTH);
+    const updatedActionItems = editedData.actionItems.map(
+      (actionItem, itemIndex) =>
+        itemIndex === index
+          ? { ...actionItem, description: nextValue }
+          : actionItem
+    );
+    onEditedDataChange({
+      ...editedData,
+      actionItems: withDisplayOrder(updatedActionItems),
+    });
   };
 
   const handleAddDetail = () => {
-    if (!editedData || !editedData.details) return;
-    onEditedDataChange({ ...editedData, details: [...editedData.details, ""] });
+    if (!editedData) return;
+    onEditedDataChange({
+      ...editedData,
+      actionItems: [
+        ...editedData.actionItems,
+        {
+          description: "",
+          displayOrder: editedData.actionItems.length + 1,
+        },
+      ],
+    });
   };
 
   const handleRemoveDetail = (index: number) => {
-    if (!editedData || !editedData.details) return;
-    const newDetails = editedData.details.filter((_, i) => i !== index);
-    onEditedDataChange({ ...editedData, details: newDetails });
+    if (!editedData) return;
+    const updatedActionItems = editedData.actionItems.filter(
+      (_, itemIndex) => itemIndex !== index
+    );
+    onEditedDataChange({
+      ...editedData,
+      actionItems: withDisplayOrder(updatedActionItems),
+    });
   };
 
   return (
@@ -87,10 +127,10 @@ export function ActionItemsSection({
       </h4>
       {isEditing ? (
         <div className="space-y-2">
-          {displayData.details?.map((detail: string, index: number) => (
+          {displayData.actionItems.map((actionItem, index) => (
             <ActionItem
-              key={index}
-              detail={detail}
+              key={`${actionItem.id ?? "new"}-${index}`}
+              actionItem={actionItem}
               index={index}
               isEditing
               onChange={handleDetailChange}
@@ -108,10 +148,10 @@ export function ActionItemsSection({
         </div>
       ) : (
         <ul className="space-y-2">
-          {displayData.details?.map((detail: string, index: number) => (
+          {displayData.actionItems.map((actionItem, index) => (
             <ActionItem
-              key={index}
-              detail={detail}
+              key={`${actionItem.id ?? "item"}-${index}`}
+              actionItem={actionItem}
               index={index}
               isEditing={false}
             />
