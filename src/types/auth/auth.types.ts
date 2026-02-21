@@ -26,7 +26,7 @@ export interface UserProfile {
   status: "ACTIVE" | "INACTIVE" | "SUSPENDED";
 
   position?: string | null;
-  department?: string | null;
+  office?: string | null;
 }
 
 export type AuthResponse = ApiResponse<AuthData>;

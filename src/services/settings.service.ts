@@ -1,15 +1,32 @@
 import { api } from "@/lib/api";
 import { API_ROUTES } from "@/lib/api/routes";
 import {
-  // SettingsData,
-  SettingsDBProfileFormat,
+  SecurityData,
+  SettingsProfile,
+  ThresholdSettings,
 } from "@/types/settings";
-// import { mockSettingsData } from "@/data/mockDataSettings";
+import {
+  mockSecuritySettingsData,
+  mockThresholdSettingsData,
+} from "@/data/mockDataSettings";
 
-export async function fetchSettings(): Promise<SettingsDBProfileFormat> {
-  const response = await api.get(API_ROUTES.AUTH.PROFILE);
-  return response.data.data;
+export async function fetchSettingsGeneral(): Promise<ThresholdSettings> {
+  // const response = await api.get(API_ROUTES.AUTH.PROFILE);
+  // return response.data.data;
 
   // routes to mock data for now
-  // return Promise.resolve(mockSettingsData);
+  return Promise.resolve(mockThresholdSettingsData);
+}
+
+export async function fetchSettingsProfile(): Promise<SettingsProfile> {
+  const response = await api.get(API_ROUTES.AUTH.PROFILE);
+  return response.data.data;
+}
+
+export async function fetchSettingsSecurity(): Promise<SecurityData> {
+  // const response = await api.get(API_ROUTES.AUTH.PROFILE);
+  // return response.data.data;
+
+  // routes to mock data for now
+  return Promise.resolve(mockSecuritySettingsData);
 }

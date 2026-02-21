@@ -3,10 +3,10 @@ import { ThresholdSettings } from "@/types/settings";
 import { AlertCircle } from "lucide-react";
 
 interface RiskThresholdProps {
-  thresholdSettings: ThresholdSettings;
+  thresholds: ThresholdSettings;
 }
 
-export function RiskThreshold({ thresholdSettings }: RiskThresholdProps) {
+export function RiskThreshold({ thresholds }: RiskThresholdProps) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -16,12 +16,12 @@ export function RiskThreshold({ thresholdSettings }: RiskThresholdProps) {
             At Risk Threshold
           </Label>
           <p className="text-sm text-muted-foreground">
-            Projects with success rate &lt;{" "}
-            {thresholdSettings.moderateSuccessMin}% are considered at risk
+            Projects with success rate &lt; {thresholds.moderateSuccessMin}% are
+            considered at risk
           </p>
         </div>
         <Badge className="bg-[#CE1126]/10 text-[#CE1126] hover:bg-[#CE1126]/10 text-lg px-4 py-1">
-          &lt; {thresholdSettings.moderateSuccessMin}%
+          &lt; {thresholds.moderateSuccessMin}%
         </Badge>
       </div>
       <div className="p-4 bg-[#CE1126]/5 rounded-lg border border-[#CE1126]/20">

@@ -10,19 +10,20 @@ import {
   TabsContent,
 } from "@/components/ui";
 import { UserProfile } from "@/types/auth";
+import { SettingsProfile } from "@/types/settings";
 import { User, Save } from "lucide-react";
+import { useState } from "react";
 
 interface ProfileTabProps {
   userProfile: UserProfile;
-  setUserProfile: (profile: UserProfile) => void;
-  handleSaveProfile: () => void;
+  handleSaveProfile: (profie: SettingsProfile) => void;
 }
 
 export function ProfileTab({
   userProfile,
-  setUserProfile,
   handleSaveProfile,
 }: ProfileTabProps) {
+  const [profile, setProfile] = useState(userProfile);
   return (
     <div>
       <TabsContent value="profile" className="space-y-6">
@@ -40,21 +41,25 @@ export function ProfileTab({
                   <Label htmlFor="name">Full Name</Label>
                   <Input
                     id="name"
-                    value={userProfile.name ?? ""}
+                    value={profile.name ?? ""}
                     onChange={(e) =>
-                      setUserProfile({ ...userProfile, name: e.target.value })
+                      setProfile({ ...profile, name: e.target.value })
                     }
                   />
                 </div>
                 <div>
-                  <Label htmlFor="email">Email Address</Label>
+                  <Label htmlFor="email">
+                    Email Address{" "}
+                    <p className="text-red-700 text-xs">
+                      *This field is not editable*
+                    </p>
+                  </Label>
                   <Input
                     id="email"
                     type="email"
-                    value={userProfile.email}
-                    onChange={(e) =>
-                      setUserProfile({ ...userProfile, email: e.target.value })
-                    }
+                    value={profile.email}
+                    readOnly
+                    className="text-[#0033A0]"
                   />
                 </div>
               </div>
@@ -63,11 +68,11 @@ export function ProfileTab({
                   <Label htmlFor="department">Office</Label>
                   <Input
                     id="department"
-                    value={userProfile.department ?? ""}
+                    value={profile.office ?? ""}
                     onChange={(e) =>
-                      setUserProfile({
-                        ...userProfile,
-                        department: e.target.value,
+                      setProfile({
+                        ...profile,
+                        office: e.target.value,
                       })
                     }
                   />
@@ -76,10 +81,10 @@ export function ProfileTab({
                   <Label htmlFor="position">Position</Label>
                   <Input
                     id="position"
-                    value={userProfile.position ?? ""}
+                    value={profile.position ?? ""}
                     onChange={(e) =>
-                      setUserProfile({
-                        ...userProfile,
+                      setProfile({
+                        ...profile,
                         position: e.target.value,
                       })
                     }
@@ -90,7 +95,9 @@ export function ProfileTab({
             <Separator />
             <div className="flex justify-end">
               <Button
-                onClick={handleSaveProfile}
+                onClick={() => {
+                  handleSaveProfile(profile);
+                }}
                 className="bg-[#0033A0] hover:bg-[#0033A0]/90"
               >
                 <Save className="w-4 h-4 mr-2" />

@@ -1,7 +1,8 @@
 import { UserProfile } from "@/types/auth";
 import {
   PasswordData,
-  SettingsData,
+  SecurityData,
+  SettingsProfile,
   SystemSettings,
   ThresholdSettings,
 } from "@/types/settings";
@@ -13,12 +14,10 @@ export const mockUserProfile: UserProfile = {
   name: "Dr. Maria Santos",
   status: "ACTIVE",
   position: "Regional Director",
-  department: "Regional Office",
+  office: "Regional Office",
 };
 
 export const mockSystemSettings: SystemSettings = {
-  successThreshold: 75,
-  riskThreshold: 60,
   autoRefreshData: true,
   enableNotifications: true,
   defaultPredictionModel: "advanced",
@@ -39,34 +38,34 @@ export const mockPasswordData: PasswordData = {
   confirmPassword: "",
 };
 
-export const mockSettingsData: SettingsData = {
-  profile: {
-    id: mockUserProfile.id,
-    email: mockUserProfile.email,
-    role: mockUserProfile.role,
-    name: mockUserProfile.name,
-    status: mockUserProfile.status,
-    position: mockUserProfile.position,
-    department: mockUserProfile.department,
-  },
+export const mockProfileSettings: SettingsProfile = {
+  id: mockUserProfile.id,
+  email: mockUserProfile.email,
+  role: mockUserProfile.role as "ADMIN" | "EVALUATOR",
+  name: mockUserProfile.name,
+  status: mockUserProfile.status as "ACTIVE" | "INACTIVE" | "SUSPENDED",
+  position: mockUserProfile.position,
+  office: mockUserProfile.office,
+};
+
+export const mockSecuritySettingsData: SecurityData = {
   system: {
-    successThreshold: mockSystemSettings.successThreshold,
-    riskThreshold: mockSystemSettings.riskThreshold,
     autoRefreshData: mockSystemSettings.autoRefreshData,
     enableNotifications: mockSystemSettings.enableNotifications,
     defaultPredictionModel: mockSystemSettings.defaultPredictionModel,
     maxFileSize: mockSystemSettings.maxFileSize,
     sessionTimeout: mockSystemSettings.sessionTimeout,
   },
-  threshold: {
-    highSuccessMin: mockThresholdSettings.highSuccessMin,
-    moderateSuccessMin: mockThresholdSettings.moderateSuccessMin,
-    atRiskMax: mockThresholdSettings.atRiskMax,
-    confidenceMin: mockThresholdSettings.confidenceMin,
-  },
   password: {
     currentPassword: mockPasswordData.currentPassword,
     newPassword: mockPasswordData.newPassword,
     confirmPassword: mockPasswordData.confirmPassword,
   },
+};
+
+export const mockThresholdSettingsData: ThresholdSettings = {
+  highSuccessMin: mockThresholdSettings.highSuccessMin,
+  moderateSuccessMin: mockThresholdSettings.moderateSuccessMin,
+  atRiskMax: mockThresholdSettings.atRiskMax,
+  confidenceMin: mockThresholdSettings.confidenceMin,
 };

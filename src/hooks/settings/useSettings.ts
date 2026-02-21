@@ -1,10 +1,27 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchSettings } from "@/services/settings.service";
+import {
+  fetchSettingsGeneral,
+  fetchSettingsProfile,
+  fetchSettingsSecurity,
+} from "@/services/settings.service";
 
-// example query
-export function useSettings() {
+export function useSettingsGeneral() {
   return useQuery({
-    queryKey: ["settings"],
-    queryFn: fetchSettings,
+    queryKey: ["settingsGeneral"],
+    queryFn: fetchSettingsGeneral,
+  });
+}
+
+export function useSettingsProfile() {
+  return useQuery({
+    queryKey: ["settingsProfile"],
+    queryFn: fetchSettingsProfile,
+  });
+}
+
+export function useSettingsSecurity() {
+  return useQuery({
+    queryKey: ["settingsSecurity"],
+    queryFn: fetchSettingsSecurity,
   });
 }
