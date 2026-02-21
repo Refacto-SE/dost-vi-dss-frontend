@@ -12,7 +12,6 @@ export const PASSWORD_VALIDATION_MESSAGE =
 
 export const PASSWORD_VALIDATION_HINTS = [
   "Exactly 8 characters",
-  "At least one letter",
   "At least one number",
 ] as const;
 

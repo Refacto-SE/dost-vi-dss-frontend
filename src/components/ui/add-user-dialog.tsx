@@ -19,14 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  UserPlus,
-  ChevronRight,
-  ChevronLeft,
-  Check,
-  Eye,
-  EyeOff,
-} from "lucide-react";
+import { UserPlus, ChevronRight, ChevronLeft, Eye, EyeOff } from "lucide-react";
 import { SignupData } from "@/types/auth/auth.types";
 import { cn } from "@/lib/utils";
 import {
@@ -268,34 +261,10 @@ export function AddUserDialog({
                     • {PASSWORD_VALIDATION_HINTS[0]}
                   </p>
                   <p
-                    className={`text-[10px] ${passwordChecks.hasLetter ? "text-green-600" : "text-muted-foreground"}`}
+                    className={`text-[10px] ${passwordChecks.hasNumber ? "text-green-600" : "text-muted-foreground"}`}
                   >
                     • {PASSWORD_VALIDATION_HINTS[1]}
                   </p>
-                  <p
-                    className={`text-[10px] ${passwordChecks.hasNumber ? "text-green-600" : "text-muted-foreground"}`}
-                  >
-                    • {PASSWORD_VALIDATION_HINTS[2]}
-                  </p>
-                </div>
-              </div>
-              <div className="pt-4 p-4 rounded-lg bg-blue-50 border border-blue-100 dark:bg-blue-900/10 dark:border-blue-900/20">
-                <div className="flex gap-3">
-                  <div className="shrink-0 h-5 w-5 rounded-full bg-blue-500 flex items-center justify-center text-white">
-                    <Check className="h-3 w-3" />
-                  </div>
-                  <div>
-                    <h5 className="text-xs font-semibold text-blue-900 dark:text-blue-200">
-                      Ready to Create
-                    </h5>
-                    <p className="text-[10px] text-blue-700/80 dark:text-blue-300/80">
-                      All required information for{" "}
-                      <strong>
-                        {newUser.firstName} {newUser.lastName}
-                      </strong>{" "}
-                      has been collected.
-                    </p>
-                  </div>
                 </div>
               </div>
             </div>
