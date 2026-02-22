@@ -226,7 +226,8 @@ export function AddUserDialog({
                     type={showPassword ? "text" : "password"}
                     placeholder="Create a strong password"
                     value={newUser.password || ""}
-                    maxLength={8}
+                    minLength={8}
+                    maxLength={20}
                     className="pr-10"
                     onChange={(e) => {
                       setNewUser({
@@ -251,12 +252,11 @@ export function AddUserDialog({
                   </button>
                 </div>
                 <p className="text-[10px] text-muted-foreground mt-1">
-                  Must be exactly 8 characters with at least one letter and one
-                  number. Special characters allowed.
+                  Password must be 8-20 characters with at least one number.
                 </p>
                 <div className="mt-2 space-y-1">
                   <p
-                    className={`text-[10px] ${passwordChecks.isExactLength ? "text-green-600" : "text-muted-foreground"}`}
+                    className={`text-[10px] ${passwordChecks.isLengthValid ? "text-green-600" : "text-muted-foreground"}`}
                   >
                     • {PASSWORD_VALIDATION_HINTS[0]}
                   </p>

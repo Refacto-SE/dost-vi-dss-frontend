@@ -26,6 +26,7 @@ export interface BackendUser {
   position?: string | null;
   evaluations?: number | null;
   evaluationsCount?: number | null;
+  evaluation_count?: number | null;
 }
 
 export interface SummaryEnvelope {
@@ -46,4 +47,19 @@ export interface UsersSummary {
 export interface UpdateUserStatusPayload {
   userId: string;
   status: UserStatus;
+}
+
+export interface PaginationMeta {
+  page: number;
+  limit: number;
+  itemCount: number;
+  pageCount: number;
+  totalCount: number;
+  hasPreviousPage: boolean;
+  hasNextPage: boolean;
+}
+
+export interface UsersResponse {
+  users: User[];
+  pagination: PaginationMeta;
 }

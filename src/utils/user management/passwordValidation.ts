@@ -9,8 +9,9 @@ export function isPasswordValid(password: string): boolean {
   const trimmedPassword = password.trim();
 
   return (
-    // Check exact length
-    trimmedPassword.length === PASSWORD_RULES.LENGTH &&
+    // Check length range
+    trimmedPassword.length >= PASSWORD_RULES.MIN_LENGTH &&
+    trimmedPassword.length <= PASSWORD_RULES.MAX_LENGTH &&
     // Check contains at least one letter
     /[A-Za-z]/.test(trimmedPassword) &&
     // Check contains at least one number
@@ -27,7 +28,9 @@ export function getPasswordChecks(password: string) {
   const trimmedPassword = password.trim();
 
   return {
-    isExactLength: trimmedPassword.length === PASSWORD_RULES.LENGTH,
+    isLengthValid:
+      trimmedPassword.length >= PASSWORD_RULES.MIN_LENGTH &&
+      trimmedPassword.length <= PASSWORD_RULES.MAX_LENGTH,
     hasLetter: /[A-Za-z]/.test(trimmedPassword),
     hasNumber: /\d/.test(trimmedPassword),
   };

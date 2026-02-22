@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { BarChart3, ClipboardCheck, ShieldCheck, Users } from "lucide-react";
 
 export interface UserStatsCardsProps {
@@ -6,6 +7,7 @@ export interface UserStatsCardsProps {
   adminCount: number;
   evaluatorCount: number;
   totalEvaluations: number;
+  isLoading?: boolean;
 }
 
 export function UserStatsCards({
@@ -13,6 +15,7 @@ export function UserStatsCards({
   adminCount,
   evaluatorCount,
   totalEvaluations,
+  isLoading = false,
 }: UserStatsCardsProps) {
   const stats = [
     {
@@ -72,7 +75,11 @@ export function UserStatsCards({
                   {stat.label}
                 </div>
                 <div className="mt-1 text-4xl font-semibold leading-none text-foreground">
-                  {stat.value.toLocaleString()}
+                  {isLoading ? (
+                    <Skeleton className="h-10 w-10" />
+                  ) : (
+                    stat.value.toLocaleString()
+                  )}
                 </div>
                 <div className="mt-2 text-xs text-muted-foreground">
                   {stat.subtitle}

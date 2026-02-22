@@ -13,16 +13,17 @@ import {
 export const userKeys = {
   all: ["users"] as const,
   lists: () => [...userKeys.all, "list"] as const,
-  list: () => [...userKeys.lists()] as const,
+  list: (page?: number, limit?: number, search?: string) =>
+    [...userKeys.lists(), page, limit, search] as const,
   summaries: () => [...userKeys.all, "summary"] as const,
   summary: () => [...userKeys.summaries()] as const,
 };
 
 // Fetch all users
-export function useUsers() {
+export function useUsers(page: number = 1, limit: number = 5, search?: string) {
   return useQuery({
-    queryKey: userKeys.list(),
-    queryFn: getAllUsersAdmin,
+    queryKey: userKeys.list(page, limit, search),
+    queryFn: () => getAllUsersAdmin(page, limit, search),
   });
 }
 
@@ -41,7 +42,7 @@ export function useCreateUser() {
   return useMutation({
     mutationFn: createUserByAdmin,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: userKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: userKeys.all });
       queryClient.invalidateQueries({ queryKey: userKeys.summaries() });
     },
   });
@@ -54,7 +55,7 @@ export function useDeleteUser() {
   return useMutation({
     mutationFn: deleteUser,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: userKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: userKeys.all });
       queryClient.invalidateQueries({ queryKey: userKeys.summaries() });
     },
   });
@@ -67,7 +68,7 @@ export function useUpdateUserStatus() {
   return useMutation({
     mutationFn: updateUserStatus,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: userKeys.lists() });
+      queryClient.invalidateQueries({ queryKey: userKeys.all });
       queryClient.invalidateQueries({ queryKey: userKeys.summaries() });
     },
   });

@@ -24,17 +24,19 @@ import {
 
 export function UserManagement() {
   const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
   const [isAddUserOpen, setIsAddUserOpen] = useState(false);
   const [pendingVerificationUserIds, setPendingVerificationUserIds] = useState<
     string[]
   >([]);
+  const [loadingUserIds, setLoadingUserIds] = useState<Set<string>>(new Set());
   const [newUser, setNewUser] = useState<SignupData>(INITIAL_USER_FORM_STATE);
 
   const {
-    data: users = [],
+    data: usersData,
     error: usersError,
     isLoading: usersLoading,
-  } = useUsers();
+  } = useUsers(currentPage, 5, searchQuery);
   const { data: summary, isLoading: summaryLoading } = useUserSummary();
   const createUserMutation = useCreateUser();
   const updateUserStatusMutation = useUpdateUserStatus();
@@ -46,11 +48,10 @@ export function UserManagement() {
     }
   }, [usersError]);
 
-  const filteredUsers = users.filter(
-    (user) =>
-      user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      user.email.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const users = usersData?.users ?? [];
+  const pagination = usersData?.pagination;
+
+  const filteredUsers = users;
 
   const fallbackSummary = useMemo(() => calculateUsersSummary(users), [users]);
 
@@ -93,6 +94,7 @@ export function UserManagement() {
     const user = users.find((u) => u.id === userId);
     if (!user) return;
 
+    setLoadingUserIds((prev) => new Set(prev).add(userId));
     try {
       const nextStatus = user.status === "active" ? "SUSPENDED" : "ACTIVE";
       await updateUserStatusMutation.mutateAsync({
@@ -102,11 +104,18 @@ export function UserManagement() {
       toast.success(USER_MANAGEMENT_MESSAGES.UPDATE_STATUS_SUCCESS(user.name));
     } catch (error) {
       toast.error(getErrorMessage(error));
+    } finally {
+      setLoadingUserIds((prev) => {
+        const updated = new Set(prev);
+        updated.delete(userId);
+        return updated;
+      });
     }
   };
 
   const handleDeleteUser = async (userId: string) => {
     const user = users.find((u) => u.id === userId);
+    setLoadingUserIds((prev) => new Set(prev).add(userId));
     try {
       await deleteUserMutation.mutateAsync(userId);
       setPendingVerificationUserIds((previous) =>
@@ -117,6 +126,12 @@ export function UserManagement() {
       }
     } catch (error) {
       toast.error(getErrorMessage(error));
+    } finally {
+      setLoadingUserIds((prev) => {
+        const updated = new Set(prev);
+        updated.delete(userId);
+        return updated;
+      });
     }
   };
 
@@ -140,25 +155,30 @@ export function UserManagement() {
       </div>
 
       {/* Stats */}
-      {usersLoading || summaryLoading ? (
-        <div className="h-32 bg-muted rounded-lg animate-pulse" />
-      ) : (
-        <UserStatsCards
-          totalUsers={effectiveSummary.totalUsers}
-          adminCount={effectiveSummary.adminCount}
-          evaluatorCount={effectiveSummary.evaluatorCount}
-          totalEvaluations={effectiveSummary.totalEvaluations}
-        />
-      )}
+      <UserStatsCards
+        totalUsers={effectiveSummary.totalUsers}
+        adminCount={effectiveSummary.adminCount}
+        evaluatorCount={effectiveSummary.evaluatorCount}
+        totalEvaluations={effectiveSummary.totalEvaluations}
+        isLoading={summaryLoading}
+      />
 
       {/* Users List */}
       <UserList
         users={filteredUsers}
         pendingVerificationUserIds={pendingVerificationUserIds}
+        loadingUserIds={loadingUserIds}
         searchQuery={searchQuery}
-        onSearchQueryChange={setSearchQuery}
+        onSearchQueryChange={(query) => {
+          setSearchQuery(query);
+          setCurrentPage(1); // Reset to first page on search
+        }}
         onToggleStatus={handleToggleStatus}
         onDelete={handleDeleteUser}
+        currentPage={currentPage}
+        onPageChange={setCurrentPage}
+        pagination={pagination}
+        isLoading={usersLoading}
       />
     </div>
   );

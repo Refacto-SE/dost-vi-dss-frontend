@@ -7,6 +7,8 @@ import type {
   SummaryEnvelope,
   UsersSummary,
   UpdateUserStatusPayload,
+  UsersResponse,
+  PaginationMeta,
 } from "@/types/user-management";
 import {
   unwrapApiResponse,
@@ -15,13 +17,35 @@ import {
 } from "@/utils/user management/userManagementHelper";
 
 // API Functions
-export async function getAllUsersAdmin(): Promise<User[]> {
-  const response = await api.get(API_ROUTES.USERS.LIST_ALL_ADMIN);
+export async function getAllUsersAdmin(
+  page: number = 1,
+  limit: number = 5,
+  search?: string
+): Promise<UsersResponse> {
+  const response = await api.get(API_ROUTES.USERS.LIST_ALL_ADMIN, {
+    params: {
+      page,
+      limit,
+      ...(search && { search }),
+    },
+  });
   const users = unwrapApiResponse<BackendUser>(
     response.data,
     API_ROUTES.USERS.LIST_ALL_ADMIN
   );
-  return users.map(toUiUser);
+  const meta: PaginationMeta = response.data?.meta || {
+    page,
+    limit,
+    itemCount: users.length,
+    pageCount: 1,
+    totalCount: users.length,
+    hasPreviousPage: page > 1,
+    hasNextPage: false,
+  };
+  return {
+    users: users.map(toUiUser),
+    pagination: meta,
+  };
 }
 
 export async function getUsersSummary(): Promise<UsersSummary> {
