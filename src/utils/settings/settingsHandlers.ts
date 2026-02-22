@@ -1,4 +1,4 @@
-import { PasswordData, ThresholdSettings } from "@/types/settings";
+import { ThresholdSettings } from "@/types/settings";
 import { toast } from "sonner";
 
 export const handleSaveSystemSettings = () => {
@@ -11,34 +11,6 @@ export const handleSaveNotifications = () => {
 
 export const handleSaveAppearance = () => {
   toast.success("Appearance settings updated");
-};
-
-export const handleChangePassword = (
-  passwordData: PasswordData,
-  setPasswordData: React.Dispatch<React.SetStateAction<PasswordData>>
-) => {
-  if (
-    !passwordData.currentPassword ||
-    !passwordData.newPassword ||
-    !passwordData.confirmPassword
-  ) {
-    toast.error("Please fill in all password fields");
-    return;
-  }
-  if (passwordData.newPassword !== passwordData.confirmPassword) {
-    toast.error("New passwords do not match");
-    return;
-  }
-  if (passwordData.newPassword.length < 8) {
-    toast.error("Password must be at least 8 characters long");
-    return;
-  }
-  toast.success("Password changed successfully");
-  setPasswordData({
-    currentPassword: "",
-    newPassword: "",
-    confirmPassword: "",
-  });
 };
 
 export const handleRefreshModel = () => {

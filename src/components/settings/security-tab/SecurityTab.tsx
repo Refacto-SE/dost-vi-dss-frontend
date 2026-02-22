@@ -12,6 +12,7 @@ interface SecurityTabProps {
   ) => void;
   systemSettings: SystemSettings;
   isAdmin: boolean;
+  isPending: boolean;
 }
 
 export function SecurityTab({
@@ -19,6 +20,7 @@ export function SecurityTab({
   handleChangePassword,
   systemSettings,
   isAdmin,
+  isPending,
 }: SecurityTabProps) {
   const [password, setPassword] = useState(passwordData);
   const [system, setSystem] = useState(systemSettings);
@@ -31,6 +33,7 @@ export function SecurityTab({
               passwordData={password}
               setPasswordData={setPassword}
               handleChangePassword={handleChangePassword}
+              isPending={isPending}
             />
             <SessionMgmt
               systemSettings={system}

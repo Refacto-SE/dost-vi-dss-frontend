@@ -16,12 +16,14 @@ interface ChangePasswordProps {
     passwordData: PasswordData,
     setPasswordData: React.Dispatch<React.SetStateAction<PasswordData>>
   ) => void;
+  isPending: boolean;
 }
 
 export function ChangePassword({
   passwordData,
   setPasswordData,
   handleChangePassword,
+  isPending,
 }: ChangePasswordProps) {
   return (
     <div className="w-1/2">
@@ -80,10 +82,11 @@ export function ChangePassword({
           </div>
           <Button
             onClick={() => handleChangePassword(passwordData, setPasswordData)}
+            disabled={isPending}
             className="w-full bg-[#0033A0] hover:bg-[#0033A0]/90"
           >
             <Lock className="w-4 h-4 mr-2" />
-            Change Password
+            {isPending ? "Changing..." : "Change Password"}
           </Button>
         </div>
       </CardContent>

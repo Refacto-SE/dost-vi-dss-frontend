@@ -4,6 +4,7 @@ import {
   fetchSettingsProfile,
   fetchSettingsSecurity,
   patchSettingsProfile,
+  patchSettingsSecurity,
 } from "@/services/settings.service";
 
 export function useSettingsGeneral() {
@@ -35,6 +36,17 @@ export function usePatchSettingsProfile() {
     mutationFn: patchSettingsProfile,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["settingsProfile"] });
+    },
+  });
+}
+
+export function usePatchSettingsSecurity() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: patchSettingsSecurity,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["settingsSecurity"] });
     },
   });
 }

@@ -40,6 +40,11 @@ export interface SettingsUpdateProfile {
   new_position: string;
 }
 
+export interface SettingsChangePassword {
+  current_password: string;
+  new_password: string;
+}
+
 export function GeneralSettings(data: ThresholdSettings): ThresholdSettings {
   return {
     highSuccessMin: data.highSuccessMin,

@@ -138,7 +138,7 @@ export function ProfileTab({
                 className="bg-[#0033A0] hover:bg-[#0033A0]/90"
               >
                 <Save className="w-4 h-4 mr-2" />
-                Save Profile
+                {isPending ? "Saving..." : "Save Profile"}
               </Button>
             </div>
           </CardContent>

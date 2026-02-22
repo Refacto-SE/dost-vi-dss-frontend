@@ -2,6 +2,7 @@ import { api } from "@/lib/api";
 import { API_ROUTES } from "@/lib/api/routes";
 import {
   SecurityData,
+  SettingsChangePassword,
   SettingsProfile,
   SettingsUpdateProfile,
   ThresholdSettings,
@@ -10,6 +11,7 @@ import {
   mockSecuritySettingsData,
   mockThresholdSettingsData,
 } from "@/data/mockDataSettings";
+import { AxiosResponse } from "axios";
 
 // Fetch
 export async function fetchSettingsGeneral(): Promise<ThresholdSettings> {
@@ -44,5 +46,12 @@ export async function patchSettingsProfile(
   return response.data.data;
 }
 
-// export async function patchSettingsSecurity(): Promise<SecurityData> {
-// }
+export async function patchSettingsSecurity(
+  newPassword: Partial<SettingsChangePassword>
+): Promise<AxiosResponse<SettingsChangePassword>> {
+  const response = await api.patch(
+    API_ROUTES.USERS.CHANGE_PASSWORD,
+    newPassword
+  );
+  return response;
+}

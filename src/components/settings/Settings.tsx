@@ -8,11 +8,12 @@ import { ProfileTab } from "./profile-tab";
 import { SecurityTab } from "./security-tab";
 import {
   usePatchSettingsProfile,
+  usePatchSettingsSecurity,
   useSettingsGeneral,
   useSettingsProfile,
   useSettingsSecurity,
 } from "@/hooks/settings";
-import { handleChangePassword, handleSaveThresholds } from "@/utils/settings";
+import { handleSaveThresholds } from "@/utils/settings";
 import {
   mockPasswordData,
   mockSystemSettings,
@@ -23,6 +24,7 @@ import { SettingsSkeleton } from "./SettingsSkeleton";
 import { useAuth } from "@/contexts/auth.context";
 import {
   GeneralSettings,
+  PasswordData,
   ProfileSettings,
   SecuritySettings,
   SettingsProfile,
@@ -35,7 +37,10 @@ export function Settings() {
 
   const isAdmin = user?.role === "ADMIN";
 
-  const { mutate: updateProfile, isPending } = usePatchSettingsProfile();
+  const { mutate: updateProfile, isPending: isUpdatingProfile } =
+    usePatchSettingsProfile();
+  const { mutateAsync: changePassword, isPending: isChangingPassword } =
+    usePatchSettingsSecurity();
 
   const { data: generalData, isLoading: isGeneralLoading } =
     useSettingsGeneral();
@@ -72,6 +77,52 @@ export function Settings() {
     };
     updateProfile(update);
     toast.success("Profile updated successfully!");
+  };
+
+  const handleChangePassword = async (
+    passwordData: PasswordData,
+    setPasswordData: React.Dispatch<React.SetStateAction<PasswordData>>
+  ) => {
+    if (
+      !passwordData.currentPassword ||
+      !passwordData.newPassword ||
+      !passwordData.confirmPassword
+    ) {
+      toast.error("Please fill in all password fields");
+      return;
+    }
+    if (passwordData.newPassword !== passwordData.confirmPassword) {
+      toast.error("New passwords do not match");
+      return;
+    }
+    if (passwordData.newPassword.length < 8) {
+      toast.error("Password must be at least 8 characters long");
+      return;
+    }
+    if (passwordData.newPassword.length > 128) {
+      toast.error("Password should not exceed 128 characters");
+      return;
+    }
+
+    try {
+      const res = await changePassword({
+        current_password: passwordData.currentPassword,
+        new_password: passwordData.newPassword,
+      });
+
+      if (res.status === 200) {
+        toast.success("Password changed successfully!");
+        setPasswordData({
+          currentPassword: "",
+          newPassword: "",
+          confirmPassword: "",
+        });
+      }
+    } catch {
+      toast.error(
+        "Failed to change password. Please check your fields and try again"
+      );
+    }
   };
 
   return (
@@ -117,13 +168,14 @@ export function Settings() {
         <ProfileTab
           userProfile={userProfile}
           handleSaveProfile={handleSaveProfile}
-          isPending={isPending}
+          isPending={isUpdatingProfile}
         />
         <SecurityTab
           passwordData={securitySettings.password}
           handleChangePassword={handleChangePassword}
           systemSettings={securitySettings.system}
           isAdmin={isAdmin}
+          isPending={isChangingPassword}
         />
       </Tabs>
     </div>
