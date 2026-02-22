@@ -22,8 +22,8 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
   const progressColor = getProgressColor(selectedProject.successRate);
 
   return (
-    <div className="lg:col-span-2 border-primary/20">
-      <Card>
+    <div className="lg:col-span-3 border-primary/20 h-full">
+      <Card className="h-full">
         <CardHeader>
           <CardTitle className="text-primary">Prediction Results</CardTitle>
           <CardDescription>

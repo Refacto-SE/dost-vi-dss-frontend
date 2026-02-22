@@ -8,8 +8,8 @@ interface PredictionCardProps {
 
 export function PredictionCard({ selectedProject }: PredictionCardProps) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <ProjectInfo selectedProject={selectedProject} />
+    <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <ProjectInfo key={selectedProject.id} selectedProject={selectedProject} />
       <PredictionResults selectedProject={selectedProject} />
     </div>
   );

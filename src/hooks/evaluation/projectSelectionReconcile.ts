@@ -1,4 +1,4 @@
-import { ProjectMinimal } from "../../types/evaluation";
+import { ProjectMinimal } from "@/types/evaluation";
 
 export const SELECTION_RECONCILE_GRACE_MS = 15_000;
 

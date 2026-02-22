@@ -148,7 +148,6 @@ export interface EvaluationDetails {
   project_id: string;
   project_title: string;
   budget?: number;
-  duration_months?: number;
   sector?: string;
   evaluated_at: string;
   evaluator: EvaluatorInfo;
@@ -160,3 +159,23 @@ export interface EvaluationDetails {
 }
 
 export type EvaluationDetailsResponse = ApiResponse<EvaluationDetails>;
+
+// ==================== Project Summary Update Types ====================
+
+export interface UpdateProjectSummaryRequest {
+  project_title?: string;
+  proponent_name?: string;
+  sector?: string;
+  budget?: string;
+}
+
+export interface ProjectSummaryData {
+  id: string;
+  project_title: string;
+  proponent_name: string;
+  budget: string;
+  sector: string;
+  analysis_date: string;
+}
+
+export type UpdateProjectSummaryResponse = ApiResponse<ProjectSummaryData>;
