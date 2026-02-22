@@ -1,35 +1,27 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Clock, Award, XCircle, LogOut } from "lucide-react";
-import {
-  ProjectListItem,
-  ProjectStatus,
-} from "@/types/project-database/project.type";
+import { ProjectStatus } from "@/types/project-database/project.type";
+import { StatusCounts } from "@/hooks/project-database/useProjects";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
 interface SummaryCardsProps {
-  projects: ProjectListItem[];
+  statusCounts: StatusCounts;
   isLoading?: boolean;
   selectedStatus: ProjectStatus | null;
   onStatusSelect: (status: ProjectStatus) => void;
 }
 
 export function SummaryCards({
-  projects,
+  statusCounts,
   isLoading,
   selectedStatus,
   onStatusSelect,
 }: SummaryCardsProps) {
-  const ongoingCount = projects.filter((p) => p.status === "INPROGRESS").length;
-  const graduatedCount = projects.filter(
-    (p) => p.status === "GRADUATED"
-  ).length;
-  const terminatedCount = projects.filter(
-    (p) => p.status === "TERMINATED"
-  ).length;
-  const withdrawnCount = projects.filter(
-    (p) => p.status === "WITHDRAWN"
-  ).length;
+  const ongoingCount = statusCounts.INPROGRESS;
+  const graduatedCount = statusCounts.GRADUATED;
+  const terminatedCount = statusCounts.TERMINATED;
+  const withdrawnCount = statusCounts.WITHDRAWN;
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-5xl mx-auto">

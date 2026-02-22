@@ -12,6 +12,7 @@ import {
   useProjects,
   useSearchProjects,
   useUpdateProjectStatus,
+  useProjectStatusCounts,
 } from "@/hooks/project-database";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 
@@ -22,7 +23,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   );
   const [statusFilter, setStatusFilter] = useState<ProjectStatus | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const pageLimit = 10;
+  const pageLimit = 5;
   const normalizedSearchTerm = searchTerm.trim();
   const isSearching = normalizedSearchTerm.length > 0;
 
@@ -37,7 +38,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
 
   const searchParams = useMemo(
     () => ({
-      query: normalizedSearchTerm,
+      search: normalizedSearchTerm,
       status: statusFilter ?? undefined,
       page: currentPage,
       limit: pageLimit,
@@ -53,6 +54,11 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const isLoading = activeQuery.isLoading;
   const isFetching = activeQuery.isFetching;
   const updateStatus = useUpdateProjectStatus();
+  const {
+    counts: statusCounts,
+    isLoading: isCountsLoading,
+    isFetching: isCountsFetching,
+  } = useProjectStatusCounts();
 
   const handleSearchChange = (value: string) => {
     setSearchTerm(value);
@@ -105,8 +111,8 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
       <SearchCard searchTerm={searchTerm} onSearchChange={handleSearchChange} />
 
       <SummaryCards
-        projects={projects}
-        isLoading={isLoading || isFetching}
+        statusCounts={statusCounts}
+        isLoading={isCountsLoading || isCountsFetching}
         selectedStatus={statusFilter}
         onStatusSelect={handleStatusSelect}
       />

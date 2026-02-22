@@ -28,7 +28,7 @@ export async function getProjects(
   return unwrapPaginatedApiResponse(response.data, API_ROUTES.PROJECT.LIST);
 }
 
-// Search projects
+// Search projects (uses same endpoint with search parameter)
 export async function searchProjects(
   params?: SearchProjectsParams
 ): Promise<PaginatedProjectSearchResponse> {
@@ -36,9 +36,9 @@ export async function searchProjects(
     | ProjectSearchResult[]
     | { data: ProjectSearchResult[]; meta?: ApiPaginationMeta }
     | ApiResponse<ProjectSearchResult[], ApiPaginationMeta>
-  >(API_ROUTES.PROJECT.SEARCH, { params });
+  >(API_ROUTES.PROJECT.LIST, { params });
 
-  return unwrapPaginatedApiResponse(response.data, API_ROUTES.PROJECT.SEARCH);
+  return unwrapPaginatedApiResponse(response.data, API_ROUTES.PROJECT.LIST);
 }
 
 // Update project status

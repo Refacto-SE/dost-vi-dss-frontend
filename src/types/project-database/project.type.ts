@@ -67,7 +67,7 @@ export interface CreateProjectParams {
 }
 
 export interface SearchProjectsParams {
-  query?: string;
+  search?: string;
   status?: "INPROGRESS" | "TERMINATED" | "GRADUATED" | "WITHDRAWN";
   proponent_id?: string;
   page?: number;

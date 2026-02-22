@@ -63,7 +63,7 @@ export function ProjectListItemComponent({
           {/* Header Section */}
           <div>
             <h3
-              className="font-semibold text-base line-clamp-2 leading-snug mb-1 h-12 min-w-0"
+              className="font-semibold text-lg line-clamp-2 leading-snug mb-1 h-12 min-w-0"
               title={project.project_title}
             >
               {project.project_title}
