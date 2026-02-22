@@ -21,7 +21,7 @@ export function ButtonsGroup() {
         className="border-primary text-primary hover:bg-primary/10"
       >
         <Download className="w-5 h-5 mr-2" />
-        Download Report (PDF)
+        Export Full Result
       </Button>
 
       <Button
