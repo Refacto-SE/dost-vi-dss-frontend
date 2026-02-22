@@ -55,7 +55,7 @@ export function Settings() {
     }
   );
 
-  if (!isGeneralLoading || isProfileLoading || isSecurityLoading) {
+  if (isGeneralLoading || isProfileLoading || isSecurityLoading) {
     return <SettingsSkeleton />;
   }
 
