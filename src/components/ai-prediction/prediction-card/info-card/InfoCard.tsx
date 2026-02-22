@@ -1,17 +1,11 @@
 import { useState } from "react";
-import { Card, CardContent, Input } from "@/components/ui";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Card, CardContent } from "@/components/ui";
 import { ProjectProposal } from "@/types/prediction";
 import { useUpdateProjectSummary } from "@/hooks/evaluation";
 import { toast } from "sonner";
 import { InfoCardHeader } from "./InfoCardHeader";
 import { InfoCardFooter } from "./InfoCardFooter";
+import { InfoCardFields } from "./InfoCardFields";
 
 const MOCK_SECTORS = [
   "Agriculture",
@@ -169,108 +163,18 @@ export function ProjectInfo({ selectedProject }: ProjectInfoProps) {
       )}
       <InfoCardHeader isEditing={isEditing} onEditClick={handleEditClick} />
       <CardContent className="space-y-4 pt-2 grow flex flex-col">
-        <div>
-          <p className="text-sm font-medium text-muted-foreground mb-1">
-            Project Title
-          </p>
-          {isEditing ? (
-            <div className="space-y-1">
-              <Input
-                name="title"
-                value={formData.title}
-                onChange={handleChange}
-                maxLength={MAX_LENGTHS.title}
-                className="h-8"
-                autoFocus
-              />
-              <p className="text-[11px] text-muted-foreground text-right w-full">
-                {formData.title.length}/{MAX_LENGTHS.title}
-              </p>
-            </div>
-          ) : (
-            <p className="font-medium wrap-break-word">
-              {selectedProject.title}
-            </p>
-          )}
-        </div>
-
-        <div>
-          <p className="text-sm font-medium text-muted-foreground mb-1">
-            Proponent
-          </p>
-          {isEditing ? (
-            <div className="space-y-1">
-              <Input
-                name="proponent"
-                value={formData.proponent}
-                onChange={handleChange}
-                maxLength={MAX_LENGTHS.proponent}
-                className="h-8"
-              />
-              <p className="text-[11px] text-muted-foreground text-right w-full">
-                {formData.proponent.length}/{MAX_LENGTHS.proponent}
-              </p>
-            </div>
-          ) : (
-            <p className="wrap-break-word">{selectedProject.proponent}</p>
-          )}
-        </div>
-
-        <div>
-          <p className="text-sm font-medium text-muted-foreground mb-1">
-            Sector
-          </p>
-          {isEditing ? (
-            <div className="space-y-1">
-              <Select
-                value={formData.sector}
-                onValueChange={(val) =>
-                  setFormData((prev) => ({ ...prev, sector: val }))
-                }
-              >
-                <SelectTrigger className="h-8">
-                  <SelectValue placeholder="Select sector" />
-                </SelectTrigger>
-                <SelectContent>
-                  {MOCK_SECTORS.map((sector) => (
-                    <SelectItem key={sector} value={sector}>
-                      {sector}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-          ) : (
-            <p className="wrap-break-word">{selectedProject.sector}</p>
-          )}
-        </div>
-
-        <div>
-          <p className="text-sm font-medium text-muted-foreground mb-1">
-            Budget
-          </p>
-          {isEditing ? (
-            <div className="space-y-1">
-              <div className="relative">
-                <span className="absolute left-2.5 top-1.5 text-sm text-muted-foreground">
-                  ₱
-                </span>
-                <Input
-                  name="budget"
-                  value={formData.budget}
-                  onChange={handleBudgetChange}
-                  maxLength={MAX_LENGTHS.budget}
-                  className="h-8 pl-6"
-                />
-              </div>
-              <p className="text-[11px] text-muted-foreground text-right w-full">
-                {formData.budget.length}/{MAX_LENGTHS.budget}
-              </p>
-            </div>
-          ) : (
-            <p className="wrap-break-word">{selectedProject.budget}</p>
-          )}
-        </div>
+        <InfoCardFields
+          isEditing={isEditing}
+          selectedProject={selectedProject}
+          formData={formData}
+          maxLengths={MAX_LENGTHS}
+          sectors={MOCK_SECTORS}
+          onChange={handleChange}
+          onBudgetChange={handleBudgetChange}
+          onSectorChange={(val) =>
+            setFormData((prev) => ({ ...prev, sector: val }))
+          }
+        />
 
         <InfoCardFooter
           isEditing={isEditing}

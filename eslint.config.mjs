@@ -25,7 +25,7 @@ const nearMaxLinesRule = {
   create(context) {
     const sourceCode = context.sourceCode;
     const {
-      warnAt = 280,
+      warnAt = 250,
       hardMax = 300,
       skipBlankLines = true,
       skipComments = true,
@@ -113,10 +113,10 @@ const eslintConfig = defineConfig([
       "local/near-max-lines": [
         "warn",
         {
-          warnAt: 280,
+          warnAt: 250,
           hardMax: 300,
-          skipBlankLines: true,
-          skipComments: true,
+          skipBlankLines: false,
+          skipComments: false,
         },
       ],
     },
