@@ -34,25 +34,32 @@ const nearMaxLinesRule = {
     const commentLineNumbers = new Set();
     if (skipComments) {
       for (const comment of sourceCode.getAllComments()) {
-        for (let line = comment.loc.start.line; line <= comment.loc.end.line; line += 1) {
+        for (
+          let line = comment.loc.start.line;
+          line <= comment.loc.end.line;
+          line += 1
+        ) {
           commentLineNumbers.add(line);
         }
       }
     }
 
-    const countableLineCount = sourceCode.lines.reduce((count, lineText, index) => {
-      const lineNumber = index + 1;
+    const countableLineCount = sourceCode.lines.reduce(
+      (count, lineText, index) => {
+        const lineNumber = index + 1;
 
-      if (skipBlankLines && lineText.trim() === "") {
-        return count;
-      }
+        if (skipBlankLines && lineText.trim() === "") {
+          return count;
+        }
 
-      if (skipComments && commentLineNumbers.has(lineNumber)) {
-        return count;
-      }
+        if (skipComments && commentLineNumbers.has(lineNumber)) {
+          return count;
+        }
 
-      return count + 1;
-    }, 0);
+        return count + 1;
+      },
+      0
+    );
 
     return {
       Program(node) {
