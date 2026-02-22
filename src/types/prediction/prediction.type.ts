@@ -4,7 +4,6 @@ export interface ProjectProposal {
   proponent: string;
   sector: string;
   budget: string;
-  duration: string;
   submissionDate: string;
   status: "Under Review" | "Analyzed" | "Approved" | "Rejected";
   successRate: number;
