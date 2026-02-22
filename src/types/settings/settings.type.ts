@@ -34,6 +34,12 @@ export interface SettingsProfile {
   office?: string | null;
 }
 
+export interface SettingsUpdateProfile {
+  new_name: string;
+  new_office: string;
+  new_position: string;
+}
+
 export function GeneralSettings(data: ThresholdSettings): ThresholdSettings {
   return {
     highSuccessMin: data.highSuccessMin,

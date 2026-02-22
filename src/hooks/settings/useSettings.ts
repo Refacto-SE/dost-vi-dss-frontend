@@ -1,8 +1,9 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   fetchSettingsGeneral,
   fetchSettingsProfile,
   fetchSettingsSecurity,
+  patchSettingsProfile,
 } from "@/services/settings.service";
 
 export function useSettingsGeneral() {
@@ -23,5 +24,17 @@ export function useSettingsSecurity() {
   return useQuery({
     queryKey: ["settingsSecurity"],
     queryFn: fetchSettingsSecurity,
+  });
+}
+
+// PATCH
+export function usePatchSettingsProfile() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: patchSettingsProfile,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["settingsProfile"] });
+    },
   });
 }

@@ -1,17 +1,5 @@
-import {
-  PasswordData,
-  SettingsProfile,
-  ThresholdSettings,
-} from "@/types/settings";
+import { PasswordData, ThresholdSettings } from "@/types/settings";
 import { toast } from "sonner";
-
-export const handleSaveProfile = (profile: SettingsProfile) => {
-  if (!profile.name || !profile.office || !profile.position) {
-    toast.error("All fields must be filled out before saving.");
-    return;
-  }
-  toast.success("Profile updated successfully");
-};
 
 export const handleSaveSystemSettings = () => {
   toast.success("System settings updated successfully");

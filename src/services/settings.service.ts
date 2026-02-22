@@ -3,6 +3,7 @@ import { API_ROUTES } from "@/lib/api/routes";
 import {
   SecurityData,
   SettingsProfile,
+  SettingsUpdateProfile,
   ThresholdSettings,
 } from "@/types/settings";
 import {
@@ -10,6 +11,7 @@ import {
   mockThresholdSettingsData,
 } from "@/data/mockDataSettings";
 
+// Fetch
 export async function fetchSettingsGeneral(): Promise<ThresholdSettings> {
   // const response = await api.get(API_ROUTES.AUTH.PROFILE);
   // return response.data.data;
@@ -30,3 +32,17 @@ export async function fetchSettingsSecurity(): Promise<SecurityData> {
   // routes to mock data for now
   return Promise.resolve(mockSecuritySettingsData);
 }
+
+// Patch/Update
+// export async function patchSettingsGeneral(): Promise<ThresholdSettings> {
+// }
+
+export async function patchSettingsProfile(
+  update: Partial<SettingsUpdateProfile>
+): Promise<SettingsProfile> {
+  const response = await api.patch(API_ROUTES.USERS.UPDATE_PROFILE, update);
+  return response.data.data;
+}
+
+// export async function patchSettingsSecurity(): Promise<SecurityData> {
+// }

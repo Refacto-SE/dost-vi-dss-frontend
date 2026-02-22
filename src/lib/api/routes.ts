@@ -29,5 +29,6 @@ export const API_ROUTES = {
   },
   USERS: {
     LIST_ALL_ADMIN: "/users/admin/all",
+    UPDATE_PROFILE: "users/change-profile-info",
   },
 } as const;

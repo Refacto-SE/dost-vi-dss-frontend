@@ -7,15 +7,12 @@ import { GeneralTab } from "./general-tab";
 import { ProfileTab } from "./profile-tab";
 import { SecurityTab } from "./security-tab";
 import {
+  usePatchSettingsProfile,
   useSettingsGeneral,
   useSettingsProfile,
   useSettingsSecurity,
 } from "@/hooks/settings";
-import {
-  handleChangePassword,
-  handleSaveProfile,
-  handleSaveThresholds,
-} from "@/utils/settings";
+import { handleChangePassword, handleSaveThresholds } from "@/utils/settings";
 import {
   mockPasswordData,
   mockSystemSettings,
@@ -28,12 +25,17 @@ import {
   GeneralSettings,
   ProfileSettings,
   SecuritySettings,
+  SettingsProfile,
+  SettingsUpdateProfile,
 } from "@/types/settings";
+import { toast } from "sonner";
 
 export function Settings() {
   const { user } = useAuth();
 
   const isAdmin = user?.role === "ADMIN";
+
+  const { mutate: updateProfile, isPending } = usePatchSettingsProfile();
 
   const { data: generalData, isLoading: isGeneralLoading } =
     useSettingsGeneral();
@@ -53,9 +55,24 @@ export function Settings() {
     }
   );
 
-  if (isGeneralLoading || isProfileLoading || isSecurityLoading) {
+  if (!isGeneralLoading || isProfileLoading || isSecurityLoading) {
     return <SettingsSkeleton />;
   }
+
+  const handleSaveProfile = (profile: SettingsProfile) => {
+    if (!profile.name || !profile.office || !profile.position) {
+      toast.error("All fields must be filled out before saving.");
+      return;
+    }
+
+    const update: SettingsUpdateProfile = {
+      new_name: profile.name,
+      new_office: profile.office,
+      new_position: profile.position,
+    };
+    updateProfile(update);
+    toast.success("Profile updated successfully!");
+  };
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
@@ -100,6 +117,7 @@ export function Settings() {
         <ProfileTab
           userProfile={userProfile}
           handleSaveProfile={handleSaveProfile}
+          isPending={isPending}
         />
         <SecurityTab
           passwordData={securitySettings.password}
