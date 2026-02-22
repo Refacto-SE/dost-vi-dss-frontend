@@ -1,12 +1,5 @@
 import { useState } from "react";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardContent,
-  Button,
-  Input,
-} from "@/components/ui";
+import { Card, CardContent, Input } from "@/components/ui";
 import {
   Select,
   SelectContent,
@@ -14,12 +7,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Badge } from "@/components/ui/badge";
-import { FileText, X, Save, Edit, Loader2 } from "lucide-react";
 import { ProjectProposal } from "@/types/prediction";
-import { useUpdateProjectSummary } from "@/hooks/evaluation/useUpdateProjectSummary";
+import { useUpdateProjectSummary } from "@/hooks/evaluation";
 import { toast } from "sonner";
-import { TooltipButton } from "@/components/recommendation/recommendation-card/tooltip/TooltipButton";
+import { InfoCardHeader } from "./InfoCardHeader";
+import { InfoCardFooter } from "./InfoCardFooter";
 
 const MOCK_SECTORS = [
   "Agriculture",
@@ -76,7 +68,7 @@ export function ProjectInfo({ selectedProject }: ProjectInfoProps) {
     const titleTrimmed = formData.title.trim();
     const proponentTrimmed = formData.proponent.trim();
     const sectorTrimmed = formData.sector.trim();
-    const budgetCleaned = formData.budget.replace(/[^0-9.-]+/g, "");
+    const budgetCleaned = formData.budget.replace(/[^0-9.]+/g, "");
 
     if (!titleTrimmed) {
       toast.error("Project Title is required");
@@ -94,13 +86,22 @@ export function ProjectInfo({ selectedProject }: ProjectInfoProps) {
       toast.error("Budget is required");
       return;
     }
+    if (!/^\d+(\.\d+)?$/.test(budgetCleaned)) {
+      toast.error("Budget must be a valid non-negative number");
+      return;
+    }
+    const parsedBudget = Number(budgetCleaned);
+    if (!Number.isFinite(parsedBudget) || parsedBudget < 0) {
+      toast.error("Budget must be a valid non-negative number");
+      return;
+    }
 
     // Edge case: Protect against identical re-submissions saving network load
     const isUnchanged =
       titleTrimmed === selectedProject.title &&
       proponentTrimmed === selectedProject.proponent &&
       sectorTrimmed === selectedProject.sector &&
-      budgetCleaned === selectedProject.budget.replace(/[^0-9.-]+/g, "");
+      budgetCleaned === selectedProject.budget.replace(/[^0-9.]+/g, "");
 
     if (isUnchanged) {
       toast.info("No changes detected");
@@ -166,35 +167,7 @@ export function ProjectInfo({ selectedProject }: ProjectInfoProps) {
           </div>
         </div>
       )}
-      <CardHeader className="flex flex-row items-start justify-between pb-2">
-        <div className="flex items-center gap-2 border-none">
-          <div className="w-8 h-8 bg-blue-50 rounded-lg flex items-center justify-center shrink-0">
-            <FileText className="w-4 h-4 text-blue-600" />
-          </div>
-          <div className="flex items-center gap-2">
-            <CardTitle className="text-lg">Project Summary</CardTitle>
-            {isEditing && (
-              <Badge
-                variant="secondary"
-                className="text-[11px] font-medium text-primary"
-              >
-                Editing
-              </Badge>
-            )}
-          </div>
-        </div>
-        {!isEditing && (
-          <div className="flex items-center gap-2 shrink-0 ml-2">
-            <TooltipButton
-              tooltip="Edit project summary"
-              onClick={handleEditClick}
-              className="h-8 w-8 p-0"
-            >
-              <Edit className="w-4 h-4 text-primary" />
-            </TooltipButton>
-          </div>
-        )}
-      </CardHeader>
+      <InfoCardHeader isEditing={isEditing} onEditClick={handleEditClick} />
       <CardContent className="space-y-4 pt-2 grow flex flex-col">
         <div>
           <p className="text-sm font-medium text-muted-foreground mb-1">
@@ -299,53 +272,13 @@ export function ProjectInfo({ selectedProject }: ProjectInfoProps) {
           )}
         </div>
 
-        <div
-          className={`pt-4 mt-auto border-t flex items-center justify-between ${
-            isEditing ? "border-primary/15" : ""
-          }`}
-        >
-          <div>
-            <p className="text-sm font-medium text-muted-foreground mb-1">
-              Analysis Date
-            </p>
-            <p className="text-sm">{formattedAnalysisDate}</p>
-          </div>
-
-          {isEditing && (
-            <div className="flex gap-2">
-              <Button
-                size="sm"
-                variant="outline"
-                className="h-8 px-3 bg-background/80 hover:bg-accent/60"
-                onClick={handleCancelClick}
-                disabled={isPending}
-              >
-                <X className="w-3.5 h-3.5 mr-1.5" />
-                Cancel
-              </Button>
-
-              <Button
-                size="sm"
-                variant="default"
-                className="h-8 px-3"
-                onClick={handleSaveClick}
-                disabled={isPending}
-              >
-                {isPending ? (
-                  <>
-                    <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
-                    Saving...
-                  </>
-                ) : (
-                  <>
-                    <Save className="w-3.5 h-3.5 mr-1.5" />
-                    Save
-                  </>
-                )}
-              </Button>
-            </div>
-          )}
-        </div>
+        <InfoCardFooter
+          isEditing={isEditing}
+          isPending={isPending}
+          formattedAnalysisDate={formattedAnalysisDate}
+          onCancelClick={handleCancelClick}
+          onSaveClick={handleSaveClick}
+        />
       </CardContent>
     </Card>
   );

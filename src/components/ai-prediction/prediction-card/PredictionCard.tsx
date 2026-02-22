@@ -9,7 +9,7 @@ interface PredictionCardProps {
 export function PredictionCard({ selectedProject }: PredictionCardProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-      <ProjectInfo selectedProject={selectedProject} />
+      <ProjectInfo key={selectedProject.id} selectedProject={selectedProject} />
       <PredictionResults selectedProject={selectedProject} />
     </div>
   );
