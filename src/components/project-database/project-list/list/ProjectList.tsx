@@ -137,104 +137,102 @@ export function ProjectList({
   };
 
   return (
-    <>
-      <Card className=" shadow-md max-w-5xl mx-auto">
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle className=" text-lg font-bold text-primary">
-              Project Proposals
-            </CardTitle>
-            <CardDescription className="text-right">
-              {itemCount} on this page • {totalProjectsCount} total
-            </CardDescription>
-          </div>
-        </CardHeader>
-        <CardContent>
-          {isFetching ? (
-            <ProjectListSkeleton />
-          ) : (
-            <>
-              <div className="space-y-3 -mt-4">
-                {projects.map((project) => (
-                  <ProjectListItemComponent
-                    key={project.id}
-                    project={project}
-                    onClassificationSelect={onClassificationSelect}
-                    onNavigate={onNavigate}
-                  />
-                ))}
-              </div>
-
-              {isDatabaseEmpty && (
-                <div className="text-center py-12">
-                  <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
-                  <p className="text-muted-foreground text-lg font-medium">
-                    No projects in the database yet
-                  </p>
-                  <p className="text-muted-foreground text-sm mt-2">
-                    Add your first project to get started.
-                  </p>
-                </div>
-              )}
-
-              {isFilteredEmpty && (
-                <div className="text-center py-12">
-                  <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
-                  <p className="text-muted-foreground text-lg">
-                    {getEmptyStateMessage()}
-                  </p>
-                </div>
-              )}
-            </>
-          )}
-        </CardContent>
-      </Card>
-
-      {pageCount > 1 && projects.length > 0 && (
-        <div className="pt-6 max-w-5xl mx-auto">
-          <Pagination>
-            <PaginationContent>
-              <PaginationItem>
-                <PaginationPrevious
-                  onClick={() => onPageChange(currentPage - 1)}
-                  className={
-                    !hasPreviousPage || isFetching
-                      ? "pointer-events-none opacity-50"
-                      : "cursor-pointer"
-                  }
-                />
-              </PaginationItem>
-
-              {getPaginationNumbers().map((page, index) => (
-                <PaginationItem key={`${page}-${index}`}>
-                  {page === "..." ? (
-                    <PaginationEllipsis />
-                  ) : (
-                    <PaginationLink
-                      onClick={() => onPageChange(page as number)}
-                      isActive={currentPage === page}
-                      className="cursor-pointer"
-                    >
-                      {page}
-                    </PaginationLink>
-                  )}
-                </PaginationItem>
-              ))}
-
-              <PaginationItem>
-                <PaginationNext
-                  onClick={() => onPageChange(currentPage + 1)}
-                  className={
-                    !hasNextPage || isFetching
-                      ? "pointer-events-none opacity-50"
-                      : "cursor-pointer"
-                  }
-                />
-              </PaginationItem>
-            </PaginationContent>
-          </Pagination>
+    <Card className=" shadow-md max-w-5xl mx-auto">
+      <CardHeader>
+        <div className="flex items-center justify-between">
+          <CardTitle className=" text-lg font-bold text-primary">
+            Project Proposals
+          </CardTitle>
+          <CardDescription className="text-right">
+            {itemCount} on this page • {totalProjectsCount} total
+          </CardDescription>
         </div>
-      )}
-    </>
+      </CardHeader>
+      <CardContent>
+        {isFetching ? (
+          <ProjectListSkeleton />
+        ) : (
+          <>
+            <div className="space-y-3 -mt-4">
+              {projects.map((project) => (
+                <ProjectListItemComponent
+                  key={project.id}
+                  project={project}
+                  onClassificationSelect={onClassificationSelect}
+                  onNavigate={onNavigate}
+                />
+              ))}
+            </div>
+
+            {isDatabaseEmpty && (
+              <div className="text-center py-12">
+                <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
+                <p className="text-muted-foreground text-lg font-medium">
+                  No projects in the database yet
+                </p>
+                <p className="text-muted-foreground text-sm mt-2">
+                  Add your first project to get started.
+                </p>
+              </div>
+            )}
+
+            {isFilteredEmpty && (
+              <div className="text-center py-12">
+                <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
+                <p className="text-muted-foreground text-lg">
+                  {getEmptyStateMessage()}
+                </p>
+              </div>
+            )}
+          </>
+        )}
+
+        {pageCount > 1 && projects.length > 0 && (
+          <div className="pt-6">
+            <Pagination>
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious
+                    onClick={() => onPageChange(currentPage - 1)}
+                    className={
+                      !hasPreviousPage || isFetching
+                        ? "pointer-events-none opacity-50"
+                        : "cursor-pointer"
+                    }
+                  />
+                </PaginationItem>
+
+                {getPaginationNumbers().map((page, index) => (
+                  <PaginationItem key={`${page}-${index}`}>
+                    {page === "..." ? (
+                      <PaginationEllipsis />
+                    ) : (
+                      <PaginationLink
+                        onClick={() => onPageChange(page as number)}
+                        isActive={currentPage === page}
+                        className="cursor-pointer"
+                      >
+                        {page}
+                      </PaginationLink>
+                    )}
+                  </PaginationItem>
+                ))}
+
+                <PaginationItem>
+                  <PaginationNext
+                    onClick={() => onPageChange(currentPage + 1)}
+                    className={
+                      !hasNextPage || isFetching
+                        ? "pointer-events-none opacity-50"
+                        : "cursor-pointer"
+                    }
+                  />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          </div>
+        )}
+      </CardContent>
+    </Card>
   );
 }
