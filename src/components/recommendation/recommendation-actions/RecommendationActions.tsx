@@ -19,9 +19,7 @@ export function RecommendationActions({
       </Button>
       <Button
         className="bg-primary hover:bg-primary/90"
-        onClick={() => {
-          // TODO: Implement report download functionality
-        }}
+        title="Export functionality coming soon"
       >
         <Download className="w-4 h-4 mr-2" />
         Export Full Result

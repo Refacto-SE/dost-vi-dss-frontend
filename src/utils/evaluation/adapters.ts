@@ -69,9 +69,10 @@ export function adaptEvaluationToProjectProposal(
     title: evaluation.project_title,
     proponent: evaluation.proponent.name,
     sector: evaluation.sector || "Technology",
-    budget: evaluation.budget
-      ? `₱${evaluation.budget.toLocaleString()}`
-      : "N/A",
+    budget:
+      evaluation.budget != null
+        ? `₱${evaluation.budget.toLocaleString()}`
+        : "N/A",
     submissionDate: new Date(evaluation.evaluated_at)
       .toISOString()
       .split("T")[0],
@@ -188,7 +189,12 @@ export function adaptEvaluationToRecommendations(
       const iconConfig = getSectionIconAndColor(sectionResult.section_name);
       const rec = sectionResult.recommendation;
       const backendRecommendationId = rec.id?.trim() || null;
-      const fallbackBaseId = `${evaluation.project_id}-recommendation-${index + 1}`;
+      const sectionSlug = sectionResult.section_name
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+      const fallbackBaseId = `${evaluation.project_id}-recommendation-${sectionSlug}-${rec.display_order ?? index + 1}`;
       const baseUiId = backendRecommendationId || fallbackBaseId;
       const duplicateCount = recommendationIdCounts.get(baseUiId) ?? 0;
       recommendationIdCounts.set(baseUiId, duplicateCount + 1);
