@@ -10,7 +10,7 @@ import { TrendingUp, CheckCircle, BarChart3, Building2 } from "lucide-react";
 
 export function DashboardSkeleton() {
   return (
-    <div className="space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6 mt-5">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <Card>
           <CardContent className="p-4">
@@ -48,9 +48,7 @@ export function DashboardSkeleton() {
               <TrendingUp className="w-5 h-5 text-[#0033A0]" />
               Success Rate Trend
             </CardTitle>
-            <CardDescription>
-              Monthly success rate over the past 6 months
-            </CardDescription>
+            <CardDescription>Project success rate per month</CardDescription>
           </CardHeader>
           <CardContent>
             <Skeleton className="w-full h-[250px]" />
