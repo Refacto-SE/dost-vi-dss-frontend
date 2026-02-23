@@ -51,7 +51,7 @@ export function UserListItem({
           </div>
           <div className="flex gap-2 mt-4">
             <Button
-              className="bg-[#CE1126] text-white flex-1"
+              className="bg-red-600 hover:bg-red-700 text-white flex-1"
               onClick={() => {
                 setConfirmDeleteOpen(false);
                 onDelete(user.id);
@@ -99,9 +99,9 @@ export function UserListItem({
             <Button
               className={`flex-1 ${
                 isDeactivating
-                  ? "bg-[#CE1126] hover:bg-[#CE1126]/90"
-                  : "bg-[#0033A0] hover:bg-[#0033A0]/90"
-              } text-white`}
+                  ? "bg-red-600 hover:bg-red-700 text-white"
+                  : "bg-green-600 hover:bg-green-700 text-white"
+              }`}
               onClick={() => {
                 setConfirmStatusOpen(false);
                 onToggleStatus(user.id);
@@ -141,7 +141,7 @@ export function UserListItem({
           <>
             <div className="flex items-center gap-4 flex-1">
               <div
-                className={`w-10 h-10 rounded-full ${user.role === "admin" ? "bg-[#CE1126]" : "bg-[#0033A0]"} text-white flex items-center justify-center`}
+                className={`w-10 h-10 rounded-full ${user.role === "admin" ? "bg-red-600" : "bg-blue-950"} text-white flex items-center justify-center`}
               >
                 {user.name
                   .split(" ")
@@ -154,7 +154,7 @@ export function UserListItem({
                   {user.role === "admin" && (
                     <Badge
                       variant="secondary"
-                      className="bg-[#CE1126] text-white hover:bg-[#CE1126]"
+                      className="bg-red-600 text-white hover:bg-red-600"
                     >
                       <Shield className="w-3 h-3 mr-1" /> Admin
                     </Badge>
@@ -190,26 +190,28 @@ export function UserListItem({
                     </Badge>
                   )}
                 </div>
-                <div className="flex items-center gap-4 mt-1">
+                <div className="flex items-center gap-2 mt-1">
                   <p className="text-sm text-muted-foreground flex items-center gap-1">
                     <Mail className="w-3 h-3" />
                     {user.email}
                   </p>
-                  {user.evaluations > 0 && (
-                    <>
-                      <span className="text-muted-foreground">•</span>
-                      <p className="text-sm text-muted-foreground">
-                        {user.evaluations} evaluations
-                      </p>
-                    </>
-                  )}
+                  <span className="text-muted-foreground">•</span>
+                  <p className="text-sm text-muted-foreground">
+                    {user.evaluations}{" "}
+                    {user.evaluations === 1 ? "evaluation" : "evaluations"}
+                  </p>
                 </div>
               </div>
             </div>
             <div className="flex items-center gap-2 ml-4">
               <Button
-                variant="outline"
+                variant={user.status === "active" ? "outline" : "default"}
                 size="sm"
+                className={
+                  user.status !== "active"
+                    ? "bg-green-500 hover:bg-green-700 text-white"
+                    : ""
+                }
                 onClick={() => setConfirmStatusOpen(true)}
                 disabled={isLoading}
               >
@@ -218,7 +220,7 @@ export function UserListItem({
               <Button
                 variant="ghost"
                 size="icon"
-                className="text-[#CE1126] hover:text-[#CE1126] hover:bg-red-50"
+                className="text-red-600 hover:text-red-700 hover:bg-red-50"
                 onClick={() => setConfirmDeleteOpen(true)}
                 disabled={isLoading}
               >
