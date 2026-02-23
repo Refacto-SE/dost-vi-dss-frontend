@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Eye } from "lucide-react";
+import { toast } from "sonner";
 import type {
   ProjectListItem as ProjectListItemType,
   ProjectStatus,
@@ -49,6 +50,7 @@ export function ProjectListItemComponent({
       setIsDeleteDialogOpen(false);
     } catch (error) {
       console.error("Failed to delete project:", error);
+      toast.error("Failed to delete project. Please try again.");
     }
   };
 
@@ -63,13 +65,13 @@ export function ProjectListItemComponent({
           {/* Header Section */}
           <div>
             <h3
-              className="font-semibold text-lg line-clamp-2 leading-snug mb-1 h-12 min-w-0"
+              className="font-semibold text-lg line-clamp-2 leading-snug mb-0.5 min-w-0"
               title={project.project_title}
             >
               {project.project_title}
             </h3>
             <p className="text-sm text-muted-foreground">
-              {project.proponent?.name ?? ""}
+              {project.proponent_name ?? ""}
             </p>
           </div>
         </div>

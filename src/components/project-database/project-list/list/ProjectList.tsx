@@ -12,7 +12,7 @@ import {
   ProjectListItem,
   ProjectStatus,
 } from "@/types/project-database/project.type";
-import { ProjectListItemComponent } from "@/components/project-database/project-list-item/project-list-item/ProjectListItem";
+import { ProjectListItemComponent } from "@/components/project-database/project-list-item";
 import { ProjectListSkeleton } from "../list-skeleton";
 import {
   Pagination,

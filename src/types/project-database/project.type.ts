@@ -29,6 +29,7 @@ export interface ProjectListItem {
   id: string;
   proponent_id?: string;
   project_title?: string;
+  proponent_name?: string;
   status?: ProjectStatus;
   created_at?: string;
   last_updated?: string;
@@ -36,7 +37,6 @@ export interface ProjectListItem {
   budget?: number;
   duration_months?: number;
   sector?: string;
-  proponent?: Proponent;
 }
 
 export interface GetProjectsParams {
