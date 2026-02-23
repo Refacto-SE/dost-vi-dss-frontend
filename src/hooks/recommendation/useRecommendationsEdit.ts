@@ -64,8 +64,7 @@ export function useRecommendationsEdit({
     setExpandedCard(recommendation.id);
   };
 
-  const handleCancelEdit = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const handleCancelEdit = () => {
     setEditingRecommendation(null);
     setEditedData(null);
   };
@@ -74,8 +73,7 @@ export function useRecommendationsEdit({
     setEditedData(data);
   };
 
-  const handleSaveEdit = async (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const handleSaveEdit = async () => {
     if (!editedData) return;
 
     const originalRecommendation = localRecommendations.find(

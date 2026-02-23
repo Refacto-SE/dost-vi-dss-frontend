@@ -51,7 +51,9 @@ function ActionItem({
   return (
     <li className="flex items-start gap-2 text-sm">
       <CheckCircle className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
-      <span className="break-words line-clamp-2">{actionItem.description}</span>
+      <span className="wrap-break-word line-clamp-2">
+        {actionItem.description}
+      </span>
     </li>
   );
 }
@@ -121,12 +123,24 @@ export function ActionItemsSection({
 
   return (
     <div className={`border-t pt-4 ${recommendation.borderColor}`}>
-      <h4 className="font-medium mb-3 flex items-center gap-2">
-        <Target className="w-4 h-4" />
-        Detailed Action Items
-      </h4>
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <h4 className="font-medium flex items-center gap-2">
+          <Target className="w-4 h-4" />
+          Detailed Action Items
+        </h4>
+        {isEditing && (
+          <span className="text-[11px] text-muted-foreground">
+            At least one item is required
+          </span>
+        )}
+      </div>
       {isEditing ? (
         <div className="space-y-2">
+          {displayData.actionItems.length === 0 && (
+            <div className="rounded-md border border-dashed px-3 py-4 text-xs text-muted-foreground text-center">
+              No action items yet. Add one to continue.
+            </div>
+          )}
           {displayData.actionItems.map((actionItem, index) => (
             <ActionItem
               key={`${actionItem.id ?? "new"}-${index}`}
