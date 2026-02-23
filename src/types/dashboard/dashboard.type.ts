@@ -7,6 +7,7 @@ export interface DashboardData {
 
 export interface ProjectEvaluation {
   id: string;
+  project_id: string;
   title: string;
   proponent: string;
   status: "Successful" | "Pending" | "At Risk";
@@ -50,6 +51,7 @@ export interface DashboardDBFormat {
   monthly_success_rate: { month: string; average_success_rate: number }[];
   recent_evaluations: {
     id?: string;
+    project_id?: string;
     project_title: string;
     proponent: string;
     evaluation_status: string;
@@ -64,6 +66,7 @@ export function allDashboardData(data: DashboardDBFormat): DashboardData {
   return {
     evaluation: (data.recent_evaluations ?? []).map((projEval) => ({
       id: projEval.id ?? "",
+      project_id: projEval.project_id ?? "",
       title: projEval.project_title,
       proponent: projEval.proponent,
       status: projEval.evaluation_status as

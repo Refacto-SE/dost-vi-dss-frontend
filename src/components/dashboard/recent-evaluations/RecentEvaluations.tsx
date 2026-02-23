@@ -1,3 +1,4 @@
+import { useRouter } from "next/navigation";
 import {
   Badge,
   Card,
@@ -6,6 +7,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui";
+import { useProjectSelection } from "@/stores";
 import { DashboardData } from "@/types/dashboard";
 import { ClipboardList } from "lucide-react";
 
@@ -14,6 +16,15 @@ interface RecentEvalProps {
 }
 
 export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
+  const router = useRouter();
+  const { setSelectedProjectId } = useProjectSelection();
+
+  function handleEvaluationClick(projectId: string) {
+    if (!projectId) return;
+    setSelectedProjectId(projectId);
+    router.push("/prediction");
+  }
+
   function FormatDate(date: string | Date) {
     const dbDate = new Date(date);
 
@@ -51,17 +62,26 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
             <div className="space-y-4 h-[300px] overflow-y-auto">
               {evaluationList.evaluation.map((evaluation) => (
                 <div
-                  key={evaluation.id}
-                  className="flex items-center justify-between p-3 gap-2 bg-gray-50 rounded-lg"
+                  key={evaluation.id || evaluation.project_id}
+                  className="flex items-center justify-between p-3 gap-2 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors"
+                  onClick={() => handleEvaluationClick(evaluation.project_id)}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      handleEvaluationClick(evaluation.project_id);
+                    }
+                  }}
                 >
                   <div className="flex-1 min-w-0">
                     <h4 className="font-medium text-sm">
-                      <span className="break-words whitespace-normal block">
+                      <span className="wrap-break-word whitespace-normal block">
                         {FormatStr(evaluation.title)}
                       </span>
                     </h4>
                     <p className="text-xs text-muted-foreground">
-                      <span className="break-words whitespace-normal block">
+                      <span className="wrap-break-word whitespace-normal block">
                         {FormatStr(evaluation.proponent)}
                       </span>
                     </p>
