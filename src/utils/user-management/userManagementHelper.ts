@@ -64,3 +64,51 @@ export const toUiUser = (user: BackendUser): User => {
     position: user.position ?? "",
   };
 };
+
+/**
+ * Generate page numbers with ellipsis for pagination
+ * @param currentPage - The currently active page
+ * @param totalPages - Total number of pages
+ * @returns Array of page numbers and "ellipsis" strings
+ */
+export function generatePaginationItems(
+  currentPage: number,
+  totalPages: number
+): (number | "ellipsis")[] {
+  const items: (number | "ellipsis")[] = [];
+  const delta = 1; // Number of pages to show on each side of current page
+
+  if (totalPages <= 7) {
+    // Show all pages if total is 7 or less
+    for (let i = 1; i <= totalPages; i++) {
+      items.push(i);
+    }
+  } else {
+    // Always show first page
+    items.push(1);
+
+    // Calculate range around current page
+    const rangeStart = Math.max(2, currentPage - delta);
+    const rangeEnd = Math.min(totalPages - 1, currentPage + delta);
+
+    // Add ellipsis after first page if needed
+    if (rangeStart > 2) {
+      items.push("ellipsis");
+    }
+
+    // Add pages around current page
+    for (let i = rangeStart; i <= rangeEnd; i++) {
+      items.push(i);
+    }
+
+    // Add ellipsis before last page if needed
+    if (rangeEnd < totalPages - 1) {
+      items.push("ellipsis");
+    }
+
+    // Always show last page
+    items.push(totalPages);
+  }
+
+  return items;
+}

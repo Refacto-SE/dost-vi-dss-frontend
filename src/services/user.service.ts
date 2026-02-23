@@ -8,13 +8,12 @@ import type {
   UsersSummary,
   UpdateUserStatusPayload,
   UsersResponse,
-  PaginationMeta,
 } from "@/types/user-management";
 import {
   unwrapApiResponse,
   unwrapSingleApiResponse,
   toUiUser,
-} from "@/utils/user management/userManagementHelper";
+} from "@/utils/user-management/userManagementHelper";
 
 // API Functions
 export async function getAllUsersAdmin(
@@ -33,7 +32,7 @@ export async function getAllUsersAdmin(
     response.data,
     API_ROUTES.USERS.LIST_ALL_ADMIN
   );
-  const meta: PaginationMeta = response.data?.meta || {
+  const meta = response.data?.meta || {
     page,
     limit,
     itemCount: users.length,
@@ -53,7 +52,6 @@ export async function getUsersSummary(): Promise<UsersSummary> {
   const summary = unwrapSingleApiResponse<SummaryEnvelope>(response.data);
   return {
     totalUsers: summary.total_users ?? 0,
-    activeUsers: 0, // Backend doesn't provide active users count, will use fallback
     adminCount: summary.total_administrators ?? 0,
     evaluatorCount: summary.total_evaluators ?? 0,
     totalEvaluations: summary.total_evaluations ?? 0,

@@ -20,7 +20,7 @@ import {
 import {
   isPasswordValid,
   calculateUsersSummary,
-} from "@/utils/user management";
+} from "@/utils/user-management";
 
 export function UserManagement() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -48,10 +48,8 @@ export function UserManagement() {
     }
   }, [usersError]);
 
-  const users = usersData?.users ?? [];
+  const users = useMemo(() => usersData?.users ?? [], [usersData?.users]);
   const pagination = usersData?.pagination;
-
-  const filteredUsers = users;
 
   const fallbackSummary = useMemo(() => calculateUsersSummary(users), [users]);
 
@@ -165,7 +163,7 @@ export function UserManagement() {
 
       {/* Users List */}
       <UserList
-        users={filteredUsers}
+        users={users}
         pendingVerificationUserIds={pendingVerificationUserIds}
         loadingUserIds={loadingUserIds}
         searchQuery={searchQuery}

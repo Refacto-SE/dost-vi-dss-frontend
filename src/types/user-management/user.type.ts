@@ -38,7 +38,6 @@ export interface SummaryEnvelope {
 
 export interface UsersSummary {
   totalUsers: number;
-  activeUsers: number;
   adminCount: number;
   evaluatorCount: number;
   totalEvaluations: number;

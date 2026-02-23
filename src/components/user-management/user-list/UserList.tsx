@@ -13,11 +13,13 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
+  PaginationEllipsis,
 } from "@/components/ui/pagination";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Search, Users } from "lucide-react";
 import { UserListItem } from "@/components/user-management/user-list-items";
 import type { User, PaginationMeta } from "@/types/user-management";
+import { generatePaginationItems } from "@/utils/user-management";
 
 interface UserListProps {
   users: User[];
@@ -133,21 +135,26 @@ export function UserList({
                     />
                   </PaginationItem>
 
-                  {Array.from({ length: pageCount }, (_, i) => i + 1).map(
-                    (page) => (
-                      <PaginationItem key={page}>
-                        <PaginationLink
-                          href="#"
-                          isActive={page === currentPage}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            onPageChange(page);
-                          }}
-                        >
-                          {page}
-                        </PaginationLink>
-                      </PaginationItem>
-                    )
+                  {generatePaginationItems(currentPage, pageCount).map(
+                    (item, index) =>
+                      item === "ellipsis" ? (
+                        <PaginationItem key={`ellipsis-${index}`}>
+                          <PaginationEllipsis />
+                        </PaginationItem>
+                      ) : (
+                        <PaginationItem key={item}>
+                          <PaginationLink
+                            href="#"
+                            isActive={item === currentPage}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              onPageChange(item);
+                            }}
+                          >
+                            {item}
+                          </PaginationLink>
+                        </PaginationItem>
+                      )
                   )}
 
                   <PaginationItem>

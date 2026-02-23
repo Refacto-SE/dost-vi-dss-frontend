@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 import {
   getPasswordChecks,
   isPasswordValid as validatePassword,
-} from "@/utils/user management/passwordValidation";
+} from "@/utils/user-management/passwordValidation";
 import { PASSWORD_VALIDATION_HINTS } from "@/constant/user-management";
 
 interface AddUserDialogProps {
