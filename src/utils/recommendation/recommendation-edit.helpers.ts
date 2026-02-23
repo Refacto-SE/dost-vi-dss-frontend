@@ -45,6 +45,7 @@ export function validateEditedRecommendation(
   const trimmedTitle = editedData.title.trim();
   const trimmedDescription = editedData.description.trim();
   const normalizedActionItems = normalizeActionItems(editedData.actionItems);
+  const hasNoActionItems = normalizedActionItems.length === 0;
   const hasEmptyActionItem = normalizedActionItems.some(
     (actionItem) => actionItem.description.length === 0
   );
@@ -70,6 +71,11 @@ export function validateEditedRecommendation(
     toast.error(
       `Recommendation description must be ${MAX_RECOMMENDATION_DESCRIPTION_LENGTH} characters or fewer.`
     );
+    return null;
+  }
+
+  if (hasNoActionItems) {
+    toast.error("At least one action item is required.");
     return null;
   }
 
