@@ -10,23 +10,15 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { UserPlus, ChevronRight, ChevronLeft, Eye, EyeOff } from "lucide-react";
+import { UserPlus, ChevronRight, ChevronLeft } from "lucide-react";
 import { SignupData } from "@/types/auth/auth.types";
 import { cn } from "@/lib/utils";
+import { isPasswordValid as validatePassword } from "@/utils/user-management/passwordValidation";
 import {
-  getPasswordChecks,
-  isPasswordValid as validatePassword,
-} from "@/utils/user-management/passwordValidation";
-import { PASSWORD_VALIDATION_HINTS } from "@/constant/user-management";
+  Step1PersonalInfo,
+  Step2OfficeRole,
+  Step3AccountSecurity,
+} from "@/components/ui/add-user-dialog-steps";
 
 interface AddUserDialogProps {
   open: boolean;
@@ -46,9 +38,6 @@ export function AddUserDialog({
   const [step, setStep] = useState(1);
   const [showPassword, setShowPassword] = useState(false);
   const totalSteps = 3;
-  const password = newUser.password ?? "";
-  const passwordChecks = getPasswordChecks(password);
-  const isPasswordValid = validatePassword(password);
 
   const handleOpenChange = (newOpen: boolean) => {
     if (newOpen) setStep(1);
@@ -73,7 +62,7 @@ export function AddUserDialog({
       return newUser.office?.trim() && newUser.position?.trim();
     }
     if (step === 3) {
-      return isPasswordValid;
+      return validatePassword(newUser.password ?? "");
     }
     return true;
   };
@@ -117,157 +106,18 @@ export function AddUserDialog({
 
         <div className="py-6 min-h-[280px]">
           {step === 1 && (
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="firstName">
-                  First Name <span className="text-red-500">*</span>
-                </Label>
-                <Input
-                  id="firstName"
-                  placeholder="John"
-                  value={newUser.firstName || ""}
-                  onChange={(e) =>
-                    setNewUser({ ...newUser, firstName: e.target.value })
-                  }
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="lastName">
-                  Last Name <span className="text-red-500">*</span>
-                </Label>
-                <Input
-                  id="lastName"
-                  placeholder="Doe"
-                  value={newUser.lastName || ""}
-                  onChange={(e) =>
-                    setNewUser({ ...newUser, lastName: e.target.value })
-                  }
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="email">
-                  Email Address <span className="text-red-500">*</span>
-                </Label>
-                <Input
-                  id="email"
-                  type="email"
-                  placeholder="john.doe@dost.gov.ph"
-                  value={newUser.email || ""}
-                  onChange={(e) =>
-                    setNewUser({ ...newUser, email: e.target.value })
-                  }
-                />
-              </div>
-            </div>
+            <Step1PersonalInfo newUser={newUser} setNewUser={setNewUser} />
           )}
-
           {step === 2 && (
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="office">
-                  Office / Department <span className="text-red-500">*</span>
-                </Label>
-                <Input
-                  id="office"
-                  placeholder="e.g., Regional Office"
-                  value={newUser.office || ""}
-                  onChange={(e) =>
-                    setNewUser({ ...newUser, office: e.target.value })
-                  }
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="position">
-                  Position <span className="text-red-500">*</span>
-                </Label>
-                <Input
-                  id="position"
-                  placeholder="e.g., Regional Director"
-                  value={newUser.position || ""}
-                  onChange={(e) =>
-                    setNewUser({ ...newUser, position: e.target.value })
-                  }
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="role">
-                  User Role <span className="text-red-500">*</span>
-                </Label>
-                <Select
-                  value={newUser.role || "EVALUATOR"}
-                  onValueChange={(value) =>
-                    setNewUser({
-                      ...newUser,
-                      role: value as "ADMIN" | "EVALUATOR",
-                    })
-                  }
-                >
-                  <SelectTrigger id="role" className="w-full">
-                    <SelectValue placeholder="Select a role" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="EVALUATOR">Evaluator</SelectItem>
-                    <SelectItem value="ADMIN">Administrator</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
+            <Step2OfficeRole newUser={newUser} setNewUser={setNewUser} />
           )}
-
           {step === 3 && (
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="password">
-                  Login Password <span className="text-red-500">*</span>
-                </Label>
-                <div className="relative">
-                  <Input
-                    id="password"
-                    type={showPassword ? "text" : "password"}
-                    placeholder="Create a strong password"
-                    value={newUser.password || ""}
-                    minLength={8}
-                    maxLength={20}
-                    className="pr-10"
-                    onChange={(e) => {
-                      setNewUser({
-                        ...newUser,
-                        password: e.target.value,
-                      });
-                    }}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((previous) => !previous)}
-                    className="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground hover:text-foreground"
-                    aria-label={
-                      showPassword ? "Hide password" : "Show password"
-                    }
-                  >
-                    {showPassword ? (
-                      <EyeOff className="w-4 h-4" />
-                    ) : (
-                      <Eye className="w-4 h-4" />
-                    )}
-                  </button>
-                </div>
-                <p className="text-[10px] text-muted-foreground mt-1">
-                  Password must be 8-20 characters with at least one number.
-                </p>
-                <div className="mt-2 space-y-1">
-                  <p
-                    className={`text-[10px] ${passwordChecks.isLengthValid ? "text-green-600" : "text-muted-foreground"}`}
-                  >
-                    • {PASSWORD_VALIDATION_HINTS[0]}
-                  </p>
-                  <p
-                    className={`text-[10px] ${passwordChecks.hasNumber ? "text-green-600" : "text-muted-foreground"}`}
-                  >
-                    • {PASSWORD_VALIDATION_HINTS[1]}
-                  </p>
-                </div>
-              </div>
-            </div>
+            <Step3AccountSecurity
+              newUser={newUser}
+              setNewUser={setNewUser}
+              showPassword={showPassword}
+              setShowPassword={setShowPassword}
+            />
           )}
         </div>
 
