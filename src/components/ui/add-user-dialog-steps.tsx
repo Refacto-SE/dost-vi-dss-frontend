@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -11,7 +12,11 @@ import {
 } from "@/components/ui/select";
 import { SignupData } from "@/types/auth/auth.types";
 import { Eye, EyeOff } from "lucide-react";
-import { getPasswordChecks } from "@/utils/user-management/passwordValidation";
+import {
+  getPasswordChecks,
+  toTitleCase,
+  validateEmail,
+} from "@/utils/user-management";
 import { PASSWORD_VALIDATION_HINTS } from "@/constant/user-management";
 
 interface StepProps {
@@ -25,6 +30,18 @@ interface Step3Props extends StepProps {
 }
 
 export function Step1PersonalInfo({ newUser, setNewUser }: StepProps) {
+  const [emailError, setEmailError] = useState<string | undefined>();
+
+  const handleEmailChange = (value: string) => {
+    setNewUser({ ...newUser, email: value });
+    if (value.trim()) {
+      const validation = validateEmail(value);
+      setEmailError(validation.errorMessage);
+    } else {
+      setEmailError(undefined);
+    }
+  };
+
   return (
     <div className="space-y-4">
       <div className="space-y-2">
@@ -34,9 +51,10 @@ export function Step1PersonalInfo({ newUser, setNewUser }: StepProps) {
         <Input
           id="firstName"
           placeholder="John"
+          maxLength={20}
           value={newUser.firstName || ""}
           onChange={(e) =>
-            setNewUser({ ...newUser, firstName: e.target.value })
+            setNewUser({ ...newUser, firstName: toTitleCase(e.target.value) })
           }
         />
       </div>
@@ -47,8 +65,11 @@ export function Step1PersonalInfo({ newUser, setNewUser }: StepProps) {
         <Input
           id="lastName"
           placeholder="Doe"
+          maxLength={20}
           value={newUser.lastName || ""}
-          onChange={(e) => setNewUser({ ...newUser, lastName: e.target.value })}
+          onChange={(e) =>
+            setNewUser({ ...newUser, lastName: toTitleCase(e.target.value) })
+          }
         />
       </div>
       <div className="space-y-2">
@@ -59,9 +80,12 @@ export function Step1PersonalInfo({ newUser, setNewUser }: StepProps) {
           id="email"
           type="email"
           placeholder="john.doe@dost.gov.ph"
+          maxLength={100}
           value={newUser.email || ""}
-          onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
+          onChange={(e) => handleEmailChange(e.target.value)}
+          className={emailError ? "border-red-500" : ""}
         />
+        {emailError && <p className="text-xs text-red-500">{emailError}</p>}
       </div>
     </div>
   );

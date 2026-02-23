@@ -112,3 +112,45 @@ export function generatePaginationItems(
 
   return items;
 }
+
+/**
+ * Convert text to title case (capitalize first letter of each word)
+ * @param text - The text to convert
+ * @returns Text in title case
+ */
+export function toTitleCase(text: string): string {
+  return text
+    .toLowerCase()
+    .split(/\s+/)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+/**
+ * Validate email format (clean + minimal errors)
+ * @param email - The email to validate
+ * @returns Object with isValid boolean and optional errorMessage
+ */
+export function validateEmail(email: string): {
+  isValid: boolean;
+  errorMessage?: string;
+} {
+  const trimmedEmail = email.trim();
+
+  // Basic required check
+  if (!trimmedEmail) {
+    return { isValid: false, errorMessage: "Email is required" };
+  }
+
+  // Simple and reliable email regex
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  if (!emailRegex.test(trimmedEmail)) {
+    return {
+      isValid: false,
+      errorMessage: "Please enter a valid email address",
+    };
+  }
+
+  return { isValid: true };
+}
