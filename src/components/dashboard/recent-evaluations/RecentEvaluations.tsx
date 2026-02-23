@@ -41,7 +41,7 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
           <CardDescription>Latest AI evaluation results</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="space-y-4">
+          <div className="space-y-4 max-h-76 overflow-y-auto">
             {evaluationList.evaluation.map((evaluation) => (
               <div
                 key={evaluation.id}
