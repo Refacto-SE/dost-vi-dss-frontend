@@ -25,7 +25,7 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
     router.push("/prediction");
   }
 
-  function FormatDate(date: string | Date) {
+  function formatDate(date: string | Date) {
     const dbDate = new Date(date);
 
     const readableDateFormat = new Intl.DateTimeFormat("en-US", {
@@ -40,7 +40,7 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
     return readableDateFormat;
   }
 
-  function FormatStr(str: string): string {
+  function formatStr(str: string): string {
     if (!str) return "";
     return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
   }
@@ -54,16 +54,16 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
         </CardHeader>
         <CardContent>
           {evaluationList.evaluation.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-[300px] text-muted-foreground">
-              <ClipboardList className="w-15 h-15 mb-2 text-[#0033A0]" />
+            <div className="flex h-[300px] flex-col items-center justify-center text-muted-foreground">
+              <ClipboardList className="mb-2 h-15 w-15 text-[#0033A0]" />
               <p className="text-xl font-bold">No Evaluations Available</p>
             </div>
           ) : (
-            <div className="space-y-4 h-[300px] overflow-y-auto">
+            <div className="h-[300px] space-y-4 overflow-y-auto">
               {evaluationList.evaluation.map((evaluation) => (
                 <div
                   key={evaluation.id || evaluation.project_id}
-                  className="flex items-center justify-between p-3 gap-2 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors"
+                  className="flex cursor-pointer items-center justify-between gap-2 rounded-lg bg-gray-50 p-3 transition-colors hover:bg-gray-100"
                   onClick={() => handleEvaluationClick(evaluation.project_id)}
                   role="button"
                   tabIndex={0}
@@ -74,19 +74,19 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
                     }
                   }}
                 >
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-medium text-sm">
-                      <span className="wrap-break-word whitespace-normal block">
-                        {FormatStr(evaluation.title)}
+                  <div className="min-w-0 flex-1">
+                    <h4 className="text-sm font-medium">
+                      <span className="block wrap-break-word whitespace-normal">
+                        {formatStr(evaluation.title)}
                       </span>
                     </h4>
                     <p className="text-xs text-muted-foreground">
-                      <span className="wrap-break-word whitespace-normal block">
-                        {FormatStr(evaluation.proponent)}
+                      <span className="block wrap-break-word whitespace-normal">
+                        {formatStr(evaluation.proponent)}
                       </span>
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {FormatDate(evaluation.evaluation_date)}
+                      {formatDate(evaluation.evaluation_date)}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
