@@ -3,7 +3,7 @@ import { API_ROUTES } from "@/lib/api/routes";
 import type { SignupData } from "@/types/auth";
 import type {
   User,
-  BackendUser,
+  CreateUser,
   SummaryEnvelope,
   UsersSummary,
   UpdateUserStatusPayload,
@@ -28,7 +28,7 @@ export async function getAllUsersAdmin(
       ...(search && { search }),
     },
   });
-  const users = unwrapApiResponse<BackendUser>(
+  const users = unwrapApiResponse<CreateUser>(
     response.data,
     API_ROUTES.USERS.LIST_ALL_ADMIN
   );
@@ -71,7 +71,7 @@ export async function createUserByAdmin(payload: SignupData): Promise<User> {
     ...(payload.office?.trim() ? { office: payload.office.trim() } : {}),
     ...(payload.position?.trim() ? { position: payload.position.trim() } : {}),
   });
-  const user = unwrapSingleApiResponse<BackendUser>(response.data);
+  const user = unwrapSingleApiResponse<CreateUser>(response.data);
   return toUiUser(user);
 }
 
@@ -82,7 +82,7 @@ export async function updateUserStatus({
   const response = await api.patch(API_ROUTES.USERS.UPDATE_STATUS(userId), {
     status,
   });
-  const user = unwrapSingleApiResponse<BackendUser>(response.data);
+  const user = unwrapSingleApiResponse<CreateUser>(response.data);
   return toUiUser(user);
 }
 

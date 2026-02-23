@@ -216,12 +216,12 @@ export function UserListItem({
               {!isCurrentUser && (
                 <>
                   <Button
-                    variant={user.status === "active" ? "outline" : "default"}
+                    variant="outline"
                     size="sm"
                     className={
                       user.status !== "active"
-                        ? "bg-green-500 hover:bg-green-700 text-white"
-                        : ""
+                        ? " bg-green-500 text-white hover:border-green-700"
+                        : "bg-gray-200"
                     }
                     onClick={() => setConfirmStatusOpen(true)}
                     disabled={isLoading}

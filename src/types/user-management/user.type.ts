@@ -13,7 +13,7 @@ export interface User {
 export type UserRole = "ADMIN" | "EVALUATOR";
 export type UserStatus = "ACTIVE" | "INACTIVE" | "SUSPENDED";
 
-export interface BackendUser {
+export interface CreateUser {
   id: string | number;
   email: string;
   role: UserRole | string;

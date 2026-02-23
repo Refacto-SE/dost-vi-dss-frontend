@@ -1,4 +1,4 @@
-import type { User, BackendUser } from "@/types/user-management";
+import type { User, CreateUser } from "@/types/user-management";
 import type { ApiResponse } from "@/types/api";
 
 // Type guard: Check if response is wrapped with data property
@@ -41,7 +41,7 @@ export function unwrapSingleApiResponse<T>(body: T | { data: T }): T {
   return body as T;
 }
 
-export const toUiUser = (user: BackendUser): User => {
+export const toUiUser = (user: CreateUser): User => {
   const firstName = user.firstName?.trim();
   const lastName = user.lastName?.trim();
   const fallbackName = [firstName, lastName].filter(Boolean).join(" ").trim();
