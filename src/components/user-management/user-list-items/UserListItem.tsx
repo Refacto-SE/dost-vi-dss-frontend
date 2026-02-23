@@ -18,6 +18,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useAuth } from "@/contexts/auth.context";
 
 interface UserListItemProps {
   user: User;
@@ -36,7 +37,9 @@ export function UserListItem({
 }: UserListItemProps) {
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [confirmStatusOpen, setConfirmStatusOpen] = useState(false);
+  const { user: loggedInUser } = useAuth();
   const isDeactivating = user.status === "active";
+  const isCurrentUser = loggedInUser?.id === user.id;
   return (
     <>
       {/* Delete Confirmation Dialog */}
@@ -106,7 +109,7 @@ export function UserListItem({
                 setConfirmStatusOpen(false);
                 onToggleStatus(user.id);
               }}
-              disabled={isLoading}
+              disabled={isLoading || isCurrentUser}
             >
               {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
               {isDeactivating ? "Deactivate" : "Activate"}
@@ -159,6 +162,11 @@ export function UserListItem({
                       <Shield className="w-3 h-3 mr-1" /> Admin
                     </Badge>
                   )}
+                  {isCurrentUser && (
+                    <Badge className="bg-blue-100 text-blue-700 hover:bg-blue-100">
+                      • You
+                    </Badge>
+                  )}
                   {!isPendingVerification && (
                     <Badge
                       variant="outline"
@@ -204,28 +212,33 @@ export function UserListItem({
               </div>
             </div>
             <div className="flex items-center gap-2 ml-4">
-              <Button
-                variant={user.status === "active" ? "outline" : "default"}
-                size="sm"
-                className={
-                  user.status !== "active"
-                    ? "bg-green-500 hover:bg-green-700 text-white"
-                    : ""
-                }
-                onClick={() => setConfirmStatusOpen(true)}
-                disabled={isLoading}
-              >
-                {user.status === "active" ? "Deactivate" : "Activate"}
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="text-red-600 hover:text-red-700 hover:bg-red-50"
-                onClick={() => setConfirmDeleteOpen(true)}
-                disabled={isLoading}
-              >
-                <Trash2 className="w-4 h-4" />
-              </Button>
+              {/* Only show buttons if not current user */}
+              {!isCurrentUser && (
+                <>
+                  <Button
+                    variant={user.status === "active" ? "outline" : "default"}
+                    size="sm"
+                    className={
+                      user.status !== "active"
+                        ? "bg-green-500 hover:bg-green-700 text-white"
+                        : ""
+                    }
+                    onClick={() => setConfirmStatusOpen(true)}
+                    disabled={isLoading}
+                  >
+                    {user.status === "active" ? "Deactivate" : "Activate"}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                    onClick={() => setConfirmDeleteOpen(true)}
+                    disabled={isLoading}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </>
+              )}
             </div>
           </>
         )}
