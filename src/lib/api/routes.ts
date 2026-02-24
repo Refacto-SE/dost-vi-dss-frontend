@@ -13,6 +13,10 @@ export const API_ROUTES = {
     EVALUATE: "/evaluate",
     GET_EVALUATION: (projectId: string) => `/evaluation/${projectId}`,
   },
+  RECOMMENDATION: {
+    UPDATE: (id: string) => `/recommendations/${id}`,
+    REPLACE_ACTION_ITEMS: (id: string) => `/recommendations/${id}/action-items`,
+  },
   FILES: {
     UPLOAD_FILES: "/files/upload",
   },
@@ -23,13 +27,19 @@ export const API_ROUTES = {
   PROJECT: {
     CREATE: "/projects",
     LIST: "/projects",
-    SEARCH: "/projects/search",
     UPDATE_STATUS: (id: string) => `/projects/${id}/status`,
+    UPDATE_SUMMARY: (id: string) => `/projects/${id}/summary`,
+    DELETE: (id: string) => `/projects/${id}`,
     LIST_MINIMAL: "/projects?view=minimal",
   },
   USERS: {
     LIST_ALL_ADMIN: "/users/admin/all",
     UPDATE_PROFILE: "/users/change-profile-info",
     CHANGE_PASSWORD: "/users/change-password",
+    LIST_ALL_ADMIN: "/users/all",
+    CREATE_NEW: "/users/new",
+    UPDATE_STATUS: (userId: string) => `/users/${userId}/status`,
+    DELETE: (userId: string) => `/users/${userId}/delete`,
+    SUMMARY: "/users/summary",
   },
 } as const;

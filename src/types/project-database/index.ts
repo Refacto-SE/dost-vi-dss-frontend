@@ -10,4 +10,6 @@ export type {
   CreateProjectParams,
   SearchProjectsParams,
   ProjectSearchResult,
+  PaginatedProjectsResponse,
+  PaginatedProjectSearchResponse,
 } from "./project.type";

@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { ProjectMinimal } from "../../types/evaluation";
+import { ProjectMinimal } from "@/types/evaluation";
 import {
   getFallbackProjectId,
   getReconciledProjectId,
   getSelectionReconcileAction,
   SELECTION_RECONCILE_GRACE_MS,
-} from "./projectSelectionReconcile";
+} from "../projectSelectionReconcile";
 
 function makeProject(
   id: string,

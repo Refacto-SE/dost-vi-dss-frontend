@@ -34,30 +34,31 @@ const STATUS_MAP: Record<
 };
 
 /**
- * Maps backend impact_level to valid ImpactLevel type (lowercase to match backend)
+ * Maps backend impact_level to valid ImpactLevel literal values.
  * Handles formats like "High Impact", "critical", "Medium", etc.
  */
-function mapImpactLevel(impactLevel: string): ImpactLevel {
+export function mapImpactLevel(impactLevel: string): ImpactLevel {
   const normalized = impactLevel.toLowerCase().trim();
 
   // Extract first word to handle "High Impact" format
   const firstWord = normalized.split(/\s+/)[0];
 
   // Map backend values - checking both full string and first word
-  if (normalized === "critical" || firstWord === "critical") return "critical";
-  if (normalized === "high" || firstWord === "high") return "high";
+  if (normalized === "critical" || firstWord === "critical")
+    return "Critical Impact";
+  if (normalized === "high" || firstWord === "high") return "High Impact";
   if (
     normalized === "medium" ||
     normalized === "moderate" ||
     firstWord === "medium" ||
     firstWord === "moderate"
   )
-    return "medium";
-  if (normalized === "low" || firstWord === "low") return "low";
+    return "Medium Impact";
+  if (normalized === "low" || firstWord === "low") return "Low Impact";
 
   // Default to medium for unknown values
   console.warn(`Unknown impact level: ${impactLevel}, defaulting to medium`);
-  return "medium";
+  return "Medium Impact";
 }
 
 export function adaptEvaluationToProjectProposal(
@@ -68,12 +69,10 @@ export function adaptEvaluationToProjectProposal(
     title: evaluation.project_title,
     proponent: evaluation.proponent.name,
     sector: evaluation.sector || "Technology",
-    budget: evaluation.budget
-      ? `PHP ${evaluation.budget.toLocaleString()}`
-      : "N/A",
-    duration: evaluation.duration_months
-      ? `${evaluation.duration_months} months`
-      : "N/A",
+    budget:
+      evaluation.budget != null
+        ? `₱${evaluation.budget.toLocaleString()}`
+        : "N/A",
     submissionDate: new Date(evaluation.evaluated_at)
       .toISOString()
       .split("T")[0],
@@ -179,38 +178,63 @@ export function getSectionIconAndColor(sectionName: string): SectionIconConfig {
 export function adaptEvaluationToRecommendations(
   evaluation: EvaluationDetails
 ): Recommendation[] {
-  return evaluation.section_results.map((sectionResult, index) => {
-    const iconConfig = getSectionIconAndColor(sectionResult.section_name);
-    const rec = sectionResult.recommendation;
+  const recommendationIdCounts = new Map<string, number>();
 
-    // Use index as ID to ensure unique numeric IDs (1-based for better UX)
-    const numericId = index + 1;
+  return evaluation.section_results
+    .filter((sectionResult) => {
+      const title = sectionResult.recommendation?.title?.toLowerCase().trim();
+      return title !== "no recommendation" && title !== "none";
+    })
+    .map((sectionResult, index) => {
+      const iconConfig = getSectionIconAndColor(sectionResult.section_name);
+      const rec = sectionResult.recommendation;
+      const backendRecommendationId = rec.id?.trim() || null;
+      const sectionSlug = sectionResult.section_name
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+      const fallbackBaseId = `${evaluation.project_id}-recommendation-${sectionSlug}-${rec.display_order ?? index + 1}`;
+      const baseUiId = backendRecommendationId || fallbackBaseId;
+      const duplicateCount = recommendationIdCounts.get(baseUiId) ?? 0;
+      recommendationIdCounts.set(baseUiId, duplicateCount + 1);
+      const uiRecommendationId =
+        duplicateCount === 0
+          ? baseUiId
+          : `${baseUiId}-duplicate-${duplicateCount + 1}`;
 
-    // Map action items to both suggestedActions and details for compatibility
-    const actionItems = rec.action_items.map((item) => item.description);
+      const actionItems = [...rec.action_items]
+        .sort((first, second) => first.display_order - second.display_order)
+        .map((item, index) => ({
+          id: item.id,
+          recommendationId: item.recommendation_id,
+          description: item.description,
+          displayOrder: item.display_order ?? index + 1,
+        }));
 
-    // Normalize impact level first to handle formats like "High Impact"
-    const normalizedImpact = mapImpactLevel(rec.impact_level);
+      // Normalize impact level first to handle formats like "High Impact"
+      const normalizedImpact = mapImpactLevel(rec.impact_level);
 
-    return {
-      id: numericId,
-      title: rec.title,
-      category: sectionResult.section_name,
-      priority:
-        normalizedImpact === "high" || normalizedImpact === "critical"
-          ? "high"
-          : normalizedImpact === "medium"
-            ? "medium"
-            : "low",
-      icon: iconConfig.icon,
-      color: iconConfig.color,
-      bgColor: iconConfig.bgColor,
-      borderColor: iconConfig.borderColor,
-      score: Math.round(sectionResult.success_score),
-      description: rec.description,
-      impact: normalizedImpact,
-      suggestedActions: actionItems,
-      details: actionItems,
-    };
-  });
+      return {
+        id: uiRecommendationId,
+        recommendationId: backendRecommendationId,
+        title: rec.title,
+        category: sectionResult.section_name,
+        priority:
+          normalizedImpact === "High Impact" ||
+          normalizedImpact === "Critical Impact"
+            ? "high"
+            : normalizedImpact === "Medium Impact"
+              ? "medium"
+              : "low",
+        icon: iconConfig.icon,
+        color: iconConfig.color,
+        bgColor: iconConfig.bgColor,
+        borderColor: iconConfig.borderColor,
+        score: Math.round(sectionResult.success_score),
+        description: rec.description,
+        impact: normalizedImpact,
+        actionItems,
+      };
+    });
 }

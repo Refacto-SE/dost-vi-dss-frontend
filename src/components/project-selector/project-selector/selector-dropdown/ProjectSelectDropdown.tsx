@@ -29,14 +29,17 @@ export function ProjectSelectDropdown() {
         onValueChange={(value) => setSelectedProjectId(value)}
         disabled={isLoading}
       >
-        <SelectTrigger className="bg-white w-full shadow-sm border-blue/20 h-auto py-3">
+        <SelectTrigger className="bg-white w-full shadow-sm border-blue/20 h-auto py-3 [&>span]:w-full [&>span]:min-w-0 [&>span]:overflow-hidden [&>span]:block">
           <SelectValue>
             {selectedProject ? (
-              <div className="flex items-center justify-between w-full gap-3">
-                <span className="font-medium flex-1 text-left">
+              <div className="flex items-center justify-between w-full gap-3 min-w-0">
+                <span
+                  className="font-medium flex-1 text-left truncate min-w-0"
+                  title={selectedProject.project_title}
+                >
                   {selectedProject.project_title}
                 </span>
-                <div className="flex items-center gap-2 flex-wrap">
+                <div className="flex items-center gap-2 flex-wrap shrink-0">
                   {selectedProject.overall_success_rate !== undefined && (
                     <Badge
                       variant="outline"
@@ -76,7 +79,7 @@ export function ProjectSelectDropdown() {
             )}
           </SelectValue>
         </SelectTrigger>
-        <SelectContent className=" border-blue/20">
+        <SelectContent className="border-blue/20 w-(--radix-select-trigger-width) min-w-max max-w-[95vw]">
           {projects.length === 0 ? (
             <NoProjectsInDropdown />
           ) : (
@@ -84,17 +87,25 @@ export function ProjectSelectDropdown() {
               <SelectItem
                 key={project.id}
                 value={project.id}
-                className="focus:bg-white focus:text-blue-800 py-3"
+                className="focus:bg-slate-50 focus:text-blue-800 py-3 overflow-hidden"
               >
-                <div className="flex items-start justify-between w-full gap-3">
-                  <div className="flex flex-col flex-1">
-                    <span className="font-medium">{project.project_title}</span>
-                    <span className="text-xs text-muted-foreground mt-1">
+                <div className="flex flex-col xl:flex-row xl:items-center justify-between w-full gap-2 xl:gap-3 min-w-0">
+                  <div className="flex flex-col flex-1 min-w-0 overflow-hidden pr-2">
+                    <span
+                      className="font-medium truncate w-full text-left"
+                      title={project.project_title}
+                    >
+                      {project.project_title}
+                    </span>
+                    <span
+                      className="text-xs text-muted-foreground mt-1 truncate w-full text-left"
+                      title={project.proponent_name}
+                    >
                       {project.proponent_name} •{" "}
                       {new Date(project.created_at).toLocaleDateString()}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 flex-wrap justify-end">
+                  <div className="flex items-center gap-1.5 flex-wrap xl:justify-end shrink-0">
                     {project.overall_success_rate !== undefined && (
                       <Badge
                         variant="outline"

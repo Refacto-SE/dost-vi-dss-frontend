@@ -1,17 +1,31 @@
 import { LucideIcon } from "lucide-react";
 
 // Match backend impact_level values exactly
-export type ImpactLevel = "low" | "medium" | "high" | "critical";
+export type ImpactLevel =
+  | "Critical Impact"
+  | "High Impact"
+  | "Medium Impact"
+  | "Low Impact";
 
 export interface ImpactColors {
-  low: string;
-  medium: string;
-  high: string;
-  critical: string;
+  "Critical Impact": string;
+  "High Impact": string;
+  "Medium Impact": string;
+  "Low Impact": string;
+}
+
+export interface RecommendationActionItem {
+  id?: string;
+  recommendationId?: string;
+  description: string;
+  displayOrder: number;
 }
 
 export interface Recommendation {
-  id: number;
+  // Stable, unique UI identifier for rendering and local state
+  id: string;
+  // Backend recommendation UUID used for API mutations
+  recommendationId: string | null;
   category: string;
   title: string;
   description: string;
@@ -22,8 +36,7 @@ export interface Recommendation {
   bgColor: string;
   borderColor: string;
   score: number;
-  suggestedActions: string[];
-  details: string[];
+  actionItems: RecommendationActionItem[];
 }
 
 export interface ProjectProposal {

@@ -19,14 +19,14 @@ export function RecommendationFeedback({
 }: RecommendationFeedbackProps) {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [selectedRecommendations, setSelectedRecommendations] = useState<
-    number[]
+    string[]
   >([]);
   const [feedbackCategories, setFeedbackCategories] = useState<string[]>([]);
   const [otherCategory, setOtherCategory] = useState("");
   const [feedbackText, setFeedbackText] = useState("");
   const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
 
-  const handleRecommendationToggle = (id: number) => {
+  const handleRecommendationToggle = (id: string) => {
     setSelectedRecommendations((prev) =>
       prev.includes(id) ? prev.filter((r) => r !== id) : [...prev, id]
     );

@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef } from "react";
-import { useProjectsMinimal } from "./useProjectsMinimal";
+import { useProjectsMinimal } from "../useProjectsMinimal";
 import { useProjectSelection } from "@/stores";
 import {
   getFallbackProjectId,
   getReconciledProjectId,
   getSelectionReconcileAction,
-} from "./projectSelectionReconcile";
+} from "../projectSelectionReconcile";
 
 /**
  * Reconciles locally persisted project selection with server state.

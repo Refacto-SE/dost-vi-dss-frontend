@@ -26,13 +26,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Providers>
-          <main className="min-h-screen">{children}</main>
-        </Providers>
+        <main className="min-h-screen">
+          <Providers>{children}</Providers>
+        </main>
         {/* Toast notifications */}
         <Toaster />
       </body>
