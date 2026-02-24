@@ -1,6 +1,11 @@
-import type { ApiResponse } from "@/types/api";
+import type { ApiPaginationMeta, ApiResponse } from "@/types/api";
 
 export const DEFAULT_SUCCESS_RATE = 70;
+
+export interface PaginatedResult<T> {
+  data: T[];
+  meta: ApiPaginationMeta;
+}
 
 // Type guard: Check if response is wrapped with data property
 export function isWrappedResponse<T>(body: unknown): body is { data: T } {
@@ -41,22 +46,58 @@ export function unwrapApiResponse<T>(
   throw new Error(`Invalid API response for ${endpoint}`);
 }
 
+export function unwrapPaginatedApiResponse<T>(
+  body:
+    | T[]
+    | { data: T[]; meta?: ApiPaginationMeta }
+    | ApiResponse<T[], ApiPaginationMeta>,
+  endpoint: string
+): PaginatedResult<T> {
+  const fallbackMeta = (count: number): ApiPaginationMeta => ({
+    page: 1,
+    limit: count,
+    itemCount: count,
+    pageCount: count > 0 ? 1 : 0,
+    totalCount: count,
+    hasPreviousPage: false,
+    hasNextPage: false,
+  });
+
+  if (Array.isArray(body)) {
+    return { data: body, meta: fallbackMeta(body.length) };
+  }
+
+  if (typeof body === "object" && body !== null) {
+    const wrappedData = (body as { data?: T[] }).data;
+    if (Array.isArray(wrappedData)) {
+      const meta = (body as { meta?: ApiPaginationMeta }).meta;
+      return {
+        data: wrappedData,
+        meta: meta ?? fallbackMeta(wrappedData.length),
+      };
+    }
+
+    const correlationId = (body as { correlationId?: string }).correlationId;
+    console.error(
+      `[${endpoint}] Unexpected paginated API response shape`,
+      body
+    );
+    throw new Error(
+      `Invalid paginated API response for ${endpoint}${
+        correlationId ? ` (correlationId: ${correlationId})` : ""
+      }`
+    );
+  }
+
+  throw new Error(`Invalid paginated API response for ${endpoint}`);
+}
+
 // unwrapping for single item responses
 export function unwrapSingleApiResponse<T>(body: T | { data: T }): T {
   if (isWrappedResponse<T>(body)) {
     return body.data;
   }
   return body as T;
-}
-
-// successrate fallback
-export function ensureSuccessRate<T extends { overall_success_rate?: number }>(
-  item: T
-): T & { overall_success_rate: number } {
-  return {
-    ...item,
-    overall_success_rate: item.overall_success_rate ?? DEFAULT_SUCCESS_RATE,
-  };
 }
 
 export const getSuccessRateColor = (rate: number): string => {
@@ -68,6 +109,9 @@ export const getSuccessRateColor = (rate: number): string => {
 // formats budget (number or string) as PHP currency with 2 decimal places
 export function formatBudget(budget: number | string | undefined): string {
   if (!budget) return "";
+  if (typeof budget === "string" && /₱|PHP|,/.test(budget)) {
+    return budget;
+  }
   const numValue = typeof budget === "string" ? parseFloat(budget) : budget;
   if (isNaN(numValue)) return "";
   return new Intl.NumberFormat("en-PH", {

@@ -27,9 +27,9 @@ export const API_ROUTES = {
   PROJECT: {
     CREATE: "/projects",
     LIST: "/projects",
-    SEARCH: "/projects/search",
     UPDATE_STATUS: (id: string) => `/projects/${id}/status`,
     UPDATE_SUMMARY: (id: string) => `/projects/${id}/summary`,
+    DELETE: (id: string) => `/projects/${id}`,
     LIST_MINIMAL: "/projects?view=minimal",
   },
   USERS: {
