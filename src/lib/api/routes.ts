@@ -33,7 +33,6 @@ export const API_ROUTES = {
     LIST_MINIMAL: "/projects?view=minimal",
   },
   USERS: {
-    LIST_ALL_ADMIN: "/users/admin/all",
     UPDATE_PROFILE: "/users/change-profile-info",
     CHANGE_PASSWORD: "/users/change-password",
     LIST_ALL_ADMIN: "/users/all",
