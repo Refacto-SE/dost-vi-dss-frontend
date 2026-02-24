@@ -6,12 +6,11 @@ import {
   CardTitle,
   Input,
   Label,
-  Separator,
   TabsContent,
 } from "@/components/ui";
 import { UserProfile } from "@/types/auth";
 import { SettingsProfile } from "@/types/settings";
-import { User, Save } from "lucide-react";
+import { User, Save, Edit, X } from "lucide-react";
 import { useState } from "react";
 
 interface ProfileTabProps {
@@ -26,19 +25,33 @@ export function ProfileTab({
   isPending,
 }: ProfileTabProps) {
   const [profile, setProfile] = useState(userProfile);
-  const [isEditingName, setIsEditingName] = useState(false);
-  const [isEditingOffice, setIsEditingOffice] = useState(false);
-  const [isEditingPosition, setIsEditingPosition] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+
+  function FormatStr(str: string): string {
+    return str.replace(/\b\w/g, (char) => char.toUpperCase());
+  }
 
   return (
     <div>
       <TabsContent value="profile" className="space-y-6">
         <Card className="border-[#0033A0]/20 shadow-md">
-          <CardHeader>
+          <CardHeader className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2 text-[#0033A0]">
               <User className="w-5 h-5" />
               Profile Information
             </CardTitle>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsEditing(!isEditing)}
+              className="text-[#0033A0]"
+            >
+              {isEditing ? (
+                <X className="w-5 h-5" />
+              ) : (
+                <Edit className="w-5 h-5" />
+              )}
+            </Button>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -49,16 +62,18 @@ export function ProfileTab({
                     id="name"
                     value={profile.name ?? ""}
                     maxLength={50}
-                    onFocus={() => setIsEditingName(true)}
-                    onBlur={() => setIsEditingName(false)}
+                    readOnly={!isEditing}
                     onChange={(e) =>
-                      setProfile({ ...profile, name: e.target.value })
+                      setProfile({
+                        ...profile,
+                        name: FormatStr(e.target.value),
+                      })
                     }
                   />
                   <div className="flex justify-end">
                     <span
                       className={`text-xs transition-opacity ${
-                        isEditingName ? "opacity-100" : "opacity-0"
+                        isEditing ? "opacity-100" : "opacity-0"
                       }`}
                     >
                       {profile.name?.length ?? 0}/50
@@ -82,19 +97,18 @@ export function ProfileTab({
                     id="department"
                     value={profile.office ?? ""}
                     maxLength={30}
-                    onFocus={() => setIsEditingOffice(true)}
-                    onBlur={() => setIsEditingOffice(false)}
+                    readOnly={!isEditing}
                     onChange={(e) =>
                       setProfile({
                         ...profile,
-                        office: e.target.value,
+                        office: FormatStr(e.target.value),
                       })
                     }
                   />
                   <div className="flex justify-end">
                     <span
                       className={`text-xs transition-opacity ${
-                        isEditingOffice ? "opacity-100" : "opacity-0"
+                        isEditing ? "opacity-100" : "opacity-0"
                       }`}
                     >
                       {profile.office?.length ?? 0}/30
@@ -107,19 +121,18 @@ export function ProfileTab({
                     id="position"
                     value={profile.position ?? ""}
                     maxLength={30}
-                    onFocus={() => setIsEditingPosition(true)}
-                    onBlur={() => setIsEditingPosition(false)}
+                    readOnly={!isEditing}
                     onChange={(e) =>
                       setProfile({
                         ...profile,
-                        position: e.target.value,
+                        position: FormatStr(e.target.value),
                       })
                     }
                   />
                   <div className="flex justify-end">
                     <span
                       className={`text-xs transition-opacity ${
-                        isEditingPosition ? "opacity-100" : "opacity-0"
+                        isEditing ? "opacity-100" : "opacity-0"
                       }`}
                     >
                       {profile.position?.length ?? 0}/30
@@ -128,19 +141,21 @@ export function ProfileTab({
                 </div>
               </div>
             </div>
-            <Separator />
-            <div className="flex justify-end">
-              <Button
-                onClick={() => {
-                  handleSaveProfile(profile);
-                }}
-                disabled={isPending}
-                className="bg-[#0033A0] hover:bg-[#0033A0]/90"
-              >
-                <Save className="w-4 h-4 mr-2" />
-                {isPending ? "Saving..." : "Save Profile"}
-              </Button>
-            </div>
+            {isEditing && (
+              <div className="flex justify-end">
+                <Button
+                  onClick={() => {
+                    handleSaveProfile(profile);
+                    setIsEditing(false);
+                  }}
+                  disabled={isPending}
+                  className="bg-[#0033A0] hover:bg-[#0033A0]/90"
+                >
+                  <Save className="w-4 h-4 mr-2" />
+                  {isPending ? "Saving..." : "Save Profile"}
+                </Button>
+              </div>
+            )}
           </CardContent>
         </Card>
       </TabsContent>

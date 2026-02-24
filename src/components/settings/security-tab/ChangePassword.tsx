@@ -1,4 +1,4 @@
-import { Lock } from "lucide-react";
+import { Check, Lock, XIcon } from "lucide-react";
 import {
   Button,
   CardContent,
@@ -8,6 +8,7 @@ import {
   Label,
 } from "@/components/ui";
 import { PasswordData } from "@/types/settings";
+import { useState } from "react";
 
 interface ChangePasswordProps {
   passwordData: PasswordData;
@@ -25,6 +26,7 @@ export function ChangePassword({
   handleChangePassword,
   isPending,
 }: ChangePasswordProps) {
+  const [isEditing, setIsEditing] = useState(false);
   return (
     <div className="w-1/2">
       <CardHeader>
@@ -55,6 +57,8 @@ export function ChangePassword({
               id="new-password"
               type="password"
               value={passwordData.newPassword}
+              onFocus={() => setIsEditing(true)}
+              onBlur={() => setIsEditing(false)}
               onChange={(e) =>
                 setPasswordData({
                   ...passwordData,
@@ -62,9 +66,38 @@ export function ChangePassword({
                 })
               }
             />
-            <p className="text-sm text-muted-foreground mt-1">
-              Password must be at least 8 characters long
-            </p>
+            {isEditing && (
+              <ul className="mt-2 space-y-1 text-sm">
+                <li
+                  className={`flex items-center ${
+                    passwordData.newPassword.length >= 8
+                      ? "text-green-600"
+                      : "text-red-500"
+                  }`}
+                >
+                  {passwordData.newPassword.length >= 8 ? (
+                    <Check className="w-4 h-4 mr-1" />
+                  ) : (
+                    <XIcon className="w-4 h-4 mr-1" />
+                  )}
+                  At least 8 characters
+                </li>
+                <li
+                  className={`flex items-center ${
+                    /\d/.test(passwordData.newPassword)
+                      ? "text-green-600"
+                      : "text-red-500"
+                  }`}
+                >
+                  {/\d/.test(passwordData.newPassword) ? (
+                    <Check className="w-4 h-4 mr-1" />
+                  ) : (
+                    <XIcon className="w-4 h-4 mr-1" />
+                  )}
+                  Contains a number
+                </li>
+              </ul>
+            )}
           </div>
           <div>
             <Label htmlFor="confirm-password">Confirm New Password</Label>
@@ -79,6 +112,12 @@ export function ChangePassword({
                 })
               }
             />
+            {passwordData.confirmPassword &&
+              passwordData.confirmPassword !== passwordData.newPassword && (
+                <p className="text-sm text-red-500 mt-1">
+                  Passwords does not match
+                </p>
+              )}
           </div>
           <Button
             onClick={() => handleChangePassword(passwordData, setPasswordData)}
