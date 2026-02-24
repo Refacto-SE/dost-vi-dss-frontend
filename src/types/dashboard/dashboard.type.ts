@@ -35,7 +35,7 @@ export interface TopFactorsGraph {
 export interface StatsData {
   evaluatedProjects: number;
   successfulProjects: number;
-  successRate: number;
+  successRate: number | null;
   totalProjects: number;
 }
 
@@ -84,7 +84,7 @@ export function allDashboardData(data: DashboardDBFormat): DashboardData {
     statsData: {
       evaluatedProjects: data.dashboard_stats?.evaluated_projects ?? 0,
       successfulProjects: data.dashboard_stats?.successful_projects ?? 0,
-      successRate: data.dashboard_stats?.success_rate ?? 0,
+      successRate: data.dashboard_stats?.success_rate,
       totalProjects: data.dashboard_stats?.total_projects ?? 0,
     },
   };

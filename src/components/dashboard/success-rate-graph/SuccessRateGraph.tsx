@@ -5,7 +5,7 @@ import {
   CardDescription,
   CardContent,
 } from "@/components/ui";
-import { TrendingUp } from "lucide-react";
+import { LineChartIcon, TrendingUp } from "lucide-react";
 import {
   ResponsiveContainer,
   LineChart,
@@ -55,21 +55,28 @@ export function SuccessRateGraph({ graphData }: SuccessRateGraphProps) {
           <CardDescription>Project success rate per month</CardDescription>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={250}>
-            <LineChart data={formattedData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="monthLabel" />
-              <YAxis />
-              <Tooltip formatter={(value) => [`${value}%`, "Success Rate"]} />
-              <Line
-                type="monotone"
-                dataKey="rate"
-                stroke="#0033A0"
-                strokeWidth={3}
-                dot={{ fill: "#0033A0", strokeWidth: 2, r: 4 }}
-              />
-            </LineChart>
-          </ResponsiveContainer>
+          {formattedData.length === 0 ? (
+            <div className="flex flex-col items-center justify-center h-[250px] text-muted-foreground">
+              <LineChartIcon className="w-17 h-17 mb-2 text-[#0033A0]" />
+              <p className="text-xl font-bold">No Data Available</p>
+            </div>
+          ) : (
+            <ResponsiveContainer width="100%" height={250}>
+              <LineChart data={formattedData}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="monthLabel" />
+                <YAxis />
+                <Tooltip formatter={(value) => [`${value}%`, "Success Rate"]} />
+                <Line
+                  type="monotone"
+                  dataKey="rate"
+                  stroke="#0033A0"
+                  strokeWidth={3}
+                  dot={{ fill: "#0033A0", strokeWidth: 2, r: 4 }}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          )}
         </CardContent>
       </Card>
     </div>
