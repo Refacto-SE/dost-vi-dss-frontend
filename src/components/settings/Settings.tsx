@@ -23,6 +23,7 @@ import {
 import { SettingsSkeleton } from "./SettingsSkeleton";
 import { useAuth } from "@/contexts/auth.context";
 import {
+  emptyPasswordData,
   GeneralSettings,
   PasswordData,
   ProfileSettings,
@@ -52,7 +53,8 @@ export function Settings() {
   const thresholdSettings = GeneralSettings(
     generalData ?? mockThresholdSettings
   );
-  const userProfile = ProfileSettings(profileData ?? mockUserProfile);
+
+  const userProfile = ProfileSettings(profileData?.data ?? mockUserProfile);
   const securitySettings = SecuritySettings(
     securityData ?? {
       system: mockSystemSettings,
@@ -76,13 +78,14 @@ export function Settings() {
       new_position: profile.position,
     };
     updateProfile(update);
-    toast.success("Profile updated successfully!");
+    toast.success(profileData?.message);
   };
 
   const handleChangePassword = async (
     passwordData: PasswordData,
     setPasswordData: React.Dispatch<React.SetStateAction<PasswordData>>
   ) => {
+    // Frontend validators
     if (
       !passwordData.currentPassword ||
       !passwordData.newPassword ||
@@ -91,16 +94,13 @@ export function Settings() {
       toast.error("Please fill in all password fields");
       return;
     }
-    if (passwordData.newPassword !== passwordData.confirmPassword) {
-      toast.error("New passwords do not match");
-      return;
-    }
-    if (passwordData.newPassword.length < 8) {
-      toast.error("Password must be at least 8 characters long");
-      return;
-    }
-    if (passwordData.newPassword.length > 128) {
-      toast.error("Password should not exceed 128 characters");
+
+    if (
+      passwordData.newPassword.length < 8 ||
+      passwordData.newPassword.length > 128 ||
+      !/\d/.test(passwordData.newPassword)
+    ) {
+      toast.error("Password requirements not met. Please try again.");
       return;
     }
 
@@ -110,17 +110,19 @@ export function Settings() {
         new_password: passwordData.newPassword,
       });
 
-      if (res.status === 200) {
-        toast.success("Password changed successfully!");
+      if (res.status == 200) {
+        toast.success(res.message);
         setPasswordData({
           currentPassword: "",
           newPassword: "",
           confirmPassword: "",
         });
+      } else {
+        toast.error(res.message);
       }
     } catch {
       toast.error(
-        "Failed to change password. Please check your fields and try again"
+        "Failed to change password. Please check your fields and try again."
       );
     }
   };
@@ -171,7 +173,7 @@ export function Settings() {
           isPending={isUpdatingProfile}
         />
         <SecurityTab
-          passwordData={securitySettings.password}
+          passwordData={emptyPasswordData}
           handleChangePassword={handleChangePassword}
           systemSettings={securitySettings.system}
           isAdmin={isAdmin}

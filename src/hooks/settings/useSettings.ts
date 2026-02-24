@@ -7,6 +7,7 @@ import {
   patchSettingsSecurity,
 } from "@/services/settings.service";
 
+// FETCH
 export function useSettingsGeneral() {
   return useQuery({
     queryKey: ["settingsGeneral"],

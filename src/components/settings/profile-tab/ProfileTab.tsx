@@ -43,14 +43,12 @@ export function ProfileTab({
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => setIsEditing(!isEditing)}
-              className="text-[#0033A0]"
+              onClick={() => setIsEditing(true)}
+              className={`text-[#0033A0] transition-opacity duration-200 ${
+                isEditing ? "invisible" : "visible"
+              }`}
             >
-              {isEditing ? (
-                <X className="w-5 h-5" />
-              ) : (
-                <Edit className="w-5 h-5" />
-              )}
+              <Edit className="w-5 h-5" />
             </Button>
           </CardHeader>
           <CardContent className="space-y-6">
@@ -142,7 +140,15 @@ export function ProfileTab({
               </div>
             </div>
             {isEditing && (
-              <div className="flex justify-end">
+              <div className="flex justify-end gap-4">
+                <Button
+                  type="button"
+                  onClick={() => setIsEditing(false)}
+                  className="bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600"
+                >
+                  <X className="w-4 h-4" />
+                  Cancel
+                </Button>
                 <Button
                   onClick={() => {
                     handleSaveProfile(profile);
@@ -151,7 +157,7 @@ export function ProfileTab({
                   disabled={isPending}
                   className="bg-[#0033A0] hover:bg-[#0033A0]/90"
                 >
-                  <Save className="w-4 h-4 mr-2" />
+                  <Save className="w-4 h-4" />
                   {isPending ? "Saving..." : "Save Profile"}
                 </Button>
               </div>

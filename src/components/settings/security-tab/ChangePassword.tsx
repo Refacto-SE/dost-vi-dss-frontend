@@ -66,6 +66,13 @@ export function ChangePassword({
                 })
               }
             />
+            {passwordData.newPassword && (
+              <div className="mt-1 space-y-1 text-sm text-red-500">
+                {passwordData.newPassword.length > 128 && (
+                  <p>Password should not exceed 128 characters</p>
+                )}
+              </div>
+            )}
             {isEditing && (
               <ul className="mt-2 space-y-1 text-sm">
                 <li
@@ -94,7 +101,7 @@ export function ChangePassword({
                   ) : (
                     <XIcon className="w-4 h-4 mr-1" />
                   )}
-                  Contains a number
+                  Must contain a number
                 </li>
               </ul>
             )}

@@ -82,3 +82,9 @@ export function SecuritySettings(data: SecurityData): SecurityData {
     },
   };
 }
+
+export const emptyPasswordData: PasswordData = {
+  currentPassword: "",
+  newPassword: "",
+  confirmPassword: "",
+};

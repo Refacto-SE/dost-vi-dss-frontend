@@ -25,13 +25,13 @@ export default function Header() {
 
   const getDisplayName = () => {
     if (!user) return "Guest";
-    if (user.name?.trim()) return user.name.trim();
+    if (user.data.name?.trim()) return user.data.name.trim();
 
     return "Guest";
   };
 
   const userName = getDisplayName();
-  const userRole = user?.role || "";
+  const userRole = user?.data.role || "";
 
   // Show loading skeleton while fetching profile
   if (isLoading) {
