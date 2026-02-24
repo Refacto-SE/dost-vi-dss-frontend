@@ -66,6 +66,7 @@ const statsData: StatsData = {
 export const mockDashboardData: DashboardData = {
   evaluation: recentEvaluations.map((e) => ({
     id: String(e.id),
+    project_id: String(e.id),
     title: e.title,
     proponent: e.company,
     status:
