@@ -16,20 +16,20 @@ import {
   ModerateThreshold,
 } from "./sliders";
 import { ThresholdSettings } from "@/types/settings";
+import { useState } from "react";
 
 interface GeneralTabProps {
   isAdmin: boolean;
   handleSaveThresholds: (thresholdSettings: ThresholdSettings) => void;
   thresholdSettings: ThresholdSettings;
-  setThresholdSettings: (settings: ThresholdSettings) => void;
 }
 
 export function GeneralTab({
   isAdmin,
   handleSaveThresholds,
   thresholdSettings,
-  setThresholdSettings,
 }: GeneralTabProps) {
+  const [thresholds, setThresholds] = useState(thresholdSettings);
   return (
     <div>
       {isAdmin && (
@@ -46,20 +46,20 @@ export function GeneralTab({
             </CardHeader>
             <CardContent className="space-y-8">
               <HighThreshold
-                thresholdSettings={thresholdSettings}
-                setThresholdSettings={setThresholdSettings}
+                thresholds={thresholds}
+                setThresholds={setThresholds}
               />
               <Separator />
               <ModerateThreshold
-                thresholdSettings={thresholdSettings}
-                setThresholdSettings={setThresholdSettings}
+                thresholds={thresholds}
+                setThresholds={setThresholds}
               />
               <Separator />
-              <RiskThreshold thresholdSettings={thresholdSettings} />
+              <RiskThreshold thresholds={thresholds} />
               <Separator />
               <ConfidenceThreshold
-                thresholdSettings={thresholdSettings}
-                setThresholdSettings={setThresholdSettings}
+                thresholds={thresholds}
+                setThresholds={setThresholds}
               />
               <Separator />
               <SliderPreview thresholdSettings={thresholdSettings} />

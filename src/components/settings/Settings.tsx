@@ -6,14 +6,14 @@ import { SettingsHeader } from "./settings-header";
 import { GeneralTab } from "./general-tab";
 import { ProfileTab } from "./profile-tab";
 import { SecurityTab } from "./security-tab";
-import { useSettings } from "@/hooks/settings";
 import {
-  handleChangePassword,
-  handleSaveProfile,
-  handleSaveThresholds,
-} from "@/utils/settings";
-import { useState } from "react";
-import { UserProfile } from "@/types/auth";
+  usePatchSettingsProfile,
+  usePatchSettingsSecurity,
+  useSettingsGeneral,
+  useSettingsProfile,
+  useSettingsSecurity,
+} from "@/hooks/settings";
+import { handleSaveThresholds } from "@/utils/settings";
 import {
   mockPasswordData,
   mockSystemSettings,
@@ -21,28 +21,111 @@ import {
   mockUserProfile,
 } from "@/data/mockDataSettings";
 import { SettingsSkeleton } from "./SettingsSkeleton";
+import { useAuth } from "@/contexts/auth.context";
+import {
+  emptyPasswordData,
+  GeneralSettings,
+  PasswordData,
+  ProfileSettings,
+  SecuritySettings,
+  SettingsProfile,
+  SettingsUpdateProfile,
+} from "@/types/settings";
+import { toast } from "sonner";
 
 export function Settings() {
-  const isAdmin = true;
-  // const { isAdmin } = useAuth();
-  const { data: settingsData, isLoading } = useSettings();
+  const { user } = useAuth();
 
-  const [userProfile, setUserProfile] = useState<UserProfile>(
-    settingsData?.profile ?? mockUserProfile
-  );
-  const [systemSettings, setSystemSettings] = useState(
-    settingsData?.system ?? mockSystemSettings
-  );
-  const [thresholdSettings, setThresholdSettings] = useState(
-    settingsData?.threshold ?? mockThresholdSettings
-  );
-  const [passwordData, setPasswordData] = useState(
-    settingsData?.password ?? mockPasswordData
+  const isAdmin = user?.role === "ADMIN";
+
+  const { mutate: updateProfile, isPending: isUpdatingProfile } =
+    usePatchSettingsProfile();
+  const { mutateAsync: changePassword, isPending: isChangingPassword } =
+    usePatchSettingsSecurity();
+
+  const { data: generalData, isLoading: isGeneralLoading } =
+    useSettingsGeneral();
+  const { data: profileData, isLoading: isProfileLoading } =
+    useSettingsProfile();
+  const { data: securityData, isLoading: isSecurityLoading } =
+    useSettingsSecurity();
+
+  const thresholdSettings = GeneralSettings(
+    generalData ?? mockThresholdSettings
   );
 
-  if (isLoading) {
+  const userProfile = ProfileSettings(profileData?.data ?? mockUserProfile);
+  const securitySettings = SecuritySettings(
+    securityData ?? {
+      system: mockSystemSettings,
+      password: mockPasswordData,
+    }
+  );
+
+  if (isGeneralLoading || isProfileLoading || isSecurityLoading) {
     return <SettingsSkeleton />;
   }
+
+  const handleSaveProfile = (profile: SettingsProfile) => {
+    if (!profile.name || !profile.office || !profile.position) {
+      toast.error("All fields must be filled out before saving.");
+      return;
+    }
+
+    const update: SettingsUpdateProfile = {
+      new_name: profile.name,
+      new_office: profile.office,
+      new_position: profile.position,
+    };
+    updateProfile(update);
+    toast.success(profileData?.message);
+  };
+
+  const handleChangePassword = async (
+    passwordData: PasswordData,
+    setPasswordData: React.Dispatch<React.SetStateAction<PasswordData>>
+  ) => {
+    // Frontend validators
+    if (
+      !passwordData.currentPassword ||
+      !passwordData.newPassword ||
+      !passwordData.confirmPassword
+    ) {
+      toast.error("Please fill in all password fields");
+      return;
+    }
+
+    if (
+      passwordData.newPassword.length < 8 ||
+      passwordData.newPassword.length > 128 ||
+      !/\d/.test(passwordData.newPassword)
+    ) {
+      toast.error("Password requirements not met. Please try again.");
+      return;
+    }
+
+    try {
+      const res = await changePassword({
+        current_password: passwordData.currentPassword,
+        new_password: passwordData.newPassword,
+      });
+
+      if (res.status == 200) {
+        toast.success(res.message);
+        setPasswordData({
+          currentPassword: "",
+          newPassword: "",
+          confirmPassword: "",
+        });
+      } else {
+        toast.error(res.message);
+      }
+    } catch {
+      toast.error(
+        "Failed to change password. Please check your fields and try again."
+      );
+    }
+  };
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
@@ -83,19 +166,18 @@ export function Settings() {
           isAdmin={isAdmin}
           handleSaveThresholds={handleSaveThresholds}
           thresholdSettings={thresholdSettings}
-          setThresholdSettings={setThresholdSettings}
         />
         <ProfileTab
           userProfile={userProfile}
-          setUserProfile={setUserProfile}
           handleSaveProfile={handleSaveProfile}
+          isPending={isUpdatingProfile}
         />
         <SecurityTab
-          passwordData={passwordData}
-          setPasswordData={setPasswordData}
+          passwordData={emptyPasswordData}
           handleChangePassword={handleChangePassword}
-          systemSettings={systemSettings}
-          setSystemSettings={setSystemSettings}
+          systemSettings={securitySettings.system}
+          isAdmin={isAdmin}
+          isPending={isChangingPassword}
         />
       </Tabs>
     </div>

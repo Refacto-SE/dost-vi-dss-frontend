@@ -2,13 +2,13 @@ import { Badge, Label, Slider } from "@/components/ui";
 import { ThresholdSettings } from "@/types/settings";
 
 interface HighThresholdProps {
-  thresholdSettings: ThresholdSettings;
-  setThresholdSettings: (settings: ThresholdSettings) => void;
+  thresholds: ThresholdSettings;
+  setThresholds: (settings: ThresholdSettings) => void;
 }
 
 export function HighThreshold({
-  thresholdSettings,
-  setThresholdSettings,
+  thresholds,
+  setThresholds,
 }: HighThresholdProps) {
   return (
     <div className="space-y-4">
@@ -19,19 +19,19 @@ export function HighThreshold({
             High Success Threshold
           </Label>
           <p className="text-sm text-muted-foreground">
-            Projects with success rate ≥ {thresholdSettings.highSuccessMin}% are
+            Projects with success rate ≥ {thresholds.highSuccessMin}% are
             considered highly successful
           </p>
         </div>
         <Badge className="bg-green-100 text-green-700 hover:bg-green-100 text-lg px-4 py-1">
-          {thresholdSettings.highSuccessMin}%
+          {thresholds.highSuccessMin}%
         </Badge>
       </div>
       <Slider
-        value={[thresholdSettings.highSuccessMin]}
+        value={[thresholds.highSuccessMin]}
         onValueChange={(value) =>
-          setThresholdSettings({
-            ...thresholdSettings,
+          setThresholds({
+            ...thresholds,
             highSuccessMin: value[0],
           })
         }

@@ -6,32 +6,50 @@ import {
   CardTitle,
   Input,
   Label,
-  Separator,
   TabsContent,
 } from "@/components/ui";
 import { UserProfile } from "@/types/auth";
-import { User, Save } from "lucide-react";
+import { SettingsProfile } from "@/types/settings";
+import { User, Save, Edit, X } from "lucide-react";
+import { useState } from "react";
 
 interface ProfileTabProps {
   userProfile: UserProfile;
-  setUserProfile: (profile: UserProfile) => void;
-  handleSaveProfile: () => void;
+  handleSaveProfile: (profile: SettingsProfile) => void;
+  isPending: boolean;
 }
 
 export function ProfileTab({
   userProfile,
-  setUserProfile,
   handleSaveProfile,
+  isPending,
 }: ProfileTabProps) {
+  const [profile, setProfile] = useState(userProfile);
+  const [isEditing, setIsEditing] = useState(false);
+
+  function FormatStr(str: string): string {
+    return str.replace(/\b\w/g, (char) => char.toUpperCase());
+  }
+
   return (
     <div>
       <TabsContent value="profile" className="space-y-6">
         <Card className="border-[#0033A0]/20 shadow-md">
-          <CardHeader>
+          <CardHeader className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2 text-[#0033A0]">
               <User className="w-5 h-5" />
               Profile Information
             </CardTitle>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsEditing(true)}
+              className={`text-[#0033A0] transition-opacity duration-200 ${
+                isEditing ? "invisible" : "visible"
+              }`}
+            >
+              <Edit className="w-5 h-5" />
+            </Button>
           </CardHeader>
           <CardContent className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -40,63 +58,110 @@ export function ProfileTab({
                   <Label htmlFor="name">Full Name</Label>
                   <Input
                     id="name"
-                    value={userProfile.name ?? ""}
+                    value={profile.name ?? ""}
+                    maxLength={50}
+                    readOnly={!isEditing}
                     onChange={(e) =>
-                      setUserProfile({ ...userProfile, name: e.target.value })
+                      setProfile({
+                        ...profile,
+                        name: FormatStr(e.target.value),
+                      })
                     }
                   />
+                  <div className="flex justify-end">
+                    <span
+                      className={`text-xs transition-opacity ${
+                        isEditing ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      {profile.name?.length ?? 0}/50
+                    </span>
+                  </div>
                 </div>
                 <div>
-                  <Label htmlFor="email">Email Address</Label>
+                  <Label htmlFor="email">Email Address </Label>
                   <Input
                     id="email"
                     type="email"
-                    value={userProfile.email}
-                    onChange={(e) =>
-                      setUserProfile({ ...userProfile, email: e.target.value })
-                    }
+                    value={profile.email}
+                    disabled
                   />
                 </div>
               </div>
               <div className="space-y-4">
                 <div>
-                  <Label htmlFor="department">Department</Label>
+                  <Label htmlFor="department">Office</Label>
                   <Input
                     id="department"
-                    value={userProfile.department ?? ""}
+                    value={profile.office ?? ""}
+                    maxLength={30}
+                    readOnly={!isEditing}
                     onChange={(e) =>
-                      setUserProfile({
-                        ...userProfile,
-                        department: e.target.value,
+                      setProfile({
+                        ...profile,
+                        office: FormatStr(e.target.value),
                       })
                     }
                   />
+                  <div className="flex justify-end">
+                    <span
+                      className={`text-xs transition-opacity ${
+                        isEditing ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      {profile.office?.length ?? 0}/30
+                    </span>
+                  </div>
                 </div>
                 <div>
                   <Label htmlFor="position">Position</Label>
                   <Input
                     id="position"
-                    value={userProfile.position ?? ""}
+                    value={profile.position ?? ""}
+                    maxLength={30}
+                    readOnly={!isEditing}
                     onChange={(e) =>
-                      setUserProfile({
-                        ...userProfile,
-                        position: e.target.value,
+                      setProfile({
+                        ...profile,
+                        position: FormatStr(e.target.value),
                       })
                     }
                   />
+                  <div className="flex justify-end">
+                    <span
+                      className={`text-xs transition-opacity ${
+                        isEditing ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      {profile.position?.length ?? 0}/30
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
-            <Separator />
-            <div className="flex justify-end">
-              <Button
-                onClick={handleSaveProfile}
-                className="bg-[#0033A0] hover:bg-[#0033A0]/90"
-              >
-                <Save className="w-4 h-4 mr-2" />
-                Save Profile
-              </Button>
-            </div>
+            {isEditing && (
+              <div className="flex justify-end gap-4">
+                <Button
+                  type="button"
+                  onClick={() => setIsEditing(false)}
+                  className="bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600"
+                >
+                  <X className="w-4 h-4" />
+                  Cancel
+                </Button>
+                <Button
+                  onClick={() => {
+                    handleSaveProfile(profile);
+                    setIsEditing(false);
+                  }}
+                  disabled={isPending}
+                  className="bg-[#0033A0] hover:bg-[#0033A0]/90"
+                >
+                  <Save className="w-4 h-4" />
+                  {isPending ? "Saving..." : "Save Profile"}
+                </Button>
+              </div>
+            )}
           </CardContent>
         </Card>
       </TabsContent>

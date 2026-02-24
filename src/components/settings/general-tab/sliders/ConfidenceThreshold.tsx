@@ -3,13 +3,13 @@ import { ThresholdSettings } from "@/types/settings";
 import { CheckCircle } from "lucide-react";
 
 interface ConfidenceThresholdProps {
-  thresholdSettings: ThresholdSettings;
-  setThresholdSettings: (settings: ThresholdSettings) => void;
+  thresholds: ThresholdSettings;
+  setThresholds: (settings: ThresholdSettings) => void;
 }
 
 export function ConfidenceThreshold({
-  thresholdSettings,
-  setThresholdSettings,
+  thresholds,
+  setThresholds,
 }: ConfidenceThresholdProps) {
   return (
     <div className="space-y-4">
@@ -20,19 +20,19 @@ export function ConfidenceThreshold({
             Minimum Confidence Level
           </Label>
           <p className="text-sm text-muted-foreground">
-            Predictions with confidence ≥ {thresholdSettings.confidenceMin}% are
+            Predictions with confidence ≥ {thresholds.confidenceMin}% are
             considered reliable
           </p>
         </div>
         <Badge className="bg-[#0033A0]/10 text-[#0033A0] hover:bg-[#0033A0]/10 text-lg px-4 py-1">
-          {thresholdSettings.confidenceMin}%
+          {thresholds.confidenceMin}%
         </Badge>
       </div>
       <Slider
-        value={[thresholdSettings.confidenceMin]}
+        value={[thresholds.confidenceMin]}
         onValueChange={(value) =>
-          setThresholdSettings({
-            ...thresholdSettings,
+          setThresholds({
+            ...thresholds,
             confidenceMin: value[0],
           })
         }
