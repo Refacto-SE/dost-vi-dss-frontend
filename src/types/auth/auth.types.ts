@@ -11,6 +11,8 @@ export interface SignupData {
   firstName: string;
   lastName: string;
   role: "ADMIN" | "EVALUATOR";
+  office: string;
+  position: string;
 }
 
 export interface AuthData {
