@@ -82,7 +82,7 @@ export function ProjectListItemComponent({
           <Button
             size="sm"
             onClick={handleViewDetails}
-            className="bg-primary text-white hover:bg-blue-300"
+            className="bg-primary text-white hover:bg-blue-300 cursor-pointer"
           >
             <Eye className="w-4 h-4 mr-2" />
             View Details

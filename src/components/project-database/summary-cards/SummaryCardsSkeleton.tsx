@@ -7,20 +7,20 @@ export function SummaryCardsSkeleton() {
     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
       {[
         {
-          bg: "bg-primary/10",
-          skeleton: "bg-primary/20",
-          icon: "bg-primary/20",
+          bg: "bg-primary/20",
+          skeleton: "bg-primary/40",
+          icon: "bg-primary/40",
         },
         {
-          bg: "bg-emerald-50",
-          skeleton: "bg-emerald-100",
-          icon: "bg-emerald-100",
+          bg: "bg-emerald-100",
+          skeleton: "bg-emerald-200",
+          icon: "bg-emerald-200",
         },
-        { bg: "bg-amber-50", skeleton: "bg-amber-100", icon: "bg-amber-100" },
+        { bg: "bg-amber-100", skeleton: "bg-amber-200", icon: "bg-amber-200" },
         {
-          bg: "bg-destructive/10",
-          skeleton: "bg-destructive/20",
-          icon: "bg-destructive/20",
+          bg: "bg-destructive/20",
+          skeleton: "bg-destructive/40",
+          icon: "bg-destructive/40",
         },
       ].map((config, i) => (
         <Card key={i} className={cn("border-0 shadow-md h-20", config.bg)}>

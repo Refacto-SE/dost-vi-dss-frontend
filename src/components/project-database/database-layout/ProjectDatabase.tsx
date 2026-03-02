@@ -24,12 +24,12 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const pathname = usePathname();
-
-  // Get state from URL search params
   const currentPage = Number(searchParams.get("page")) || 1;
+
   const statusFilter =
     (searchParams.get("status")?.toUpperCase() as ProjectStatus) || null;
   const searchTerm = searchParams.get("q") || "";
+
   const [confirmDialog, setConfirmDialog] =
     React.useState<ConfirmDialogState | null>(null);
   const pageLimit = 5;
@@ -67,7 +67,6 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     isFetching: isCountsFetching,
   } = useProjectStatusCounts();
 
-  // Calculate total unfiltered count from status counts
   const totalAllProjects = useMemo(() => {
     return Object.values(statusCounts).reduce((sum, count) => sum + count, 0);
   }, [statusCounts]);
