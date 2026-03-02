@@ -66,7 +66,7 @@ export function useUpdateProjectStatus() {
     onSuccess: (updatedProject: ProjectListItem) => {
       queryClient.invalidateQueries({ queryKey: projectKeys.lists() });
       queryClient.invalidateQueries({
-        queryKey: [...projectKeys.all, "statusCount"],
+        queryKey: projectKeys.statusCounts(),
       });
       queryClient.setQueryData(
         projectKeys.detail(updatedProject.id),
@@ -100,7 +100,7 @@ export function useDeleteProject() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: projectKeys.lists() });
       queryClient.invalidateQueries({
-        queryKey: [...projectKeys.all, "statusCount"],
+        queryKey: projectKeys.statusCounts(),
       });
     },
   });

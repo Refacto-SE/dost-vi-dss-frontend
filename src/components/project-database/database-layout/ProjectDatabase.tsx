@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useMemo, useCallback } from "react";
 import { Database } from "lucide-react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";

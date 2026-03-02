@@ -5,7 +5,7 @@ import { GetProjectsParams } from "@/types/project-database";
  * Build query string from current URL params and new param updates
  */
 export function createQueryString(
-  currentSearchParams: URLSearchParams,
+  currentSearchParams: URLSearchParams | { toString(): string },
   updates: Record<string, string | number | null>
 ): string {
   const newParams = new URLSearchParams(currentSearchParams.toString());

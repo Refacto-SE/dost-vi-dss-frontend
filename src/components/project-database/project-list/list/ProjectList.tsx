@@ -99,16 +99,14 @@ export function ProjectList({
   // Helper function to generate pagination numbers with ellipsis
   const getPaginationNumbers = () => {
     const pages: (number | string)[] = [];
-    const maxPagesToShow = 7; // Max page numbers to display
-    const siblingCount = 1; // Pages around current page
+    const maxPagesToShow = 7;
+    const siblingCount = 1;
 
     if (pageCount <= maxPagesToShow) {
-      // Show all pages if within max
       for (let i = 1; i <= pageCount; i++) {
         pages.push(i);
       }
     } else {
-      // Always show first page
       pages.push(1);
 
       // Calculate range around current page
