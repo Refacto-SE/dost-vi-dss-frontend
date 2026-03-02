@@ -15,6 +15,9 @@ import {
   UpdateProjectStatusParams,
 } from "@/types/project-database";
 
+// Re-export types for convenience
+export type { StatusCounts };
+
 const ALL_STATUSES: ProjectStatus[] = [
   "INPROGRESS",
   "GRADUATED",
