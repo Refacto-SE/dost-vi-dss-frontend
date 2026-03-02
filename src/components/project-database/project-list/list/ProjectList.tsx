@@ -23,11 +23,13 @@ import {
   PaginationPrevious,
   PaginationEllipsis,
 } from "@/components/ui/pagination";
+
 interface ProjectListProps {
   projects: ProjectListItem[];
   isLoading: boolean;
   isFetching?: boolean;
   totalProjectsCount: number;
+  totalAllProjects: number;
   itemCount: number;
   currentPage: number;
   pageCount: number;
@@ -49,6 +51,7 @@ export function ProjectList({
   isLoading,
   isFetching,
   totalProjectsCount,
+  totalAllProjects,
   itemCount,
   currentPage,
   pageCount,
@@ -144,7 +147,7 @@ export function ProjectList({
             Project Proposals
           </CardTitle>
           <CardDescription className="text-right">
-            {itemCount} on this page • {totalProjectsCount} total
+            {itemCount} on this page • {totalAllProjects} total
           </CardDescription>
         </div>
       </CardHeader>

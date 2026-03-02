@@ -112,7 +112,15 @@ export function ProjectListItemComponent({
         open={isDeleteDialogOpen}
         onOpenChange={setIsDeleteDialogOpen}
         title="Delete Project"
-        description="Are you sure you want to delete this project?"
+        description={
+          <>
+            Are you sure you want to delete{" "}
+            <strong className="wrap-break-word">
+              &quot;{project.project_title}&quot;
+            </strong>
+            ? This action cannot be undone.
+          </>
+        }
         onConfirm={handleConfirmDelete}
         isLoading={deleteProject.isPending}
       />

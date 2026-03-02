@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useCallback } from "react";
 import { Database } from "lucide-react";
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import {
   ProjectStatus,
   SimpleDatabasePageProps,
@@ -10,49 +11,55 @@ import { SummaryCards } from "@/components/project-database/summary-cards";
 import { ProjectList } from "@/components/project-database/project-list/list";
 import {
   useProjects,
-  useSearchProjects,
   useUpdateProjectStatus,
   useProjectStatusCounts,
 } from "@/hooks/project-database";
 import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
+import {
+  createQueryString,
+  buildListParams,
+} from "@/utils/project-database/queryParamHelper";
 
 export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [confirmDialog, setConfirmDialog] = useState<ConfirmDialogState | null>(
-    null
-  );
-  const [statusFilter, setStatusFilter] = useState<ProjectStatus | null>(null);
-  const [currentPage, setCurrentPage] = useState(1);
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+
+  // Get state from URL search params
+  const currentPage = Number(searchParams.get("page")) || 1;
+  const statusFilter =
+    (searchParams.get("status")?.toUpperCase() as ProjectStatus) || null;
+  const searchTerm = searchParams.get("q") || "";
+  const [confirmDialog, setConfirmDialog] =
+    React.useState<ConfirmDialogState | null>(null);
   const pageLimit = 5;
   const normalizedSearchTerm = searchTerm.trim();
-  const isSearching = normalizedSearchTerm.length > 0;
 
-  const listParams = useMemo(
-    () => ({
-      status: statusFilter ?? undefined,
-      page: currentPage,
-      limit: pageLimit,
-    }),
-    [statusFilter, currentPage]
+  const updateUrl = useCallback(
+    (params: Record<string, string | number | null>) => {
+      const queryString = createQueryString(searchParams, params);
+      router.push(`${pathname}?${queryString}`, { scroll: false });
+    },
+    [searchParams, pathname, router]
   );
 
-  const searchParams = useMemo(
-    () => ({
-      search: normalizedSearchTerm,
-      status: statusFilter ?? undefined,
-      page: currentPage,
-      limit: pageLimit,
-    }),
-    [normalizedSearchTerm, statusFilter, currentPage]
+  const listParams = useMemo(
+    () =>
+      buildListParams(
+        currentPage,
+        pageLimit,
+        normalizedSearchTerm,
+        statusFilter
+      ),
+    [currentPage, normalizedSearchTerm, statusFilter]
   );
 
   const listQuery = useProjects(listParams);
-  const searchQuery = useSearchProjects(searchParams);
-  const activeQuery = isSearching ? searchQuery : listQuery;
-  const projects = activeQuery.data?.data ?? [];
-  const paginationMeta = activeQuery.data?.meta;
-  const isLoading = activeQuery.isLoading;
-  const isFetching = activeQuery.isFetching;
+  const projectsFromApi = listQuery.data?.data ?? [];
+  const paginationMeta = listQuery.data?.meta;
+  const isLoading = listQuery.isLoading;
+  const isFetching = listQuery.isFetching;
+
   const updateStatus = useUpdateProjectStatus();
   const {
     counts: statusCounts,
@@ -60,9 +67,14 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     isFetching: isCountsFetching,
   } = useProjectStatusCounts();
 
+  // Calculate total unfiltered count from status counts
+  const totalAllProjects = useMemo(() => {
+    return Object.values(statusCounts).reduce((sum, count) => sum + count, 0);
+  }, [statusCounts]);
+
   const handleSearchChange = (value: string) => {
-    setSearchTerm(value);
-    setCurrentPage(1);
+    const limitedValue = value.slice(0, 100);
+    updateUrl({ q: limitedValue, page: 1 });
   };
 
   const handleClassificationSelect = (
@@ -92,8 +104,12 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   };
 
   const handleStatusSelect = (status: ProjectStatus) => {
-    setStatusFilter((prev) => (prev === status ? null : status));
-    setCurrentPage(1);
+    const newStatus = statusFilter === status ? null : status;
+    updateUrl({ status: newStatus?.toLowerCase() ?? null, page: 1 });
+  };
+
+  const handlePageChange = (page: number) => {
+    updateUrl({ page });
   };
 
   return (
@@ -118,16 +134,17 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
       />
 
       <ProjectList
-        projects={projects}
+        projects={projectsFromApi}
         isLoading={isLoading}
         isFetching={isFetching}
-        totalProjectsCount={paginationMeta?.totalCount ?? projects.length}
-        itemCount={paginationMeta?.itemCount ?? projects.length}
+        totalProjectsCount={paginationMeta?.totalCount ?? 0}
+        totalAllProjects={totalAllProjects}
+        itemCount={projectsFromApi.length}
         currentPage={paginationMeta?.page ?? currentPage}
         pageCount={paginationMeta?.pageCount ?? 1}
         hasNextPage={paginationMeta?.hasNextPage ?? false}
         hasPreviousPage={paginationMeta?.hasPreviousPage ?? currentPage > 1}
-        onPageChange={setCurrentPage}
+        onPageChange={handlePageChange}
         hasSearchTerm={normalizedSearchTerm.length > 0 || !!statusFilter}
         onClassificationSelect={handleClassificationSelect}
         onNavigate={onNavigate}

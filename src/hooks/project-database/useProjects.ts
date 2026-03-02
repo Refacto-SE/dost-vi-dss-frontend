@@ -4,13 +4,14 @@ import {
   useMutation,
   useQuery,
   useQueryClient,
-  useQueries,
 } from "@tanstack/react-query";
-import { projectService } from "@/services/project-database";
+import { projectService } from "@/services";
 import {
   GetProjectsParams,
+  ProjectListItem,
   ProjectStatus,
   SearchProjectsParams,
+  StatusCounts,
   UpdateProjectStatusParams,
 } from "@/types/project-database";
 
@@ -31,8 +32,7 @@ export const projectKeys = {
   detail: (id: string) => [...projectKeys.details(), id] as const,
   search: (params?: SearchProjectsParams) =>
     [...projectKeys.all, "search", params] as const,
-  statusCount: (status: ProjectStatus) =>
-    [...projectKeys.all, "statusCount", status] as const,
+  statusCounts: () => ["projects", "status-counts"] as const,
 };
 
 // fetch all projects
@@ -60,7 +60,7 @@ export function useUpdateProjectStatus() {
   return useMutation({
     mutationFn: (params: UpdateProjectStatusParams) =>
       projectService.updateProjectStatus(params),
-    onSuccess: (updatedProject) => {
+    onSuccess: (updatedProject: ProjectListItem) => {
       queryClient.invalidateQueries({ queryKey: projectKeys.lists() });
       queryClient.invalidateQueries({
         queryKey: [...projectKeys.all, "statusCount"],
@@ -73,23 +73,16 @@ export function useUpdateProjectStatus() {
   });
 }
 
-// Fetch total counts per status using lightweight limit=1 queries
-export type StatusCounts = Record<ProjectStatus, number>;
-
+// update project status counts
 export function useProjectStatusCounts() {
-  const results = useQueries({
-    queries: ALL_STATUSES.map((status) => ({
-      queryKey: projectKeys.statusCount(status),
-      queryFn: () => projectService.getProjects({ status, page: 1, limit: 1 }),
-      placeholderData: keepPreviousData,
-    })),
+  const { data, isLoading, isFetching } = useQuery({
+    queryKey: projectKeys.statusCounts(),
+    queryFn: () => projectService.getStatusCounts(),
+    placeholderData: keepPreviousData,
   });
 
-  const isLoading = results.some((r) => r.isLoading);
-  const isFetching = results.some((r) => r.isFetching);
-
-  const counts: StatusCounts = ALL_STATUSES.reduce((acc, status, idx) => {
-    acc[status] = results[idx].data?.meta?.totalCount ?? 0;
+  const counts: StatusCounts = ALL_STATUSES.reduce((acc, status) => {
+    acc[status] = data?.[status] ?? 0;
     return acc;
   }, {} as StatusCounts);
 
