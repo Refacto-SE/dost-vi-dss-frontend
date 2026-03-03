@@ -25,6 +25,20 @@ import {
 export function UserManagement() {
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
+  const [selectedRole, setSelectedRole] = useState<
+    "all" | "admin" | "evaluator"
+  >("all");
+  const [selectedStatus, setSelectedStatus] = useState<
+    "all" | "active" | "inactive" | "suspended"
+  >("all");
+  const [selectedSort, setSelectedSort] = useState<
+    | "name-asc"
+    | "name-desc"
+    | "created-desc"
+    | "created-asc"
+    | "evaluations-desc"
+    | "evaluations-asc"
+  >("name-asc");
   const [isAddUserOpen, setIsAddUserOpen] = useState(false);
   const [pendingVerificationUserIds, setPendingVerificationUserIds] = useState<
     string[]
@@ -50,6 +64,75 @@ export function UserManagement() {
 
   const users = useMemo(() => usersData?.users ?? [], [usersData?.users]);
   const pagination = usersData?.pagination;
+
+  const toTimestamp = (value?: string | null) => {
+    if (!value) return Number.NaN;
+
+    // Backend timestamps are often "YYYY-MM-DD HH:mm:ss.SSS".
+    // Convert to ISO-like format before parsing for consistent sorting.
+    const normalized = value.includes(" ") ? value.replace(" ", "T") : value;
+    return new Date(normalized).getTime();
+  };
+
+  const filteredAndSortedUsers = useMemo(() => {
+    const filteredUsers = users.filter((user) => {
+      const matchesRole = selectedRole === "all" || user.role === selectedRole;
+      const matchesStatus =
+        selectedStatus === "all" || user.status === selectedStatus;
+
+      return matchesRole && matchesStatus;
+    });
+
+    const usersWithIndex = filteredUsers.map((user, index) => ({
+      user,
+      index,
+    }));
+
+    return [...usersWithIndex]
+      .sort((left, right) => {
+        const leftCreated = toTimestamp(left.user.created_at);
+        const rightCreated = toTimestamp(right.user.created_at);
+        const leftHasCreated = Number.isFinite(leftCreated) && leftCreated > 0;
+        const rightHasCreated =
+          Number.isFinite(rightCreated) && rightCreated > 0;
+
+        const compareByDate = (direction: "asc" | "desc") => {
+          if (leftHasCreated && rightHasCreated) {
+            return direction === "asc"
+              ? leftCreated - rightCreated
+              : rightCreated - leftCreated;
+          }
+
+          // If only one has created date, prefer dated records.
+          if (leftHasCreated !== rightHasCreated) {
+            return leftHasCreated ? -1 : 1;
+          }
+
+          // If neither has created date, use original list position fallback
+          // so oldest/newest still produce opposite ordering.
+          return direction === "asc"
+            ? left.index - right.index
+            : right.index - left.index;
+        };
+
+        switch (selectedSort) {
+          case "name-desc":
+            return right.user.name.localeCompare(left.user.name);
+          case "created-desc":
+            return compareByDate("desc");
+          case "created-asc":
+            return compareByDate("asc");
+          case "evaluations-desc":
+            return right.user.evaluations - left.user.evaluations;
+          case "evaluations-asc":
+            return left.user.evaluations - right.user.evaluations;
+          case "name-asc":
+          default:
+            return left.user.name.localeCompare(right.user.name);
+        }
+      })
+      .map(({ user }) => user);
+  }, [users, selectedRole, selectedSort, selectedStatus]);
 
   const fallbackSummary = useMemo(() => calculateUsersSummary(users), [users]);
 
@@ -163,7 +246,7 @@ export function UserManagement() {
 
       {/* Users List */}
       <UserList
-        users={users}
+        users={filteredAndSortedUsers}
         pendingVerificationUserIds={pendingVerificationUserIds}
         loadingUserIds={loadingUserIds}
         searchQuery={searchQuery}
@@ -177,6 +260,18 @@ export function UserManagement() {
         onPageChange={setCurrentPage}
         pagination={pagination}
         isLoading={usersLoading}
+        selectedRole={selectedRole}
+        onRoleChange={(role) => {
+          setSelectedRole(role);
+          setCurrentPage(1);
+        }}
+        selectedStatus={selectedStatus}
+        onStatusChange={(status) => {
+          setSelectedStatus(status);
+          setCurrentPage(1);
+        }}
+        selectedSort={selectedSort}
+        onSortChange={setSelectedSort}
       />
     </div>
   );

@@ -2,13 +2,20 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
   CheckCircle,
   XCircle,
   Mail,
   Shield,
-  Trash2,
   Clock3,
   Loader2,
+  Eye,
+  MoreVertical,
 } from "lucide-react";
 import type { User } from "@/types/user-management";
 import { useState } from "react";
@@ -19,6 +26,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useAuth } from "@/contexts/auth.context";
+import { UserDetailsDialog } from "./UserDetailsDialog";
 
 interface UserListItemProps {
   user: User;
@@ -37,11 +45,18 @@ export function UserListItem({
 }: UserListItemProps) {
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [confirmStatusOpen, setConfirmStatusOpen] = useState(false);
+  const [viewDetailsOpen, setViewDetailsOpen] = useState(false);
   const { user: loggedInUser } = useAuth();
   const isDeactivating = user.status === "active";
   const isCurrentUser = loggedInUser?.id === user.id;
   return (
     <>
+      <UserDetailsDialog
+        user={user}
+        open={viewDetailsOpen}
+        onOpenChange={setViewDetailsOpen}
+      />
+
       {/* Delete Confirmation Dialog */}
       <Dialog open={confirmDeleteOpen} onOpenChange={setConfirmDeleteOpen}>
         <DialogContent>
@@ -54,7 +69,15 @@ export function UserListItem({
           </div>
           <div className="flex gap-2 mt-4">
             <Button
-              className="bg-red-600 hover:bg-red-700 text-white flex-1"
+              variant="outline"
+              className="flex-1 cursor-pointer"
+              onClick={() => setConfirmDeleteOpen(false)}
+              disabled={isLoading}
+            >
+              Cancel
+            </Button>
+            <Button
+              className="flex-1 cursor-pointer bg-red-600 text-white hover:bg-red-700"
               onClick={() => {
                 setConfirmDeleteOpen(false);
                 onDelete(user.id);
@@ -63,14 +86,6 @@ export function UserListItem({
             >
               {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
               Delete
-            </Button>
-            <Button
-              variant="outline"
-              className="flex-1"
-              onClick={() => setConfirmDeleteOpen(false)}
-              disabled={isLoading}
-            >
-              Cancel
             </Button>
           </div>
         </DialogContent>
@@ -84,8 +99,8 @@ export function UserListItem({
               {isDeactivating ? "Deactivate User" : "Activate User"}
             </DialogTitle>
           </DialogHeader>
-          <div className="py-2">
-            <p className="mb-3">
+          <div className="pt-2 pb-1">
+            <p className="mb-2">
               Are you sure you want to{" "}
               <span className="font-semibold">
                 {isDeactivating ? "deactivate" : "activate"}
@@ -93,14 +108,22 @@ export function UserListItem({
               <span className="font-semibold">{user.name}</span>?
             </p>
             {isDeactivating && (
-              <p className="text-sm text-muted-foreground">
+              <p className="text-sm text-muted-foreground -mt-2">
                 This user will be unable to access the system.
               </p>
             )}
           </div>
-          <div className="flex gap-2 mt-4">
+          <div className="flex gap-2 mt-2">
             <Button
-              className={`flex-1 ${
+              variant="outline"
+              className="flex-1 cursor-pointer"
+              onClick={() => setConfirmStatusOpen(false)}
+              disabled={isLoading}
+            >
+              Cancel
+            </Button>
+            <Button
+              className={`flex-1 cursor-pointer ${
                 isDeactivating
                   ? "bg-red-600 hover:bg-red-700 text-white"
                   : "bg-green-600 hover:bg-green-700 text-white"
@@ -113,14 +136,6 @@ export function UserListItem({
             >
               {isLoading && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
               {isDeactivating ? "Deactivate" : "Activate"}
-            </Button>
-            <Button
-              variant="outline"
-              className="flex-1"
-              onClick={() => setConfirmStatusOpen(false)}
-              disabled={isLoading}
-            >
-              Cancel
             </Button>
           </div>
         </DialogContent>
@@ -212,32 +227,44 @@ export function UserListItem({
               </div>
             </div>
             <div className="flex items-center gap-2 ml-4">
-              {/* Only show buttons if not current user */}
+              <Button
+                size="sm"
+                onClick={() => setViewDetailsOpen(true)}
+                className="cursor-pointer bg-primary text-primary-foreground hover:bg-primary/40"
+              >
+                <Eye className="w-4 h-4 mr-1" />
+                View Details
+              </Button>
+              {/* Only show status/delete buttons if not current user */}
               {!isCurrentUser && (
-                <>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className={
-                      user.status !== "active"
-                        ? " bg-green-500 text-white hover:border-green-700"
-                        : "bg-gray-200"
-                    }
-                    onClick={() => setConfirmStatusOpen(true)}
-                    disabled={isLoading}
-                  >
-                    {user.status === "active" ? "Deactivate" : "Activate"}
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="text-red-600 hover:text-red-700 hover:bg-red-50"
-                    onClick={() => setConfirmDeleteOpen(true)}
-                    disabled={isLoading}
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </Button>
-                </>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="cursor-pointer"
+                      disabled={isLoading}
+                    >
+                      <MoreVertical className="w-4 h-4" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" sideOffset={6}>
+                    <DropdownMenuItem
+                      className="cursor-pointer"
+                      onClick={() => setConfirmStatusOpen(true)}
+                      disabled={isLoading}
+                    >
+                      {user.status === "active" ? "Deactivate" : "Activate"}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
+                      onClick={() => setConfirmDeleteOpen(true)}
+                      className="cursor-pointer text-red-600 focus:text-red-700"
+                      disabled={isLoading}
+                    >
+                      Delete
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
               )}
             </div>
           </>

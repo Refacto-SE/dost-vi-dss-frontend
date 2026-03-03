@@ -60,6 +60,7 @@ export const toUiUser = (user: CreateUser): User => {
           : ("inactive" as const),
     evaluations:
       user.evaluation_count ?? user.evaluations ?? user.evaluationsCount ?? 0,
+    created_at: user.created_at ?? undefined,
     office: user.office ?? user.department ?? "",
     position: user.position ?? "",
   };

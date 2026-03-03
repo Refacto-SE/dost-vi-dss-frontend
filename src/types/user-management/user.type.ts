@@ -5,6 +5,7 @@ export interface User {
   role: "admin" | "evaluator";
   status: "active" | "inactive" | "suspended";
   evaluations: number;
+  created_at?: string | null;
   office?: string;
   position?: string;
 }
@@ -27,6 +28,7 @@ export interface CreateUser {
   evaluations?: number | null;
   evaluationsCount?: number | null;
   evaluation_count?: number | null;
+  created_at?: string | null;
 }
 
 export interface SummaryEnvelope {
