@@ -82,7 +82,7 @@ export function ProjectListItemComponent({
           <Button
             size="sm"
             onClick={handleViewDetails}
-            className="bg-primary text-white hover:bg-blue-300"
+            className="bg-primary text-white hover:bg-blue-300 cursor-pointer"
           >
             <Eye className="w-4 h-4 mr-2" />
             View Details
@@ -112,7 +112,15 @@ export function ProjectListItemComponent({
         open={isDeleteDialogOpen}
         onOpenChange={setIsDeleteDialogOpen}
         title="Delete Project"
-        description="Are you sure you want to delete this project?"
+        description={
+          <>
+            Are you sure you want to delete{" "}
+            <strong className="wrap-break-word">
+              &quot;{project.project_title}&quot;
+            </strong>
+            ? This action cannot be undone.
+          </>
+        }
         onConfirm={handleConfirmDelete}
         isLoading={deleteProject.isPending}
       />

@@ -5,6 +5,7 @@ import {
   ProjectListItem,
   ProjectSearchResult,
   SearchProjectsParams,
+  StatusCounts,
   UpdateProjectStatusParams,
 } from "@/types/project-database";
 import { api } from "@/lib/api/client";
@@ -60,6 +61,14 @@ export async function updateProjectStatus({
   return project;
 }
 
+// get project status counts
+export async function getStatusCounts(): Promise<StatusCounts> {
+  const response = await api.get<ApiResponse<StatusCounts>>(
+    API_ROUTES.PROJECT.STATUS_COUNTS
+  );
+  return unwrapSingleApiResponse(response.data);
+}
+
 // Delete a project
 export async function deleteProject(projectId: string): Promise<void> {
   if (!projectId) {
@@ -68,3 +77,12 @@ export async function deleteProject(projectId: string): Promise<void> {
 
   await api.delete(API_ROUTES.PROJECT.DELETE(projectId));
 }
+
+// Project service object
+export const projectService = {
+  getProjects,
+  searchProjects,
+  updateProjectStatus,
+  getStatusCounts,
+  deleteProject,
+};

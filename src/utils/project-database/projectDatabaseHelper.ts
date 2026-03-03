@@ -1,7 +1,5 @@
 import type { ApiPaginationMeta, ApiResponse } from "@/types/api";
 
-export const DEFAULT_SUCCESS_RATE = 70;
-
 export interface PaginatedResult<T> {
   data: T[];
   meta: ApiPaginationMeta;
@@ -12,40 +10,7 @@ export function isWrappedResponse<T>(body: unknown): body is { data: T } {
   return typeof body === "object" && body !== null && "data" in body;
 }
 
-// Type guard: Check if response has error correlation ID
-export function isApiErrorResponse(
-  body: unknown
-): body is { correlationId: string } {
-  return typeof body === "object" && body !== null && "correlationId" in body;
-}
-
-// unwrapping for array responses
-export function unwrapApiResponse<T>(
-  body: T[] | { data: T[] } | ApiResponse<T[]>,
-  endpoint: string
-): T[] {
-  if (Array.isArray(body)) {
-    return body;
-  }
-
-  if (typeof body === "object" && body !== null) {
-    const wrappedData = (body as { data?: T[] }).data;
-    if (Array.isArray(wrappedData)) {
-      return wrappedData;
-    }
-
-    const correlationId = (body as { correlationId?: string }).correlationId;
-    console.error(`[${endpoint}] Unexpected API response shape`, body);
-    throw new Error(
-      `Invalid API response for ${endpoint}${
-        correlationId ? ` (correlationId: ${correlationId})` : ""
-      }`
-    );
-  }
-
-  throw new Error(`Invalid API response for ${endpoint}`);
-}
-
+// unwrapping for paginated responses
 export function unwrapPaginatedApiResponse<T>(
   body:
     | T[]

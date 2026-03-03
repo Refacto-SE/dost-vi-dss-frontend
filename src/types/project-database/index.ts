@@ -12,4 +12,5 @@ export type {
   ProjectSearchResult,
   PaginatedProjectsResponse,
   PaginatedProjectSearchResponse,
+  StatusCounts,
 } from "./project.type";
