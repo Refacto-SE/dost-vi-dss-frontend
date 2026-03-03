@@ -11,6 +11,8 @@ export interface SignupData {
   firstName: string;
   lastName: string;
   role: "ADMIN" | "EVALUATOR";
+  office: string;
+  position: string;
 }
 
 export interface AuthData {
@@ -26,7 +28,7 @@ export interface UserProfile {
   status: "ACTIVE" | "INACTIVE" | "SUSPENDED";
 
   position?: string | null;
-  department?: string | null;
+  office?: string | null;
 }
 
 export type AuthResponse = ApiResponse<AuthData>;

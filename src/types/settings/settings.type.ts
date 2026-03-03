@@ -1,8 +1,4 @@
-import { UserProfile } from "../auth";
-
 export interface SystemSettings {
-  successThreshold: number;
-  riskThreshold: number;
   autoRefreshData: boolean;
   enableNotifications: boolean;
   defaultPredictionModel: string;
@@ -23,38 +19,61 @@ export interface PasswordData {
   confirmPassword: string;
 }
 
-export interface SettingsData {
-  profile: UserProfile;
+export interface SecurityData {
   system: SystemSettings;
-  threshold: ThresholdSettings;
   password: PasswordData;
 }
 
-export function allSettingsData(data: SettingsData): SettingsData {
+export interface SettingsProfile {
+  id: string;
+  email: string;
+  role: "ADMIN" | "EVALUATOR";
+  name: string | null;
+  status: "ACTIVE" | "INACTIVE" | "SUSPENDED";
+  position?: string | null;
+  office?: string | null;
+}
+
+export interface SettingsUpdateProfile {
+  new_name: string;
+  new_office: string;
+  new_position: string;
+}
+
+export interface SettingsChangePassword {
+  current_password: string;
+  new_password: string;
+}
+
+export function GeneralSettings(data: ThresholdSettings): ThresholdSettings {
   return {
-    profile: {
-      id: data.profile.id,
-      email: data.profile.email,
-      role: data.profile.role,
-      name: data.profile.name,
-      status: data.profile.status,
-      position: data.profile.position,
-      department: data.profile.department,
-    },
+    highSuccessMin: data.highSuccessMin,
+    moderateSuccessMin: data.moderateSuccessMin,
+    atRiskMax: data.atRiskMax,
+    confidenceMin: data.confidenceMin,
+  };
+}
+
+export function ProfileSettings(data: SettingsProfile): SettingsProfile {
+  return {
+    id: data.id,
+    email: data.email,
+    role: data.role as "ADMIN" | "EVALUATOR",
+    name: data.name,
+    status: data.status as "ACTIVE" | "INACTIVE" | "SUSPENDED",
+    position: data.position,
+    office: data.office,
+  };
+}
+
+export function SecuritySettings(data: SecurityData): SecurityData {
+  return {
     system: {
-      successThreshold: data.system.successThreshold,
-      riskThreshold: data.system.riskThreshold,
       autoRefreshData: data.system.autoRefreshData,
       enableNotifications: data.system.enableNotifications,
       defaultPredictionModel: data.system.defaultPredictionModel,
       maxFileSize: data.system.maxFileSize,
       sessionTimeout: data.system.sessionTimeout,
-    },
-    threshold: {
-      highSuccessMin: data.threshold.highSuccessMin,
-      moderateSuccessMin: data.threshold.moderateSuccessMin,
-      atRiskMax: data.threshold.atRiskMax,
-      confidenceMin: data.threshold.confidenceMin,
     },
     password: {
       currentPassword: data.password.currentPassword,
@@ -63,3 +82,9 @@ export function allSettingsData(data: SettingsData): SettingsData {
     },
   };
 }
+
+export const emptyPasswordData: PasswordData = {
+  currentPassword: "",
+  newPassword: "",
+  confirmPassword: "",
+};

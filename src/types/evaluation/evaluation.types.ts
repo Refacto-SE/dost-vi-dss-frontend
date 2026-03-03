@@ -63,12 +63,15 @@ export interface ProponentInfo {
 }
 
 export interface ActionItemInfo {
+  id?: string;
+  recommendation_id?: string;
   description: string;
   display_order: number;
 }
 
 export interface RecommendationInfo {
   id: string;
+  evaluation_id?: string;
   category: string;
   impact_level: string;
   title: string;
@@ -76,6 +79,31 @@ export interface RecommendationInfo {
   display_order: number;
   action_items: ActionItemInfo[];
 }
+
+export type EditableImpactLevel =
+  | "Critical Impact"
+  | "High Impact"
+  | "Medium Impact"
+  | "Low Impact";
+
+export interface UpdateRecommendationRequest {
+  title?: string;
+  description?: string;
+  impact_level?: EditableImpactLevel;
+}
+
+export type UpdateRecommendationResponse = ApiResponse<RecommendationInfo>;
+
+export interface ReplaceRecommendationActionItemsRequest {
+  action_items: Array<{
+    description: string;
+    display_order: number;
+  }>;
+}
+
+export type ReplaceRecommendationActionItemsResponse = ApiResponse<
+  ActionItemInfo[]
+>;
 
 export interface ExplanationInfo {
   id: string;
@@ -120,7 +148,6 @@ export interface EvaluationDetails {
   project_id: string;
   project_title: string;
   budget?: number;
-  duration_months?: number;
   sector?: string;
   evaluated_at: string;
   evaluator: EvaluatorInfo;
@@ -132,3 +159,23 @@ export interface EvaluationDetails {
 }
 
 export type EvaluationDetailsResponse = ApiResponse<EvaluationDetails>;
+
+// ==================== Project Summary Update Types ====================
+
+export interface UpdateProjectSummaryRequest {
+  project_title?: string;
+  proponent_name?: string;
+  sector?: string;
+  budget?: string;
+}
+
+export interface ProjectSummaryData {
+  id: string;
+  project_title: string;
+  proponent_name: string;
+  budget: string;
+  sector: string;
+  analysis_date: string;
+}
+
+export type UpdateProjectSummaryResponse = ApiResponse<ProjectSummaryData>;

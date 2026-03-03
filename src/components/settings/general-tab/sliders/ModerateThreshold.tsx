@@ -2,13 +2,13 @@ import { Badge, Label, Slider } from "@/components/ui";
 import { ThresholdSettings } from "@/types/settings";
 
 interface ModerateThresholdProps {
-  thresholdSettings: ThresholdSettings;
-  setThresholdSettings: (settings: ThresholdSettings) => void;
+  thresholds: ThresholdSettings;
+  setThresholds: (settings: ThresholdSettings) => void;
 }
 
 export function ModerateThreshold({
-  thresholdSettings,
-  setThresholdSettings,
+  thresholds,
+  setThresholds,
 }: ModerateThresholdProps) {
   return (
     <div className="space-y-4">
@@ -19,19 +19,19 @@ export function ModerateThreshold({
             Moderate Success Threshold
           </Label>
           <p className="text-sm text-muted-foreground">
-            Projects with success rate {thresholdSettings.moderateSuccessMin}% -{" "}
-            {thresholdSettings.highSuccessMin - 1}% are moderately successful
+            Projects with success rate {thresholds.moderateSuccessMin}% -{" "}
+            {thresholds.highSuccessMin - 1}% are moderately successful
           </p>
         </div>
         <Badge className="bg-[#FCD116]/20 text-yellow-800 hover:bg-[#FCD116]/20 text-lg px-4 py-1">
-          {thresholdSettings.moderateSuccessMin}%
+          {thresholds.moderateSuccessMin}%
         </Badge>
       </div>
       <Slider
-        value={[thresholdSettings.moderateSuccessMin]}
+        value={[thresholds.moderateSuccessMin]}
         onValueChange={(value) =>
-          setThresholdSettings({
-            ...thresholdSettings,
+          setThresholds({
+            ...thresholds,
             moderateSuccessMin: value[0],
             atRiskMax: value[0] - 1,
           })

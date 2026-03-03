@@ -13,26 +13,59 @@ export function PredictionContentSkeleton() {
   return (
     <>
       {/* Prediction Cards Skeleton */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <Card>
-          <CardHeader>
-            <Skeleton className="h-5 w-32" />
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+        <Card className="lg:col-span-2 border-primary/20 h-full">
+          <CardHeader className="pb-2">
+            <div className="flex items-center gap-2">
+              <Skeleton className="h-8 w-8 rounded-lg" />
+              <Skeleton className="h-6 w-44" />
+            </div>
           </CardHeader>
-          <CardContent className="space-y-3">
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-3/4" />
+          <CardContent className="space-y-4 pt-2">
+            <div className="space-y-2">
+              <Skeleton className="h-4 w-28" />
+              <Skeleton className="h-8 w-full" />
+            </div>
+            <div className="space-y-2">
+              <Skeleton className="h-4 w-24" />
+              <Skeleton className="h-8 w-full" />
+            </div>
+            <div className="space-y-2">
+              <Skeleton className="h-4 w-16" />
+              <Skeleton className="h-8 w-full" />
+            </div>
+            <div className="space-y-2">
+              <Skeleton className="h-4 w-16" />
+              <Skeleton className="h-8 w-full" />
+            </div>
+            <div className="pt-4 border-t border-primary/15 space-y-2">
+              <Skeleton className="h-4 w-28" />
+              <Skeleton className="h-5 w-40" />
+            </div>
           </CardContent>
         </Card>
-        <Card className="lg:col-span-2">
+
+        <Card className="lg:col-span-3 border-primary/20 h-full">
           <CardHeader>
             <Skeleton className="h-5 w-40" />
+            <Skeleton className="h-4 w-72" />
           </CardHeader>
           <CardContent className="space-y-4">
-            <Skeleton className="h-32 w-full" />
-            <div className="grid grid-cols-2 gap-4">
-              <Skeleton className="h-20 w-full" />
-              <Skeleton className="h-20 w-full" />
+            <div className="rounded-xl border-2 border-primary/15 p-8 space-y-6">
+              <div className="flex justify-center">
+                <Skeleton className="h-40 w-40 rounded-full" />
+              </div>
+              <div className="space-y-4 text-center">
+                <Skeleton className="h-6 w-56 mx-auto" />
+                <Skeleton className="h-9 w-44 mx-auto rounded-full" />
+              </div>
+              <div className="pt-4 border-t border-primary/15 space-y-2">
+                <div className="flex items-center justify-between">
+                  <Skeleton className="h-4 w-28" />
+                  <Skeleton className="h-4 w-12" />
+                </div>
+                <Skeleton className="h-2 w-full rounded-full" />
+              </div>
             </div>
           </CardContent>
         </Card>

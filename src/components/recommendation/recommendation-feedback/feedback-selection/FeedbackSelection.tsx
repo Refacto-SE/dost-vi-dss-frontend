@@ -9,8 +9,8 @@ import { FEEDBACK_CATEGORIES } from "@/constant/feedback/feedback.constants";
 
 interface FeedbackSelectionProps {
   recommendations: Recommendation[];
-  selectedRecommendationIds: number[];
-  onToggleRecommendation: (id: number) => void;
+  selectedRecommendationIds: string[];
+  onToggleRecommendation: (id: string) => void;
 
   selectedCategoryIds: string[];
   otherCategoryText: string;

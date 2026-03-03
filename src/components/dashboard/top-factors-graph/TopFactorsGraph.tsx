@@ -23,6 +23,11 @@ interface TopFactorsProps {
 }
 
 export function TopFactorsGraph({ factorsList }: TopFactorsProps) {
+  const formattedFactors = factorsList.topFactors.map((entry) => ({
+    ...entry,
+    impact: Number(entry.impact.toFixed(2)),
+  }));
+
   return (
     <div>
       <Card>
@@ -36,40 +41,47 @@ export function TopFactorsGraph({ factorsList }: TopFactorsProps) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart
-              data={factorsList.topFactors}
-              layout="vertical"
-              margin={{ left: 10, right: 10 }}
-            >
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis type="number" domain={[0, 100]} />
-              <YAxis
-                dataKey="factor"
-                type="category"
-                width={150}
-                tick={{ fontSize: 11 }}
-              />
-              <Tooltip
-                formatter={(value) => [`${value}%`, "Average Score"]}
-                contentStyle={{ fontSize: "12px" }}
-              />
-              <Bar dataKey="impact" fill="#0033A0" radius={[0, 4, 4, 0]}>
-                {factorsList.topFactors.map((entry, index) => (
-                  <Cell
-                    key={`cell-${index}`}
-                    fill={
-                      entry.impact >= 85
-                        ? "#10b981"
-                        : entry.impact >= 75
-                          ? "#FCD116"
-                          : "#CE1126"
-                    }
-                  />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
+          {formattedFactors.length === 0 ? (
+            <div className="flex flex-col items-center justify-center h-[300px] text-muted-foreground">
+              <BarChart3 className="w-15 h-15 mb-2 text-[#0033A0]" />
+              <p className="text-xl font-bold">No Factors Available</p>
+            </div>
+          ) : (
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart
+                data={formattedFactors}
+                layout="vertical"
+                margin={{ left: 10, right: 10 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis type="number" domain={[0, 100]} />
+                <YAxis
+                  dataKey="factor"
+                  type="category"
+                  width={150}
+                  tick={{ fontSize: 11 }}
+                />
+                <Tooltip
+                  formatter={(value) => [`${value}%`, "Average Score"]}
+                  contentStyle={{ fontSize: "12px" }}
+                />
+                <Bar dataKey="impact" fill="#0033A0" radius={[0, 4, 4, 0]}>
+                  {factorsList.topFactors.map((entry, index) => (
+                    <Cell
+                      key={`cell-${index}`}
+                      fill={
+                        entry.impact >= 85
+                          ? "#10b981"
+                          : entry.impact >= 75
+                            ? "#FCD116"
+                            : "#CE1126"
+                      }
+                    />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          )}
         </CardContent>
       </Card>
     </div>

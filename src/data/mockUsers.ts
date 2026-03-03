@@ -8,7 +8,8 @@ export const mockUsers: User[] = [
     role: "admin",
     status: "active",
     evaluations: 0,
-    lastActive: "2 hours ago",
+    office: "Regional Office VI",
+    position: "Regional Director",
   },
   {
     id: "admin-2",
@@ -17,7 +18,8 @@ export const mockUsers: User[] = [
     role: "admin",
     status: "active",
     evaluations: 0,
-    lastActive: "1 day ago",
+    office: "Regional Office VI",
+    position: "Assistant Regional Director",
   },
   {
     id: "1",
@@ -26,7 +28,8 @@ export const mockUsers: User[] = [
     role: "evaluator",
     status: "active",
     evaluations: 142,
-    lastActive: "10 min ago",
+    office: "PSTC Iloilo",
+    position: "Technical Specialist",
   },
   {
     id: "2",
@@ -35,7 +38,8 @@ export const mockUsers: User[] = [
     role: "evaluator",
     status: "active",
     evaluations: 128,
-    lastActive: "1 hour ago",
+    office: "PSTC Capiz",
+    position: "Project Coordinator",
   },
   {
     id: "3",
@@ -44,7 +48,8 @@ export const mockUsers: User[] = [
     role: "evaluator",
     status: "active",
     evaluations: 95,
-    lastActive: "3 hours ago",
+    office: "PSTC Antique",
+    position: "Evaluator",
   },
   {
     id: "4",
@@ -53,7 +58,8 @@ export const mockUsers: User[] = [
     role: "evaluator",
     status: "active",
     evaluations: 87,
-    lastActive: "5 hours ago",
+    office: "PSTC Aklan",
+    position: "Technical Staff",
   },
   {
     id: "5",
@@ -62,6 +68,7 @@ export const mockUsers: User[] = [
     role: "evaluator",
     status: "inactive",
     evaluations: 45,
-    lastActive: "2 weeks ago",
+    office: "PSTC Guimaras",
+    position: "Regional Evaluator",
   },
 ];
