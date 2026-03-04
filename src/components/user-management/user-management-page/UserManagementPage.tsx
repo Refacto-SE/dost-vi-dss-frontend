@@ -9,6 +9,7 @@ import { SignupData } from "@/types/auth/auth.types";
 import {
   useCreateUser,
   useDeleteUser,
+  usePersistedPageParam,
   useUpdateUserStatus,
   useUsers,
   useUserSummary,
@@ -24,7 +25,7 @@ import {
 
 export function UserManagement() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
+  const { currentPage, handlePageChange } = usePersistedPageParam("page");
   const [selectedRole, setSelectedRole] = useState<
     "all" | "admin" | "evaluator"
   >("all");
@@ -221,7 +222,7 @@ export function UserManagement() {
       {/* Header */}
       <div className="flex items-center justify-between mt-7">
         <div>
-          <h1 className="text-3xl font-bold text-[#0033A0]">User Management</h1>
+          <h1 className="text-3xl font-bold text-primary">User Management</h1>
           <p className="text-muted-foreground">
             Manage system users and permissions
           </p>
@@ -252,23 +253,23 @@ export function UserManagement() {
         searchQuery={searchQuery}
         onSearchQueryChange={(query) => {
           setSearchQuery(query);
-          setCurrentPage(1); // Reset to first page on search
+          handlePageChange(1); // Reset to first page on search
         }}
         onToggleStatus={handleToggleStatus}
         onDelete={handleDeleteUser}
         currentPage={currentPage}
-        onPageChange={setCurrentPage}
+        onPageChange={handlePageChange}
         pagination={pagination}
         isLoading={usersLoading}
         selectedRole={selectedRole}
         onRoleChange={(role) => {
           setSelectedRole(role);
-          setCurrentPage(1);
+          handlePageChange(1);
         }}
         selectedStatus={selectedStatus}
         onStatusChange={(status) => {
           setSelectedStatus(status);
-          setCurrentPage(1);
+          handlePageChange(1);
         }}
         selectedSort={selectedSort}
         onSortChange={setSelectedSort}

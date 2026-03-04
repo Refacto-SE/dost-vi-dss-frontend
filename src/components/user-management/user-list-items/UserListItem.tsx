@@ -14,7 +14,6 @@ import {
   Shield,
   Clock3,
   Loader2,
-  Eye,
   MoreVertical,
 } from "lucide-react";
 import type { User } from "@/types/user-management";
@@ -140,7 +139,27 @@ export function UserListItem({
           </div>
         </DialogContent>
       </Dialog>
-      <div className="flex items-center justify-between p-4 border rounded-lg hover:bg-[#F5F6FA] transition-colors">
+      <div
+        className={`flex items-center justify-between p-4 border rounded-lg transition-colors ${
+          isLoading
+            ? ""
+            : "cursor-pointer hover:bg-slate-100 hover:shadow-md hover:shadow-slate-200/60"
+        }`}
+        onClick={() => {
+          if (!isLoading) {
+            setViewDetailsOpen(true);
+          }
+        }}
+        onKeyDown={(event) => {
+          if (isLoading) return;
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            setViewDetailsOpen(true);
+          }
+        }}
+        role={isLoading ? undefined : "button"}
+        tabIndex={isLoading ? -1 : 0}
+      >
         {isLoading ? (
           <>
             <div className="flex items-center gap-4 flex-1">
@@ -151,7 +170,6 @@ export function UserListItem({
               </div>
             </div>
             <div className="flex items-center gap-2 ml-4">
-              <Skeleton className="h-9 w-24" />
               <Skeleton className="h-9 w-9 rounded" />
             </div>
           </>
@@ -159,7 +177,7 @@ export function UserListItem({
           <>
             <div className="flex items-center gap-4 flex-1">
               <div
-                className={`w-10 h-10 rounded-full ${user.role === "admin" ? "bg-red-600" : "bg-blue-950"} text-white flex items-center justify-center`}
+                className={`w-10 h-10 rounded-full ${user.role === "admin" ? "bg-red-600" : "bg-blue-700"} text-white flex items-center justify-center`}
               >
                 {user.name
                   .split(" ")
@@ -227,14 +245,6 @@ export function UserListItem({
               </div>
             </div>
             <div className="flex items-center gap-2 ml-4">
-              <Button
-                size="sm"
-                onClick={() => setViewDetailsOpen(true)}
-                className="cursor-pointer bg-primary text-primary-foreground hover:bg-primary/40"
-              >
-                <Eye className="w-4 h-4 mr-1" />
-                View Details
-              </Button>
               {/* Only show status/delete buttons if not current user */}
               {!isCurrentUser && (
                 <DropdownMenu>
@@ -244,6 +254,7 @@ export function UserListItem({
                       size="icon"
                       className="cursor-pointer"
                       disabled={isLoading}
+                      onClick={(event) => event.stopPropagation()}
                     >
                       <MoreVertical className="w-4 h-4" />
                     </Button>
