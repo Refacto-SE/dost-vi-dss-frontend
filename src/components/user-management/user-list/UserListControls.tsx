@@ -52,6 +52,9 @@ export function UserListControls({
   selectedStatusLabel,
   selectedSortLabel,
 }: UserListControlsProps) {
+  const selectedItemClass =
+    "bg-blue-50 text-blue-700 font-medium focus:bg-blue-50 focus:text-blue-700";
+
   return (
     <>
       <div className="flex flex-wrap items-center gap-3 pt-3">
@@ -79,22 +82,28 @@ export function UserListControls({
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
                 <DropdownMenuItem
-                  className="cursor-pointer"
+                  className={`cursor-pointer ${
+                    selectedRole === "all" ? selectedItemClass : ""
+                  }`}
                   onClick={() => onRoleChange("all")}
                 >
-                  All Roles {selectedRole === "all" ? "•" : ""}
+                  All Roles
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  className="cursor-pointer"
+                  className={`cursor-pointer ${
+                    selectedRole === "admin" ? selectedItemClass : ""
+                  }`}
                   onClick={() => onRoleChange("admin")}
                 >
-                  Admin {selectedRole === "admin" ? "•" : ""}
+                  Admin
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  className="cursor-pointer"
+                  className={`cursor-pointer ${
+                    selectedRole === "evaluator" ? selectedItemClass : ""
+                  }`}
                   onClick={() => onRoleChange("evaluator")}
                 >
-                  Evaluator {selectedRole === "evaluator" ? "•" : ""}
+                  Evaluator
                 </DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuSub>
@@ -104,28 +113,36 @@ export function UserListControls({
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
                 <DropdownMenuItem
-                  className="cursor-pointer"
+                  className={`cursor-pointer ${
+                    selectedStatus === "all" ? selectedItemClass : ""
+                  }`}
                   onClick={() => onStatusChange("all")}
                 >
-                  All Statuses {selectedStatus === "all" ? "•" : ""}
+                  All Statuses
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  className="cursor-pointer"
+                  className={`cursor-pointer ${
+                    selectedStatus === "active" ? selectedItemClass : ""
+                  }`}
                   onClick={() => onStatusChange("active")}
                 >
-                  Active {selectedStatus === "active" ? "•" : ""}
+                  Active
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  className="cursor-pointer"
+                  className={`cursor-pointer ${
+                    selectedStatus === "inactive" ? selectedItemClass : ""
+                  }`}
                   onClick={() => onStatusChange("inactive")}
                 >
-                  Inactive {selectedStatus === "inactive" ? "•" : ""}
+                  Inactive
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  className="cursor-pointer"
+                  className={`cursor-pointer ${
+                    selectedStatus === "suspended" ? selectedItemClass : ""
+                  }`}
                   onClick={() => onStatusChange("suspended")}
                 >
-                  Suspended {selectedStatus === "suspended" ? "•" : ""}
+                  Suspended
                 </DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuSub>
@@ -147,16 +164,20 @@ export function UserListControls({
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
                 <DropdownMenuItem
-                  className="cursor-pointer"
+                  className={`cursor-pointer ${
+                    selectedSort === "name-asc" ? selectedItemClass : ""
+                  }`}
                   onClick={() => onSortChange("name-asc")}
                 >
-                  A-Z {selectedSort === "name-asc" ? "•" : ""}
+                  A-Z
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  className="cursor-pointer"
+                  className={`cursor-pointer ${
+                    selectedSort === "name-desc" ? selectedItemClass : ""
+                  }`}
                   onClick={() => onSortChange("name-desc")}
                 >
-                  Z-A {selectedSort === "name-desc" ? "•" : ""}
+                  Z-A
                 </DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuSub>
@@ -166,16 +187,20 @@ export function UserListControls({
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
                 <DropdownMenuItem
-                  className="cursor-pointer"
+                  className={`cursor-pointer ${
+                    selectedSort === "created-desc" ? selectedItemClass : ""
+                  }`}
                   onClick={() => onSortChange("created-desc")}
                 >
-                  Newest {selectedSort === "created-desc" ? "•" : ""}
+                  Newest
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  className="cursor-pointer"
+                  className={`cursor-pointer ${
+                    selectedSort === "created-asc" ? selectedItemClass : ""
+                  }`}
                   onClick={() => onSortChange("created-asc")}
                 >
-                  Oldest {selectedSort === "created-asc" ? "•" : ""}
+                  Oldest
                 </DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuSub>
@@ -185,16 +210,20 @@ export function UserListControls({
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
                 <DropdownMenuItem
-                  className="cursor-pointer"
+                  className={`cursor-pointer ${
+                    selectedSort === "evaluations-desc" ? selectedItemClass : ""
+                  }`}
                   onClick={() => onSortChange("evaluations-desc")}
                 >
-                  Highest {selectedSort === "evaluations-desc" ? "•" : ""}
+                  Highest
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  className="cursor-pointer"
+                  className={`cursor-pointer ${
+                    selectedSort === "evaluations-asc" ? selectedItemClass : ""
+                  }`}
                   onClick={() => onSortChange("evaluations-asc")}
                 >
-                  Lowest {selectedSort === "evaluations-asc" ? "•" : ""}
+                  Lowest
                 </DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuSub>
