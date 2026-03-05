@@ -152,6 +152,14 @@ export function UploadPage() {
       // Store project ID for auto-selection
       setSelectedProjectId(projectId);
 
+      queryClient.removeQueries({
+        queryKey: ["evaluation", projectId],
+        exact: true,
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ["evaluation", projectId],
+      });
+
       // Invalidate projects cache so the new project appears in dropdown
       await queryClient.invalidateQueries({ queryKey: ["projects"] });
 

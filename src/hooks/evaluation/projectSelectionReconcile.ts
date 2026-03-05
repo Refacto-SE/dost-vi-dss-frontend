@@ -73,11 +73,11 @@ export function getSelectionReconcileAction({
     return undefined;
   }
 
-  if (!selectedProjectId && fallbackProjectId && !withinGracePeriod) {
+  if (!selectedProjectId && fallbackProjectId) {
     return fallbackProjectId;
   }
 
-  if (!isSelectedProjectValid && fallbackProjectId && !withinGracePeriod) {
+  if (!isSelectedProjectValid && fallbackProjectId) {
     return fallbackProjectId;
   }
 

@@ -6,6 +6,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { projectService } from "@/services";
+import { useProjectSelection } from "@/stores";
 import {
   GetProjectsParams,
   ProjectListItem,
@@ -97,11 +98,25 @@ export function useDeleteProject() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (projectId: string) => projectService.deleteProject(projectId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: projectKeys.lists() });
+    onSuccess: (_, deletedProjectId) => {
+      queryClient.invalidateQueries({ queryKey: projectKeys.all });
       queryClient.invalidateQueries({
         queryKey: projectKeys.statusCounts(),
       });
+      queryClient.removeQueries({
+        queryKey: projectKeys.detail(deletedProjectId),
+        exact: true,
+      });
+      queryClient.removeQueries({
+        queryKey: ["evaluation", deletedProjectId],
+        exact: true,
+      });
+
+      const { selectedProjectId, setSelectedProjectId } =
+        useProjectSelection.getState();
+      if (selectedProjectId === deletedProjectId) {
+        setSelectedProjectId(null);
+      }
     },
   });
 }
