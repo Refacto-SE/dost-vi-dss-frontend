@@ -73,6 +73,10 @@ export function getSelectionReconcileAction({
     return fallbackProjectId;
   }
 
+  if (!isSelectedProjectValid && fallbackProjectId) {
+    return fallbackProjectId;
+  }
+
   return undefined;
 }
 
