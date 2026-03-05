@@ -25,11 +25,7 @@ export function SidebarSection({
   const collapsed = !expanded;
 
   return (
-    <SidebarGroup
-      className={`transition-[padding] duration-300 ${
-        collapsed ? "px-0" : "px-2"
-      }`}
-    >
+    <SidebarGroup className="px-4 pt-6">
       <SidebarGroupLabel
         className={`text-gray-500 font-medium uppercase text-xs px-2 py-2 transition-all duration-300 overflow-hidden whitespace-nowrap ${
           expanded ? "opacity-100 max-h-8" : "opacity-0 max-h-0 py-0"
@@ -38,7 +34,7 @@ export function SidebarSection({
         {title}
       </SidebarGroupLabel>
 
-      <SidebarMenu className={collapsed ? "items-center" : ""}>
+      <SidebarMenu>
         {items.map((item) => {
           const href = getSidebarHref(item.key);
           return (

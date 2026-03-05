@@ -7,11 +7,7 @@ type SidebarHeaderProps = {
 
 export function SidebarHeader({ expanded }: SidebarHeaderProps) {
   return (
-    <div
-      className={`flex items-center py-4 transition-[padding,gap,margin] duration-300 ease-in-out ${
-        expanded ? "gap-3 px-3 mb-0" : "justify-center px-0 gap-0 mb-6"
-      }`}
-    >
+    <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-3 px-3 py-4">
       <div className="w-10 h-10 shrink-0 relative">
         <Image
           src={dostLogo}
