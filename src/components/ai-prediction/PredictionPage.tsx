@@ -30,7 +30,7 @@ import { ButtonsGroup } from "./buttons-group";
  * PredictionPage - Displays AI evaluation results with success predictions
  */
 export function PredictionPage() {
-  const { hasProjects, isLoadingProjects, reconciledProjectId } =
+  const { projects, hasProjects, isLoadingProjects, reconciledProjectId } =
     useReconciledProjectSelection();
   const {
     data: evaluationResponse,
@@ -82,7 +82,12 @@ export function PredictionPage() {
       )}
 
       {/* Show ProjectSelector only when projects exist */}
-      {!isLoadingProjects && hasProjects && <ProjectSelector />}
+      {!isLoadingProjects && hasProjects && (
+        <ProjectSelector
+          projects={projects}
+          isLoadingProjects={isLoadingProjects}
+        />
+      )}
 
       {/* Empty State - show when no projects exist */}
       {!isLoadingProjects && !hasProjects && (

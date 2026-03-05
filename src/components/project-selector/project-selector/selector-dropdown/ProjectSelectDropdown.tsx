@@ -7,12 +7,19 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { getSuccessRateColor } from "@/utils/prediction";
-import { useReconciledProjectSelection } from "@/hooks/evaluation";
 import { useProjectSelection } from "@/stores";
 import { NoProjectsInDropdown } from "@/components/empty-states";
+import { ProjectMinimal } from "@/types/evaluation";
 
-export function ProjectSelectDropdown() {
-  const { projects, isLoadingProjects } = useReconciledProjectSelection();
+interface ProjectSelectDropdownProps {
+  projects: ProjectMinimal[];
+  isLoadingProjects: boolean;
+}
+
+export function ProjectSelectDropdown({
+  projects,
+  isLoadingProjects,
+}: ProjectSelectDropdownProps) {
   const { selectedProjectId, setSelectedProjectId } = useProjectSelection();
   const isLoading = isLoadingProjects;
 
