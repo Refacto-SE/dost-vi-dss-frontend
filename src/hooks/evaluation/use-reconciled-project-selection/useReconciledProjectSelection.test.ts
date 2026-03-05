@@ -113,7 +113,7 @@ describe("useReconciledProjectSelection helpers", () => {
     ).toBe("fallback");
   });
 
-  it("does not auto-select fallback within grace period", () => {
+  it("auto-selects fallback even within grace period", () => {
     expect(
       getSelectionReconcileAction({
         isLoadingProjects: false,
@@ -124,6 +124,6 @@ describe("useReconciledProjectSelection helpers", () => {
         lastSelectedAt: 1000,
         now: 1000 + SELECTION_RECONCILE_GRACE_MS - 1,
       })
-    ).toBeUndefined();
+    ).toBe("fallback");
   });
 });
