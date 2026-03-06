@@ -73,8 +73,24 @@ export function getSelectionReconcileAction({
     return fallbackProjectId;
   }
 
-  if (!isSelectedProjectValid && fallbackProjectId) {
-    return fallbackProjectId;
+  return undefined;
+}
+
+export function getHydrationRecoverySelection({
+  shouldHydrateSelectedProject,
+  hydrationErrorStatus,
+  fallbackProjectId,
+}: {
+  shouldHydrateSelectedProject: boolean;
+  hydrationErrorStatus: number | null;
+  fallbackProjectId: string | null;
+}) {
+  if (!shouldHydrateSelectedProject) {
+    return undefined;
+  }
+
+  if (hydrationErrorStatus === 404) {
+    return fallbackProjectId ?? null;
   }
 
   return undefined;
