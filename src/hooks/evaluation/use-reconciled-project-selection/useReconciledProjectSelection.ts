@@ -119,7 +119,22 @@ export function useReconciledProjectSelection() {
       }
     }
 
-    if (!reconciledProjectId || projectIdFromUrl === reconciledProjectId) {
+    if (!reconciledProjectId) {
+      // No reconciled selection: remove stale projectId from URL so a refresh
+      // doesn't re-seed the store with a deleted/invalid project ID.
+      if (!projectIdFromUrl) {
+        return;
+      }
+      const nextParams = new URLSearchParams(searchParams.toString());
+      nextParams.delete("projectId");
+      const query = nextParams.toString();
+      router.replace(query ? `${pathname}?${query}` : pathname, {
+        scroll: false,
+      });
+      return;
+    }
+
+    if (projectIdFromUrl === reconciledProjectId) {
       return;
     }
 
