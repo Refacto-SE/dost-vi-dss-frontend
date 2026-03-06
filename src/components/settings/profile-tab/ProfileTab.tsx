@@ -34,7 +34,7 @@ export function ProfileTab({
   return (
     <div>
       <TabsContent value="profile" className="space-y-6">
-        <Card className="border-[#0033A0]/20 shadow-md">
+        <Card className="border-[#0033A0]/20 shadow-md min-h-100">
           <CardHeader className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2 text-[#0033A0]">
               <User className="w-5 h-5" />
@@ -44,18 +44,20 @@ export function ProfileTab({
               variant="ghost"
               size="icon"
               onClick={() => setIsEditing(true)}
-              className={`text-[#0033A0] transition-opacity duration-200 ${
+              className={`cursor-pointer text-[#0033A0] transition-opacity duration-200 ${
                 isEditing ? "invisible" : "visible"
               }`}
             >
               <Edit className="w-5 h-5" />
             </Button>
           </CardHeader>
-          <CardContent className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-4">
+          <CardContent className="space-y-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+              <div className="space-y-10">
                 <div>
-                  <Label htmlFor="name">Full Name</Label>
+                  <Label className="mb-4" htmlFor="name">
+                    Full Name
+                  </Label>
                   <Input
                     id="name"
                     value={profile.name ?? ""}
@@ -79,7 +81,9 @@ export function ProfileTab({
                   </div>
                 </div>
                 <div>
-                  <Label htmlFor="email">Email Address </Label>
+                  <Label className="mb-4" htmlFor="email">
+                    Email Address{" "}
+                  </Label>
                   <Input
                     id="email"
                     type="email"
@@ -88,9 +92,11 @@ export function ProfileTab({
                   />
                 </div>
               </div>
-              <div className="space-y-4">
+              <div className="space-y-10">
                 <div>
-                  <Label htmlFor="department">Office</Label>
+                  <Label className="mb-4" htmlFor="department">
+                    Office
+                  </Label>
                   <Input
                     id="department"
                     value={profile.office ?? ""}
@@ -114,7 +120,9 @@ export function ProfileTab({
                   </div>
                 </div>
                 <div>
-                  <Label htmlFor="position">Position</Label>
+                  <Label className="mb-4" htmlFor="position">
+                    Position
+                  </Label>
                   <Input
                     id="position"
                     value={profile.position ?? ""}
@@ -140,11 +148,11 @@ export function ProfileTab({
               </div>
             </div>
             {isEditing && (
-              <div className="flex justify-end gap-4">
+              <div className="flex justify-end gap-4 mt-10">
                 <Button
                   type="button"
                   onClick={() => setIsEditing(false)}
-                  className="bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600"
+                  className="bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                   Cancel
@@ -155,7 +163,7 @@ export function ProfileTab({
                     setIsEditing(false);
                   }}
                   disabled={isPending}
-                  className="bg-[#0033A0] hover:bg-[#0033A0]/90"
+                  className="bg-[#0033A0] hover:bg-[#0033A0]/90 cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
                   {isPending ? "Saving..." : "Save Profile"}

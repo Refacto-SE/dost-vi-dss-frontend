@@ -11,7 +11,7 @@ export function HighThreshold({
   setThresholds,
 }: HighThresholdProps) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-2">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
           <Label className="text-base font-semibold flex items-center gap-2">
@@ -23,10 +23,11 @@ export function HighThreshold({
             considered highly successful
           </p>
         </div>
-        <Badge className="bg-green-100 text-green-700 hover:bg-green-100 text-lg px-4 py-1">
+        <Badge className="bg-green-100 text-green-700 hover:bg-green-100 text-base px-2 py-0.5">
           {thresholds.highSuccessMin}%
         </Badge>
       </div>
+
       <Slider
         value={[thresholds.highSuccessMin]}
         onValueChange={(value) =>
@@ -38,8 +39,9 @@ export function HighThreshold({
         min={50}
         max={100}
         step={1}
-        className="w-full"
+        className="w-full cursor-pointer"
       />
+
       <div className="flex justify-between text-xs text-muted-foreground">
         <span>50%</span>
         <span>100%</span>

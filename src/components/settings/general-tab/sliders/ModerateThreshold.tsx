@@ -11,7 +11,7 @@ export function ModerateThreshold({
   setThresholds,
 }: ModerateThresholdProps) {
   return (
-    <div className="space-y-4">
+    <div className="space-y-2">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
           <Label className="text-base font-semibold flex items-center gap-2">
@@ -19,14 +19,15 @@ export function ModerateThreshold({
             Moderate Success Threshold
           </Label>
           <p className="text-sm text-muted-foreground">
-            Projects with success rate {thresholds.moderateSuccessMin}% -{" "}
+            Projects with success rate {thresholds.moderateSuccessMin}% –{" "}
             {thresholds.highSuccessMin - 1}% are moderately successful
           </p>
         </div>
-        <Badge className="bg-[#FCD116]/20 text-yellow-800 hover:bg-[#FCD116]/20 text-lg px-4 py-1">
+        <Badge className="bg-[#FCD116]/20 text-yellow-800 hover:bg-[#FCD116]/20 text-base px-2 py-0.5">
           {thresholds.moderateSuccessMin}%
         </Badge>
       </div>
+
       <Slider
         value={[thresholds.moderateSuccessMin]}
         onValueChange={(value) =>
@@ -39,8 +40,9 @@ export function ModerateThreshold({
         min={30}
         max={80}
         step={1}
-        className="w-full"
+        className="w-full cursor-pointer"
       />
+
       <div className="flex justify-between text-xs text-muted-foreground">
         <span>30%</span>
         <span>80%</span>
