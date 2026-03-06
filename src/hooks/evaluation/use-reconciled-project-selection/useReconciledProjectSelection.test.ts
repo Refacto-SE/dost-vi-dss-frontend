@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { ProjectMinimal } from "@/types/evaluation";
 import {
   getFallbackProjectId,
+  getHydrationRecoverySelection,
   getReconciledProjectId,
   getSelectionReconcileAction,
   SELECTION_RECONCILE_GRACE_MS,
@@ -40,11 +41,10 @@ describe("useReconciledProjectSelection helpers", () => {
     expect(getFallbackProjectId([])).toBeNull();
   });
 
-  it("returns valid selected id and falls back when selected id is invalid", () => {
+  it("returns selected id when present, even if not in latest minimal list", () => {
     expect(
       getReconciledProjectId({
         selectedProjectId: "p1",
-        isSelectedProjectValid: true,
         hasProjects: true,
         fallbackProjectId: "p2",
       })
@@ -53,22 +53,20 @@ describe("useReconciledProjectSelection helpers", () => {
     expect(
       getReconciledProjectId({
         selectedProjectId: "missing",
-        isSelectedProjectValid: false,
         hasProjects: true,
         fallbackProjectId: "p2",
       })
-    ).toBe("p2");
+    ).toBe("missing");
   });
 
-  it("returns null reconciled id when no projects exist", () => {
+  it("returns explicit selection even when minimal list is empty", () => {
     expect(
       getReconciledProjectId({
         selectedProjectId: "any",
-        isSelectedProjectValid: false,
         hasProjects: false,
         fallbackProjectId: null,
       })
-    ).toBeNull();
+    ).toBe("any");
   });
 
   it("does nothing while projects are loading", () => {
@@ -77,7 +75,6 @@ describe("useReconciledProjectSelection helpers", () => {
         isLoadingProjects: true,
         hasProjects: true,
         selectedProjectId: "p1",
-        isSelectedProjectValid: true,
         fallbackProjectId: "p2",
         lastSelectedAt: 0,
         now: Date.now(),
@@ -91,7 +88,6 @@ describe("useReconciledProjectSelection helpers", () => {
         isLoadingProjects: false,
         hasProjects: false,
         selectedProjectId: "stale",
-        isSelectedProjectValid: false,
         fallbackProjectId: null,
         lastSelectedAt: 0,
         now: SELECTION_RECONCILE_GRACE_MS + 1,
@@ -105,7 +101,6 @@ describe("useReconciledProjectSelection helpers", () => {
         isLoadingProjects: false,
         hasProjects: true,
         selectedProjectId: null,
-        isSelectedProjectValid: false,
         fallbackProjectId: "fallback",
         lastSelectedAt: 0,
         now: SELECTION_RECONCILE_GRACE_MS + 1,
@@ -119,11 +114,53 @@ describe("useReconciledProjectSelection helpers", () => {
         isLoadingProjects: false,
         hasProjects: true,
         selectedProjectId: null,
-        isSelectedProjectValid: false,
         fallbackProjectId: "fallback",
         lastSelectedAt: 1000,
         now: 1000 + SELECTION_RECONCILE_GRACE_MS - 1,
       })
     ).toBe("fallback");
+  });
+
+  it("does not overwrite an explicit selection that is outside minimal list", () => {
+    expect(
+      getSelectionReconcileAction({
+        isLoadingProjects: false,
+        hasProjects: true,
+        selectedProjectId: "old-project",
+        fallbackProjectId: "latest-project",
+        lastSelectedAt: 0,
+        now: SELECTION_RECONCILE_GRACE_MS + 1,
+      })
+    ).toBeUndefined();
+  });
+
+  it("recovers to fallback when stale selected project returns 404", () => {
+    expect(
+      getHydrationRecoverySelection({
+        shouldHydrateSelectedProject: true,
+        hydrationErrorStatus: 404,
+        fallbackProjectId: "latest-project",
+      })
+    ).toBe("latest-project");
+  });
+
+  it("clears selection when stale selected project returns 404 and no fallback exists", () => {
+    expect(
+      getHydrationRecoverySelection({
+        shouldHydrateSelectedProject: true,
+        hydrationErrorStatus: 404,
+        fallbackProjectId: null,
+      })
+    ).toBeNull();
+  });
+
+  it("does not recover for non-404 hydration errors", () => {
+    expect(
+      getHydrationRecoverySelection({
+        shouldHydrateSelectedProject: true,
+        hydrationErrorStatus: 500,
+        fallbackProjectId: "latest-project",
+      })
+    ).toBeUndefined();
   });
 });

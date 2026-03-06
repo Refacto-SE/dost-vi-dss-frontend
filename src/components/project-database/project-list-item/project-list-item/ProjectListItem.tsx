@@ -41,7 +41,7 @@ export function ProjectListItemComponent({
 
   const handleViewDetails = () => {
     setSelectedProjectId(project.id);
-    onNavigate("prediction");
+    onNavigate(`/prediction?projectId=${encodeURIComponent(project.id)}`);
   };
 
   const handleConfirmDelete = async () => {
