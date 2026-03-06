@@ -125,7 +125,11 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
         </p>
       </div>
 
-      <SearchCard searchTerm={searchTerm} onSearchChange={handleSearchChange} />
+      <SearchCard
+        searchTerm={searchTerm}
+        onSearchChange={handleSearchChange}
+        totalProjects={totalAllProjects}
+      />
 
       <SummaryCards
         statusCounts={statusCounts}

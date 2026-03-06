@@ -144,9 +144,11 @@ export function ProjectList({
           <CardTitle className=" text-lg font-bold text-primary">
             Project Proposals
           </CardTitle>
-          <CardDescription className="text-right">
-            {itemCount} on this page • {totalAllProjects} total
-          </CardDescription>
+          <div className="flex items-center gap-4">
+            <CardDescription className="text-right">
+              {itemCount} on this page • {totalAllProjects} total
+            </CardDescription>
+          </div>
         </div>
       </CardHeader>
       <CardContent>
