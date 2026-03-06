@@ -1,12 +1,7 @@
 import { Input } from "@/components/ui";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { ProjectProposal } from "@/types/prediction";
+import { buildSectorOptions } from "@/utils/prediction";
+import { SectorSelect } from "./sector-select/SectorSelect";
 
 interface InfoCardFormData {
   title: string;
@@ -25,7 +20,11 @@ interface InfoCardFieldsProps {
     sector: number;
     budget: number;
   };
-  sectors: string[];
+  sectors: Array<{
+    fullLabel: string;
+    shortLabel: string;
+    value: string;
+  }>;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onBudgetChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onSectorChange: (value: string) => void;
@@ -41,6 +40,8 @@ export function InfoCardFields({
   onBudgetChange,
   onSectorChange,
 }: InfoCardFieldsProps) {
+  const sectorOptions = buildSectorOptions(sectors, formData.sector);
+
   return (
     <>
       <div>
@@ -92,18 +93,11 @@ export function InfoCardFields({
         <p className="text-sm font-medium text-muted-foreground mb-1">Sector</p>
         {isEditing ? (
           <div className="space-y-1">
-            <Select value={formData.sector} onValueChange={onSectorChange}>
-              <SelectTrigger className="h-8">
-                <SelectValue placeholder="Select sector" />
-              </SelectTrigger>
-              <SelectContent>
-                {sectors.map((sector) => (
-                  <SelectItem key={sector} value={sector}>
-                    {sector}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <SectorSelect
+              value={formData.sector}
+              options={sectorOptions}
+              onChange={onSectorChange}
+            />
           </div>
         ) : (
           <p className="wrap-break-word">{selectedProject.sector}</p>
