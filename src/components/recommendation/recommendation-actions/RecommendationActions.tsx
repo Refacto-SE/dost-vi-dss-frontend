@@ -2,40 +2,47 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
 import { toast } from "sonner";
-import {
-  AIAnalysisSummary,
-  ContributingFactor,
-  ProjectProposal,
-} from "@/types/prediction";
-import { Recommendation } from "@/types/recommendation/recommendation.type";
+import { ProjectProposal } from "@/types/prediction";
+import { fetchProjectExportData } from "@/services/pdf-export.service";
+import { adaptExportDataToPdfProps } from "@/utils/pdf-export/export-adapter";
 
 interface RecommendationActionsProps {
   onNavigate: (page: "prediction" | "reports") => void;
   selectedProject: ProjectProposal;
-  contributingFactors: ContributingFactor[];
-  aiAnalysis: AIAnalysisSummary;
-  recommendations: Recommendation[];
 }
 
 export function RecommendationActions({
   onNavigate,
   selectedProject,
-  contributingFactors,
-  aiAnalysis,
-  recommendations,
 }: RecommendationActionsProps) {
   const [isExporting, setIsExporting] = useState(false);
 
   const handleExport = async () => {
+    if (!selectedProject.id) {
+      toast.error("Project ID is missing. Cannot export PDF.");
+      return;
+    }
+
     try {
       setIsExporting(true);
+      toast.info("Exporting project...");
+
+      // Fetch fresh data for export
+      const response = await fetchProjectExportData(selectedProject.id);
+
+      if (!response.success || !response.data) {
+        throw new Error(response.message || "Failed to fetch export data");
+      }
+
+      // Adapt the data
+      const adaptedData = adaptExportDataToPdfProps(response.data);
 
       const [{ pdf }, { PredictionPdfDocument }] = await Promise.all([
         import("@react-pdf/renderer"),
         import("@/components/pdf-export/PredictionPdfDocument"),
       ]);
 
-      const fileTitle = selectedProject.title
+      const fileTitle = adaptedData.selectedProject.title
         .trim()
         .replace(/[\\/:*?"<>|]+/g, "")
         .replace(/\s+/g, "-")
@@ -43,10 +50,10 @@ export function RecommendationActions({
       const fileName = `${fileTitle || "ai-prediction-result"}-report.pdf`;
       const pdfDocument = (
         <PredictionPdfDocument
-          selectedProject={selectedProject}
-          contributingFactors={contributingFactors}
-          aiAnalysis={aiAnalysis}
-          recommendations={recommendations}
+          selectedProject={adaptedData.selectedProject}
+          contributingFactors={adaptedData.contributingFactors}
+          aiAnalysis={adaptedData.aiAnalysis}
+          recommendations={adaptedData.recommendations}
           generatedAt={new Date().toISOString()}
         />
       );
@@ -83,7 +90,7 @@ export function RecommendationActions({
         disabled={isExporting}
       >
         <Download className="w-4 h-4 mr-2" />
-        {isExporting ? "Exporting PDF..." : "Export Full Result"}
+        {isExporting ? "Preparing PDF..." : "Export Full Result"}
       </Button>
     </div>
   );

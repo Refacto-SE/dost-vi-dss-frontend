@@ -6,7 +6,6 @@ import {
 } from "@/types/prediction";
 import { Recommendation } from "@/types/recommendation/recommendation.type";
 import dostLogo from "@/assets/images/dost.png";
-import bagongPilipinasLogo from "@/assets/images/Bagong_Pilipinas_logo.png";
 
 interface PredictionPdfDocumentProps {
   selectedProject: ProjectProposal;
@@ -39,15 +38,12 @@ export function PredictionPdfDocument({
   const budgetValue = formattedBudget.replace("\u20B1", "");
 
   const dostLogoSrc = typeof dostLogo === "string" ? dostLogo : dostLogo.src;
-  const bagongPilipinasLogoSrc =
-    typeof bagongPilipinasLogo === "string"
-      ? bagongPilipinasLogo
-      : bagongPilipinasLogo.src;
 
   return (
     <Document>
       <Page size="A4" style={styles.page}>
         <View style={styles.header}>
+          {/* eslint-disable-next-line jsx-a11y/alt-text */}
           <Image src={dostLogoSrc} style={styles.headerLogoLeft} />
           <View style={styles.headerTextContainer}>
             <Text style={styles.headerTextPrimary}>
@@ -60,7 +56,6 @@ export function PredictionPdfDocument({
               Decision Support System
             </Text>
           </View>
-          <Image src={bagongPilipinasLogoSrc} style={styles.headerLogoRight} />
         </View>
 
         <View style={styles.horizontalLineMain} />
@@ -165,7 +160,10 @@ export function PredictionPdfDocument({
                 {recommendation.title}
               </Text>
               <Text style={styles.recommendationMeta}>
-                {recommendation.category} - {recommendation.impact}
+                <Text style={styles.recommendationCategory}>
+                  {recommendation.category}
+                </Text>{" "}
+                - {recommendation.impact}
               </Text>
               <Text style={styles.summaryText}>
                 {recommendation.description}
@@ -189,8 +187,8 @@ export function PredictionPdfDocument({
         )}
 
         <Text style={styles.footer} fixed>
-          Report generated on {new Date(generatedAt).toLocaleString()} |
-          Developed by: Refacto Team
+          Report generated on {new Date(generatedAt).toLocaleString()} | Refacto
+          Team
         </Text>
       </Page>
     </Document>

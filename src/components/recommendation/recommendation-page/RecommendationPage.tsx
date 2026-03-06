@@ -9,7 +9,6 @@ import {
 import {
   adaptEvaluationToRecommendations,
   adaptEvaluationToProjectProposal,
-  adaptSectionScoresToContributingFactors,
   adaptAnalysisSummary,
 } from "@/utils/evaluation";
 import {
@@ -42,30 +41,26 @@ export function RecommendationPage() {
   } = useEvaluationDetails(reconciledProjectId);
   const hasEvaluationError = Boolean(reconciledProjectId && error);
 
-  const { selectedProject, contributingFactors, aiAnalysis, recommendations } =
-    useMemo(() => {
-      if (!evaluationResponse?.data) {
-        return {
-          selectedProject: {
-            id: reconciledProjectId || "",
-            title: "Unknown Project",
-            successRate: 0,
-          } as unknown as ProjectProposal,
-          contributingFactors: [],
-          aiAnalysis: null,
-          recommendations: [],
-        };
-      }
-
-      const evaluation = evaluationResponse.data;
+  const { selectedProject, aiAnalysis, recommendations } = useMemo(() => {
+    if (!evaluationResponse?.data) {
       return {
-        selectedProject: adaptEvaluationToProjectProposal(evaluation),
-        contributingFactors:
-          adaptSectionScoresToContributingFactors(evaluation),
-        aiAnalysis: adaptAnalysisSummary(evaluation),
-        recommendations: adaptEvaluationToRecommendations(evaluation),
+        selectedProject: {
+          id: reconciledProjectId || "",
+          title: "Unknown Project",
+          successRate: 0,
+        } as unknown as ProjectProposal,
+        aiAnalysis: null,
+        recommendations: [],
       };
-    }, [evaluationResponse, reconciledProjectId]);
+    }
+
+    const evaluation = evaluationResponse.data;
+    return {
+      selectedProject: adaptEvaluationToProjectProposal(evaluation),
+      aiAnalysis: adaptAnalysisSummary(evaluation),
+      recommendations: adaptEvaluationToRecommendations(evaluation),
+    };
+  }, [evaluationResponse, reconciledProjectId]);
 
   const onNavigate = (page: "prediction" | "reports") => {
     const targetPath = page === "prediction" ? "/prediction" : "/reports";
@@ -150,9 +145,6 @@ export function RecommendationPage() {
                 <RecommendationActions
                   onNavigate={onNavigate}
                   selectedProject={selectedProject}
-                  contributingFactors={contributingFactors}
-                  aiAnalysis={aiAnalysis}
-                  recommendations={recommendations}
                 />
               )}
             </>

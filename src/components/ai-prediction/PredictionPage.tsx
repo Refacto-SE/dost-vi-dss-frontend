@@ -10,7 +10,6 @@ import {
   adaptEvaluationToProjectProposal,
   adaptSectionScoresToContributingFactors,
   adaptAnalysisSummary,
-  adaptEvaluationToRecommendations,
 } from "@/utils/evaluation";
 import {
   NoProjectSelectedState,
@@ -41,26 +40,22 @@ export function PredictionPage() {
   } = useEvaluationDetails(reconciledProjectId);
   const hasEvaluationError = Boolean(reconciledProjectId && error);
 
-  const { selectedProject, contributingFactors, aiAnalysis, recommendations } =
-    useMemo(() => {
-      if (!evaluationResponse?.data) {
-        return {
-          selectedProject: null,
-          contributingFactors: [],
-          aiAnalysis: null,
-          recommendations: [],
-        };
-      }
-
-      const evaluation = evaluationResponse.data;
+  const { selectedProject, contributingFactors, aiAnalysis } = useMemo(() => {
+    if (!evaluationResponse?.data) {
       return {
-        selectedProject: adaptEvaluationToProjectProposal(evaluation),
-        contributingFactors:
-          adaptSectionScoresToContributingFactors(evaluation),
-        aiAnalysis: adaptAnalysisSummary(evaluation),
-        recommendations: adaptEvaluationToRecommendations(evaluation),
+        selectedProject: null,
+        contributingFactors: [],
+        aiAnalysis: null,
       };
-    }, [evaluationResponse]);
+    }
+
+    const evaluation = evaluationResponse.data;
+    return {
+      selectedProject: adaptEvaluationToProjectProposal(evaluation),
+      contributingFactors: adaptSectionScoresToContributingFactors(evaluation),
+      aiAnalysis: adaptAnalysisSummary(evaluation),
+    };
+  }, [evaluationResponse]);
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
@@ -131,12 +126,7 @@ export function PredictionPage() {
               <ContributionBar contributingFactors={contributingFactors} />
               <AnalysisSummary aiAnalysis={aiAnalysis} />
               <EvalFeedback />
-              <ButtonsGroup
-                selectedProject={selectedProject}
-                contributingFactors={contributingFactors}
-                aiAnalysis={aiAnalysis}
-                recommendations={recommendations}
-              />
+              <ButtonsGroup selectedProject={selectedProject} />
             </>
           )}
         </>

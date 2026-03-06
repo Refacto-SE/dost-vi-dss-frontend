@@ -189,6 +189,9 @@ export const styles = StyleSheet.create({
     marginBottom: 4,
     color: "#4b5563",
   },
+  recommendationCategory: {
+    fontFamily: "Times-Bold",
+  },
   actionItemRow: {
     flexDirection: "row",
     alignItems: "flex-start",
