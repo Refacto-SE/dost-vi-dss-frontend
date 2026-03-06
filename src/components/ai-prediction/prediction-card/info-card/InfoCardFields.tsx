@@ -1,18 +1,7 @@
 import { Input } from "@/components/ui";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
 import { ProjectProposal } from "@/types/prediction";
+import { buildSectorOptions } from "@/utils/prediction";
+import { SectorSelect } from "./sector-select/SectorSelect";
 
 interface InfoCardFormData {
   title: string;
@@ -51,28 +40,7 @@ export function InfoCardFields({
   onBudgetChange,
   onSectorChange,
 }: InfoCardFieldsProps) {
-  const normalizedSectorValue = formData.sector.trim();
-  const hasMatchingSector = sectors.some(
-    (sectorOption) => sectorOption.value === normalizedSectorValue
-  );
-  const fallbackSectorOption =
-    normalizedSectorValue && !hasMatchingSector
-      ? {
-          value: normalizedSectorValue,
-          fullLabel: normalizedSectorValue,
-          shortLabel:
-            normalizedSectorValue.length > 28
-              ? `${normalizedSectorValue.slice(0, 28)}...`
-              : normalizedSectorValue,
-        }
-      : null;
-
-  const sectorOptions = fallbackSectorOption
-    ? [fallbackSectorOption, ...sectors]
-    : sectors;
-  const selectedSectorOption = sectorOptions.find(
-    (sectorOption) => sectorOption.value === normalizedSectorValue
-  );
+  const sectorOptions = buildSectorOptions(sectors, formData.sector);
 
   return (
     <>
@@ -125,47 +93,11 @@ export function InfoCardFields({
         <p className="text-sm font-medium text-muted-foreground mb-1">Sector</p>
         {isEditing ? (
           <div className="space-y-1">
-            <TooltipProvider>
-              <Select value={formData.sector} onValueChange={onSectorChange}>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <SelectTrigger className="h-8">
-                      <SelectValue placeholder="Select sector" />
-                    </SelectTrigger>
-                  </TooltipTrigger>
-                  {selectedSectorOption &&
-                    selectedSectorOption.fullLabel !==
-                      selectedSectorOption.shortLabel && (
-                      <TooltipContent>
-                        <p>{selectedSectorOption.fullLabel}</p>
-                      </TooltipContent>
-                    )}
-                </Tooltip>
-                <SelectContent className="max-h-60 overflow-y-auto">
-                  {sectorOptions.map((sectorOption) => (
-                    <SelectItem
-                      key={sectorOption.value}
-                      value={sectorOption.value}
-                    >
-                      {sectorOption.fullLabel !== sectorOption.shortLabel ? (
-                        <Tooltip>
-                          <TooltipTrigger asChild>
-                            <span className="block truncate">
-                              {sectorOption.shortLabel}
-                            </span>
-                          </TooltipTrigger>
-                          <TooltipContent>
-                            <p>{sectorOption.fullLabel}</p>
-                          </TooltipContent>
-                        </Tooltip>
-                      ) : (
-                        sectorOption.shortLabel
-                      )}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </TooltipProvider>
+            <SectorSelect
+              value={formData.sector}
+              options={sectorOptions}
+              onChange={onSectorChange}
+            />
           </div>
         ) : (
           <p className="wrap-break-word">{selectedProject.sector}</p>
