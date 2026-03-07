@@ -2,8 +2,6 @@
 
 import { useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { AlertCircle } from "lucide-react";
 import {
   useEvaluationDetails,
   useReconciledProjectSelection,
@@ -20,6 +18,7 @@ import { RecommendationActions } from "@/components/recommendation/recommendatio
 import { RecommendationsList } from "@/components/recommendation/recommendations-list";
 import { AISummarySection } from "@/components/recommendation/ai-summary-section";
 import { RecommendationFeedback } from "@/components/recommendation/recommendation-feedback";
+import { EvaluationErrorCard } from "@/components/evaluation/EvaluationErrorCard";
 
 /**
  * RecommendationPage - Displays AI-generated recommendations for project improvement
@@ -32,7 +31,10 @@ export function RecommendationPage() {
     data: evaluationResponse,
     isLoading,
     error,
+    refetch,
+    isFetching,
   } = useEvaluationDetails(reconciledProjectId);
+  const hasEvaluationError = Boolean(reconciledProjectId && error);
 
   const recommendations = useMemo(() => {
     if (!evaluationResponse?.data) return [];
@@ -92,7 +94,7 @@ export function RecommendationPage() {
       )}
 
       {/* Show ProjectSelector only when projects exist */}
-      {!isLoadingProjects && hasProjects && (
+      {!isLoadingProjects && hasProjects && !hasEvaluationError && (
         <ProjectSelector
           projects={projects}
           isLoadingProjects={isLoadingProjects}
@@ -112,14 +114,13 @@ export function RecommendationPage() {
           {!reconciledProjectId ? (
             <NoProjectSelectedState />
           ) : error ? (
-            <Alert className="border-destructive bg-red-50">
-              <AlertCircle className="w-4 h-4 text-destructive" />
-              <AlertDescription className="text-destructive">
-                <strong>Failed to load evaluation data.</strong>
-                <br />
-                {error.message}
-              </AlertDescription>
-            </Alert>
+            <EvaluationErrorCard
+              error={error}
+              onRetry={() => {
+                void refetch();
+              }}
+              isRetrying={isFetching}
+            />
           ) : isLoading || !evaluationResponse?.data ? (
             <RecommendationsContentSkeleton />
           ) : (
