@@ -1,0 +1,194 @@
+import {
+  BarChart3,
+  X,
+  Search,
+  ChevronUp,
+  ChevronDown,
+  Minus,
+} from "lucide-react";
+import {
+  Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+  Input,
+} from "../../ui";
+import { SectorIndicatorData } from "@/types/dashboard";
+import { getSectorColor } from "@/utils/dashboard";
+
+interface SectorPerformanceProps {
+  sectors: SectorIndicatorData[];
+  selectedSector: string;
+  setSelectedSector: (sector: string) => void;
+  sectorSearch: string;
+  setSectorSearch: (value: string) => void;
+}
+
+export function SectorPerformance({
+  sectors,
+  selectedSector,
+  setSelectedSector,
+  sectorSearch,
+  setSectorSearch,
+}: SectorPerformanceProps) {
+  const filteredSectors = sectors.filter((s) =>
+    s.sector.toLowerCase().includes(sectorSearch.toLowerCase())
+  );
+  const sortedSectors = [...filteredSectors].sort(
+    (a, b) => b.success - a.success
+  );
+
+  return (
+    <div>
+      <Card className="border-[#0033A0]/20 shadow-md">
+        <CardHeader className="pb-3">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div>
+              <CardTitle className="flex items-center gap-2 text-base">
+                <BarChart3 className="w-5 h-5 text-[#0033A0]" />
+                Sector Performance
+              </CardTitle>
+              <CardDescription>
+                {sectors.length} priority sectors · Click a row to filter the
+                dashboard
+              </CardDescription>
+            </div>
+            <div className="flex items-center gap-2">
+              {selectedSector !== "All Sectors" && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setSelectedSector("All Sectors")}
+                  className="text-xs h-7 border-[#0033A0]/30 text-[#0033A0]"
+                >
+                  <X className="w-3 h-3 mr-1" />
+                  Clear
+                </Button>
+              )}
+              <div className="relative">
+                <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+                <Input
+                  placeholder="Search sectors..."
+                  value={sectorSearch}
+                  onChange={(e) => setSectorSearch(e.target.value)}
+                  className="h-7 text-xs pl-8 w-[180px]"
+                />
+              </div>
+            </div>
+          </div>
+        </CardHeader>
+
+        <CardContent className="pt-0">
+          <div className="grid grid-cols-[32px_1fr_72px_64px_56px] sm:grid-cols-[32px_1fr_80px_80px_64px] gap-x-2 px-3 py-1.5 text-[10px] text-muted-foreground uppercase tracking-wider border-b">
+            <span>#</span>
+            <span>Sector</span>
+            <span className="text-right">Success</span>
+            <span className="text-right">Projects</span>
+            <span className="text-right">Trend</span>
+          </div>
+
+          <div className="max-h-[400px] overflow-y-auto">
+            {sortedSectors.map((sector, index) => {
+              const rank = index + 1;
+              const isSelected = selectedSector === sector.sector;
+              const color = getSectorColor(sector.success);
+
+              return (
+                <div
+                  key={sector.sector}
+                  onClick={() =>
+                    setSelectedSector(
+                      isSelected ? "All Sectors" : sector.sector
+                    )
+                  }
+                  className={`grid grid-cols-[32px_1fr_72px_64px_56px] sm:grid-cols-[32px_1fr_80px_80px_64px] gap-x-2 px-3 py-2.5 cursor-pointer transition-all border-b border-gray-50 group ${
+                    isSelected
+                      ? "bg-[#0033A0]/5 border-l-2 border-l-[#0033A0]"
+                      : "hover:bg-gray-50/80"
+                  }`}
+                >
+                  <span
+                    className={`text-xs tabular-nums ${
+                      rank <= 3
+                        ? "font-bold text-[#0033A0]"
+                        : "text-muted-foreground"
+                    }`}
+                  >
+                    {rank}
+                  </span>
+
+                  <div className="min-w-0">
+                    <p
+                      className={`text-xs truncate ${
+                        isSelected
+                          ? "font-semibold text-[#0033A0]"
+                          : "font-medium group-hover:text-[#0033A0]"
+                      }`}
+                      title={sector.sector}
+                    >
+                      {sector.sector}
+                    </p>
+                    <div className="mt-1 h-1 bg-gray-100 rounded-full overflow-hidden w-full max-w-[120px]">
+                      <div
+                        className="h-full rounded-full transition-all duration-500"
+                        style={{
+                          width: `${sector.success}%`,
+                          backgroundColor: color,
+                        }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="text-right">
+                    <span
+                      className="text-xs font-bold tabular-nums"
+                      style={{ color }}
+                    >
+                      {sector.success.toFixed(2)}%
+                    </span>
+                  </div>
+
+                  <div className="text-right">
+                    <span className="text-xs text-muted-foreground tabular-nums">
+                      {sector.projects}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-end gap-0.5">
+                    {sector.trend > 0 ? (
+                      <ChevronUp className="w-3 h-3 text-green-600" />
+                    ) : sector.trend < 0 ? (
+                      <ChevronDown className="w-3 h-3 text-[#CE1126]" />
+                    ) : (
+                      <Minus className="w-3 h-3 text-muted-foreground" />
+                    )}
+                    <span
+                      className={`text-[10px] tabular-nums ${
+                        sector.trend > 0
+                          ? "text-green-600"
+                          : sector.trend < 0
+                            ? "text-[#CE1126]"
+                            : "text-muted-foreground"
+                      }`}
+                    >
+                      {sector.trend > 0 ? "+" : ""}
+                      {sector.trend}%
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+
+            {filteredSectors.length === 0 && (
+              <div className="py-8 text-center text-sm text-muted-foreground">
+                No sectors matching `&quot;`{sectorSearch} `&quot;`
+              </div>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}

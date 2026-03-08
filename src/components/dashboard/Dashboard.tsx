@@ -1,18 +1,83 @@
 "use client";
 
-import { TopFactorsGraph } from "./top-factors-graph";
+import { TopFactorsBarGraph } from "./top-factors-graph";
 import { SuccessRateGraph } from "./success-rate-graph";
-import { SuccessRate, TotalProjects } from "./success-rate-total-projects";
 import { RecentEvaluations } from "./recent-evaluations";
-import { allDashboardData } from "@/types/dashboard";
+import { allDashboardData, DashboardData } from "@/types/dashboard";
 import { useProjects } from "@/hooks/dashboard/useDashboard";
 import { DashboardSkeleton } from "./DashboardSkeleton";
 import { AlertCircle, RefreshCcw } from "lucide-react";
 import { Alert, AlertDescription, Button } from "@/components/ui";
+import { useState } from "react";
+import { FilterBar } from "./filter-bar";
+import { SectorPerformance } from "./sector-performance/SectorPerformance";
+import { TopStats } from "./success-rate-total-projects/TopStats";
+import { SelectorIndicator } from "./sector-performance/selector-indicator";
+import { useSuccessTrendPerMonth } from "@/hooks/dashboard/useSuccessTrendPerMonth";
+import { useSectorFactors } from "@/hooks/dashboard/useSectoractors";
+import { useSectorIndicators } from "@/hooks/dashboard/useSectorIndicators";
+
+function resolveAutoGranularity(
+  projects: DashboardData[]
+): "monthly" | "quarterly" | "yearly" {
+  const dates = projects.map((p) => new Date(p.evaluated_at).getTime());
+  const min = Math.min(...dates);
+  const max = Math.max(...dates);
+  const spanMonths = (max - min) / (1000 * 60 * 60 * 24 * 30);
+
+  if (spanMonths > 60) return "yearly";
+  if (spanMonths > 24) return "quarterly";
+  return "monthly";
+}
 
 export function Dashboard() {
   const { data, isLoading, isError, error, refetch, isFetching } =
     useProjects();
+
+  const [selectedSector, setSelectedSector] = useState("All Sectors");
+  const [trendViewOverride, setTrendViewOverride] = useState<
+    "auto" | "monthly" | "quarterly" | "yearly"
+  >("auto");
+  const [sectorSearch, setSectorSearch] = useState("");
+
+  const projectData: DashboardData[] = allDashboardData(data ?? []);
+  const sectorIndicators = useSectorIndicators(projectData);
+
+  const activeSectorInfo =
+    selectedSector !== "All Sectors"
+      ? sectorIndicators.find((s) => s.sector === selectedSector) || null
+      : null;
+
+  const { trend } = useSuccessTrendPerMonth(
+    projectData,
+    selectedSector,
+    trendViewOverride
+  );
+  const sectorFactors = useSectorFactors(projectData, selectedSector);
+  const recentProjects = projectData.slice(0, 5);
+
+  const resolved =
+    trendViewOverride === "auto"
+      ? resolveAutoGranularity(
+          selectedSector === "All Sectors"
+            ? projectData
+            : projectData.filter((p) => p.sector === selectedSector)
+        )
+      : undefined;
+
+  const granularityOptions = [
+    { value: "auto", label: "Auto", detail: resolved },
+    { value: "monthly", label: "Monthly" },
+    { value: "quarterly", label: "Quarterly" },
+    { value: "yearly", label: "Yearly" },
+  ];
+
+  const filteredTrend = [...trend]
+    .sort((a, b) => new Date(a.period).getTime() - new Date(b.period).getTime())
+    .map((g) => ({
+      monthLabel: g.period,
+      rate: Number(g.average.toFixed(2)),
+    }));
 
   if (isLoading) {
     return <DashboardSkeleton />;
@@ -61,18 +126,41 @@ export function Dashboard() {
     );
   }
 
-  const projectData = allDashboardData(data);
-
   return (
     <div className="max-w-5xl mx-auto space-y-6 mt-5">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <SuccessRate successRateVal={projectData} />
-        <TotalProjects totalProj={projectData} />
+      <FilterBar />
+      <div>
+        <TopStats
+          selectedSector={selectedSector}
+          activeSectorInfo={activeSectorInfo}
+          projectData={projectData}
+        />
       </div>
-      <SuccessRateGraph graphData={projectData} />
+      <SectorPerformance
+        sectors={sectorIndicators}
+        selectedSector={selectedSector}
+        setSelectedSector={setSelectedSector}
+        sectorSearch={sectorSearch}
+        setSectorSearch={setSectorSearch}
+      />
+      <SelectorIndicator
+        selectedSector={selectedSector}
+        activeSectorInfo={activeSectorInfo}
+        onClearFilter={() => setSelectedSector("All Sectors")}
+      />
+      <SuccessRateGraph
+        trendDescription={"Success Rate Trend"}
+        granularityOptions={granularityOptions}
+        trendViewOverride={trendViewOverride}
+        setTrendViewOverride={setTrendViewOverride}
+        filteredTrend={filteredTrend}
+      />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <TopFactorsGraph factorsList={projectData} />
-        <RecentEvaluations evaluationList={projectData} />
+        <TopFactorsBarGraph
+          factorsList={sectorFactors}
+          selectedSector={selectedSector}
+        />
+        <RecentEvaluations evaluationList={recentProjects} />
       </div>
     </div>
   );
