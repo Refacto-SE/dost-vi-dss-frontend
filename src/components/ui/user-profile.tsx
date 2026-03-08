@@ -9,6 +9,7 @@ interface UserProfileProps {
   avatarUrl?: string;
   size?: "sm" | "md" | "lg";
   className?: string;
+  fallbackClassName?: string;
 }
 
 export function UserProfile({
@@ -16,6 +17,7 @@ export function UserProfile({
   avatarUrl,
   size = "md",
   className,
+  fallbackClassName,
 }: UserProfileProps) {
   const getInitials = (fullName: string | undefined) => {
     if (!fullName || fullName.trim() === "") {
@@ -42,7 +44,12 @@ export function UserProfile({
   return (
     <Avatar className={cn(sizeClass, className)}>
       {avatarUrl && <AvatarImage src={avatarUrl} alt={displayName} />}
-      <AvatarFallback className="bg-blue-700 text-white font-semibold">
+      <AvatarFallback
+        className={cn(
+          "bg-blue-700 text-white font-semibold",
+          fallbackClassName
+        )}
+      >
         {initials}
       </AvatarFallback>
     </Avatar>

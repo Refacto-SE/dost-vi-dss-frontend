@@ -1,0 +1,1 @@
+export { SidebarUserFooter } from "./SidebarUserFooter";
