@@ -17,7 +17,8 @@ export const ProjectDatabasePDF = ({
   data,
   dateRangeText,
 }: ProjectDatabasePDFProps) => {
-  const dostLogoSrc = typeof dostLogo === "string" ? dostLogo : dostLogo.src;
+  const logo = dostLogo as unknown as { src: string } | string;
+  const dostLogoSrc = typeof logo === "string" ? logo : logo.src;
 
   return (
     <Document>

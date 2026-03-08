@@ -41,7 +41,8 @@ export function PredictionPdfDocument({
   const hasPeso = formattedBudget.includes("\u20B1");
   const budgetValue = formattedBudget.replace("\u20B1", "");
 
-  const dostLogoSrc = typeof dostLogo === "string" ? dostLogo : dostLogo.src;
+  const logo = dostLogo as unknown as { src: string } | string;
+  const dostLogoSrc = typeof logo === "string" ? logo : logo.src;
 
   return (
     <Document>
