@@ -112,7 +112,7 @@ export function UserDetailsDialog({
             </p>
           </div>
 
-          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div className="p-3.5">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-red-500">
@@ -122,7 +122,7 @@ export function UserDetailsDialog({
                   <p className="text-sm uppercase tracking-wider text-slate-600">
                     Position
                   </p>
-                  <p className="text-md font-semibold leading-tight text-slate-400">
+                  <p className="text-sm font-semibold leading-tight ">
                     {user.position || "N/A"}
                   </p>
                 </div>
@@ -138,7 +138,7 @@ export function UserDetailsDialog({
                   <p className="text-sm uppercase tracking-wider text-slate-600">
                     Office
                   </p>
-                  <p className="text-md font-semibold leading-tight text-slate-400">
+                  <p className="text-sm font-semibold leading-tight">
                     {user.office || "N/A"}
                   </p>
                 </div>
@@ -154,7 +154,7 @@ export function UserDetailsDialog({
                   <p className="text-sm uppercase tracking-wider text-slate-600">
                     Evaluations
                   </p>
-                  <p className="text-md font-bold leading-tight text-slate-900">
+                  <p className="text-sm font-bold leading-tight">
                     {user.evaluations}
                   </p>
                 </div>
@@ -170,7 +170,7 @@ export function UserDetailsDialog({
                   <p className="text-sm uppercase tracking-wider text-slate-600">
                     Created At
                   </p>
-                  <p className="text-md font-semibold leading-tight text-slate-400">
+                  <p className="text-xs font-semibold leading-tight">
                     {createdAtLabel}
                   </p>
                 </div>

@@ -41,9 +41,11 @@ export function useCreateUser() {
 
   return useMutation({
     mutationFn: createUserByAdmin,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: userKeys.all });
-      queryClient.invalidateQueries({ queryKey: userKeys.summaries() });
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: userKeys.all }),
+        queryClient.invalidateQueries({ queryKey: userKeys.summaries() }),
+      ]);
     },
   });
 }
@@ -54,9 +56,11 @@ export function useDeleteUser() {
 
   return useMutation({
     mutationFn: deleteUser,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: userKeys.all });
-      queryClient.invalidateQueries({ queryKey: userKeys.summaries() });
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: userKeys.all }),
+        queryClient.invalidateQueries({ queryKey: userKeys.summaries() }),
+      ]);
     },
   });
 }
@@ -67,9 +71,11 @@ export function useUpdateUserStatus() {
 
   return useMutation({
     mutationFn: updateUserStatus,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: userKeys.all });
-      queryClient.invalidateQueries({ queryKey: userKeys.summaries() });
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: userKeys.all }),
+        queryClient.invalidateQueries({ queryKey: userKeys.summaries() }),
+      ]);
     },
   });
 }
