@@ -70,7 +70,7 @@ export function FilterBar({
   return (
     <div>
       <Card className="border-[#0033A0]/20 shadow-sm">
-        <CardContent className="p-4">
+        <CardContent>
           <div className="flex flex-col gap-3">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
@@ -141,7 +141,7 @@ export function FilterBar({
                             onSelect={(date) =>
                               setTempDateRange({ ...tempDateRange, from: date })
                             }
-                            className="rounded-md border"
+                            className="w-50 rounded-md border"
                           />
                         </div>
                         <div>
@@ -154,7 +154,7 @@ export function FilterBar({
                             onSelect={(date) =>
                               setTempDateRange({ ...tempDateRange, to: date })
                             }
-                            className="rounded-md border"
+                            className="w-50 rounded-md border"
                           />
                         </div>
                       </div>

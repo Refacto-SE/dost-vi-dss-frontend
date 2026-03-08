@@ -12,18 +12,18 @@ export function TopStats({
   activeSectorInfo,
   projectData,
 }: TopStatsProps) {
-  const totalProjects = projectData.length;
-  const sectorCount =
+  const sectorProjects =
     selectedSector === "All Sectors"
-      ? projectData.length
-      : projectData.filter((p) => p.sector === selectedSector).length;
+      ? projectData
+      : projectData.filter((p) => p.sector === selectedSector);
 
+  const totalProjects = sectorProjects.length;
   const overallTotal = projectData.length;
 
   const avgSuccessRate =
-    projectData.length > 0
-      ? projectData.reduce((sum, p) => sum + p.success_score, 0) /
-        projectData.length
+    totalProjects > 0
+      ? sectorProjects.reduce((sum, p) => sum + p.success_score, 0) /
+        totalProjects
       : null;
 
   const trendChange = activeSectorInfo ? activeSectorInfo.trend : 0;
@@ -45,7 +45,7 @@ export function TopStats({
           activeSectorInfo ? activeSectorInfo.sector : "All Sectors"
         }
         totalProjects={totalProjects}
-        sectorCount={sectorCount}
+        sectorCount={totalProjects}
         overallTotal={overallTotal}
       />
     </div>

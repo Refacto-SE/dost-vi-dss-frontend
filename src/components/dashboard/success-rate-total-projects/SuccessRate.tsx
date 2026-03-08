@@ -19,7 +19,7 @@ export function SuccessRate({
   return (
     <div>
       <Card>
-        <CardContent className="p-4">
+        <CardContent>
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-muted-foreground">
@@ -31,7 +31,7 @@ export function SuccessRate({
               {avgSuccessRate !== null && totalProjects > 0 ? (
                 <>
                   <p className="text-2xl font-bold text-[#0033A0]">
-                    {avgSuccessRate}%
+                    {avgSuccessRate.toFixed(2)}%
                   </p>
                   <p
                     className={`text-xs flex items-center gap-1 ${
@@ -42,16 +42,13 @@ export function SuccessRate({
                       className={`w-3 h-3 ${trendChange < 0 ? "rotate-180" : ""}`}
                     />
                     {trendChange >= 0 ? "+" : ""}
-                    {trendChange}% from last month
+                    {trendChange.toFixed(2)}% from last month
                   </p>
                 </>
               ) : (
                 <>
-                  <p className="text-2xl font-bold text-[#0033A0]">
+                  <p className="text-xl font-bold text-[#0033A0]">
                     No Data Available
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    - of - projects successful
                   </p>
                 </>
               )}
