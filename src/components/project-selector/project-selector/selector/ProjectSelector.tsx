@@ -7,6 +7,7 @@ import { ProjectMinimal } from "@/types/evaluation";
 interface ProjectSelectorProps {
   projects: ProjectMinimal[];
   isLoadingProjects: boolean;
+  variant?: "card" | "plain";
 }
 
 /**
@@ -16,7 +17,19 @@ interface ProjectSelectorProps {
 export function ProjectSelector({
   projects,
   isLoadingProjects,
+  variant = "card",
 }: ProjectSelectorProps) {
+  if (variant === "plain") {
+    return (
+      <div>
+        <ProjectSelectDropdown
+          projects={projects}
+          isLoadingProjects={isLoadingProjects}
+        />
+      </div>
+    );
+  }
+
   return (
     <Card className="bg-linear-to-r from-blue-50 to-red-50 border-blue/20 animate-in fade-in-50 duration-300">
       <CardContent className="p-6">

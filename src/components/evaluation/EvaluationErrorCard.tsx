@@ -49,6 +49,10 @@ function getEvaluationErrorHint(statusCode: number | null) {
     return "The selected project may have been removed, or the link may be outdated.";
   }
 
+  if (statusCode === 403) {
+    return "You may not have the required permission for this project. Contact your administrator if this looks incorrect.";
+  }
+
   if (statusCode === null || statusCode >= 500) {
     return "Please retry in a moment. If this continues, share the correlation ID with support.";
   }

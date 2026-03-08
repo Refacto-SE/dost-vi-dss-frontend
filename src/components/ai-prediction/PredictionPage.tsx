@@ -110,6 +110,13 @@ export function PredictionPage() {
                 void refetch();
               }}
               isRetrying={isFetching}
+              projectSelector={
+                <ProjectSelector
+                  projects={projects}
+                  isLoadingProjects={isLoadingProjects}
+                  variant="plain"
+                />
+              }
             />
           ) : isLoading || !selectedProject || !aiAnalysis ? (
             <PredictionContentSkeleton />

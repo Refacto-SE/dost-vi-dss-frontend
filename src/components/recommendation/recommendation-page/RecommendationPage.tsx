@@ -120,6 +120,13 @@ export function RecommendationPage() {
                 void refetch();
               }}
               isRetrying={isFetching}
+              projectSelector={
+                <ProjectSelector
+                  projects={projects}
+                  isLoadingProjects={isLoadingProjects}
+                  variant="plain"
+                />
+              }
             />
           ) : isLoading || !evaluationResponse?.data ? (
             <RecommendationsContentSkeleton />
