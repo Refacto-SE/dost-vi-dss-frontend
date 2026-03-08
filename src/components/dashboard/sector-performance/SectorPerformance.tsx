@@ -7,7 +7,7 @@ import {
   CardHeader,
   CardTitle,
   Input,
-} from "../../ui";
+} from "@/components/ui";
 import { SectorIndicatorData } from "@/types/dashboard";
 import { getSectorColor } from "@/utils/dashboard";
 
@@ -73,7 +73,6 @@ export function SectorPerformance({
             </div>
           </div>
         </CardHeader>
-
         <CardContent className="pt-0">
           <div className="grid grid-cols-[32px_1fr_72px_64px_56px] sm:grid-cols-[32px_1fr_80px_80px_64px] gap-x-2 px-3 py-1.5 text-[10px] text-muted-foreground uppercase tracking-wider border-b">
             <span>#</span>
@@ -82,7 +81,6 @@ export function SectorPerformance({
             <span className="text-right">Projects</span>
             <span className="text-right">Trend</span>
           </div>
-
           <div className="max-h-[400px] overflow-y-auto">
             {sortedSectors.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-[200px] text-muted-foreground">

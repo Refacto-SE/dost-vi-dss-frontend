@@ -19,7 +19,7 @@ export function TotalProjects({
   return (
     <div>
       <Card>
-        <CardContent className="p-4">
+        <CardContent>
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-muted-foreground">
@@ -38,11 +38,8 @@ export function TotalProjects({
                 </>
               ) : (
                 <>
-                  <p className="text-2xl font-bold text-[#0033A0]">
+                  <p className="text-xl font-bold text-[#0033A0]">
                     No Data Available
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    - of - projects
                   </p>
                 </>
               )}
