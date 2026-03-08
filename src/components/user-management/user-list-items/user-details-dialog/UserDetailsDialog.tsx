@@ -1,4 +1,5 @@
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -29,7 +30,7 @@ export function UserDetailsDialog({
 }: UserDetailsDialogProps) {
   const initials = user.name
     .split(" ")
-    .map((part) => part[0])
+    .map((part: string) => part[0])
     .join("")
     .slice(0, 2)
     .toUpperCase();
@@ -42,22 +43,26 @@ export function UserDetailsDialog({
     const parsedDate = new Date(normalized);
     return Number.isNaN(parsedDate.getTime())
       ? "N/A"
-      : parsedDate.toLocaleString();
+      : parsedDate.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
   })();
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="overflow-hidden rounded-2xl border-0 p-3 sm:max-w-sm">
+      <DialogContent className="overflow-hidden rounded-2xl border-0 p-3 sm:max-w-sm [&>button]:hidden">
         <DialogHeader className="border-b border-slate-200 px-5 py-4">
           <div className="flex items-start gap-3">
             <div className="mt-0.5 flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-              <UserRound className="h-5 w-5" />
+              <UserRound className="h-7 w-7" />
             </div>
             <div>
-              <DialogTitle className="text-2xl font-bold text-slate-900">
+              <DialogTitle className="text-lg font-bold text-slate-900">
                 User Details
               </DialogTitle>
-              <DialogDescription className="text-md">
+              <DialogDescription className="text-sm">
                 Account information and permissions
               </DialogDescription>
             </div>
@@ -68,24 +73,24 @@ export function UserDetailsDialog({
           <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
             <div className="flex items-start gap-3">
               <div
-                className={`flex h-16 w-16 items-center justify-center rounded-full text-2xl font-bold text-white ${
+                className={`flex h-14 w-14 items-center justify-center rounded-full text-2xl font-bold text-white mt-2 ${
                   user.role === "admin" ? "bg-red-600" : "bg-blue-700"
                 }`}
               >
                 {initials}
               </div>
               <div className="min-w-0">
-                <p className="truncate text-2xl font-bold text-slate-900">
+                <p className="truncate text-lg font-bold text-slate-900">
                   {user.name}
                 </p>
-                <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
+                <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
                   <Mail className="h-4 w-4" />
                   <span className="truncate">{user.email}</span>
                 </p>
                 <div className="mt-2 flex items-center gap-2">
                   <Badge
                     variant="outline"
-                    className={`px-2 py-0 font-semibold capitalize ${
+                    className={`px-2 py-0.5 font-semibold capitalize ${
                       user.role === "admin"
                         ? "border-red-200 bg-red-100 text-red-700"
                         : "border-slate-300 bg-slate-200 text-slate-700"
@@ -141,8 +146,8 @@ export function UserDetailsDialog({
             </div>
 
             <div className="p-3">
-              <div className="flex items-center gap-2">
-                <div className="flex h-10 w-13 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500">
                   <Check className="h-5 w-5 text-white" />
                 </div>
                 <div>
@@ -171,6 +176,15 @@ export function UserDetailsDialog({
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="mt-6 flex justify-end pb-2">
+            <Button
+              className="bg-blue-600 text-white hover:bg-blue-700"
+              onClick={() => onOpenChange(false)}
+            >
+              Close
+            </Button>
           </div>
         </div>
       </DialogContent>

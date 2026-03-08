@@ -30,7 +30,7 @@ export function UserManagement() {
     "all" | "admin" | "evaluator"
   >("all");
   const [selectedStatus, setSelectedStatus] = useState<
-    "all" | "active" | "inactive" | "suspended"
+    "all" | "active" | "deactivated"
   >("all");
   const [selectedSort, setSelectedSort] = useState<
     | "name-asc"
@@ -178,7 +178,7 @@ export function UserManagement() {
 
     setLoadingUserIds((prev) => new Set(prev).add(userId));
     try {
-      const nextStatus = user.status === "active" ? "SUSPENDED" : "ACTIVE";
+      const nextStatus = user.status === "active" ? "DEACTIVATED" : "ACTIVE";
       await updateUserStatusMutation.mutateAsync({
         userId,
         status: nextStatus,

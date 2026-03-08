@@ -55,9 +55,7 @@ export const toUiUser = (user: CreateUser): User => {
     status:
       user.status?.toUpperCase() === "ACTIVE"
         ? "active"
-        : user.status?.toUpperCase() === "SUSPENDED"
-          ? "suspended"
-          : ("inactive" as const),
+        : ("deactivated" as const),
     evaluations:
       user.evaluation_count ?? user.evaluations ?? user.evaluationsCount ?? 0,
     created_at: user.created_at ?? undefined,

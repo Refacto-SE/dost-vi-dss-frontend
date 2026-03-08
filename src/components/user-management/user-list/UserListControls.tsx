@@ -16,8 +16,8 @@ interface UserListControlsProps {
   onSearchQueryChange: (query: string) => void;
   selectedRole: "all" | "admin" | "evaluator";
   onRoleChange: (role: "all" | "admin" | "evaluator") => void;
-  selectedStatus: "all" | "active" | "inactive" | "suspended";
-  onStatusChange: (status: "all" | "active" | "inactive" | "suspended") => void;
+  selectedStatus: "all" | "active" | "deactivated";
+  onStatusChange: (status: "all" | "active" | "deactivated") => void;
   selectedSort:
     | "name-asc"
     | "name-desc"
@@ -130,19 +130,11 @@ export function UserListControls({
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   className={`cursor-pointer ${
-                    selectedStatus === "inactive" ? selectedItemClass : ""
+                    selectedStatus === "deactivated" ? selectedItemClass : ""
                   }`}
-                  onClick={() => onStatusChange("inactive")}
+                  onClick={() => onStatusChange("deactivated")}
                 >
-                  Inactive
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  className={`cursor-pointer ${
-                    selectedStatus === "suspended" ? selectedItemClass : ""
-                  }`}
-                  onClick={() => onStatusChange("suspended")}
-                >
-                  Suspended
+                  Deactivated
                 </DropdownMenuItem>
               </DropdownMenuSubContent>
             </DropdownMenuSub>

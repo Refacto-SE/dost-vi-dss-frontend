@@ -1,2 +1,2 @@
 export { UserListItem } from "./UserListItem";
-export { UserDetailsDialog } from "./UserDetailsDialog";
+export { UserDetailsDialog } from "./user-details-dialog/UserDetailsDialog";

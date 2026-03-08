@@ -19,7 +19,7 @@ import { Users } from "lucide-react";
 import { UserListItem } from "@/components/user-management/user-list-items";
 import type { User, PaginationMeta } from "@/types/user-management";
 import { generatePaginationItems } from "@/utils/user-management";
-import { UserListControls } from "./UserListControls";
+import { UserListControls } from "@/components/user-management/user-list/UserListControls";
 
 interface UserListProps {
   users: User[];
@@ -35,8 +35,8 @@ interface UserListProps {
   loadingUserIds?: Set<string>;
   selectedRole: "all" | "admin" | "evaluator";
   onRoleChange: (role: "all" | "admin" | "evaluator") => void;
-  selectedStatus: "all" | "active" | "inactive" | "suspended";
-  onStatusChange: (status: "all" | "active" | "inactive" | "suspended") => void;
+  selectedStatus: "all" | "active" | "deactivated";
+  onStatusChange: (status: "all" | "active" | "deactivated") => void;
   selectedSort:
     | "name-asc"
     | "name-desc"
@@ -98,9 +98,7 @@ export function UserList({
       ? "All Status"
       : selectedStatus === "active"
         ? "Active"
-        : selectedStatus === "inactive"
-          ? "Inactive"
-          : "Suspended";
+        : "Deactivated";
 
   return (
     <Card>
