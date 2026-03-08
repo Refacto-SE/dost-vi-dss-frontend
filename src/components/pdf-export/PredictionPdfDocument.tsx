@@ -6,6 +6,13 @@ import {
 } from "@/types/prediction";
 import { Recommendation } from "@/types/recommendation/recommendation.type";
 import dostLogo from "@/assets/images/dost.png";
+import { styles } from "@/components/pdf-export/styles";
+import {
+  formatBudgetWithPeso,
+  formatDateString,
+  getImpactColor,
+} from "@/utils/pdf-export/exportHelper";
+import { getProgressColor } from "@/utils/prediction";
 
 interface PredictionPdfDocumentProps {
   selectedProject: ProjectProposal;
@@ -14,9 +21,6 @@ interface PredictionPdfDocumentProps {
   recommendations: Recommendation[];
   generatedAt: string;
 }
-
-import { styles } from "./styles";
-import { formatBudgetWithPeso, formatDateString } from "./utils";
 
 Font.register({
   family: "Roboto",
@@ -113,7 +117,12 @@ export function PredictionPdfDocument({
               <Text style={styles.bulletPoint}>•</Text>
               <Text style={styles.predictionLabel}>Predicted Success Rate</Text>
             </View>
-            <Text style={styles.predictionValue}>
+            <Text
+              style={[
+                styles.predictionValue,
+                { color: getProgressColor(selectedProject.successRate) },
+              ]}
+            >
               {selectedProject.successRate}%
             </Text>
           </View>
@@ -122,7 +131,12 @@ export function PredictionPdfDocument({
               <Text style={styles.bulletPoint}>•</Text>
               <Text style={styles.predictionLabel}>Model Confidence</Text>
             </View>
-            <Text style={styles.predictionValue}>
+            <Text
+              style={[
+                styles.predictionValue,
+                { color: getProgressColor(selectedProject.confidence) },
+              ]}
+            >
               {selectedProject.confidence}%
             </Text>
           </View>
@@ -140,7 +154,9 @@ export function PredictionPdfDocument({
           </View>
         ))}
 
-        <Text style={styles.sectionTitle}>AI Analysis Summary</Text>
+        <Text style={styles.sectionTitle} break>
+          AI Analysis Summary
+        </Text>
         <Text style={styles.summarySectionHeading}>Strengths Identified</Text>
         <Text style={styles.summaryText}>{aiAnalysis.strengths}</Text>
         <Text style={styles.summarySectionHeading}>Areas for Attention</Text>
@@ -163,7 +179,15 @@ export function PredictionPdfDocument({
                 <Text style={styles.recommendationCategory}>
                   {recommendation.category}
                 </Text>{" "}
-                - {recommendation.impact}
+                -{" "}
+                <Text
+                  style={{
+                    fontFamily: "Times-Bold",
+                    color: getImpactColor(recommendation.impact),
+                  }}
+                >
+                  {recommendation.impact}
+                </Text>
               </Text>
               <Text style={styles.summaryText}>
                 {recommendation.description}

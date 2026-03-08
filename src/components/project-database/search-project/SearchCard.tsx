@@ -8,39 +8,13 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Search } from "lucide-react";
-import {
-  ExportPopover,
-  DateRangeOption,
-} from "@/components/project-database/project-list/export-popover";
-import { toast } from "sonner";
 
 interface SearchCardProps {
   searchTerm: string;
   onSearchChange: (value: string) => void;
-  totalProjects?: number;
 }
 
-export function SearchCard({
-  searchTerm,
-  onSearchChange,
-  totalProjects = 0,
-}: SearchCardProps) {
-  const handleExportPdf = (range: DateRangeOption) => {
-    toast.info("Generating PDF...", {
-      id: "export-pdf",
-      description: `Date range: ${range}`,
-    });
-    // TODO: Connect to backend export endpoint
-  };
-
-  const handleExportExcel = (range: DateRangeOption) => {
-    toast.info("Generating Excel...", {
-      id: "export-excel",
-      description: `Date range: ${range}`,
-    });
-    // TODO: Connect to backend export endpoint
-  };
-
+export function SearchCard({ searchTerm, onSearchChange }: SearchCardProps) {
   return (
     <Card className="bg-linear-to-r from-blue-50 to-red-50 border-blue/20 shadow-md max-w-5xl mx-auto">
       <CardHeader>
@@ -67,13 +41,6 @@ export function SearchCard({
               className="pl-10 bg-white"
             />
           </div>
-          <ExportPopover
-            totalProjects={totalProjects}
-            onExportPdf={handleExportPdf}
-            onExportExcel={handleExportExcel}
-            isExportingPdf={false}
-            isExportingExcel={false}
-          />
         </div>
       </CardContent>
     </Card>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Download,
   FileText,
@@ -6,6 +6,7 @@ import {
   Calendar as CalendarIcon,
   Check,
   X,
+  Loader2,
 } from "lucide-react";
 import {
   Popover,
@@ -13,17 +14,27 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
-import { format } from "date-fns";
+import { CustomDateRangePicker } from "./CustomDateRangePicker";
 
 export type DateRangeOption = "all" | "3m" | "6m" | "1y" | "custom";
 
 interface ExportPopoverProps {
   totalProjects: number;
-  onExportPdf: (range: DateRangeOption) => void;
-  onExportExcel: (range: DateRangeOption) => void;
+  onExportPdf: (range: DateRangeOption, fromDate?: Date, toDate?: Date) => void;
+  onExportExcel: (
+    range: DateRangeOption,
+    fromDate?: Date,
+    toDate?: Date
+  ) => void;
   isExportingPdf?: boolean;
   isExportingExcel?: boolean;
+  onDateRangeChange?: (
+    range: DateRangeOption,
+    fromDate?: Date,
+    toDate?: Date
+  ) => void;
+  filteredCount?: number | null;
+  isFetchingCount?: boolean;
 }
 
 export function ExportPopover({
@@ -32,6 +43,9 @@ export function ExportPopover({
   onExportExcel,
   isExportingPdf,
   isExportingExcel,
+  onDateRangeChange,
+  filteredCount,
+  isFetchingCount,
 }: ExportPopoverProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedRange, setSelectedRange] = useState<DateRangeOption>("all");
@@ -41,17 +55,36 @@ export function ExportPopover({
     "from" | "to" | null
   >(null);
 
-  const handleExportPdf = () => {
-    onExportPdf(selectedRange);
+  useEffect(() => {
+    if (isOpen) {
+      onDateRangeChange?.(selectedRange, fromDate, toDate);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, selectedRange, fromDate, toDate]);
+
+  const resetState = () => {
+    setSelectedRange("all");
+    setFromDate(undefined);
+    setToDate(undefined);
+    setActiveDatePicker(null);
     setIsOpen(false);
+  };
+
+  const handleExportPdf = () => {
+    onExportPdf(selectedRange, fromDate, toDate);
+    resetState();
   };
 
   const handleExportExcel = () => {
-    onExportExcel(selectedRange);
-    setIsOpen(false);
+    onExportExcel(selectedRange, fromDate, toDate);
+    resetState();
   };
 
-  const hasProjects = totalProjects > 0;
+  const displayCount =
+    filteredCount !== undefined && filteredCount !== null
+      ? filteredCount
+      : totalProjects;
+  const hasProjects = displayCount > 0;
   const isCustomAndIncomplete =
     selectedRange === "custom" && (!fromDate || !toDate);
   const areButtonsDisabled = !hasProjects || isCustomAndIncomplete;
@@ -144,97 +177,28 @@ export function ExportPopover({
           </div>
 
           {selectedRange === "custom" && (
-            <div className="mt-3 space-y-3 relative">
-              <div className="flex items-center gap-2">
-                <div className="flex-1 space-y-1 relative">
-                  <label className="text-[12px] font-medium text-slate-600">
-                    From
-                  </label>
-                  <button
-                    onClick={() =>
-                      setActiveDatePicker(
-                        activeDatePicker === "from" ? null : "from"
-                      )
-                    }
-                    className={`w-full h-9 px-2.5 text-[13px] text-left rounded-lg border transition-colors flex items-center justify-between cursor-pointer
-                      ${
-                        activeDatePicker === "from"
-                          ? "border-blue-500 ring-2 ring-blue-500/20 text-blue-700 bg-white"
-                          : "border-slate-200 text-slate-700 bg-white hover:border-slate-300"
-                      }`}
-                  >
-                    {fromDate ? (
-                      format(fromDate, "dd/MM/yyyy")
-                    ) : (
-                      <span className="text-slate-400">dd/mm/yyyy</span>
-                    )}
-                    <CalendarIcon className="w-3.5 h-3.5 text-slate-400" />
-                  </button>
-                  {activeDatePicker === "from" && (
-                    <div className="absolute top-[calc(100%+8px)] left-0 z-50 bg-white border border-slate-200 rounded-xl shadow-lg p-3 origin-top-left animate-in fade-in zoom-in-95 w-[250px]">
-                      <Calendar
-                        mode="single"
-                        selected={fromDate}
-                        onSelect={(date) => {
-                          setFromDate(date);
-                          setActiveDatePicker("to");
-                        }}
-                        className="p-3 [&_.rdp-day_data-\[selected-single\=true\]]:bg-blue-600 [&_.rdp-day_data-\[selected-single\=true\]]:text-white w-full"
-                      />
-                    </div>
-                  )}
-                </div>
-
-                <div className="flex-1 space-y-1 relative">
-                  <label className="text-[12px] font-medium text-slate-600">
-                    To
-                  </label>
-                  <button
-                    onClick={() =>
-                      setActiveDatePicker(
-                        activeDatePicker === "to" ? null : "to"
-                      )
-                    }
-                    className={`w-full h-9 px-2.5 text-[13px] text-left rounded-lg border transition-colors flex items-center justify-between cursor-pointer
-                      ${
-                        activeDatePicker === "to"
-                          ? "border-blue-500 ring-2 ring-blue-500/20 text-blue-700 bg-white"
-                          : "border-slate-200 text-slate-700 bg-white hover:border-slate-300"
-                      }`}
-                  >
-                    {toDate ? (
-                      format(toDate, "dd/MM/yyyy")
-                    ) : (
-                      <span className="text-slate-400">dd/mm/yyyy</span>
-                    )}
-                    <CalendarIcon className="w-3.5 h-3.5 text-slate-400" />
-                  </button>
-                  {activeDatePicker === "to" && (
-                    <div className="absolute top-[calc(100%+8px)] right-0 z-50 bg-white border border-slate-200 rounded-xl shadow-lg p-3 origin-top-right animate-in fade-in zoom-in-95 w-[280px]">
-                      <Calendar
-                        mode="single"
-                        selected={toDate}
-                        onSelect={(date) => {
-                          setToDate(date);
-                          setActiveDatePicker(null);
-                        }}
-                        disabled={
-                          fromDate ? (date) => date < fromDate : undefined
-                        }
-                        className="p-3 [&_.rdp-day_data-\[selected-single\=true\]]:bg-blue-600 [&_.rdp-day_data-\[selected-single\=true\]]:text-white w-full"
-                      />
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
+            <CustomDateRangePicker
+              fromDate={fromDate}
+              toDate={toDate}
+              setFromDate={setFromDate}
+              setToDate={setToDate}
+              activeDatePicker={activeDatePicker}
+              setActiveDatePicker={setActiveDatePicker}
+            />
           )}
 
           <div className="mt-4 p-3 bg-green-50/70 border border-green-200/60 rounded-xl flex items-center gap-2">
-            {hasProjects ? (
+            {isFetchingCount ? (
+              <div className="flex items-center gap-2">
+                <Loader2 className="w-4 h-4 animate-spin text-blue-500" />
+                <span className="text-[13px] text-slate-500">
+                  Counting projects...
+                </span>
+              </div>
+            ) : hasProjects ? (
               <>
                 <span className="text-blue-900 font-bold text-base leading-none">
-                  {totalProjects}
+                  {displayCount}
                 </span>
                 <span className="text-[13px] text-slate-600">
                   projects{" "}
