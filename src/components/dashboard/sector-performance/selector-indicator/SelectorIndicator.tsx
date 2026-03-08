@@ -1,4 +1,4 @@
-import { BarChart3 } from "lucide-react";
+import { List } from "lucide-react";
 import { Button } from "@/components/ui";
 import { SectorIndicatorData } from "@/types/dashboard";
 import { getSectorColor } from "@/utils/dashboard";
@@ -32,7 +32,7 @@ export function SelectorIndicator({
           className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
           style={{ backgroundColor: `${sectorColor}15` }}
         >
-          <BarChart3 className="w-4 h-4" style={{ color: sectorColor }} />
+          <List className="w-4 h-4" style={{ color: sectorColor }} />
         </div>
 
         <div className="flex-1">
@@ -40,8 +40,8 @@ export function SelectorIndicator({
             Showing data for: {selectedSector}
           </p>
           <p className="text-xs text-muted-foreground">
-            {activeSectorInfo.projects} projects · {activeSectorInfo.success}%
-            average success rate
+            {activeSectorInfo.projects} projects ·{" "}
+            {activeSectorInfo.success.toFixed(2)}% average success rate
             {activeSectorInfo.trend !== 0 && (
               <span
                 className={
