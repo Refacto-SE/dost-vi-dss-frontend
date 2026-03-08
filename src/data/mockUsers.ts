@@ -66,7 +66,7 @@ export const mockUsers: User[] = [
     name: "Elena Garcia",
     email: "elena.garcia@dost.gov.ph",
     role: "evaluator",
-    status: "inactive",
+    status: "deactivated",
     evaluations: 45,
     office: "PSTC Guimaras",
     position: "Regional Evaluator",
