@@ -141,7 +141,8 @@ export function FilterBar({
                             onSelect={(date) =>
                               setTempDateRange({ ...tempDateRange, from: date })
                             }
-                            className="w-50 rounded-md border"
+                            captionLayout="dropdown"
+                            className="w-60 rounded-md border"
                           />
                         </div>
                         <div>
@@ -154,7 +155,8 @@ export function FilterBar({
                             onSelect={(date) =>
                               setTempDateRange({ ...tempDateRange, to: date })
                             }
-                            className="w-50 rounded-md border"
+                            captionLayout="dropdown"
+                            className="w-60 rounded-md border"
                           />
                         </div>
                       </div>
