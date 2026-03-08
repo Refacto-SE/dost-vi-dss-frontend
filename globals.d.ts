@@ -4,16 +4,16 @@ declare module "*.css" {
 }
 
 declare module "*.png" {
-  const value: string;
+  const value: string | { src: string };
   export default value;
 }
 
 declare module "*.jpg" {
-  const value: string;
+  const value: string | { src: string };
   export default value;
 }
 
 declare module "*.svg" {
-  const value: string;
+  const value: string | { src: string };
   export default value;
 }
