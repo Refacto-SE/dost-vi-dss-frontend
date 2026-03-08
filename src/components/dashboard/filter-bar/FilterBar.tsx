@@ -10,19 +10,33 @@ import {
 } from "../../ui";
 import { useState } from "react";
 import { format, subDays, subMonths } from "date-fns";
+import {
+  AllBtn,
+  HalfYearBtn,
+  MonthBtn,
+  QuarterlyBtn,
+  YearBtn,
+} from "./filter-buttons";
 
-// interface FilterBarProps{}
+export interface BtnProps {
+  activeRange: string;
+  handleQuickDateRange: (range: string) => void;
+}
 
-export function FilterBar() {
+interface FilterBarProps {
+  activeRange: string;
+  setActiveRange: (range: string) => void;
+  dateRange: { from?: Date; to?: Date };
+  setDateRange: (range: { from?: Date; to?: Date }) => void;
+}
+
+export function FilterBar({
+  activeRange,
+  setActiveRange,
+  dateRange,
+  setDateRange,
+}: FilterBarProps) {
   const [showCustomCalendar, setShowCustomCalendar] = useState(false);
-  const [activeRange, setActiveRange] = useState("all");
-  const [dateRange, setDateRange] = useState<{
-    from: Date | undefined;
-    to: Date | undefined;
-  }>({
-    from: undefined,
-    to: undefined,
-  });
   const [tempDateRange, setTempDateRange] = useState<{
     from: Date | undefined;
     to: Date | undefined;
@@ -76,66 +90,26 @@ export function FilterBar() {
               </div>
 
               <div className="flex flex-wrap gap-2">
-                <Button
-                  variant={activeRange === "all" ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => handleQuickDateRange("all")}
-                  className={
-                    activeRange === "all"
-                      ? "bg-[#0033A0] text-white text-xs h-8"
-                      : "border-[#0033A0]/30 text-[#0033A0] hover:bg-[#0033A0]/10 text-xs h-8"
-                  }
-                >
-                  All
-                </Button>
-                <Button
-                  variant={activeRange === "30days" ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => handleQuickDateRange("30days")}
-                  className={
-                    activeRange === "30days"
-                      ? "bg-[#0033A0] text-white text-xs h-8"
-                      : "border-[#0033A0]/30 text-[#0033A0] hover:bg-[#0033A0]/10 text-xs h-8"
-                  }
-                >
-                  30 Days
-                </Button>
-                <Button
-                  variant={activeRange === "3months" ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => handleQuickDateRange("3months")}
-                  className={
-                    activeRange === "3months"
-                      ? "bg-[#0033A0] text-white text-xs h-8"
-                      : "border-[#0033A0]/30 text-[#0033A0] hover:bg-[#0033A0]/10 text-xs h-8"
-                  }
-                >
-                  3 Months
-                </Button>
-                <Button
-                  variant={activeRange === "6months" ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => handleQuickDateRange("6months")}
-                  className={
-                    activeRange === "6months"
-                      ? "bg-[#0033A0] text-white text-xs h-8"
-                      : "border-[#0033A0]/30 text-[#0033A0] hover:bg-[#0033A0]/10 text-xs h-8"
-                  }
-                >
-                  6 Months
-                </Button>
-                <Button
-                  variant={activeRange === "1year" ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => handleQuickDateRange("1year")}
-                  className={
-                    activeRange === "1year"
-                      ? "bg-[#0033A0] text-white text-xs h-8"
-                      : "border-[#0033A0]/30 text-[#0033A0] hover:bg-[#0033A0]/10 text-xs h-8"
-                  }
-                >
-                  1 Year
-                </Button>
+                <AllBtn
+                  activeRange={activeRange}
+                  handleQuickDateRange={handleQuickDateRange}
+                />
+                <MonthBtn
+                  activeRange={activeRange}
+                  handleQuickDateRange={handleQuickDateRange}
+                />
+                <QuarterlyBtn
+                  activeRange={activeRange}
+                  handleQuickDateRange={handleQuickDateRange}
+                />
+                <HalfYearBtn
+                  activeRange={activeRange}
+                  handleQuickDateRange={handleQuickDateRange}
+                />
+                <YearBtn
+                  activeRange={activeRange}
+                  handleQuickDateRange={handleQuickDateRange}
+                />
                 <Popover
                   open={showCustomCalendar}
                   onOpenChange={setShowCustomCalendar}

@@ -8,7 +8,7 @@ import { useProjects } from "@/hooks/dashboard/useDashboard";
 import { DashboardSkeleton } from "./DashboardSkeleton";
 import { AlertCircle, RefreshCcw } from "lucide-react";
 import { Alert, AlertDescription, Button } from "@/components/ui";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { FilterBar } from "./filter-bar";
 import { SectorPerformance } from "./sector-performance/SectorPerformance";
 import { TopStats } from "./success-rate-total-projects/TopStats";
@@ -39,9 +39,19 @@ export function Dashboard() {
     "auto" | "monthly" | "quarterly" | "yearly"
   >("auto");
   const [sectorSearch, setSectorSearch] = useState("");
+  const [activeRange, setActiveRange] = useState("all");
+  const [dateRange, setDateRange] = useState<{ from?: Date; to?: Date }>({});
 
   const projectData: DashboardData[] = allDashboardData(data ?? []);
   const sectorIndicators = useSectorIndicators(projectData);
+
+  const filteredProjectData = useMemo(() => {
+    if (!dateRange.from || !dateRange.to) return projectData;
+    return projectData.filter((p) => {
+      const d = new Date(p.evaluated_at);
+      return d >= dateRange.from! && d <= dateRange.to!;
+    });
+  }, [projectData, dateRange]);
 
   const activeSectorInfo =
     selectedSector !== "All Sectors"
@@ -49,19 +59,19 @@ export function Dashboard() {
       : null;
 
   const { trend } = useSuccessTrendPerMonth(
-    projectData,
+    filteredProjectData,
     selectedSector,
     trendViewOverride
   );
-  const sectorFactors = useSectorFactors(projectData, selectedSector);
-  const recentProjects = projectData.slice(0, 5);
+  const sectorFactors = useSectorFactors(filteredProjectData, selectedSector);
+  const recentProjects = filteredProjectData.slice(0, 5);
 
   const resolved =
     trendViewOverride === "auto"
       ? resolveAutoGranularity(
           selectedSector === "All Sectors"
-            ? projectData
-            : projectData.filter((p) => p.sector === selectedSector)
+            ? filteredProjectData
+            : filteredProjectData.filter((p) => p.sector === selectedSector)
         )
       : undefined;
 
@@ -128,12 +138,17 @@ export function Dashboard() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 mt-5">
-      <FilterBar />
+      <FilterBar
+        activeRange={activeRange}
+        setActiveRange={setActiveRange}
+        dateRange={dateRange}
+        setDateRange={setDateRange}
+      />
       <div>
         <TopStats
           selectedSector={selectedSector}
           activeSectorInfo={activeSectorInfo}
-          projectData={projectData}
+          projectData={filteredProjectData}
         />
       </div>
       <SectorPerformance

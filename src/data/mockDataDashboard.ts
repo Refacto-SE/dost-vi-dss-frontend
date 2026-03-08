@@ -1,7 +1,14 @@
 import { allDashboardData, DashboardData } from "@/types/dashboard";
 
 // automated - generates multiple mockData
-const years = Array.from({ length: 2015 - 2000 + 1 }, (_, i) => 2000 + i);
+
+//============================= controls mock data values
+const projectAmount = 500;
+const from = 2020;
+const to = 2026;
+//=============================
+
+const years = Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
 const sectors = [
   {
@@ -36,13 +43,13 @@ const sectors = [
   },
 ];
 
-function randomDate(year: number) {
-  const month = Math.floor(Math.random() * 12);
-  const day = 1 + Math.floor(Math.random() * 28);
+function randomDate(year: number, month: number) {
+  const daysInMonth = new Date(year, month, 0).getDate();
+  const day = Math.floor(Math.random() * daysInMonth) + 1;
   const hour = 8 + Math.floor(Math.random() * 10);
   const minute = Math.floor(Math.random() * 60);
 
-  return new Date(year, month, day, hour, minute).toISOString();
+  return new Date(year, month - 1, day, hour, minute).toISOString();
 }
 
 function randomFactorScores() {
@@ -60,12 +67,13 @@ function randomFactorScores() {
 }
 
 export const mockProjects: DashboardData[] = Array.from(
-  { length: 50 },
+  { length: projectAmount },
   (_, i) => {
     const sectorObj = sectors[Math.floor(Math.random() * sectors.length)];
     const year =
       sectorObj.years[Math.floor(Math.random() * sectorObj.years.length)];
-    const month = Math.floor(Math.random() * 12) + 1;
+    const monthPool = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+    const month = monthPool[Math.floor(Math.random() * monthPool.length)];
 
     const proponent =
       sectorObj.proponents[
@@ -74,7 +82,7 @@ export const mockProjects: DashboardData[] = Array.from(
 
     return {
       confidence_score: 45 + Math.random() * 30,
-      evaluated_at: randomDate(year),
+      evaluated_at: randomDate(year, month),
       project_id: `${sectorObj.sector.toLowerCase().replace(" ", "-")}-${year}-${month}-${i}`,
       project_title: `${sectorObj.sector} Project ${i + 1}`,
       proponent_name: proponent,

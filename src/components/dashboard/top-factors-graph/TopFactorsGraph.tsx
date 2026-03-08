@@ -15,7 +15,7 @@ import {
   Tooltip,
   Cell,
 } from "recharts";
-import { BarChart3 } from "lucide-react";
+import { BarChartHorizontal } from "lucide-react";
 import { SectionFactorsData } from "@/types/dashboard";
 
 interface TopFactorsProps {
@@ -44,7 +44,7 @@ export function TopFactorsBarGraph({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-[#0033A0]" />
+            <BarChartHorizontal className="w-5 h-5 text-[#0033A0]" />
             Top Success Factors
           </CardTitle>
           <CardDescription>
@@ -59,7 +59,7 @@ export function TopFactorsBarGraph({
         <CardContent>
           {formattedFactors.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-[300px] text-muted-foreground">
-              <BarChart3 className="w-15 h-15 mb-2 text-[#0033A0]" />
+              <BarChartHorizontal className="w-15 h-15 mb-2 text-[#0033A0]" />
               <p className="text-xl font-bold">No Factors Available</p>
             </div>
           ) : (

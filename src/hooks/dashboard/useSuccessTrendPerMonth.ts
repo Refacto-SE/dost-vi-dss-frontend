@@ -4,7 +4,7 @@ import { useMemo } from "react";
 export function useSuccessTrendPerMonth(
   rawData: DashboardData[],
   sector: string,
-  granularity: "auto" | "monthly" | "quarterly" | "yearly"
+  granularity: "auto" | "daily" | "monthly" | "quarterly" | "yearly"
 ) {
   return useMemo(() => {
     const projects =
@@ -15,13 +15,14 @@ export function useSuccessTrendPerMonth(
     if (projects.length === 0) return { trend: [], resolved: undefined };
 
     let effectiveGranularity = granularity;
-    let resolved: "monthly" | "quarterly" | "yearly" | undefined;
+    let resolved: "daily" | "monthly" | "quarterly" | "yearly" | undefined;
 
     if (granularity === "auto") {
       const dates = projects.map((p) => new Date(p.evaluated_at).getTime());
       const min = Math.min(...dates);
       const max = Math.max(...dates);
-      const spanMonths = (max - min) / (1000 * 60 * 60 * 24 * 30);
+      const spanDays = (max - min) / (1000 * 60 * 60 * 24);
+      const spanMonths = spanDays / 30;
 
       if (spanMonths > 72) {
         effectiveGranularity = "yearly";
@@ -29,9 +30,12 @@ export function useSuccessTrendPerMonth(
       } else if (spanMonths > 48) {
         effectiveGranularity = "quarterly";
         resolved = "quarterly";
-      } else {
+      } else if (spanMonths > 1) {
         effectiveGranularity = "monthly";
         resolved = "monthly";
+      } else {
+        effectiveGranularity = "daily";
+        resolved = "daily";
       }
     }
 
@@ -39,8 +43,10 @@ export function useSuccessTrendPerMonth(
     projects.forEach((proj) => {
       const date = new Date(proj.evaluated_at);
       let key = "";
-      if (effectiveGranularity === "monthly") {
-        key = `${date.getFullYear()}-${date.getMonth() + 1}`;
+      if (effectiveGranularity === "daily") {
+        key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+      } else if (effectiveGranularity === "monthly") {
+        key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
       } else if (effectiveGranularity === "quarterly") {
         key = `${date.getFullYear()}-Q${Math.floor(date.getMonth() / 3) + 1}`;
       } else {
@@ -51,7 +57,24 @@ export function useSuccessTrendPerMonth(
     });
 
     const trend = Object.entries(grouped)
-      .sort(([a], [b]) => (a > b ? 1 : -1))
+      .sort(([a], [b]) => {
+        const parseKey = (key: string) => {
+          if (effectiveGranularity === "daily") {
+            const [y, m, d] = key.split("-");
+            return new Date(Number(y), Number(m) - 1, Number(d)).getTime();
+          }
+          if (effectiveGranularity === "monthly") {
+            const [y, m] = key.split("-");
+            return new Date(Number(y), Number(m) - 1).getTime();
+          }
+          if (effectiveGranularity === "quarterly") {
+            const [y, q] = key.split("-Q");
+            return new Date(Number(y), (Number(q) - 1) * 3).getTime();
+          }
+          return new Date(Number(key), 0).getTime();
+        };
+        return parseKey(a) - parseKey(b);
+      })
       .map(([period, items], idx, arr) => {
         const avg =
           items.reduce((sum, p) => sum + p.success_score, 0) / items.length;
