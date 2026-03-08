@@ -33,29 +33,41 @@ export function useEvaluationProgressTimeline({
     timersRef.current = EVALUATION_PROGRESS_STAGES.map(
       ({ delayMs, progress, message }) =>
         setTimeout(() => {
+          let nextProgress: number | null = null;
+
           setUploadStepInfo((prev) => {
             if (prev.step !== "evaluating") return prev;
+            nextProgress = progress;
             return {
               step: "evaluating",
               progress,
               message,
             };
           });
-          setUploadProgress(progress);
+
+          if (nextProgress !== null) {
+            setUploadProgress(nextProgress);
+          }
         }, delayMs)
     );
 
     timersRef.current.push(
       setTimeout(() => {
+        let nextProgress: number | null = null;
+
         setUploadStepInfo((prev) => {
           if (prev.step !== "evaluating") return prev;
+          nextProgress = Math.max(prev.progress, LONG_WAIT_PROGRESS_FLOOR);
           return {
             step: "evaluating",
-            progress: Math.max(prev.progress, LONG_WAIT_PROGRESS_FLOOR),
+            progress: nextProgress,
             message: LONG_WAIT_MESSAGE,
           };
         });
-        setUploadProgress(LONG_WAIT_PROGRESS_FLOOR);
+
+        if (nextProgress !== null) {
+          setUploadProgress(nextProgress);
+        }
       }, LONG_WAIT_THRESHOLD_MS)
     );
 

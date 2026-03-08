@@ -7,51 +7,11 @@ import { useAuth } from "@/contexts/auth.context";
 import { useUpload } from "@/contexts/upload.context";
 import { useProjectSelection } from "@/stores";
 import type { UploadStepInfo } from "@/components/upload-project/upload-status";
+import { parseUploadError } from "../utils/parseUploadError";
 
 interface Files {
   tna?: File;
   proposal?: File;
-}
-
-function getErrorMessage(err: unknown) {
-  if (err && typeof err === "object" && "code" in err) {
-    const code = String((err as { code?: unknown }).code ?? "");
-    if (code === "ECONNABORTED") {
-      return "We could not finish analyzing this file within the expected time. Please try again, or upload a cleaner/exported PDF or DOCX version.";
-    }
-  }
-
-  if (err && typeof err === "object" && "statusCode" in err) {
-    const apiError = err as { statusCode: number; message: string };
-
-    if (apiError.statusCode === 413) {
-      return "One of the files is too large for processing. Please reduce file size and upload again.";
-    }
-
-    if (apiError.statusCode === 422) {
-      return "We could not process one of the files. Please ensure both documents are readable and in valid PDF or DOCX format.";
-    }
-
-    if (apiError.statusCode >= 500) {
-      return "A technical error occurred. Please try again later or contact support.";
-    }
-
-    return apiError.message || "An error occurred. Please try again.";
-  }
-
-  if (err instanceof Error) {
-    if (/timeout|timed out|exceeded/i.test(err.message)) {
-      return "The analysis took too long to complete. Please try again, or re-export your document and upload a cleaner file.";
-    }
-
-    if (/network\s*error/i.test(err.message)) {
-      return "We could not reach the server. Please check your connection and try again.";
-    }
-
-    return err.message;
-  }
-
-  return "An unexpected error occurred";
 }
 
 export function useUploadPageController() {
@@ -67,6 +27,7 @@ export function useUploadPageController() {
 
   const [files, setFiles] = useState<Files>({});
   const [error, setError] = useState("");
+  const [isTimeoutError, setIsTimeoutError] = useState(false);
   const [fileErrors, setFileErrors] = useState<
     Record<keyof Files, string | null>
   >({} as Record<keyof Files, string | null>);
@@ -79,6 +40,7 @@ export function useUploadPageController() {
   const handleFileUpload = (fileKey: keyof Files, file: File) => {
     setFiles((prev) => ({ ...prev, [fileKey]: file }));
     setError("");
+    setIsTimeoutError(false);
   };
 
   const handleFileError = (
@@ -100,6 +62,7 @@ export function useUploadPageController() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    setIsTimeoutError(false);
 
     if (!files.proposal || !files.tna) {
       setError("Please upload both required documents");
@@ -197,7 +160,7 @@ export function useUploadPageController() {
       setUploadProgress(0);
       router.push("/prediction");
     } catch (err) {
-      const errorMessage = getErrorMessage(err);
+      const parsedError = parseUploadError(err);
 
       setIsUploading(false);
       setUploadProgress(0);
@@ -207,8 +170,9 @@ export function useUploadPageController() {
         message: "",
       });
 
-      setError(errorMessage);
-      toast.error(errorMessage);
+      setError(parsedError.message);
+      setIsTimeoutError(parsedError.isTimeout);
+      toast.error(parsedError.message);
 
       console.error("Upload/Evaluation error:", err);
     }
@@ -224,6 +188,7 @@ export function useUploadPageController() {
   return {
     files,
     error,
+    isTimeoutError,
     uploadStepInfo,
     isProcessing,
     hasFileErrors,

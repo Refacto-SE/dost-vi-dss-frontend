@@ -18,6 +18,7 @@ import {
 interface UploadStatusAlertsProps {
   uploadStepInfo: UploadStepInfo;
   error: string;
+  isTimeoutError?: boolean;
   isProcessing: boolean;
   fileNames?: {
     proposal?: string;
@@ -28,11 +29,11 @@ interface UploadStatusAlertsProps {
 export function UploadStatusAlerts({
   uploadStepInfo,
   error,
+  isTimeoutError = false,
   isProcessing,
   fileNames,
 }: UploadStatusAlertsProps) {
   const isEvaluating = uploadStepInfo.step === "evaluating";
-  const isTimeoutError = /timeout|timed out|exceeded/i.test(error);
 
   return (
     <>

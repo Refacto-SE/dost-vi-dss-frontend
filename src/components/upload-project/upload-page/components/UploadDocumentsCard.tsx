@@ -20,6 +20,7 @@ interface UploadDocumentsCardProps {
   isProcessing: boolean;
   hasFileErrors: boolean;
   error: string;
+  isTimeoutError?: boolean;
   onFileUpload: (fileKey: "proposal" | "tna", file: File) => void;
   onFileError: (
     fileKey: "proposal" | "tna",
@@ -34,6 +35,7 @@ export function UploadDocumentsCard({
   isProcessing,
   hasFileErrors,
   error,
+  isTimeoutError = false,
   onFileUpload,
   onFileError,
 }: UploadDocumentsCardProps) {
@@ -113,6 +115,7 @@ export function UploadDocumentsCard({
         <UploadStatusAlerts
           uploadStepInfo={uploadStepInfo}
           error={error}
+          isTimeoutError={isTimeoutError}
           isProcessing={isProcessing}
           fileNames={{
             proposal: files.proposal?.name,

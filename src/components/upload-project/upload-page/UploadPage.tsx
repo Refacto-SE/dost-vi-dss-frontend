@@ -10,6 +10,7 @@ export function UploadPage() {
   const {
     files,
     error,
+    isTimeoutError,
     uploadStepInfo,
     isProcessing,
     hasFileErrors,
@@ -41,6 +42,7 @@ export function UploadPage() {
             isProcessing={isProcessing}
             hasFileErrors={hasFileErrors}
             error={error || fileErrorMessage}
+            isTimeoutError={isTimeoutError}
             onFileUpload={handleFileUpload}
             onFileError={handleFileError}
           />
