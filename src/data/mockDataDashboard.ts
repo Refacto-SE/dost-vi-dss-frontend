@@ -1,95 +1,93 @@
-import { DashboardData, StatsData } from "@/types/dashboard";
+import { allDashboardData, DashboardData } from "@/types/dashboard";
 
-const successRateData = [
-  { month: "Jan", rate: 75 },
-  { month: "Feb", rate: 78 },
-  { month: "Mar", rate: 82 },
-  { month: "Apr", rate: 79 },
-  { month: "May", rate: 85 },
-  { month: "Jun", rate: 88 },
-];
+// automated - generates multiple mockData
+const years = Array.from({ length: 2015 - 2000 + 1 }, (_, i) => 2000 + i);
 
-const factorsData = [
-  { factor: "Technical Viability", impact: 89 },
-  { factor: "Market Potential", impact: 78 },
-  { factor: "Financial Viability", impact: 92 },
-  { factor: "Management Capability", impact: 82 },
-  { factor: "Socio-Economic Impact", impact: 85 },
+const sectors = [
   {
-    factor: "Environmental and Health Impact & Gender Sensitivity",
-    impact: 88,
-  },
-];
-
-const recentEvaluations = [
-  {
-    id: 1,
-    title: "Smart Irrigation System",
-    company: "AgroTech Solutions Inc.",
-    status: "successful",
-    score: 88,
-    date: "2024-10-07",
+    sector: "Manufacturing",
+    proponents: ["Aries Machine Shop"],
+    years: years,
   },
   {
-    id: 2,
-    title: "IoT Manufacturing Platform",
-    company: "TechManufacturing Corp.",
-    status: "at-risk",
-    score: 62,
-    date: "2024-10-06",
+    sector: "Energy",
+    proponents: ["GreenTech Energy"],
+    years: years,
   },
   {
-    id: 3,
-    title: "Digital Health Records",
-    company: "HealthTech Innovations",
-    status: "successful",
-    score: 91,
-    date: "2024-10-05",
+    sector: "Public Services",
+    proponents: ["City Health Department", "City Library Council"],
+    years: years,
   },
   {
-    id: 4,
-    title: "Automated Packaging Line",
-    company: "PackageTech Ltd.",
-    status: "pending",
-    score: null,
-    date: "2024-10-04",
+    sector: "Handicrafts",
+    proponents: ["Metal Works Shop", "Furniture Store"],
+    years: years,
+  },
+  {
+    sector: "Agriculture",
+    proponents: ["Blue Waters Farm", "Red Eagle Plantation"],
+    years: years,
+  },
+  {
+    sector: "Others",
+    proponents: ["Capital Meatshop", "Water Refill Station"],
+    years: years,
   },
 ];
 
-const statsData: StatsData = {
-  successRate: 88,
-  totalProjects: 247,
-  evaluatedProjects: 247,
-  successfulProjects: 217,
-};
+function randomDate(year: number) {
+  const month = Math.floor(Math.random() * 12);
+  const day = 1 + Math.floor(Math.random() * 28);
+  const hour = 8 + Math.floor(Math.random() * 10);
+  const minute = Math.floor(Math.random() * 60);
 
-export const mockDashboardData: DashboardData = {
-  evaluation: recentEvaluations.map((e) => ({
-    id: String(e.id),
-    project_id: String(e.id),
-    title: e.title,
-    proponent: e.company,
-    status:
-      e.status === "successful"
-        ? "Successful"
-        : e.status === "at-risk"
-          ? "At Risk"
-          : "Pending",
-    overall_success_score: e.score ?? 0,
-    evaluation_date: e.date,
-  })),
-  successRate: successRateData.map((s) => ({
-    month: s.month,
-    rate: s.rate,
-  })),
-  topFactors: factorsData.map((f) => ({
-    factor: f.factor,
-    impact: f.impact,
-  })),
-  statsData: {
-    successRate: statsData.successRate,
-    totalProjects: statsData.totalProjects,
-    evaluatedProjects: 0,
-    successfulProjects: 0,
-  },
-};
+  return new Date(year, month, day, hour, minute).toISOString();
+}
+
+function randomFactorScores() {
+  return [
+    { factor_name: "Technical Viability", score: 60 + Math.random() * 40 },
+    { factor_name: "Financial Viability", score: 50 + Math.random() * 50 },
+    { factor_name: "Market Potential", score: 40 + Math.random() * 60 },
+    { factor_name: "Management Capability", score: 50 + Math.random() * 30 },
+    { factor_name: "Socio-Economic Impact", score: 55 + Math.random() * 45 },
+    {
+      factor_name: "Environmental and Health Impact & Gender Sensitivity",
+      score: Math.random() * 100,
+    },
+  ];
+}
+
+export const mockProjects: DashboardData[] = Array.from(
+  { length: 50 },
+  (_, i) => {
+    const sectorObj = sectors[Math.floor(Math.random() * sectors.length)];
+    const year =
+      sectorObj.years[Math.floor(Math.random() * sectorObj.years.length)];
+    const month = Math.floor(Math.random() * 12) + 1;
+
+    const proponent =
+      sectorObj.proponents[
+        Math.floor(Math.random() * sectorObj.proponents.length)
+      ];
+
+    return {
+      confidence_score: 45 + Math.random() * 30,
+      evaluated_at: randomDate(year),
+      project_id: `${sectorObj.sector.toLowerCase().replace(" ", "-")}-${year}-${month}-${i}`,
+      project_title: `${sectorObj.sector} Project ${i + 1}`,
+      proponent_name: proponent,
+      sector: sectorObj.sector,
+      success_score: 55 + Math.floor(Math.random() * 35),
+      status_label: ["Approved", "Evaluated", "Pending"][
+        Math.floor(Math.random() * 3)
+      ],
+      section_factors: randomFactorScores(),
+    };
+  }
+);
+
+export const mockDashboardData: DashboardData[] = mockProjects.flatMap((p) =>
+  allDashboardData([p])
+);
