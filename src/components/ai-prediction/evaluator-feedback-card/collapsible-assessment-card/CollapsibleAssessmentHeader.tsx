@@ -43,7 +43,7 @@ export function CollapsibleAssessmentHeader({
               variant="outline"
               size="default"
               disabled={feedbackSubmitted}
-              className="border-primary text-primary hover:bg-primary/5"
+              className="border-primary cursor-pointer text-primary hover:bg-primary/5"
             >
               {feedbackOpen ? (
                 <>
