@@ -64,3 +64,15 @@ export interface UsersResponse {
   users: User[];
   pagination: PaginationMeta;
 }
+
+export type UserSortOption =
+  | "name-asc"
+  | "name-desc"
+  | "created-desc"
+  | "created-asc"
+  | "evaluations-desc"
+  | "evaluations-asc";
+
+export type UserRoleFilter = "all" | "admin" | "evaluator";
+
+export type UserStatusFilter = "all" | "active" | "deactivated";

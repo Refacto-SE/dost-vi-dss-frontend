@@ -22,24 +22,18 @@ import {
   isPasswordValid,
   calculateUsersSummary,
 } from "@/utils/user-management";
+import {
+  UserRoleFilter,
+  UserStatusFilter,
+  UserSortOption,
+} from "@/types/user-management/user.type";
 
 export function UserManagement() {
   const [searchQuery, setSearchQuery] = useState("");
   const { currentPage, handlePageChange } = usePersistedPageParam("page");
-  const [selectedRole, setSelectedRole] = useState<
-    "all" | "admin" | "evaluator"
-  >("all");
-  const [selectedStatus, setSelectedStatus] = useState<
-    "all" | "active" | "deactivated"
-  >("all");
-  const [selectedSort, setSelectedSort] = useState<
-    | "name-asc"
-    | "name-desc"
-    | "created-desc"
-    | "created-asc"
-    | "evaluations-desc"
-    | "evaluations-asc"
-  >("name-asc");
+  const [selectedRole, setSelectedRole] = useState<UserRoleFilter>("all");
+  const [selectedStatus, setSelectedStatus] = useState<UserStatusFilter>("all");
+  const [selectedSort, setSelectedSort] = useState<UserSortOption>("name-asc");
   const [isAddUserOpen, setIsAddUserOpen] = useState(false);
   const [pendingVerificationUserIds, setPendingVerificationUserIds] = useState<
     string[]
@@ -51,7 +45,7 @@ export function UserManagement() {
     data: usersData,
     error: usersError,
     isLoading: usersLoading,
-  } = useUsers(currentPage, 5, searchQuery);
+  } = useUsers(1, 1000, searchQuery);
   const { data: summary, isLoading: summaryLoading } = useUserSummary();
   const createUserMutation = useCreateUser();
   const updateUserStatusMutation = useUpdateUserStatus();
@@ -64,13 +58,11 @@ export function UserManagement() {
   }, [usersError]);
 
   const users = useMemo(() => usersData?.users ?? [], [usersData?.users]);
-  const pagination = usersData?.pagination;
+  const ITEMS_PER_PAGE = 5;
 
   const toTimestamp = (value?: string | null) => {
     if (!value) return Number.NaN;
 
-    // Backend timestamps are often "YYYY-MM-DD HH:mm:ss.SSS".
-    // Convert to ISO-like format before parsing for consistent sorting.
     const normalized = value.includes(" ") ? value.replace(" ", "T") : value;
     return new Date(normalized).getTime();
   };
@@ -104,13 +96,9 @@ export function UserManagement() {
               : rightCreated - leftCreated;
           }
 
-          // If only one has created date, prefer dated records.
           if (leftHasCreated !== rightHasCreated) {
             return leftHasCreated ? -1 : 1;
           }
-
-          // If neither has created date, use original list position fallback
-          // so oldest/newest still produce opposite ordering.
           return direction === "asc"
             ? left.index - right.index
             : right.index - left.index;
@@ -217,6 +205,32 @@ export function UserManagement() {
     }
   };
 
+  const localPagination = useMemo(() => {
+    const totalCount = filteredAndSortedUsers.length;
+    const pageCount = Math.ceil(totalCount / ITEMS_PER_PAGE) || 1;
+
+    const safeCurrentPage = Math.min(currentPage, pageCount);
+
+    return {
+      page: safeCurrentPage,
+      limit: ITEMS_PER_PAGE,
+      itemCount: totalCount,
+      pageCount,
+      totalCount,
+      hasPreviousPage: safeCurrentPage > 1,
+      hasNextPage: safeCurrentPage < pageCount,
+    };
+  }, [filteredAndSortedUsers.length, currentPage]);
+  // Get only the users for the current page
+  const paginatedUsers = useMemo(() => {
+    const safeCurrentPage = Math.min(currentPage, localPagination.pageCount);
+    const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
+    return filteredAndSortedUsers.slice(
+      startIndex,
+      startIndex + ITEMS_PER_PAGE
+    );
+  }, [filteredAndSortedUsers, currentPage, localPagination.pageCount]);
+
   return (
     <div className="max-w-5xl mx-auto space-y-6 ">
       {/* Header */}
@@ -247,7 +261,7 @@ export function UserManagement() {
 
       {/* Users List */}
       <UserList
-        users={filteredAndSortedUsers}
+        users={paginatedUsers}
         pendingVerificationUserIds={pendingVerificationUserIds}
         loadingUserIds={loadingUserIds}
         searchQuery={searchQuery}
@@ -259,7 +273,7 @@ export function UserManagement() {
         onDelete={handleDeleteUser}
         currentPage={currentPage}
         onPageChange={handlePageChange}
-        pagination={pagination}
+        pagination={localPagination}
         isLoading={usersLoading}
         selectedRole={selectedRole}
         onRoleChange={(role) => {

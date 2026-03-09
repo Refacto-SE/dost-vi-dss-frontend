@@ -186,6 +186,7 @@ export function UserListItem({
                       className="cursor-pointer"
                       disabled={isLoading}
                       onClick={(event) => event.stopPropagation()}
+                      onKeyDown={(event) => event.stopPropagation()}
                     >
                       <MoreVertical className="w-4 h-4" />
                     </Button>

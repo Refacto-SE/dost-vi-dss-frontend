@@ -10,30 +10,22 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ArrowUpDown, ChevronDown, Funnel, Search } from "lucide-react";
+import {
+  UserRoleFilter,
+  UserStatusFilter,
+  UserSortOption,
+} from "@/types/user-management/user.type";
+import { cn } from "@/lib/utils";
 
 interface UserListControlsProps {
   searchQuery: string;
   onSearchQueryChange: (query: string) => void;
-  selectedRole: "all" | "admin" | "evaluator";
-  onRoleChange: (role: "all" | "admin" | "evaluator") => void;
-  selectedStatus: "all" | "active" | "deactivated";
-  onStatusChange: (status: "all" | "active" | "deactivated") => void;
-  selectedSort:
-    | "name-asc"
-    | "name-desc"
-    | "created-desc"
-    | "created-asc"
-    | "evaluations-desc"
-    | "evaluations-asc";
-  onSortChange: (
-    sort:
-      | "name-asc"
-      | "name-desc"
-      | "created-desc"
-      | "created-asc"
-      | "evaluations-desc"
-      | "evaluations-asc"
-  ) => void;
+  selectedRole: UserRoleFilter;
+  onRoleChange: (role: UserRoleFilter) => void;
+  selectedStatus: UserStatusFilter;
+  onStatusChange: (status: UserStatusFilter) => void;
+  selectedSort: UserSortOption;
+  onSortChange: (sort: UserSortOption) => void;
   selectedRoleLabel: string;
   selectedStatusLabel: string;
   selectedSortLabel: string;
@@ -82,25 +74,28 @@ export function UserListControls({
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
                 <DropdownMenuItem
-                  className={`cursor-pointer ${
-                    selectedRole === "all" ? selectedItemClass : ""
-                  }`}
+                  className={cn(
+                    "cursor-pointer",
+                    selectedRole === "all" && selectedItemClass
+                  )}
                   onClick={() => onRoleChange("all")}
                 >
                   All Roles
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  className={`cursor-pointer ${
-                    selectedRole === "admin" ? selectedItemClass : ""
-                  }`}
+                  className={cn(
+                    "cursor-pointer",
+                    selectedRole === "admin" && selectedItemClass
+                  )}
                   onClick={() => onRoleChange("admin")}
                 >
                   Admin
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  className={`cursor-pointer ${
-                    selectedRole === "evaluator" ? selectedItemClass : ""
-                  }`}
+                  className={cn(
+                    "cursor-pointer",
+                    selectedRole === "evaluator" && selectedItemClass
+                  )}
                   onClick={() => onRoleChange("evaluator")}
                 >
                   Evaluator
@@ -113,25 +108,28 @@ export function UserListControls({
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
                 <DropdownMenuItem
-                  className={`cursor-pointer ${
-                    selectedStatus === "all" ? selectedItemClass : ""
-                  }`}
+                  className={cn(
+                    "cursor-pointer",
+                    selectedStatus === "all" && selectedItemClass
+                  )}
                   onClick={() => onStatusChange("all")}
                 >
                   All Statuses
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  className={`cursor-pointer ${
-                    selectedStatus === "active" ? selectedItemClass : ""
-                  }`}
+                  className={cn(
+                    "cursor-pointer",
+                    selectedStatus === "active" && selectedItemClass
+                  )}
                   onClick={() => onStatusChange("active")}
                 >
                   Active
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  className={`cursor-pointer ${
-                    selectedStatus === "deactivated" ? selectedItemClass : ""
-                  }`}
+                  className={cn(
+                    "cursor-pointer",
+                    selectedStatus === "deactivated" && selectedItemClass
+                  )}
                   onClick={() => onStatusChange("deactivated")}
                 >
                   Deactivated
@@ -156,17 +154,19 @@ export function UserListControls({
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
                 <DropdownMenuItem
-                  className={`cursor-pointer ${
-                    selectedSort === "name-asc" ? selectedItemClass : ""
-                  }`}
+                  className={cn(
+                    "cursor-pointer",
+                    selectedSort === "name-asc" && selectedItemClass
+                  )}
                   onClick={() => onSortChange("name-asc")}
                 >
                   A-Z
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  className={`cursor-pointer ${
-                    selectedSort === "name-desc" ? selectedItemClass : ""
-                  }`}
+                  className={cn(
+                    "cursor-pointer",
+                    selectedSort === "name-desc" && selectedItemClass
+                  )}
                   onClick={() => onSortChange("name-desc")}
                 >
                   Z-A
@@ -179,17 +179,19 @@ export function UserListControls({
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
                 <DropdownMenuItem
-                  className={`cursor-pointer ${
-                    selectedSort === "created-desc" ? selectedItemClass : ""
-                  }`}
+                  className={cn(
+                    "cursor-pointer",
+                    selectedSort === "created-desc" && selectedItemClass
+                  )}
                   onClick={() => onSortChange("created-desc")}
                 >
                   Newest
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  className={`cursor-pointer ${
-                    selectedSort === "created-asc" ? selectedItemClass : ""
-                  }`}
+                  className={cn(
+                    "cursor-pointer",
+                    selectedSort === "created-asc" && selectedItemClass
+                  )}
                   onClick={() => onSortChange("created-asc")}
                 >
                   Oldest
@@ -202,17 +204,19 @@ export function UserListControls({
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
                 <DropdownMenuItem
-                  className={`cursor-pointer ${
-                    selectedSort === "evaluations-desc" ? selectedItemClass : ""
-                  }`}
+                  className={cn(
+                    "cursor-pointer",
+                    selectedSort === "evaluations-desc" && selectedItemClass
+                  )}
                   onClick={() => onSortChange("evaluations-desc")}
                 >
                   Highest
                 </DropdownMenuItem>
                 <DropdownMenuItem
-                  className={`cursor-pointer ${
-                    selectedSort === "evaluations-asc" ? selectedItemClass : ""
-                  }`}
+                  className={cn(
+                    "cursor-pointer",
+                    selectedSort === "evaluations-asc" && selectedItemClass
+                  )}
                   onClick={() => onSortChange("evaluations-asc")}
                 >
                   Lowest

@@ -98,7 +98,14 @@ export function UserDetailsDialog({
                   >
                     {user.role}
                   </Badge>
-                  <Badge className="bg-emerald-100 px-2 py-0 font-semibold text-emerald-700 hover:bg-emerald-100 capitalize">
+                  <Badge
+                    variant="outline"
+                    className={`px-2 py-0.5 font-semibold capitalize ${
+                      user.status === "active"
+                        ? "border-emerald-200 bg-emerald-100 text-emerald-700"
+                        : "border-slate-300 bg-slate-200 text-slate-700"
+                    }`}
+                  >
                     {user.status}
                   </Badge>
                 </div>

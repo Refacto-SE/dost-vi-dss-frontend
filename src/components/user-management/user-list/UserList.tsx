@@ -17,7 +17,13 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { Users } from "lucide-react";
 import { UserListItem } from "@/components/user-management/user-list-items";
-import type { User, PaginationMeta } from "@/types/user-management";
+import type {
+  User,
+  PaginationMeta,
+  UserRoleFilter,
+  UserStatusFilter,
+  UserSortOption,
+} from "@/types/user-management";
 import { generatePaginationItems } from "@/utils/user-management";
 import { UserListControls } from "@/components/user-management/user-list/UserListControls";
 
@@ -33,26 +39,12 @@ interface UserListProps {
   pagination?: PaginationMeta;
   isLoading?: boolean;
   loadingUserIds?: Set<string>;
-  selectedRole: "all" | "admin" | "evaluator";
-  onRoleChange: (role: "all" | "admin" | "evaluator") => void;
-  selectedStatus: "all" | "active" | "deactivated";
-  onStatusChange: (status: "all" | "active" | "deactivated") => void;
-  selectedSort:
-    | "name-asc"
-    | "name-desc"
-    | "created-desc"
-    | "created-asc"
-    | "evaluations-desc"
-    | "evaluations-asc";
-  onSortChange: (
-    sort:
-      | "name-asc"
-      | "name-desc"
-      | "created-desc"
-      | "created-asc"
-      | "evaluations-desc"
-      | "evaluations-asc"
-  ) => void;
+  selectedRole: UserRoleFilter;
+  onRoleChange: (role: UserRoleFilter) => void;
+  selectedStatus: UserStatusFilter;
+  onStatusChange: (status: UserStatusFilter) => void;
+  selectedSort: UserSortOption;
+  onSortChange: (sort: UserSortOption) => void;
 }
 
 export function UserList({
@@ -106,7 +98,7 @@ export function UserList({
         <div className="flex items-center justify-between">
           <div>
             <CardTitle className="flex items-center gap-2 text-lg">
-              <Users className="w-5 h-5 text-[#0033A0]" /> All Users
+              <Users className="w-5 h-5 text-primary" /> All Users
             </CardTitle>
             <CardDescription>
               Manage user accounts and permissions
@@ -160,7 +152,7 @@ export function UserList({
               ))
             ) : users.length === 0 ? (
               <div className="text-center text-muted-foreground py-6">
-                No user found matching your search.
+                No user found.
               </div>
             ) : (
               users.map((user) => (
