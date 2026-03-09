@@ -6,7 +6,6 @@ import {
   CardTitle,
   Input,
   Label,
-  Separator,
 } from "@/components/ui";
 import { PasswordData } from "@/types/settings";
 import { useState } from "react";
