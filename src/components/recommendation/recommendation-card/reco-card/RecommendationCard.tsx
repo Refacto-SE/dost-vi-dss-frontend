@@ -58,16 +58,9 @@ export function RecommendationCard({
     <Card
       className={`transition-all duration-200 hover:shadow-md ${
         isExpanded ? "ring-2 ring-primary/20" : ""
-      } ${isEditing ? "ring-2 ring-accent" : "cursor-pointer"} relative`}
+      } ${isEditing ? "ring-2 ring-accent" : "cursor-pointer"}`}
       onClick={() => !isEditing && !isSaving && onToggleExpand()}
     >
-      {isSaving && (
-        <div className="absolute inset-0 z-10 rounded-lg bg-white/70 backdrop-blur-sm flex items-center justify-center">
-          <div className="text-sm font-medium text-gray-700">
-            Saving changes...
-          </div>
-        </div>
-      )}
       <CardHeader className="pb-2">
         <RecommendationCardHeader
           recommendation={recommendation}

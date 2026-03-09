@@ -1,13 +1,20 @@
 import { Button } from "@/components/ui";
 import { Lightbulb, Download } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { useProjectSelection } from "@/stores";
 
 export function ButtonsGroup() {
   const router = useRouter();
+  const { selectedProjectId } = useProjectSelection();
+
+  const recommendationPath = selectedProjectId
+    ? `/recommendation?projectId=${encodeURIComponent(selectedProjectId)}`
+    : "/recommendation";
+
   return (
     <div className="flex flex-col sm:flex-row gap-4 justify-center">
       <Button
-        onClick={() => router.push("/recommendation")}
+        onClick={() => router.push(recommendationPath)}
         className="bg-primary hover:bg-primary/90 shadow-lg hover:shadow-xl transition-all"
         size="lg"
       >

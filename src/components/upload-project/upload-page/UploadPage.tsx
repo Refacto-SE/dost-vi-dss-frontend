@@ -35,6 +35,9 @@ export function UploadPage() {
 
   const [files, setFiles] = useState<Files>({});
   const [error, setError] = useState("");
+  const [fileErrors, setFileErrors] = useState<
+    Record<keyof Files, string | null>
+  >({} as Record<keyof Files, string | null>);
   const [uploadStepInfo, setUploadStepInfo] = useState<UploadStepInfo>({
     step: "idle",
     progress: 0,
@@ -64,6 +67,21 @@ export function UploadPage() {
   const handleFileUpload = (fileKey: keyof Files, file: File) => {
     setFiles((prev) => ({ ...prev, [fileKey]: file }));
     setError("");
+  };
+
+  const handleFileError = (
+    fileKey: keyof Files,
+    hasError: boolean,
+    message: string
+  ) => {
+    setFileErrors((prev) => ({
+      ...prev,
+      [fileKey]: hasError ? message : null,
+    }));
+    if (hasError) {
+      // Clear the previously-valid file so submit cannot proceed
+      setFiles((prev) => ({ ...prev, [fileKey]: undefined }));
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -152,6 +170,14 @@ export function UploadPage() {
       // Store project ID for auto-selection
       setSelectedProjectId(projectId);
 
+      queryClient.removeQueries({
+        queryKey: ["evaluation", projectId],
+        exact: true,
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ["evaluation", projectId],
+      });
+
       // Invalidate projects cache so the new project appears in dropdown
       await queryClient.invalidateQueries({ queryKey: ["projects"] });
 
@@ -198,6 +224,10 @@ export function UploadPage() {
   const isProcessing =
     uploadStepInfo.step === "uploading" || uploadStepInfo.step === "evaluating";
 
+  const hasFileErrors = Object.values(fileErrors).some(Boolean);
+  const fileErrorMessage =
+    Object.values(fileErrors).find((msg) => msg != null) ?? "";
+
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
       <UploadPageHeader />
@@ -220,6 +250,9 @@ export function UploadPage() {
                 label="Upload Project Proposal (PDF/DOCX)"
                 file={files.proposal}
                 onFileChange={(file) => handleFileUpload("proposal", file)}
+                onError={(hasError, message) =>
+                  handleFileError("proposal", hasError, message)
+                }
                 disabled={isProcessing}
               />
               <FileUploadField
@@ -227,12 +260,15 @@ export function UploadPage() {
                 label="Upload TNA Report (PDF/DOCX)"
                 file={files.tna}
                 onFileChange={(file) => handleFileUpload("tna", file)}
+                onError={(hasError, message) =>
+                  handleFileError("tna", hasError, message)
+                }
                 disabled={isProcessing}
               />
 
               <UploadStatusAlerts
                 uploadStepInfo={uploadStepInfo}
-                error={error}
+                error={error || fileErrorMessage}
                 isProcessing={isProcessing}
                 fileNames={{
                   proposal: files.proposal?.name,
@@ -243,6 +279,7 @@ export function UploadPage() {
               <UploadSubmitButton
                 isProcessing={isProcessing}
                 uploadStep={uploadStepInfo.step}
+                hasFileErrors={hasFileErrors}
               />
             </CardContent>
           </Card>

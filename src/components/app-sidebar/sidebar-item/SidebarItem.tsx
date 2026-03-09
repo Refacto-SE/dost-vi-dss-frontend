@@ -28,27 +28,38 @@ export function SidebarItem({
   };
 
   return (
-    <SidebarMenuItem className={collapsed ? "flex justify-center" : ""}>
+    <SidebarMenuItem className="w-full">
       <SidebarMenuButton
         asChild
         isActive={isActive}
         disabled={isUploading}
-        className={`data-[active=true]:bg-blue-50 data-[active=true]:text-blue-700 hover:bg-blue-50 ${
-          collapsed ? "justify-center px-0 mx-auto" : ""
-        } ${isUploading ? "opacity-50 cursor-not-allowed" : ""}`}
+        className={`
+          w-full! h-8! p-0!
+          group-data-[collapsible=icon]:w-full! group-data-[collapsible=icon]:h-8! group-data-[collapsible=icon]:p-0!
+          group-data-[collapsible=icon]:bg-transparent! group-data-[collapsible=icon]:hover:bg-transparent!
+          group-data-[collapsible=icon]:data-[active=true]:bg-transparent!
+          ${collapsed ? "" : "data-[active=true]:bg-blue-50 data-[active=true]:text-blue-700 hover:bg-blue-50 rounded-md"}
+          ${isUploading ? "opacity-50 cursor-not-allowed" : ""}
+        `}
       >
         <Link
           href={href}
           onClick={handleClick}
-          className={`group flex items-center transition-[gap] duration-300 ease-in-out ${
-            collapsed ? "justify-center gap-0" : "gap-3 w-full"
-          } ${isUploading ? "pointer-events-none" : ""}`}
+          className={`group/link grid w-full grid-cols-[2rem_minmax(0,1fr)] items-center gap-x-3 pr-2 ${isUploading ? "pointer-events-none" : ""}`}
         >
-          <Icon
-            className={`h-5 w-5 shrink-0 ${isActive ? "text-blue-700" : "text-gray-700"}`}
-          />
+          <div
+            className={`flex h-8 w-8 items-center justify-center rounded-md shrink-0 ${
+              collapsed
+                ? `group-hover/link:bg-blue-50 ${isActive ? "bg-blue-50" : ""}`
+                : ""
+            }`}
+          >
+            <Icon
+              className={`h-5 w-5 ${isActive ? "text-blue-700" : "text-gray-700"}`}
+            />
+          </div>
           <span
-            className={`transition-all duration-300 ease-in-out overflow-hidden whitespace-nowrap font-medium ${
+            className={`transition-[opacity,max-width] duration-300 ease-in-out overflow-hidden whitespace-nowrap font-medium ${
               collapsed ? "opacity-0 max-w-0" : "opacity-100 max-w-[180px]"
             } ${isActive ? "text-blue-700" : "text-gray-800"}`}
           >
