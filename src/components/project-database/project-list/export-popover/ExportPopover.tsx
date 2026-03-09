@@ -56,11 +56,11 @@ export function ExportPopover({
   >(null);
 
   useEffect(() => {
-    if (isOpen) {
-      onDateRangeChange?.(selectedRange, fromDate, toDate);
+    if (!isOpen || !onDateRangeChange) {
+      return;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen, selectedRange, fromDate, toDate]);
+    onDateRangeChange(selectedRange, fromDate, toDate);
+  }, [isOpen, selectedRange, fromDate, toDate, onDateRangeChange]);
 
   const resetState = () => {
     setSelectedRange("all");
@@ -70,14 +70,22 @@ export function ExportPopover({
     setIsOpen(false);
   };
 
-  const handleExportPdf = () => {
-    onExportPdf(selectedRange, fromDate, toDate);
-    resetState();
+  const handleExportPdf = async () => {
+    try {
+      await Promise.resolve(onExportPdf(selectedRange, fromDate, toDate));
+      resetState();
+    } catch (error) {
+      console.error("PDF Export failed:", error);
+    }
   };
 
-  const handleExportExcel = () => {
-    onExportExcel(selectedRange, fromDate, toDate);
-    resetState();
+  const handleExportExcel = async () => {
+    try {
+      await Promise.resolve(onExportExcel(selectedRange, fromDate, toDate));
+      resetState();
+    } catch (error) {
+      console.error("Excel Export failed:", error);
+    }
   };
 
   const displayCount =
@@ -222,8 +230,17 @@ export function ExportPopover({
               onClick={handleExportPdf}
               disabled={areButtonsDisabled || isExportingPdf}
             >
-              <FileText className="w-4 h-4" />
-              Export PDF
+              {isExportingPdf ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Exporting...
+                </>
+              ) : (
+                <>
+                  <FileText className="w-4 h-4" />
+                  Export PDF
+                </>
+              )}
             </Button>
             <Button
               className={`gap-1.5 h-10 text-[13px] font-semibold rounded-xl transition-all border cursor-pointer ${
@@ -234,8 +251,17 @@ export function ExportPopover({
               onClick={handleExportExcel}
               disabled={areButtonsDisabled || isExportingExcel}
             >
-              <FileSpreadsheet className="w-4 h-4" />
-              Export Excel
+              {isExportingExcel ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Exporting...
+                </>
+              ) : (
+                <>
+                  <FileSpreadsheet className="w-4 h-4" />
+                  Export Excel
+                </>
+              )}
             </Button>
           </div>
         </div>

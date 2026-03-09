@@ -3,7 +3,7 @@ import { toast } from "sonner";
 import { format } from "date-fns";
 import { pdf } from "@react-pdf/renderer";
 import writeXlsxFile from "write-excel-file/browser";
-import { projectExportService } from "@/services/project-export.service";
+import { projectExportService } from "@/services/project_export.service";
 import ProjectDatabasePDF from "@/components/project-database/export/ProjectDatabasePDF";
 import { DateRangeOption } from "@/components/project-database/project-list/export-popover";
 import {
@@ -41,7 +41,10 @@ export function useProjectExport() {
 
         try {
           const params = getExportParams(range, fromDate, toDate);
-          const rawData = await projectExportService.exportAllProjects(params);
+          const rawData = await projectExportService.exportAllProjects(
+            params,
+            controller.signal
+          );
           const data = filterByDateRange(rawData, range, fromDate, toDate);
           if (!controller.signal.aborted) {
             setFilteredCount(data?.length ?? 0);
@@ -107,6 +110,7 @@ export function useProjectExport() {
       toast.error(errorMessage, {
         id: toastId,
       });
+      throw error;
     } finally {
       setIsExportingPdf(false);
     }
@@ -129,6 +133,7 @@ export function useProjectExport() {
         toast.error("No projects found for the selected date range.", {
           id: toastId,
         });
+        setIsExportingExcel(false);
         return;
       }
 
@@ -153,6 +158,7 @@ export function useProjectExport() {
           ? error.message
           : "Failed to export Excel. Please try again.";
       toast.error(errorMessage, { id: toastId });
+      throw error;
     } finally {
       setIsExportingExcel(false);
     }

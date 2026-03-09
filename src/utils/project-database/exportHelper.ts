@@ -2,7 +2,7 @@ import { format, subMonths, subYears, startOfDay, endOfDay } from "date-fns";
 import {
   ExportProjectsParams,
   ProjectExportData,
-} from "@/services/project-export.service";
+} from "@/services/project_export.service";
 import { DateRangeOption } from "@/components/project-database/project-list/export-popover";
 import {
   formatBudgetWithPeso,
@@ -202,7 +202,6 @@ export const buildExcelRows = (
   dateRangeText: string
 ) => {
   const totalCols = EXCEL_SCHEMA.length;
-
   const makeSpannedRow = (
     value: string | null,
     style: Record<string, unknown> = {}
@@ -214,7 +213,6 @@ export const buildExcelRows = (
     const rest = Array.from({ length: totalCols - 1 }, () => null);
     return [first, ...rest];
   };
-
   const headerRows = [
     makeSpannedRow("Republic of the Philippines", {
       align: "center",
@@ -245,14 +243,12 @@ export const buildExcelRows = (
 
   const columnHeaderRow = EXCEL_SCHEMA.map((col, index) => {
     let styles: Record<string, unknown> = { ...cellBorder, ...thickTop };
-
     if (index === 0) {
       styles = { ...styles, ...thickLeft };
     }
     if (index === EXCEL_SCHEMA.length - 1) {
       styles = { ...styles, ...thickRight };
     }
-
     return {
       value: col.column,
       type: String,
@@ -279,7 +275,6 @@ export const buildExcelRows = (
       if (isLastRow) {
         styles = { ...styles, ...thickBottom };
       }
-
       return {
         value: col.value(item),
         type: String,

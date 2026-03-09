@@ -1,7 +1,5 @@
 import type { ApiPaginationMeta, ApiResponse } from "@/types/api";
 
-export const DEFAULT_SUCCESS_RATE = 70;
-
 // Type guard: Check if response is wrapped with data property
 export function isWrappedResponse<T>(body: unknown): body is { data: T } {
   return typeof body === "object" && body !== null && "data" in body;

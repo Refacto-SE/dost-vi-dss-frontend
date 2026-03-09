@@ -19,14 +19,18 @@ export interface ExportProjectsParams {
 }
 
 export async function exportAllProjects(
-  params: ExportProjectsParams
+  params: ExportProjectsParams,
+  signal?: AbortSignal
 ): Promise<ProjectExportData[]> {
   const response = await api.get<{
     success: boolean;
     statusCode: number;
     message: string;
     data: ProjectExportData[];
-  }>(API_ROUTES.PROJECT.EXPORT_ALL, { params });
+  }>(API_ROUTES.PROJECT.EXPORT_ALL, {
+    params,
+    signal,
+  });
 
   return response.data?.data || [];
 }

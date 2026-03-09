@@ -1,6 +1,6 @@
 import React from "react";
 import { Document, Image, Page, Text, View } from "@react-pdf/renderer";
-import type { ProjectExportData } from "@/services/project-export.service";
+import type { ProjectExportData } from "@/services/project_export.service";
 import {
   formatBudgetNumber,
   formatDateString,
