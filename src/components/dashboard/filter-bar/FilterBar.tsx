@@ -1,3 +1,5 @@
+"use client";
+
 import { Calendar } from "lucide-react";
 import {
   Button,
@@ -7,7 +9,7 @@ import {
   PopoverContent,
   PopoverTrigger,
   Calendar as CalendarComponent,
-} from "../../ui";
+} from "@/components/ui";
 import { useState } from "react";
 import { format, subDays, subMonths } from "date-fns";
 import {

@@ -13,9 +13,9 @@ import { FilterBar } from "./filter-bar";
 import { SectorPerformance } from "./sector-performance/SectorPerformance";
 import { TopStats } from "./success-rate-total-projects/TopStats";
 import { SelectorIndicator } from "./sector-performance/selector-indicator";
-import { useSuccessTrendPerMonth } from "@/hooks/dashboard/useSuccessTrendPerMonth";
-import { useSectorFactors } from "@/hooks/dashboard/useSectoractors";
-import { useSectorIndicators } from "@/hooks/dashboard/useSectorIndicators";
+import { useSuccessTrendPerMonth } from "@/hooks/dashboard/use-success-trend-per-month";
+import { useSectorFactors } from "@/hooks/dashboard/use-sector-factors";
+import { useSectorIndicators } from "@/hooks/dashboard/use-sector-indicators";
 
 export function Dashboard() {
   const { data, isLoading, isError, error, refetch, isFetching } =
@@ -29,8 +29,10 @@ export function Dashboard() {
   const [activeRange, setActiveRange] = useState("all");
   const [dateRange, setDateRange] = useState<{ from?: Date; to?: Date }>({});
 
-  const projectData: DashboardData[] = allDashboardData(data ?? []);
-  const sectorIndicators = useSectorIndicators(projectData);
+  const projectData: DashboardData[] = useMemo(
+    () => allDashboardData(data ?? []),
+    [data]
+  );
 
   const filteredProjectData = useMemo(() => {
     if (!dateRange.from || !dateRange.to) return projectData;
@@ -45,13 +47,19 @@ export function Dashboard() {
     });
   }, [projectData, dateRange]);
 
+  const sectorIndicators = useSectorIndicators(filteredProjectData);
   const activeSectorInfo =
     selectedSector !== "All Sectors"
       ? sectorIndicators.find((s) => s.sector === selectedSector) || null
       : null;
 
   const sectorFactors = useSectorFactors(filteredProjectData, selectedSector);
-  const recentProjects = filteredProjectData.slice(0, 5);
+  const recentProjects = [...filteredProjectData]
+    .sort(
+      (a, b) =>
+        new Date(b.evaluated_at).getTime() - new Date(a.evaluated_at).getTime()
+    )
+    .slice(0, 5);
 
   const { trend, resolved } = useSuccessTrendPerMonth(
     filteredProjectData,
@@ -66,12 +74,10 @@ export function Dashboard() {
     { value: "yearly", label: "Yearly" },
   ];
 
-  const filteredTrend = [...trend]
-    .sort((a, b) => new Date(a.period).getTime() - new Date(b.period).getTime())
-    .map((g) => ({
-      monthLabel: g.period,
-      rate: Number(g.average.toFixed(2)),
-    }));
+  const filteredTrend = trend.map((g) => ({
+    monthLabel: g.period,
+    rate: Number(g.average.toFixed(2)),
+  }));
 
   if (isLoading) {
     return <DashboardSkeleton />;
@@ -133,6 +139,7 @@ export function Dashboard() {
           selectedSector={selectedSector}
           activeSectorInfo={activeSectorInfo}
           projectData={filteredProjectData}
+          sector={sectorIndicators}
         />
       </div>
       <SectorPerformance

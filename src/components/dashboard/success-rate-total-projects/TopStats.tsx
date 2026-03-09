@@ -5,12 +5,14 @@ interface TopStatsProps {
   selectedSector: string;
   activeSectorInfo: SectorIndicatorData | null;
   projectData: DashboardData[];
+  sector: SectorIndicatorData[];
 }
 
 export function TopStats({
   selectedSector,
   activeSectorInfo,
   projectData,
+  sector,
 }: TopStatsProps) {
   const sectorProjects =
     selectedSector === "All Sectors"
@@ -27,6 +29,8 @@ export function TopStats({
       : null;
 
   const trendChange = activeSectorInfo ? activeSectorInfo.trend : 0;
+
+  const sectorCount = sector.length;
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -45,7 +49,7 @@ export function TopStats({
           activeSectorInfo ? activeSectorInfo.sector : "All Sectors"
         }
         totalProjects={totalProjects}
-        sectorCount={totalProjects}
+        sectorCount={sectorCount}
         overallTotal={overallTotal}
       />
     </div>

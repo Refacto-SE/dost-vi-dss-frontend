@@ -5,6 +5,7 @@ export interface SectorIndicatorData {
   trend: number;
 }
 
+// UI interface; mapping isolates future database schema changes
 export interface DashboardData {
   confidence_score: number;
   evaluated_at: string;
@@ -21,6 +22,7 @@ export interface SectionFactorsData {
   score: number;
 }
 
+// Raw database data interface; update fields here if database schema changes
 export interface DashboardDBFormat {
   confidence_score: number;
   evaluated_at: string;
@@ -33,7 +35,7 @@ export interface DashboardDBFormat {
   success_score: number;
 }
 
-// maps database data to UI format
+// Map database fields => UI format; update mapping logic here if database schema changes
 export function allDashboardData(
   rawData: DashboardDBFormat[]
 ): DashboardData[] {
