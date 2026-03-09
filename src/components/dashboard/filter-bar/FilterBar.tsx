@@ -122,8 +122,8 @@ export function FilterBar({
                       size="sm"
                       className={
                         activeRange === "custom"
-                          ? "bg-[#0033A0] text-white text-xs h-8"
-                          : "border-[#0033A0] text-[#0033A0] hover:bg-[#0033A0]/10 text-xs h-8"
+                          ? "bg-[#0033A0] text-white cursor-pointer text-xs h-8"
+                          : "border-[#0033A0] text-[#0033A0] cursor-pointer hover:bg-[#0033A0]/10 text-xs h-8"
                       }
                     >
                       <Calendar className="w-3 h-3 mr-1" />
@@ -178,7 +178,7 @@ export function FilterBar({
                           }}
                           disabled={!tempDateRange.from || !tempDateRange.to}
                           size="sm"
-                          className="bg-[#0033A0] hover:bg-[#0033A0]/90 text-xs h-8 px-6"
+                          className="bg-[#0033A0] cursor-pointer hover:bg-[#0033A0]/90 text-xs h-8 px-6"
                         >
                           Apply
                         </Button>

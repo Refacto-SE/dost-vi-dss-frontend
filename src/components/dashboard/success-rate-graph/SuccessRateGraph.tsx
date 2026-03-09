@@ -56,7 +56,7 @@ export function SuccessRateGraph({
                       opt.value as "auto" | "monthly" | "quarterly" | "yearly"
                     )
                   }
-                  className={`px-2.5 py-1 rounded-md text-xs transition-all ${
+                  className={`px-2.5 py-1 cursor-pointer rounded-md text-xs transition-all ${
                     trendViewOverride === opt.value
                       ? "bg-white text-[#0033A0] shadow-sm font-medium"
                       : "text-muted-foreground hover:text-foreground"
