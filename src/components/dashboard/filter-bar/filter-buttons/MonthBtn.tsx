@@ -10,8 +10,8 @@ export function MonthBtn({ activeRange, handleQuickDateRange }: BtnProps) {
         onClick={() => handleQuickDateRange("30days")}
         className={
           activeRange === "30days"
-            ? "bg-[#0033A0] text-white text-xs h-8"
-            : "border-[#0033A0]/30 text-[#0033A0] hover:bg-[#0033A0]/10 text-xs h-8"
+            ? "bg-[#0033A0] text-white cursor-pointer text-xs h-8"
+            : "border-[#0033A0]/30 text-[#0033A0] cursor-pointer hover:bg-[#0033A0]/10 text-xs h-8"
         }
       >
         30 Days
