@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { toast } from "sonner";
 import { useProjectsMinimal } from "../useProjectsMinimal";
 import { useEvaluationDetails } from "../useEvaluationDetails";
 import { useProjectSelection } from "@/stores";
@@ -27,6 +28,7 @@ export function useReconciledProjectSelection() {
   const { selectedProjectId, setSelectedProjectId } = useProjectSelection();
   const lastSelectedAtRef = useRef(0);
   const hasInitializedFromUrlRef = useRef(false);
+  const lastRecoverySourceIdRef = useRef<string | null>(null);
   const projectIdFromUrl = searchParams.get("projectId");
 
   const baseProjects = useMemo(
@@ -184,6 +186,19 @@ export function useReconciledProjectSelection() {
       recoverySelection !== undefined &&
       recoverySelection !== selectedProjectId
     ) {
+      if (
+        selectedProjectHydrationErrorStatus === 404 &&
+        selectedProjectId &&
+        lastRecoverySourceIdRef.current !== selectedProjectId
+      ) {
+        toast.info(
+          recoverySelection
+            ? `Project "${selectedProjectId}" was not found. We switched to the latest available project.`
+            : `Project "${selectedProjectId}" was not found and there are no projects available right now.`
+        );
+        lastRecoverySourceIdRef.current = selectedProjectId;
+      }
+
       setSelectedProjectId(recoverySelection);
     }
   }, [

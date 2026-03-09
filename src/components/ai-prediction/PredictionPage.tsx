@@ -2,8 +2,6 @@
 
 import { useMemo } from "react";
 import { Toaster } from "sonner";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { AlertCircle } from "lucide-react";
 import {
   useEvaluationDetails,
   useReconciledProjectSelection,
@@ -25,6 +23,7 @@ import { ContributionBar } from "./contribution-bar";
 import { AnalysisSummary } from "./project-analysis-summary";
 import { EvalFeedback } from "./evaluator-feedback-card";
 import { ButtonsGroup } from "./buttons-group";
+import { EvaluationErrorCard } from "@/components/evaluation/EvaluationErrorCard";
 
 /**
  * PredictionPage - Displays AI evaluation results with success predictions
@@ -36,7 +35,10 @@ export function PredictionPage() {
     data: evaluationResponse,
     isLoading,
     error,
+    refetch,
+    isFetching,
   } = useEvaluationDetails(reconciledProjectId);
+  const hasEvaluationError = Boolean(reconciledProjectId && error);
 
   const { selectedProject, contributingFactors, aiAnalysis } = useMemo(() => {
     if (!evaluationResponse?.data) {
@@ -82,7 +84,7 @@ export function PredictionPage() {
       )}
 
       {/* Show ProjectSelector only when projects exist */}
-      {!isLoadingProjects && hasProjects && (
+      {!isLoadingProjects && hasProjects && !hasEvaluationError && (
         <ProjectSelector
           projects={projects}
           isLoadingProjects={isLoadingProjects}
@@ -102,14 +104,20 @@ export function PredictionPage() {
           {!reconciledProjectId ? (
             <NoProjectSelectedState />
           ) : error ? (
-            <Alert className="border-destructive bg-red-50">
-              <AlertCircle className="w-4 h-4 text-destructive" />
-              <AlertDescription className="text-destructive">
-                <strong>Failed to load evaluation data.</strong>
-                <br />
-                {error.message}
-              </AlertDescription>
-            </Alert>
+            <EvaluationErrorCard
+              error={error}
+              onRetry={() => {
+                void refetch();
+              }}
+              isRetrying={isFetching}
+              projectSelector={
+                <ProjectSelector
+                  projects={projects}
+                  isLoadingProjects={isLoadingProjects}
+                  variant="plain"
+                />
+              }
+            />
           ) : isLoading || !selectedProject || !aiAnalysis ? (
             <PredictionContentSkeleton />
           ) : (
