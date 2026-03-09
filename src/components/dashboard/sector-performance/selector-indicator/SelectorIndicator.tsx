@@ -52,7 +52,7 @@ export function SelectorIndicator({
               >
                 {" "}
                 · {activeSectorInfo.trend > 0 ? "+" : ""}
-                {activeSectorInfo.trend}% trend
+                {activeSectorInfo.trend.toFixed(2)}% trend
               </span>
             )}
           </p>
