@@ -61,6 +61,7 @@ export function PredictionPdfDocument({
               Decision Support System
             </Text>
           </View>
+          <View style={styles.headerLogoSpacer} />
         </View>
 
         <View style={styles.horizontalLineMain} />

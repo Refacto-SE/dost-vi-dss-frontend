@@ -12,20 +12,18 @@ export const styles = StyleSheet.create({
   header: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center",
+    justifyContent: "space-between",
     marginBottom: 10,
   },
   headerLogoLeft: {
-    width: 60,
-    height: 60,
+    width: 55,
+    height: 55,
     objectFit: "contain",
-    marginRight: 15,
+    marginRight: 13,
   },
-  headerLogoRight: {
-    width: 75,
-    height: 60,
-    objectFit: "contain",
-    marginLeft: 15,
+  headerLogoSpacer: {
+    width: 68,
+    height: 55,
   },
   headerTextContainer: {
     alignItems: "center",
