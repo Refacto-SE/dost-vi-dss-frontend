@@ -41,11 +41,13 @@ export function UserManagement() {
   const [loadingUserIds, setLoadingUserIds] = useState<Set<string>>(new Set());
   const [newUser, setNewUser] = useState<SignupData>(INITIAL_USER_FORM_STATE);
 
+  const ITEMS_PER_PAGE = 5;
+
   const {
     data: usersData,
     error: usersError,
     isLoading: usersLoading,
-  } = useUsers(1, 1000, searchQuery);
+  } = useUsers(currentPage, ITEMS_PER_PAGE, searchQuery);
   const { data: summary, isLoading: summaryLoading } = useUserSummary();
   const createUserMutation = useCreateUser();
   const updateUserStatusMutation = useUpdateUserStatus();
@@ -58,7 +60,6 @@ export function UserManagement() {
   }, [usersError]);
 
   const users = useMemo(() => usersData?.users ?? [], [usersData?.users]);
-  const ITEMS_PER_PAGE = 5;
 
   const toTimestamp = (value?: string | null) => {
     if (!value) return Number.NaN;
@@ -205,31 +206,23 @@ export function UserManagement() {
     }
   };
 
-  const localPagination = useMemo(() => {
-    const totalCount = filteredAndSortedUsers.length;
-    const pageCount = Math.ceil(totalCount / ITEMS_PER_PAGE) || 1;
-
-    const safeCurrentPage = Math.min(currentPage, pageCount);
-
-    return {
-      page: safeCurrentPage,
-      limit: ITEMS_PER_PAGE,
-      itemCount: totalCount,
-      pageCount,
-      totalCount,
-      hasPreviousPage: safeCurrentPage > 1,
-      hasNextPage: safeCurrentPage < pageCount,
-    };
-  }, [filteredAndSortedUsers.length, currentPage]);
-  // Get only the users for the current page
-  const paginatedUsers = useMemo(() => {
-    const safeCurrentPage = Math.min(currentPage, localPagination.pageCount);
-    const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
-    return filteredAndSortedUsers.slice(
-      startIndex,
-      startIndex + ITEMS_PER_PAGE
+  // Use the pagination data returned directly from the backend
+  const serverPagination = useMemo(() => {
+    return (
+      usersData?.pagination || {
+        page: currentPage,
+        limit: ITEMS_PER_PAGE,
+        itemCount: 0,
+        pageCount: 1,
+        totalCount: 0,
+        hasPreviousPage: false,
+        hasNextPage: false,
+      }
     );
-  }, [filteredAndSortedUsers, currentPage, localPagination.pageCount]);
+  }, [usersData?.pagination, currentPage, ITEMS_PER_PAGE]);
+
+  // The users are already paginated by the API, so we just use the filtered/sorted result
+  const paginatedUsers = filteredAndSortedUsers;
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 ">
@@ -273,7 +266,7 @@ export function UserManagement() {
         onDelete={handleDeleteUser}
         currentPage={currentPage}
         onPageChange={handlePageChange}
-        pagination={localPagination}
+        pagination={serverPagination}
         isLoading={usersLoading}
         selectedRole={selectedRole}
         onRoleChange={(role) => {
