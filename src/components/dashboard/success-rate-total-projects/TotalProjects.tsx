@@ -1,32 +1,56 @@
 import { Card, CardContent } from "@/components/ui";
-import { DashboardData } from "@/types/dashboard";
 import { Building2 } from "lucide-react";
 
 interface TotalProjectProps {
-  totalProj: DashboardData;
+  selectedSector: string;
+  activeSectorLabel: string;
+  totalProjects: number;
+  sectorCount: number;
+  overallTotal: number;
 }
 
-export function TotalProjects({ totalProj }: TotalProjectProps) {
-  const { totalProjects } = totalProj.statsData;
-
+export function TotalProjects({
+  selectedSector,
+  activeSectorLabel,
+  totalProjects,
+  sectorCount,
+  overallTotal,
+}: TotalProjectProps) {
   return (
-    <Card>
-      <CardContent className="p-4">
-        <div className="flex items-center justify-between">
-          <div>
+    <div>
+      <Card>
+        <CardContent>
+          <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-muted-foreground">Total Projects</p>
-              <p className="text-2xl font-bold">{totalProjects}</p>
-              <p className="text-xs text-[#0033A0]">
-                All-time analyzed projects
+              <p className="text-sm text-muted-foreground">
+                {selectedSector === "All Sectors"
+                  ? "Total Projects"
+                  : activeSectorLabel}
               </p>
+              {totalProjects > 0 ? (
+                <>
+                  <p className="text-2xl font-bold">{totalProjects}</p>
+                  <p className="text-xs text-[#0033A0]">
+                    {selectedSector === "All Sectors"
+                      ? `Across ${sectorCount} priority sectors`
+                      : `Out of ${overallTotal} total`}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="text-xl font-bold text-[#0033A0]">
+                    No Data Available
+                  </p>
+                </>
+              )}
+            </div>
+
+            <div className="w-12 h-12 bg-[#FCD116]/20 rounded-lg flex items-center justify-center">
+              <Building2 className="w-6 h-6 text-[#FCD116]" />
             </div>
           </div>
-          <div className="w-12 h-12 bg-[#FCD116]/20 rounded-lg flex items-center justify-center">
-            <Building2 className="w-6 h-6 text-[#FCD116]" />
-          </div>
-        </div>
-      </CardContent>
-    </Card>
+        </CardContent>
+      </Card>
+    </div>
   );
 }

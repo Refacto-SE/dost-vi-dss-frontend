@@ -15,35 +15,51 @@ import {
   Tooltip,
   Cell,
 } from "recharts";
-import { BarChart3 } from "lucide-react";
-import { DashboardData } from "@/types/dashboard";
+import { BarChartHorizontal } from "lucide-react";
+import { SectionFactorsData } from "@/types/dashboard";
 
 interface TopFactorsProps {
-  factorsList: DashboardData;
+  factorsList: SectionFactorsData[];
+  selectedSector: string;
+  activeSectorInfo?: { sector: string } | null;
 }
 
-export function TopFactorsGraph({ factorsList }: TopFactorsProps) {
-  const formattedFactors = factorsList.topFactors.map((entry) => ({
-    ...entry,
-    impact: Number(entry.impact.toFixed(2)),
-  }));
-
+export function TopFactorsBarGraph({
+  factorsList,
+  selectedSector,
+  activeSectorInfo,
+}: TopFactorsProps) {
+  const formattedFactors = factorsList.map((entry) => {
+    const impactNum = Number(entry.score);
+    return {
+      factor: entry.factor_name,
+      impact:
+        typeof impactNum === "number" && !isNaN(impactNum)
+          ? Number(impactNum.toFixed(2))
+          : 0,
+    };
+  });
   return (
     <div>
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-[#0033A0]" />
+            <BarChartHorizontal className="w-5 h-5 text-[#0033A0]" />
             Top Success Factors
           </CardTitle>
           <CardDescription>
-            Average factor scores across all successful projects
+            {selectedSector === "All Sectors"
+              ? "Factors with highest impact on project success"
+              : `Factor performance for ${
+                  activeSectorInfo?.sector || selectedSector
+                }`}
           </CardDescription>
         </CardHeader>
+
         <CardContent>
           {formattedFactors.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-[300px] text-muted-foreground">
-              <BarChart3 className="w-15 h-15 mb-2 text-[#0033A0]" />
+              <BarChartHorizontal className="w-15 h-15 mb-2 text-[#0033A0]" />
               <p className="text-xl font-bold">No Factors Available</p>
             </div>
           ) : (
@@ -51,7 +67,7 @@ export function TopFactorsGraph({ factorsList }: TopFactorsProps) {
               <BarChart
                 data={formattedFactors}
                 layout="vertical"
-                margin={{ left: 10, right: 10 }}
+                margin={{ left: -40, right: 10 }}
               >
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis type="number" domain={[0, 100]} />
@@ -65,8 +81,8 @@ export function TopFactorsGraph({ factorsList }: TopFactorsProps) {
                   formatter={(value) => [`${value}%`, "Average Score"]}
                   contentStyle={{ fontSize: "12px" }}
                 />
-                <Bar dataKey="impact" fill="#0033A0" radius={[0, 4, 4, 0]}>
-                  {factorsList.topFactors.map((entry, index) => (
+                <Bar dataKey="impact" radius={[0, 4, 4, 0]}>
+                  {formattedFactors.map((entry, index) => (
                     <Cell
                       key={`cell-${index}`}
                       fill={
