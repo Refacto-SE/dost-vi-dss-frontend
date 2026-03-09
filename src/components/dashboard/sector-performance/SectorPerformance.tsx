@@ -182,12 +182,6 @@ export function SectorPerformance({
                     </div>
                   );
                 })}
-
-                {filteredSectors.length === 0 && (
-                  <div className="py-8 text-center text-sm text-muted-foreground">
-                    No sectors matching `&quot;`{sectorSearch} `&quot;`
-                  </div>
-                )}
               </>
             )}
           </div>

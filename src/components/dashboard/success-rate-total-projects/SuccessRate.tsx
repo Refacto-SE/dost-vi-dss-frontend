@@ -42,7 +42,7 @@ export function SuccessRate({
                       className={`w-3 h-3 ${trendChange < 0 ? "rotate-180" : ""}`}
                     />
                     {trendChange >= 0 ? "+" : ""}
-                    {trendChange.toFixed(2)}% from last month
+                    {trendChange.toFixed(2)}% from last period
                   </p>
                 </>
               ) : (
