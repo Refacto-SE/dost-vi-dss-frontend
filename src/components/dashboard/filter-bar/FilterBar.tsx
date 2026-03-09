@@ -163,12 +163,25 @@ export function FilterBar({
                         </div>
                       </div>
                       <div className="flex items-center justify-between gap-3">
-                        <p className="text-xs text-muted-foreground">
-                          {tempDateRange.from && tempDateRange.to
-                            ? `${format(tempDateRange.from, "MMM dd, yyyy")} – ${format(tempDateRange.to, "MMM dd, yyyy")}`
-                            : tempDateRange.from
-                              ? `${format(tempDateRange.from, "MMM dd, yyyy")} – Select end date`
-                              : "Select date range"}
+                        <p className="text-xs">
+                          {tempDateRange.from && tempDateRange.to ? (
+                            tempDateRange.from > tempDateRange.to ? (
+                              <span className="text-red-500">
+                                End Date cannot be earlier than the Start Date
+                              </span>
+                            ) : (
+                              `${format(tempDateRange.from, "MMM dd, yyyy")} – ${format(
+                                tempDateRange.to,
+                                "MMM dd, yyyy"
+                              )}`
+                            )
+                          ) : tempDateRange.from ? (
+                            `${format(tempDateRange.from, "MMM dd, yyyy")} – Select end date`
+                          ) : (
+                            <span className="text-muted-foreground">
+                              Select date range
+                            </span>
+                          )}
                         </p>
                         <Button
                           onClick={() => {
@@ -176,7 +189,11 @@ export function FilterBar({
                             setShowCustomCalendar(false);
                             setActiveRange("custom");
                           }}
-                          disabled={!tempDateRange.from || !tempDateRange.to}
+                          disabled={
+                            !tempDateRange.from ||
+                            !tempDateRange.to ||
+                            tempDateRange.from > tempDateRange.to
+                          }
                           size="sm"
                           className="bg-[#0033A0] cursor-pointer hover:bg-[#0033A0]/90 text-xs h-8 px-6"
                         >
