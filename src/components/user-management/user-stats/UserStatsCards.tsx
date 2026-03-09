@@ -59,29 +59,32 @@ export function UserStatsCards({
           const Icon = stat.icon;
 
           return (
-            <div key={stat.key} className="flex items-center gap-4 p-6 lg:p-7">
+            <div
+              key={stat.key}
+              className="flex items-center gap-5 px-3 py-2.5 lg:px-5 lg:py-4"
+            >
               <div
                 className={[
-                  "flex h-12 w-12 items-center justify-center rounded-xl",
+                  "flex h-9 w-9 items-center justify-center rounded-xl",
                   "shadow-sm ring-1 ring-black/5",
                   stat.iconBgClass,
                 ].join(" ")}
               >
-                <Icon className="h-6 w-6 text-white" aria-hidden="true" />
+                <Icon className="h-5 w-5 text-white" aria-hidden="true" />
               </div>
 
               <div className="min-w-0">
                 <div className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
                   {stat.label}
                 </div>
-                <div className="mt-1 text-4xl font-semibold leading-none text-foreground">
+                <div className="mt-1 text-2xl font-semibold leading-none text-foreground">
                   {isLoading ? (
-                    <Skeleton className="h-10 w-10" />
+                    <Skeleton className="h-5 w-5" />
                   ) : (
                     stat.value.toLocaleString()
                   )}
                 </div>
-                <div className="mt-2 text-xs text-muted-foreground">
+                <div className="mt-1 text-[13px] text-muted-foreground">
                   {stat.subtitle}
                 </div>
               </div>

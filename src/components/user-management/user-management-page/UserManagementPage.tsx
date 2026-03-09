@@ -9,6 +9,7 @@ import { SignupData } from "@/types/auth/auth.types";
 import {
   useCreateUser,
   useDeleteUser,
+  usePersistedPageParam,
   useUpdateUserStatus,
   useUsers,
   useUserSummary,
@@ -21,10 +22,18 @@ import {
   isPasswordValid,
   calculateUsersSummary,
 } from "@/utils/user-management";
+import {
+  UserRoleFilter,
+  UserStatusFilter,
+  UserSortOption,
+} from "@/types/user-management/user.type";
 
 export function UserManagement() {
   const [searchQuery, setSearchQuery] = useState("");
-  const [currentPage, setCurrentPage] = useState(1);
+  const { currentPage, handlePageChange } = usePersistedPageParam("page");
+  const [selectedRole, setSelectedRole] = useState<UserRoleFilter>("all");
+  const [selectedStatus, setSelectedStatus] = useState<UserStatusFilter>("all");
+  const [selectedSort, setSelectedSort] = useState<UserSortOption>("name-asc");
   const [isAddUserOpen, setIsAddUserOpen] = useState(false);
   const [pendingVerificationUserIds, setPendingVerificationUserIds] = useState<
     string[]
@@ -32,11 +41,13 @@ export function UserManagement() {
   const [loadingUserIds, setLoadingUserIds] = useState<Set<string>>(new Set());
   const [newUser, setNewUser] = useState<SignupData>(INITIAL_USER_FORM_STATE);
 
+  const ITEMS_PER_PAGE = 5;
+
   const {
     data: usersData,
     error: usersError,
     isLoading: usersLoading,
-  } = useUsers(currentPage, 5, searchQuery);
+  } = useUsers(currentPage, ITEMS_PER_PAGE, searchQuery);
   const { data: summary, isLoading: summaryLoading } = useUserSummary();
   const createUserMutation = useCreateUser();
   const updateUserStatusMutation = useUpdateUserStatus();
@@ -49,7 +60,69 @@ export function UserManagement() {
   }, [usersError]);
 
   const users = useMemo(() => usersData?.users ?? [], [usersData?.users]);
-  const pagination = usersData?.pagination;
+
+  const toTimestamp = (value?: string | null) => {
+    if (!value) return Number.NaN;
+
+    const normalized = value.includes(" ") ? value.replace(" ", "T") : value;
+    return new Date(normalized).getTime();
+  };
+
+  const filteredAndSortedUsers = useMemo(() => {
+    const filteredUsers = users.filter((user) => {
+      const matchesRole = selectedRole === "all" || user.role === selectedRole;
+      const matchesStatus =
+        selectedStatus === "all" || user.status === selectedStatus;
+
+      return matchesRole && matchesStatus;
+    });
+
+    const usersWithIndex = filteredUsers.map((user, index) => ({
+      user,
+      index,
+    }));
+
+    return [...usersWithIndex]
+      .sort((left, right) => {
+        const leftCreated = toTimestamp(left.user.created_at);
+        const rightCreated = toTimestamp(right.user.created_at);
+        const leftHasCreated = Number.isFinite(leftCreated) && leftCreated > 0;
+        const rightHasCreated =
+          Number.isFinite(rightCreated) && rightCreated > 0;
+
+        const compareByDate = (direction: "asc" | "desc") => {
+          if (leftHasCreated && rightHasCreated) {
+            return direction === "asc"
+              ? leftCreated - rightCreated
+              : rightCreated - leftCreated;
+          }
+
+          if (leftHasCreated !== rightHasCreated) {
+            return leftHasCreated ? -1 : 1;
+          }
+          return direction === "asc"
+            ? left.index - right.index
+            : right.index - left.index;
+        };
+
+        switch (selectedSort) {
+          case "name-desc":
+            return right.user.name.localeCompare(left.user.name);
+          case "created-desc":
+            return compareByDate("desc");
+          case "created-asc":
+            return compareByDate("asc");
+          case "evaluations-desc":
+            return right.user.evaluations - left.user.evaluations;
+          case "evaluations-asc":
+            return left.user.evaluations - right.user.evaluations;
+          case "name-asc":
+          default:
+            return left.user.name.localeCompare(right.user.name);
+        }
+      })
+      .map(({ user }) => user);
+  }, [users, selectedRole, selectedSort, selectedStatus]);
 
   const fallbackSummary = useMemo(() => calculateUsersSummary(users), [users]);
 
@@ -94,7 +167,7 @@ export function UserManagement() {
 
     setLoadingUserIds((prev) => new Set(prev).add(userId));
     try {
-      const nextStatus = user.status === "active" ? "SUSPENDED" : "ACTIVE";
+      const nextStatus = user.status === "active" ? "DEACTIVATED" : "ACTIVE";
       await updateUserStatusMutation.mutateAsync({
         userId,
         status: nextStatus,
@@ -133,12 +206,30 @@ export function UserManagement() {
     }
   };
 
+  // Use the pagination data returned directly from the backend
+  const serverPagination = useMemo(() => {
+    return (
+      usersData?.pagination || {
+        page: currentPage,
+        limit: ITEMS_PER_PAGE,
+        itemCount: 0,
+        pageCount: 1,
+        totalCount: 0,
+        hasPreviousPage: false,
+        hasNextPage: false,
+      }
+    );
+  }, [usersData?.pagination, currentPage, ITEMS_PER_PAGE]);
+
+  // The users are already paginated by the API, so we just use the filtered/sorted result
+  const paginatedUsers = filteredAndSortedUsers;
+
   return (
     <div className="max-w-5xl mx-auto space-y-6 ">
       {/* Header */}
       <div className="flex items-center justify-between mt-7">
         <div>
-          <h1 className="text-3xl font-bold text-[#0033A0]">User Management</h1>
+          <h1 className="text-3xl font-bold text-primary">User Management</h1>
           <p className="text-muted-foreground">
             Manage system users and permissions
           </p>
@@ -163,20 +254,32 @@ export function UserManagement() {
 
       {/* Users List */}
       <UserList
-        users={users}
+        users={paginatedUsers}
         pendingVerificationUserIds={pendingVerificationUserIds}
         loadingUserIds={loadingUserIds}
         searchQuery={searchQuery}
         onSearchQueryChange={(query) => {
           setSearchQuery(query);
-          setCurrentPage(1); // Reset to first page on search
+          handlePageChange(1); // Reset to first page on search
         }}
         onToggleStatus={handleToggleStatus}
         onDelete={handleDeleteUser}
         currentPage={currentPage}
-        onPageChange={setCurrentPage}
-        pagination={pagination}
+        onPageChange={handlePageChange}
+        pagination={serverPagination}
         isLoading={usersLoading}
+        selectedRole={selectedRole}
+        onRoleChange={(role) => {
+          setSelectedRole(role);
+          handlePageChange(1);
+        }}
+        selectedStatus={selectedStatus}
+        onStatusChange={(status) => {
+          setSelectedStatus(status);
+          handlePageChange(1);
+        }}
+        selectedSort={selectedSort}
+        onSortChange={setSelectedSort}
       />
     </div>
   );

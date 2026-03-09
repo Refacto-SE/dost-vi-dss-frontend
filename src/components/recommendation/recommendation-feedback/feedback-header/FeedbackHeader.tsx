@@ -39,7 +39,7 @@ export function FeedbackHeader({
             <Button
               variant="outline"
               size="default"
-              className="border-accent text-yellow-900 hover:bg-accent/5"
+              className="border-accent text-yellow-900 cursor-pointer hover:bg-accent/5"
             >
               {feedbackOpen ? (
                 <>
