@@ -5,7 +5,6 @@ import {
   CardHeader,
   CardTitle,
   Label,
-  Separator,
 } from "@/components/ui";
 import { PasswordInput } from "@/components/auth/change-password/PasswordInput";
 import { PasswordData } from "@/types/settings";
