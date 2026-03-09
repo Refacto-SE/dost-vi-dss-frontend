@@ -26,7 +26,7 @@ import { RecommendationFeedback } from "@/components/recommendation/recommendati
  */
 export function RecommendationPage() {
   const router = useRouter();
-  const { hasProjects, isLoadingProjects, reconciledProjectId } =
+  const { projects, hasProjects, isLoadingProjects, reconciledProjectId } =
     useReconciledProjectSelection();
   const {
     data: evaluationResponse,
@@ -57,7 +57,12 @@ export function RecommendationPage() {
   }, [evaluationResponse, reconciledProjectId]);
 
   const onNavigate = (page: "prediction" | "reports") => {
-    router.push(page === "prediction" ? "/prediction" : "/reports");
+    const targetPath = page === "prediction" ? "/prediction" : "/reports";
+    const destination = reconciledProjectId
+      ? `${targetPath}?projectId=${encodeURIComponent(reconciledProjectId)}`
+      : targetPath;
+
+    router.push(destination);
   };
 
   return (
@@ -87,7 +92,12 @@ export function RecommendationPage() {
       )}
 
       {/* Show ProjectSelector only when projects exist */}
-      {!isLoadingProjects && hasProjects && <ProjectSelector />}
+      {!isLoadingProjects && hasProjects && (
+        <ProjectSelector
+          projects={projects}
+          isLoadingProjects={isLoadingProjects}
+        />
+      )}
 
       {/* Empty State - show when no projects exist */}
       {!isLoadingProjects && !hasProjects && (

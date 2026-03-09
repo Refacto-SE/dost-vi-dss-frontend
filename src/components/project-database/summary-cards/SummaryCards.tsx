@@ -39,7 +39,7 @@ export function SummaryCards({
             <div>
               <div className="text-3xl font-bold text-primary leading-tight">
                 {isLoading ? (
-                  <Skeleton className="h-7 w-8 rounded-md" />
+                  <Skeleton className="h-7 w-8 rounded-md bg-primary/20" />
                 ) : (
                   ongoingCount
                 )}
@@ -67,7 +67,7 @@ export function SummaryCards({
             <div>
               <div className="text-3xl font-bold text-emerald-600 leading-tight">
                 {isLoading ? (
-                  <Skeleton className="h-7 w-8 rounded-md" />
+                  <Skeleton className="h-7 w-8 rounded-md bg-emerald-100" />
                 ) : (
                   graduatedCount
                 )}
@@ -96,7 +96,7 @@ export function SummaryCards({
             <div>
               <div className="text-3xl font-bold text-amber-500 leading-tight">
                 {isLoading ? (
-                  <Skeleton className="h-7 w-8 rounded-md" />
+                  <Skeleton className="h-7 w-8 rounded-md bg-amber-100" />
                 ) : (
                   terminatedCount
                 )}
@@ -124,7 +124,7 @@ export function SummaryCards({
             <div>
               <div className="text-3xl font-bold text-destructive leading-tight">
                 {isLoading ? (
-                  <Skeleton className="h-7 w-8 rounded-md" />
+                  <Skeleton className="h-7 w-8 rounded-md bg-destructive/20" />
                 ) : (
                   withdrawnCount
                 )}

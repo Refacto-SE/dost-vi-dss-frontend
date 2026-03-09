@@ -6,15 +6,7 @@ import { toast } from "sonner";
 import { InfoCardHeader } from "./InfoCardHeader";
 import { InfoCardFooter } from "./InfoCardFooter";
 import { InfoCardFields } from "./InfoCardFields";
-
-const MOCK_SECTORS = [
-  "Agriculture",
-  "Technology",
-  "Health",
-  "Education",
-  "Infrastructure",
-  "Energy",
-];
+import { SECTOR_OPTIONS } from "@/constant/ai-prediction";
 
 interface ProjectInfoProps {
   selectedProject: ProjectProposal;
@@ -152,15 +144,8 @@ export function ProjectInfo({ selectedProject }: ProjectInfoProps) {
     <Card
       className={`lg:col-span-2 border-primary/20 transition-all duration-200 h-full flex flex-col ${
         isEditing ? "ring-2 ring-accent" : ""
-      } relative`}
+      }`}
     >
-      {isPending && (
-        <div className="absolute inset-0 z-10 rounded-lg bg-white/70 backdrop-blur-sm flex items-center justify-center">
-          <div className="text-sm font-medium text-gray-700">
-            Saving changes...
-          </div>
-        </div>
-      )}
       <InfoCardHeader isEditing={isEditing} onEditClick={handleEditClick} />
       <CardContent className="space-y-4 pt-2 grow flex flex-col">
         <InfoCardFields
@@ -168,7 +153,7 @@ export function ProjectInfo({ selectedProject }: ProjectInfoProps) {
           selectedProject={selectedProject}
           formData={formData}
           maxLengths={MAX_LENGTHS}
-          sectors={MOCK_SECTORS}
+          sectors={[...SECTOR_OPTIONS]}
           onChange={handleChange}
           onBudgetChange={handleBudgetChange}
           onSectorChange={(val) =>

@@ -30,15 +30,17 @@ export function ChangePassword({
   return (
     <div className="w-1/2">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-[#0033A0]">
+        <CardTitle className="flex items-center gap-2 text-[#0033A0] mt-2 mb-5">
           <Lock className="w-5 h-5" />
           Change Password
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="max-w-md space-y-4">
-          <div>
-            <Label htmlFor="current-password">Current Password</Label>
+          <div className="mb-10">
+            <Label htmlFor="current-password" className="mb-1">
+              Current Password
+            </Label>
             <Input
               id="current-password"
               type="password"
@@ -51,8 +53,10 @@ export function ChangePassword({
               }
             />
           </div>
-          <div>
-            <Label htmlFor="new-password">New Password</Label>
+          <div className="mt-6">
+            <Label htmlFor="new-password" className="mb-1">
+              New Password
+            </Label>
             <Input
               id="new-password"
               type="password"
@@ -106,8 +110,10 @@ export function ChangePassword({
               </ul>
             )}
           </div>
-          <div>
-            <Label htmlFor="confirm-password">Confirm New Password</Label>
+          <div className="mb-10">
+            <Label htmlFor="confirm-password" className="mb-1">
+              Confirm New Password
+            </Label>
             <Input
               id="confirm-password"
               type="password"
@@ -129,7 +135,7 @@ export function ChangePassword({
           <Button
             onClick={() => handleChangePassword(passwordData, setPasswordData)}
             disabled={isPending}
-            className="w-full bg-[#0033A0] hover:bg-[#0033A0]/90"
+            className="w-full bg-[#0033A0] hover:bg-[#0033A0]/90 cursor-pointer"
           >
             <Lock className="w-4 h-4 mr-2" />
             {isPending ? "Changing..." : "Change Password"}

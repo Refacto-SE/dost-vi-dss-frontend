@@ -1,12 +1,16 @@
 import React from "react";
 import { Label } from "@/components/ui/label";
-import { Upload, CheckCircle } from "lucide-react";
+import { Upload, CheckCircle, AlertCircle } from "lucide-react";
+
+const MAX_FILE_SIZE_MB = 35;
+const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
 
 interface FileUploadFieldProps {
   id: string;
   label: string;
   file?: File;
   onFileChange: (file: File) => void;
+  onError?: (hasError: boolean, message: string) => void;
   disabled?: boolean;
 }
 
@@ -15,54 +19,73 @@ export function FileUploadField({
   label,
   file,
   onFileChange,
+  onError,
   disabled = false,
 }: FileUploadFieldProps) {
   const [error, setError] = React.useState<string | null>(null);
+  const [displayFile, setDisplayFile] = React.useState<File | undefined>(
+    undefined
+  );
+
+  const shownFile = displayFile ?? file;
 
   return (
     <div className="space-y-3">
       <Label className="text-base">{label}</Label>
       <label
         htmlFor={id}
-        className={`block border-2 border-dashed border-primary/30 rounded-lg p-6 transition-all duration-200 ${
-          disabled
-            ? "opacity-60 cursor-not-allowed bg-gray-50"
-            : "hover:border-primary hover:bg-primary/5 cursor-pointer"
-        }`}
+        className={`block border-2 border-dashed rounded-lg p-6 transition-all duration-200 ${
+          error
+            ? "border-red-400 bg-red-50/30"
+            : "border-primary/30 hover:border-primary hover:bg-primary/5"
+        } ${disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer"}`}
       >
         <div className="flex flex-col items-center gap-3">
-          <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
-            <Upload className="w-6 h-6 text-primary" />
+          <div
+            className={`w-12 h-12 rounded-full flex items-center justify-center ${
+              error ? "bg-red-100" : "bg-primary/10"
+            }`}
+          >
+            <Upload
+              className={`w-6 h-6 ${error ? "text-red-500" : "text-primary"}`}
+            />
           </div>
-          <span className="block px-4 py-2 text-primary text-center">
-            {file ? file.name : "Choose File"}
+          <span
+            className={`block px-4 py-2 text-center ${error ? "text-red-600" : "text-primary"}`}
+          >
+            {shownFile ? shownFile.name : "Choose File"}
           </span>
-          <div aria-live="polite" aria-atomic="true" className="sr-only">
-            {error && <span>{error}</span>}
-          </div>
         </div>
-        {file && (
-          <div className="mt-4 flex items-center gap-2 text-green-600 bg-green-50 p-3 rounded-lg">
-            <CheckCircle className="w-5 h-5" />
-            <span className="text-sm font-medium flex-1">{file.name}</span>
+        {shownFile && (
+          <div
+            className={`mt-4 flex items-center gap-2 p-3 rounded-lg ${
+              error ? "text-red-600 bg-red-50" : "text-green-600 bg-green-50"
+            }`}
+          >
+            {error ? (
+              <AlertCircle className="w-5 h-5 shrink-0" />
+            ) : (
+              <CheckCircle className="w-5 h-5 shrink-0" />
+            )}
+            <span className="text-sm font-medium flex-1">{shownFile.name}</span>
           </div>
         )}
         <input
           type="file"
           accept=".pdf,.docx"
           onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (file) {
-              const maxSizeInMB = 35; // Maximum file size
-              const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
-              if (file.size > maxSizeInBytes) {
-                setError(
-                  `File size exceeds ${maxSizeInMB}MB. Please upload a smaller file.`
-                );
+            const selected = e.target.files?.[0];
+            if (selected) {
+              setDisplayFile(selected);
+              if (selected.size > MAX_FILE_SIZE_BYTES) {
+                const msg = `File exceeds the ${MAX_FILE_SIZE_MB}MB size limit`;
+                setError(msg);
+                onError?.(true, msg);
                 return;
               }
-              setError(null); // Clear error if file is valid
-              onFileChange(file);
+              setError(null);
+              onError?.(false, "");
+              onFileChange(selected);
             }
           }}
           className="hidden"

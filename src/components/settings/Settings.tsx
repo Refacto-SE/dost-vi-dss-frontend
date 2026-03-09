@@ -141,7 +141,7 @@ export function Settings() {
           {isAdmin && (
             <TabsTrigger
               value="general"
-              className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white"
+              className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white cursor-pointer"
             >
               <SlidersIcon className="w-4 h-4" />
               General
@@ -149,14 +149,14 @@ export function Settings() {
           )}
           <TabsTrigger
             value="profile"
-            className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white"
+            className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white cursor-pointer"
           >
             <User className="w-4 h-4" />
             Profile
           </TabsTrigger>
           <TabsTrigger
             value="security"
-            className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white"
+            className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white cursor-pointer"
           >
             <Shield className="w-4 h-4" />
             Security

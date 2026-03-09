@@ -10,6 +10,8 @@ export interface SimpleDatabasePageProps {
   onNavigate: (page: string) => void;
 }
 
+export type StatusCounts = Record<ProjectStatus, number>;
+
 export interface ConfirmDialogState {
   open: boolean;
   projectId: string;
@@ -40,6 +42,7 @@ export interface ProjectListItem {
 }
 
 export interface GetProjectsParams {
+  search?: string;
   status?: "INPROGRESS" | "TERMINATED" | "GRADUATED" | "WITHDRAWN";
   proponent_id?: string;
   page?: number;

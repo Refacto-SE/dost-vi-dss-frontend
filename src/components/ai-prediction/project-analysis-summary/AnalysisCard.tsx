@@ -41,7 +41,7 @@ export function AnalysisCard({
     <div
       className={`flex gap-3 p-4 rounded-lg border ${styles.bg} ${styles.border}`}
     >
-      <div className="flex-shrink-0">
+      <div className="shrink-0">
         <div
           className={`w-5 h-5 rounded-full flex items-center justify-center ${styles.circle}`}
         >

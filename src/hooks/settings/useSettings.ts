@@ -6,6 +6,7 @@ import {
   patchSettingsProfile,
   patchSettingsSecurity,
 } from "@/services/settings.service";
+import { userKeys } from "../user-management";
 
 // FETCH
 export function useSettingsGeneral() {
@@ -37,6 +38,7 @@ export function usePatchSettingsProfile() {
     mutationFn: patchSettingsProfile,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["settingsProfile"] });
+      queryClient.invalidateQueries({ queryKey: userKeys.lists() });
     },
   });
 }
