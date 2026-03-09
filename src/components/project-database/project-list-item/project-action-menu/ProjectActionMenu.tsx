@@ -13,11 +13,13 @@ import {
 interface ProjectActionMenuProps {
   onExport: () => void;
   onDelete: () => void;
+  isExporting: boolean;
 }
 
 export function ProjectActionMenu({
   onExport,
   onDelete,
+  isExporting = false,
 }: ProjectActionMenuProps) {
   return (
     <DropdownMenu>
@@ -32,9 +34,19 @@ export function ProjectActionMenu({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={onExport} className="cursor-pointer">
+        <DropdownMenuItem
+          onClick={(e) => {
+            if (isExporting) {
+              e.preventDefault();
+              return;
+            }
+            onExport();
+          }}
+          className={`cursor-pointer ${isExporting ? "opacity-50 cursor-not-allowed" : ""}`}
+          disabled={isExporting}
+        >
           <Download className="w-4 h-4 mr-2 text-slate-400" />
-          Export Project
+          {isExporting ? "Exporting..." : "Export Project"}
         </DropdownMenuItem>
         <DropdownMenuItem onClick={onDelete} className="cursor-pointer">
           <Trash2 className="w-4 h-4 mr-2 text-red-400" />

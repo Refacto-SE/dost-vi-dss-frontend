@@ -23,6 +23,8 @@ import {
   PaginationPrevious,
   PaginationEllipsis,
 } from "@/components/ui/pagination";
+import { ExportPopover } from "@/components/project-database/project-list/export-popover";
+import { useProjectExport } from "@/hooks/project-database/useProjectExport";
 
 interface ProjectListProps {
   projects: ProjectListItem[];
@@ -63,6 +65,16 @@ export function ProjectList({
   onNavigate,
   currentStatus,
 }: ProjectListProps) {
+  const {
+    exportToPdf,
+    exportToExcel,
+    isExportingPdf,
+    isExportingExcel,
+    fetchExportCount,
+    filteredCount,
+    isFetchingCount,
+  } = useProjectExport();
+
   if (isLoading) {
     return (
       <Card className="shadow-md max-w-5xl mx-auto">
@@ -144,9 +156,21 @@ export function ProjectList({
           <CardTitle className=" text-lg font-bold text-primary">
             Project Proposals
           </CardTitle>
-          <CardDescription className="text-right">
-            {itemCount} on this page • {totalAllProjects} total
-          </CardDescription>
+          <div className="flex items-center gap-4">
+            <CardDescription className="text-right">
+              {itemCount} on this page • {totalAllProjects} total
+            </CardDescription>
+            <ExportPopover
+              totalProjects={totalAllProjects}
+              onExportPdf={exportToPdf}
+              onExportExcel={exportToExcel}
+              isExportingPdf={isExportingPdf}
+              isExportingExcel={isExportingExcel}
+              onDateRangeChange={fetchExportCount}
+              filteredCount={filteredCount}
+              isFetchingCount={isFetchingCount}
+            />
+          </div>
         </div>
       </CardHeader>
       <CardContent>

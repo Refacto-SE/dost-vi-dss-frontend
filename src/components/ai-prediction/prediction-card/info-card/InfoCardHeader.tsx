@@ -35,7 +35,7 @@ export function InfoCardHeader({
           <TooltipButton
             tooltip="Edit project summary"
             onClick={onEditClick}
-            className="h-8 w-8 p-0"
+            className="h-8 w-8 p-0 cursor-pointer"
           >
             <Edit className="w-4 h-4 text-primary" />
           </TooltipButton>

@@ -14,6 +14,7 @@ import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
 import { useDeleteProject } from "@/hooks/project-database";
 import { ProjectInfoGrid } from "@/components/project-database/project-list-item/project-grid";
 import { ProjectActionMenu } from "@/components/project-database/project-list-item/project-action-menu";
+import { useIndividualProjectExport } from "@/hooks/export";
 
 interface ProjectListItemProps {
   project: ProjectListItemType;
@@ -33,6 +34,7 @@ export function ProjectListItemComponent({
   const { setSelectedProjectId } = useProjectSelection();
   const deleteProject = useDeleteProject();
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const { exportProjectPdf, isExporting } = useIndividualProjectExport();
 
   const successRate =
     typeof project.overall_success_rate === "number"
@@ -52,10 +54,6 @@ export function ProjectListItemComponent({
       console.error("Failed to delete project:", error);
       toast.error("Failed to delete project. Please try again.");
     }
-  };
-
-  const handleExport = () => {
-    // TODO: Add export logic here
   };
 
   return (
@@ -88,8 +86,9 @@ export function ProjectListItemComponent({
             View Details
           </Button>
           <ProjectActionMenu
-            onExport={handleExport}
+            onExport={() => exportProjectPdf(project?.id)}
             onDelete={() => setIsDeleteDialogOpen(true)}
+            isExporting={isExporting}
           />
         </div>
       </div>

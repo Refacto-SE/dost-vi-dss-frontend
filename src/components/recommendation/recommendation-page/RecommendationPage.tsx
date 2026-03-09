@@ -6,7 +6,11 @@ import {
   useEvaluationDetails,
   useReconciledProjectSelection,
 } from "@/hooks/evaluation";
-import { adaptEvaluationToRecommendations } from "@/utils/evaluation";
+import {
+  adaptEvaluationToRecommendations,
+  adaptEvaluationToProjectProposal,
+  adaptAnalysisSummary,
+} from "@/utils/evaluation";
 import {
   NoProjectSelectedState,
   NoProjectsEmptyState,
@@ -19,6 +23,7 @@ import { RecommendationsList } from "@/components/recommendation/recommendations
 import { AISummarySection } from "@/components/recommendation/ai-summary-section";
 import { RecommendationFeedback } from "@/components/recommendation/recommendation-feedback";
 import { EvaluationErrorCard } from "@/components/evaluation/EvaluationErrorCard";
+import { ProjectProposal } from "@/types/prediction";
 
 /**
  * RecommendationPage - Displays AI-generated recommendations for project improvement
@@ -36,10 +41,26 @@ export function RecommendationPage() {
   } = useEvaluationDetails(reconciledProjectId);
   const hasEvaluationError = Boolean(reconciledProjectId && error);
 
-  const recommendations = useMemo(() => {
-    if (!evaluationResponse?.data) return [];
-    return adaptEvaluationToRecommendations(evaluationResponse.data);
-  }, [evaluationResponse]);
+  const { selectedProject, aiAnalysis, recommendations } = useMemo(() => {
+    if (!evaluationResponse?.data) {
+      return {
+        selectedProject: {
+          id: reconciledProjectId || "",
+          title: "Unknown Project",
+          successRate: 0,
+        } as unknown as ProjectProposal,
+        aiAnalysis: null,
+        recommendations: [],
+      };
+    }
+
+    const evaluation = evaluationResponse.data;
+    return {
+      selectedProject: adaptEvaluationToProjectProposal(evaluation),
+      aiAnalysis: adaptAnalysisSummary(evaluation),
+      recommendations: adaptEvaluationToRecommendations(evaluation),
+    };
+  }, [evaluationResponse, reconciledProjectId]);
 
   const onNavigate = (page: "prediction" | "reports") => {
     const targetPath = page === "prediction" ? "/prediction" : "/reports";
@@ -120,7 +141,12 @@ export function RecommendationPage() {
                 aiSummary={evaluationResponse.data.ai_summary}
               />
               <RecommendationFeedback recommendations={recommendations} />
-              <RecommendationActions onNavigate={onNavigate} />
+              {selectedProject && aiAnalysis && (
+                <RecommendationActions
+                  onNavigate={onNavigate}
+                  selectedProject={selectedProject}
+                />
+              )}
             </>
           )}
         </>

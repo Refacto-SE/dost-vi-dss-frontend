@@ -1,11 +1,18 @@
 import { Button } from "@/components/ui";
+import { ProjectProposal } from "@/types/prediction";
 import { Lightbulb, Download } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useProjectSelection } from "@/stores";
+import { useIndividualProjectExport } from "@/hooks/export";
 
-export function ButtonsGroup() {
+interface ButtonsGroupProps {
+  selectedProject: ProjectProposal;
+}
+
+export function ButtonsGroup({ selectedProject }: ButtonsGroupProps) {
   const router = useRouter();
   const { selectedProjectId } = useProjectSelection();
+  const { exportProjectPdf, isExporting } = useIndividualProjectExport();
 
   const recommendationPath = selectedProjectId
     ? `/recommendation?projectId=${encodeURIComponent(selectedProjectId)}`
@@ -26,9 +33,11 @@ export function ButtonsGroup() {
         variant="outline"
         size="lg"
         className="border-primary cursor-pointer text-primary hover:bg-primary/10"
+        onClick={() => exportProjectPdf(selectedProject?.id)}
+        disabled={isExporting}
       >
         <Download className="w-5 h-5 mr-2" />
-        Export Full Result
+        {isExporting ? "Preparing PDF..." : "Export Full Result"}
       </Button>
 
       <Button

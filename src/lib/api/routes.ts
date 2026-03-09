@@ -32,6 +32,8 @@ export const API_ROUTES = {
     UPDATE_SUMMARY: (id: string) => `/projects/${id}/summary`,
     DELETE: (id: string) => `/projects/${id}`,
     LIST_MINIMAL: "/projects?view=minimal",
+    EXPORT: (id: string) => `/projects/export/${id}`,
+    EXPORT_ALL: "/projects/export",
   },
   USERS: {
     UPDATE_PROFILE: "/users/change-profile-info",

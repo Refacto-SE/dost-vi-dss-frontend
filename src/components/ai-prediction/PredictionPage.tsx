@@ -126,7 +126,7 @@ export function PredictionPage() {
               <ContributionBar contributingFactors={contributingFactors} />
               <AnalysisSummary aiAnalysis={aiAnalysis} />
               <EvalFeedback />
-              <ButtonsGroup />
+              <ButtonsGroup selectedProject={selectedProject} />
             </>
           )}
         </>

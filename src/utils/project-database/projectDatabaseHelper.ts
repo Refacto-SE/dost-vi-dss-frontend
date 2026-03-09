@@ -1,44 +1,93 @@
 import type { ApiPaginationMeta, ApiResponse } from "@/types/api";
 
-export interface PaginatedResult<T> {
-  data: T[];
-  meta: ApiPaginationMeta;
-}
-
 // Type guard: Check if response is wrapped with data property
 export function isWrappedResponse<T>(body: unknown): body is { data: T } {
   return typeof body === "object" && body !== null && "data" in body;
 }
 
-// unwrapping for paginated responses
+// Type guard: Check if response has error correlation ID
+export function isApiErrorResponse(
+  body: unknown
+): body is { correlationId: string } {
+  return typeof body === "object" && body !== null && "correlationId" in body;
+}
+
+// unwrapping for array responses
+export function unwrapApiResponse<T>(
+  body: T[] | { data: T[] } | ApiResponse<T[]>,
+  endpoint: string
+): T[] {
+  if (Array.isArray(body)) {
+    return body;
+  }
+
+  if (typeof body === "object" && body !== null) {
+    const wrappedData = (body as { data?: T[] }).data;
+    if (Array.isArray(wrappedData)) {
+      return wrappedData;
+    }
+
+    const correlationId = (body as { correlationId?: string }).correlationId;
+    console.error(`[${endpoint}] Unexpected API response shape`, body);
+    throw new Error(
+      `Invalid API response for ${endpoint}${
+        correlationId ? ` (correlationId: ${correlationId})` : ""
+      }`
+    );
+  }
+
+  throw new Error(`Invalid API response for ${endpoint}`);
+}
+
+// unwrapping for single item responses
+export function unwrapSingleApiResponse<T>(body: T | { data: T }): T {
+  if (isWrappedResponse<T>(body)) {
+    return body.data;
+  }
+  return body as T;
+}
+
+// Unwrapping for paginated list responses
 export function unwrapPaginatedApiResponse<T>(
   body:
     | T[]
     | { data: T[]; meta?: ApiPaginationMeta }
     | ApiResponse<T[], ApiPaginationMeta>,
   endpoint: string
-): PaginatedResult<T> {
-  const fallbackMeta = (count: number): ApiPaginationMeta => ({
-    page: 1,
-    limit: count,
-    itemCount: count,
-    pageCount: count > 0 ? 1 : 0,
-    totalCount: count,
-    hasPreviousPage: false,
-    hasNextPage: false,
-  });
-
+): { data: T[]; meta: ApiPaginationMeta } {
   if (Array.isArray(body)) {
-    return { data: body, meta: fallbackMeta(body.length) };
+    const itemCount = body.length;
+    return {
+      data: body,
+      meta: {
+        page: 1,
+        limit: itemCount || 10,
+        itemCount,
+        pageCount: itemCount > 0 ? 1 : 0,
+        totalCount: itemCount,
+        hasPreviousPage: false,
+        hasNextPage: false,
+      },
+    };
   }
 
   if (typeof body === "object" && body !== null) {
     const wrappedData = (body as { data?: T[] }).data;
     if (Array.isArray(wrappedData)) {
-      const meta = (body as { meta?: ApiPaginationMeta }).meta;
+      const fallbackCount = wrappedData.length;
+      const fallbackMeta: ApiPaginationMeta = {
+        page: 1,
+        limit: fallbackCount || 10,
+        itemCount: fallbackCount,
+        pageCount: fallbackCount > 0 ? 1 : 0,
+        totalCount: fallbackCount,
+        hasPreviousPage: false,
+        hasNextPage: false,
+      };
+
       return {
         data: wrappedData,
-        meta: meta ?? fallbackMeta(wrappedData.length),
+        meta: (body as { meta?: ApiPaginationMeta }).meta ?? fallbackMeta,
       };
     }
 
@@ -55,14 +104,6 @@ export function unwrapPaginatedApiResponse<T>(
   }
 
   throw new Error(`Invalid paginated API response for ${endpoint}`);
-}
-
-// unwrapping for single item responses
-export function unwrapSingleApiResponse<T>(body: T | { data: T }): T {
-  if (isWrappedResponse<T>(body)) {
-    return body.data;
-  }
-  return body as T;
 }
 
 export const getSuccessRateColor = (rate: number): string => {
