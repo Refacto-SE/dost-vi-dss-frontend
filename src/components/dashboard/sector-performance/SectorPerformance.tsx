@@ -74,12 +74,12 @@ export function SectorPerformance({
           </div>
         </CardHeader>
         <CardContent className="pt-0">
-          <div className="grid grid-cols-[32px_1fr_72px_64px_56px] sm:grid-cols-[32px_1fr_80px_80px_64px] gap-x-2 px-3 py-1.5 text-[10px] text-muted-foreground uppercase tracking-wider border-b">
+          <div className="grid grid-cols-[32px_1fr_72px_64px_56px] sm:grid-cols-[32px_1fr_80px_80px_64px] gap-x-2 px-5 py-1.5 text-[10px] text-muted-foreground uppercase tracking-wider border-b">
             <span>#</span>
             <span>Sector</span>
-            <span className="text-right">Success</span>
-            <span className="text-right">Projects</span>
-            <span className="text-right">Trend</span>
+            <span className="text-center">Success</span>
+            <span className="text-center">Projects</span>
+            <span className="text-center">Trend</span>
           </div>
           <div className="max-h-[400px] overflow-y-auto">
             {sortedSectors.length === 0 ? (
@@ -143,7 +143,7 @@ export function SectorPerformance({
                         </div>
                       </div>
 
-                      <div className="text-right">
+                      <div className="text-center">
                         <span
                           className="text-xs font-bold tabular-nums"
                           style={{ color }}
@@ -152,7 +152,7 @@ export function SectorPerformance({
                         </span>
                       </div>
 
-                      <div className="text-right">
+                      <div className="text-center">
                         <span className="text-xs text-muted-foreground tabular-nums">
                           {sector.projects}
                         </span>
@@ -176,7 +176,7 @@ export function SectorPerformance({
                           }`}
                         >
                           {sector.trend > 0 ? "+" : ""}
-                          {sector.trend}%
+                          {sector.trend.toFixed(2)}%
                         </span>
                       </div>
                     </div>
