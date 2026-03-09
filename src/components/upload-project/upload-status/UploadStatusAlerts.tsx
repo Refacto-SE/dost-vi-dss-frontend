@@ -10,10 +10,15 @@ import {
   Brain,
 } from "lucide-react";
 import type { UploadStepInfo } from "./types";
+import {
+  ESTIMATED_EVALUATION_DURATION,
+  LONG_WAIT_MESSAGE,
+} from "./progress-config";
 
 interface UploadStatusAlertsProps {
   uploadStepInfo: UploadStepInfo;
   error: string;
+  isTimeoutError?: boolean;
   isProcessing: boolean;
   fileNames?: {
     proposal?: string;
@@ -24,40 +29,29 @@ interface UploadStatusAlertsProps {
 export function UploadStatusAlerts({
   uploadStepInfo,
   error,
+  isTimeoutError = false,
   isProcessing,
   fileNames,
 }: UploadStatusAlertsProps) {
-  const getCurrentStep = () => {
-    if (uploadStepInfo.step === "uploading") return { current: 1, total: 2 };
-    if (uploadStepInfo.step === "evaluating") return { current: 2, total: 2 };
-    return null;
-  };
-
-  const stepInfo = getCurrentStep();
+  const isEvaluating = uploadStepInfo.step === "evaluating";
 
   return (
     <>
       {/* Progress Indicator - Improved UX */}
       {isProcessing && (
-        <div className="space-y-4 p-5 bg-linear-to-br from-blue-50 to-blue-100/50 rounded-lg border-2 border-blue-200 shadow-sm animate-in fade-in-50 duration-300">
-          {/* Step Indicator */}
-          {stepInfo && (
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                {uploadStepInfo.step === "uploading" ? (
-                  <Upload className="w-5 h-5 text-blue-600" />
-                ) : (
-                  <Brain className="w-5 h-5 text-blue-600" />
-                )}
-                <span className="font-semibold text-blue-900">
-                  {uploadStepInfo.message}
-                </span>
-              </div>
-              <span className="text-xs font-medium text-blue-700 bg-blue-200 px-2 py-1 rounded-full">
-                Step {stepInfo.current} of {stepInfo.total}
-              </span>
-            </div>
-          )}
+        <div
+          className={`bg-linear-to-br from-blue-50 to-blue-100/50 rounded-lg border-2 border-blue-200 shadow-sm animate-in fade-in-50 duration-300 ${isEvaluating ? "space-y-3 p-4" : "space-y-4 p-5"}`}
+        >
+          <div className="flex items-center gap-3">
+            {uploadStepInfo.step === "uploading" ? (
+              <Upload className="w-5 h-5 text-blue-600" />
+            ) : (
+              <Brain className="w-5 h-5 text-blue-600" />
+            )}
+            <span className="font-semibold text-blue-900 leading-tight">
+              {uploadStepInfo.message}
+            </span>
+          </div>
 
           {/* Progress Bar */}
           <div className="space-y-2">
@@ -87,30 +81,22 @@ export function UploadStatusAlerts({
                 </ul>
               </div>
             )}
-            {uploadStepInfo.step === "evaluating" && (
-              <div className="text-sm text-blue-800">
-                <p className="font-medium flex items-center gap-2 mb-2">
+            {isEvaluating && (
+              <div className="text-sm text-blue-800 space-y-2">
+                <p className="font-semibold flex items-center gap-2">
                   <Sparkles className="w-4 h-4" />
                   AI Analysis in Progress
                 </p>
                 <p className="text-xs text-blue-700 leading-relaxed">
-                  Our AI is evaluating project feasibility, analyzing alignment
-                  with objectives, and generating actionable recommendations.
+                  {uploadStepInfo.message === LONG_WAIT_MESSAGE
+                    ? "Processing is taking a bit longer than usual, but your evaluation is still running safely in the background."
+                    : "Reviewing proposal content, feasibility, and recommendations for your project."}
+                </p>
+                <p className="text-xs text-blue-700 font-medium">
+                  Typical processing time: {ESTIMATED_EVALUATION_DURATION}
                 </p>
               </div>
             )}
-          </div>
-
-          {/* Pro tip */}
-          <div className="pt-3 border-t border-blue-300">
-            <p className="text-xs text-blue-700 italic flex items-start gap-2">
-              <span className="shrink-0 mt-0.5">💡</span>
-              <span>
-                {uploadStepInfo.step === "uploading"
-                  ? "Your files are being securely uploaded and processed."
-                  : "Don't close this window - the AI analysis is almost complete!"}
-              </span>
-            </p>
           </div>
         </div>
       )}
@@ -134,10 +120,17 @@ export function UploadStatusAlerts({
           <AlertCircle className="w-5 h-5 text-red-600" />
           <AlertDescription className="space-y-2">
             <p className="text-red-900 font-medium">{error}</p>
-            <p className="text-xs text-red-700">
-              Please check your files and try again. If the problem persists,
-              contact support.
-            </p>
+            {isTimeoutError ? (
+              <p className="text-xs text-red-700">
+                This usually happens when a file is hard to parse. Try
+                re-exporting the document (PDF/DOCX), then upload again.
+              </p>
+            ) : (
+              <p className="text-xs text-red-700">
+                Please check your files and try again. If the problem persists,
+                contact support.
+              </p>
+            )}
           </AlertDescription>
         </Alert>
       )}
