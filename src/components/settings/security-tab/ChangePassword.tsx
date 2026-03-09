@@ -6,7 +6,6 @@ import {
   CardTitle,
   Input,
   Label,
-  Separator,
 } from "@/components/ui";
 import { PasswordData } from "@/types/settings";
 import { useState } from "react";
@@ -38,8 +37,10 @@ export function ChangePassword({
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="max-w-md space-y-4">
-          <div className="mb-4">
-            <Label htmlFor="current-password">Current Password</Label>
+          <div className="mb-10">
+            <Label htmlFor="current-password" className="mb-1">
+              Current Password
+            </Label>
             <Input
               id="current-password"
               type="password"
@@ -52,9 +53,10 @@ export function ChangePassword({
               }
             />
           </div>
-          <Separator />
           <div className="mt-6">
-            <Label htmlFor="new-password">New Password</Label>
+            <Label htmlFor="new-password" className="mb-1">
+              New Password
+            </Label>
             <Input
               id="new-password"
               type="password"
@@ -109,7 +111,9 @@ export function ChangePassword({
             )}
           </div>
           <div className="mb-10">
-            <Label htmlFor="confirm-password">Confirm New Password</Label>
+            <Label htmlFor="confirm-password" className="mb-1">
+              Confirm New Password
+            </Label>
             <Input
               id="confirm-password"
               type="password"
