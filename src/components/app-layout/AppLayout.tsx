@@ -5,7 +5,7 @@ import Header from "@/components/ui/header";
 import { Sidebar } from "@/components/app-sidebar";
 import { SidebarProvider, useSidebar } from "@/components/ui/sidebar";
 
-const SIDEBAR_WIDTH_EXPANDED = "14rem";
+const SIDEBAR_WIDTH_EXPANDED = "16rem";
 const SIDEBAR_WIDTH_COLLAPSED = "4rem";
 
 function LayoutContent({
@@ -25,12 +25,9 @@ function LayoutContent({
     if (root) {
       root.style.setProperty(
         "--sidebar-width",
-        state === "expanded" ? "14rem" : "16rem"
+        state === "expanded" ? "16rem" : "4rem"
       );
-      root.style.setProperty(
-        "--sidebar-width-icon",
-        state === "expanded" ? "3rem" : "4rem"
-      );
+      root.style.setProperty("--sidebar-width-icon", "4rem");
     }
   }, [state]);
 

@@ -3,12 +3,14 @@
 import {
   Sidebar as ShadcnSidebar,
   SidebarContent,
+  SidebarFooter,
   SidebarSeparator,
   useSidebar,
 } from "@/components/ui/sidebar";
 
 import { SidebarHeader } from "@/components/app-sidebar/sidebar-header";
 import { SidebarSection } from "@/components/app-sidebar/sidebar-section";
+import { SidebarUserFooter } from "@/components/app-sidebar/sidebar-user-footer";
 import {
   administrationItems,
   evaluationItems,
@@ -26,7 +28,7 @@ export default function Sidebar() {
     <ShadcnSidebar
       collapsible="icon"
       className={`border-r border-border transition-[width] duration-300 ease-in-out ${
-        expanded ? "w-56 min-w-56" : "w-16 min-w-16"
+        expanded ? "w-64 min-w-64" : "w-16 min-w-16"
       }`}
       data-state={state}
     >
@@ -65,6 +67,9 @@ export default function Sidebar() {
           expanded={expanded}
         />
       </SidebarContent>
+      <SidebarFooter className="px-4 py-2">
+        <SidebarUserFooter expanded={expanded} />
+      </SidebarFooter>
     </ShadcnSidebar>
   );
 }
