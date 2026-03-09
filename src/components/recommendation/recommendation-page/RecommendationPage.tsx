@@ -41,23 +41,6 @@ export function RecommendationPage() {
     return adaptEvaluationToRecommendations(evaluationResponse.data);
   }, [evaluationResponse]);
 
-  const adaptedProject = useMemo(() => {
-    if (!evaluationResponse?.data) {
-      return {
-        id: reconciledProjectId || "",
-        title: "Unknown Project",
-        successRate: 0,
-      };
-    }
-
-    const evaluation = evaluationResponse.data;
-    return {
-      id: evaluation.project_id,
-      title: evaluation.project_title || "Unknown Project",
-      successRate: Math.round(evaluation.meta_evaluation.overall_success_rate),
-    };
-  }, [evaluationResponse, reconciledProjectId]);
-
   const onNavigate = (page: "prediction" | "reports") => {
     const targetPath = page === "prediction" ? "/prediction" : "/reports";
     const destination = reconciledProjectId
@@ -133,7 +116,9 @@ export function RecommendationPage() {
           ) : (
             <>
               <RecommendationsList recommendations={recommendations} />
-              <AISummarySection selectedProject={adaptedProject} />
+              <AISummarySection
+                aiSummary={evaluationResponse.data.ai_summary}
+              />
               <RecommendationFeedback recommendations={recommendations} />
               <RecommendationActions onNavigate={onNavigate} />
             </>
