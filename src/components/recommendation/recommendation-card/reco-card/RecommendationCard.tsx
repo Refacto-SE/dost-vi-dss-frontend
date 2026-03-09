@@ -119,7 +119,7 @@ export function RecommendationCard({
                 <Button
                   size="sm"
                   variant="outline"
-                  className="h-8 min-w-24 px-3"
+                  className="h-8 min-w-24 px-3 cursor-pointer"
                   onClick={(e) => {
                     e.stopPropagation();
                     onCancelEdit();
@@ -132,7 +132,7 @@ export function RecommendationCard({
                 <Button
                   size="sm"
                   variant="default"
-                  className="h-8 min-w-28 px-3"
+                  className="h-8 min-w-28 px-3 cursor-pointer"
                   onClick={async (e) => {
                     e.stopPropagation();
                     if (isSaving) return;

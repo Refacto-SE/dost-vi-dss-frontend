@@ -34,7 +34,7 @@ export function InfoCardFooter({
           <Button
             size="sm"
             variant="outline"
-            className="h-8 px-3 bg-background/80 hover:bg-accent/60"
+            className="h-8 px-3 bg-background/80 hover:bg-accent/60 cursor-pointer"
             onClick={onCancelClick}
             disabled={isPending}
           >
@@ -45,7 +45,7 @@ export function InfoCardFooter({
           <Button
             size="sm"
             variant="default"
-            className="h-8 px-3"
+            className="h-8 px-3 cursor-pointer"
             onClick={onSaveClick}
             disabled={isPending}
           >
