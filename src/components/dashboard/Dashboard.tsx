@@ -17,19 +17,6 @@ import { useSuccessTrendPerMonth } from "@/hooks/dashboard/useSuccessTrendPerMon
 import { useSectorFactors } from "@/hooks/dashboard/useSectoractors";
 import { useSectorIndicators } from "@/hooks/dashboard/useSectorIndicators";
 
-function resolveAutoGranularity(
-  projects: DashboardData[]
-): "monthly" | "quarterly" | "yearly" {
-  const dates = projects.map((p) => new Date(p.evaluated_at).getTime());
-  const min = Math.min(...dates);
-  const max = Math.max(...dates);
-  const spanMonths = (max - min) / (1000 * 60 * 60 * 24 * 30);
-
-  if (spanMonths > 60) return "yearly";
-  if (spanMonths > 24) return "quarterly";
-  return "monthly";
-}
-
 export function Dashboard() {
   const { data, isLoading, isError, error, refetch, isFetching } =
     useProjects();
@@ -47,9 +34,14 @@ export function Dashboard() {
 
   const filteredProjectData = useMemo(() => {
     if (!dateRange.from || !dateRange.to) return projectData;
+
+    const from = new Date(dateRange.from);
+    const to = new Date(dateRange.to);
+    to.setHours(23, 59, 59, 999);
+
     return projectData.filter((p) => {
       const d = new Date(p.evaluated_at);
-      return d >= dateRange.from! && d <= dateRange.to!;
+      return d >= from && d <= to;
     });
   }, [projectData, dateRange]);
 
@@ -58,22 +50,14 @@ export function Dashboard() {
       ? sectorIndicators.find((s) => s.sector === selectedSector) || null
       : null;
 
-  const { trend } = useSuccessTrendPerMonth(
+  const sectorFactors = useSectorFactors(filteredProjectData, selectedSector);
+  const recentProjects = filteredProjectData.slice(0, 5);
+
+  const { trend, resolved } = useSuccessTrendPerMonth(
     filteredProjectData,
     selectedSector,
     trendViewOverride
   );
-  const sectorFactors = useSectorFactors(filteredProjectData, selectedSector);
-  const recentProjects = filteredProjectData.slice(0, 5);
-
-  const resolved =
-    trendViewOverride === "auto"
-      ? resolveAutoGranularity(
-          selectedSector === "All Sectors"
-            ? filteredProjectData
-            : filteredProjectData.filter((p) => p.sector === selectedSector)
-        )
-      : undefined;
 
   const granularityOptions = [
     { value: "auto", label: "Auto", detail: resolved },
