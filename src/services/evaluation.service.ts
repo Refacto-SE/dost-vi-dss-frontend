@@ -52,7 +52,7 @@ export async function evaluateProject(
   const response = await api.post<EvaluateResponse>(
     API_ROUTES.EVALUATION.EVALUATE,
     request,
-    { timeout: 90_000 }
+    { timeout: 300_000 }
   );
 
   return response.data;

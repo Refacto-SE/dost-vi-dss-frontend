@@ -4,7 +4,6 @@ import {
   BrainCircuit,
   Lightbulb,
   Database,
-  Files,
   Settings,
   TrendingUp,
   Users,
@@ -27,13 +26,11 @@ export const evaluationItems: SidebarItemConfig[] = [
   { label: "AI Prediction", key: "prediction", icon: BrainCircuit },
   { label: "Recommendations", key: "recommendations", icon: Lightbulb },
   { label: "Projects Database", key: "projects", icon: Database },
-  { label: "Reports", key: "reports", icon: Files },
   { label: "Settings", key: "settings", icon: Settings },
 ];
 
 export const getSidebarHref = (key: string) => {
   if (key === "dashboard") return "/dashboard";
-  if (key === "reports") return "/reports";
   if (key === "upload") return "/upload-project";
   if (key === "prediction") return "/prediction";
   if (key === "recommendations") return "/recommendation";
