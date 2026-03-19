@@ -1,12 +1,5 @@
 import type { ApiPaginationMeta, ApiResponse } from "@/types/api";
 
-export const DEFAULT_SUCCESS_RATE = 70;
-
-export interface PaginatedResult<T> {
-  data: T[];
-  meta: ApiPaginationMeta;
-}
-
 // Type guard: Check if response is wrapped with data property
 export function isWrappedResponse<T>(body: unknown): body is { data: T } {
   return typeof body === "object" && body !== null && "data" in body;
@@ -46,34 +39,55 @@ export function unwrapApiResponse<T>(
   throw new Error(`Invalid API response for ${endpoint}`);
 }
 
+// unwrapping for single item responses
+export function unwrapSingleApiResponse<T>(body: T | { data: T }): T {
+  if (isWrappedResponse<T>(body)) {
+    return body.data;
+  }
+  return body as T;
+}
+
+// Unwrapping for paginated list responses
 export function unwrapPaginatedApiResponse<T>(
   body:
     | T[]
     | { data: T[]; meta?: ApiPaginationMeta }
     | ApiResponse<T[], ApiPaginationMeta>,
   endpoint: string
-): PaginatedResult<T> {
-  const fallbackMeta = (count: number): ApiPaginationMeta => ({
-    page: 1,
-    limit: count,
-    itemCount: count,
-    pageCount: count > 0 ? 1 : 0,
-    totalCount: count,
-    hasPreviousPage: false,
-    hasNextPage: false,
-  });
-
+): { data: T[]; meta: ApiPaginationMeta } {
   if (Array.isArray(body)) {
-    return { data: body, meta: fallbackMeta(body.length) };
+    const itemCount = body.length;
+    return {
+      data: body,
+      meta: {
+        page: 1,
+        limit: itemCount || 10,
+        itemCount,
+        pageCount: itemCount > 0 ? 1 : 0,
+        totalCount: itemCount,
+        hasPreviousPage: false,
+        hasNextPage: false,
+      },
+    };
   }
 
   if (typeof body === "object" && body !== null) {
     const wrappedData = (body as { data?: T[] }).data;
     if (Array.isArray(wrappedData)) {
-      const meta = (body as { meta?: ApiPaginationMeta }).meta;
+      const fallbackCount = wrappedData.length;
+      const fallbackMeta: ApiPaginationMeta = {
+        page: 1,
+        limit: fallbackCount || 10,
+        itemCount: fallbackCount,
+        pageCount: fallbackCount > 0 ? 1 : 0,
+        totalCount: fallbackCount,
+        hasPreviousPage: false,
+        hasNextPage: false,
+      };
+
       return {
         data: wrappedData,
-        meta: meta ?? fallbackMeta(wrappedData.length),
+        meta: (body as { meta?: ApiPaginationMeta }).meta ?? fallbackMeta,
       };
     }
 
@@ -90,14 +104,6 @@ export function unwrapPaginatedApiResponse<T>(
   }
 
   throw new Error(`Invalid paginated API response for ${endpoint}`);
-}
-
-// unwrapping for single item responses
-export function unwrapSingleApiResponse<T>(body: T | { data: T }): T {
-  if (isWrappedResponse<T>(body)) {
-    return body.data;
-  }
-  return body as T;
 }
 
 export const getSuccessRateColor = (rate: number): string => {

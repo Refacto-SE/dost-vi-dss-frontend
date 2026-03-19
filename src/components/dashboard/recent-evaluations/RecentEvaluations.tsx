@@ -12,7 +12,7 @@ import { DashboardData } from "@/types/dashboard";
 import { ClipboardList } from "lucide-react";
 
 interface RecentEvalProps {
-  evaluationList: DashboardData;
+  evaluationList: DashboardData[];
 }
 
 export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
@@ -53,16 +53,16 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
           <CardDescription>Latest AI evaluation results</CardDescription>
         </CardHeader>
         <CardContent>
-          {evaluationList.evaluation.length === 0 ? (
+          {evaluationList.length === 0 ? (
             <div className="flex h-[300px] flex-col items-center justify-center text-muted-foreground">
               <ClipboardList className="mb-2 h-15 w-15 text-[#0033A0]" />
               <p className="text-xl font-bold">No Evaluations Available</p>
             </div>
           ) : (
             <div className="h-[300px] space-y-4 overflow-y-auto">
-              {evaluationList.evaluation.map((evaluation) => (
+              {evaluationList.map((evaluation) => (
                 <div
-                  key={evaluation.id || evaluation.project_id}
+                  key={evaluation.project_id}
                   className="flex cursor-pointer items-center justify-between gap-2 rounded-lg bg-gray-50 p-3 transition-colors hover:bg-gray-100"
                   onClick={() => handleEvaluationClick(evaluation.project_id)}
                   role="button"
@@ -77,45 +77,41 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
                   <div className="min-w-0 flex-1">
                     <h4 className="text-sm font-medium">
                       <span className="block wrap-break-word whitespace-normal">
-                        {formatStr(evaluation.title)}
+                        {formatStr(evaluation.project_title)}
                       </span>
                     </h4>
                     <p className="text-xs text-muted-foreground">
                       <span className="block wrap-break-word whitespace-normal">
-                        {formatStr(evaluation.proponent)}
+                        {formatStr(evaluation.proponent_name)}
                       </span>
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      {formatDate(evaluation.evaluation_date)}
+                      {formatDate(evaluation.evaluated_at)}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    {evaluation.overall_success_score && (
+                    {evaluation.success_score && (
                       <span className="text-sm font-medium">
-                        {evaluation.overall_success_score}%
+                        {evaluation.success_score}%
                       </span>
                     )}
                     <Badge
                       variant={
-                        evaluation.status === "Successful"
+                        evaluation.status_label === "Successful"
                           ? "default"
-                          : evaluation.status === "At Risk"
+                          : evaluation.status_label === "At Risk"
                             ? "destructive"
                             : "secondary"
                       }
                       className={
-                        evaluation.status === "Successful"
+                        evaluation.status_label === "Successful"
                           ? "bg-green-100 text-green-700 hover:bg-green-100"
-                          : evaluation.status === "At Risk"
+                          : evaluation.status_label === "At Risk"
                             ? "bg-red-100 text-red-700 hover:bg-red-100"
                             : "bg-yellow-100 text-yellow-700 hover:bg-yellow-100"
                       }
                     >
-                      {evaluation.status === "Successful"
-                        ? "Successful"
-                        : evaluation.status === "At Risk"
-                          ? "At Risk"
-                          : "Pending"}
+                      {evaluation.status_label}
                     </Badge>
                   </div>
                 </div>

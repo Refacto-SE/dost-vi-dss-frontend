@@ -4,6 +4,7 @@ import {
   createContext,
   useContext,
   useState,
+  useRef,
   ReactNode,
   useCallback,
   useEffect,
@@ -40,8 +41,16 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [accessToken, setAccessToken] = useState<string | null>(null);
+  const tokenRef = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
   const queryClient = useQueryClient();
+
+  // Synchronously updates the ref (so the Axios request interceptor sees the
+  // latest token immediately) and schedules the React state update for re-renders.
+  const setToken = useCallback((token: string | null) => {
+    tokenRef.current = token;
+    setAccessToken(token);
+  }, []);
 
   const profileQuery = useQuery<ProfileResponse, AxiosError>({
     queryKey: ["user", "profile"],
@@ -58,22 +67,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     refetchOnMount: false,
   });
 
-  const getToken = useCallback(() => accessToken, [accessToken]);
+  // Reads from the ref so the Axios request interceptor always gets the latest
+  // token even before React has re-rendered with a new accessToken state value.
+  const getToken = useCallback(() => tokenRef.current, []);
 
   const handleRefreshToken = useCallback(async (): Promise<string> => {
     try {
       const response = await refreshAccessToken();
 
       const token = response.data.access_token;
-      setAccessToken(token);
+      setToken(token);
       queryClient.invalidateQueries({ queryKey: ["user", "profile"] });
       return token;
     } catch (error) {
-      setAccessToken(null);
+      setToken(null);
       queryClient.removeQueries({ queryKey: ["user", "profile"] });
       throw error;
     }
-  }, [queryClient]);
+  }, [queryClient, setToken]);
 
   useEffect(() => {
     configureAuth(getToken, handleRefreshToken);
@@ -87,10 +98,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const response = await refreshAccessToken();
         if (!isActive) return;
 
-        setAccessToken(response.data.access_token);
+        setToken(response.data.access_token);
       } catch {
         if (!isActive) return;
-        setAccessToken(null);
+        setToken(null);
         queryClient.removeQueries({ queryKey: ["user", "profile"] });
       } finally {
         if (isActive) setReady(true);
@@ -102,22 +113,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       isActive = false;
     };
-  }, [queryClient]);
+  }, [queryClient, setToken]);
 
   const login = useCallback(
     async (credentials: LoginCredentials): Promise<void> => {
       const response = await loginUser(credentials);
 
-      setAccessToken(response.data.access_token);
+      setToken(response.data.access_token);
     },
-    []
+    [setToken]
   );
 
-  const signup = useCallback(async (data: SignupData): Promise<void> => {
-    const response = await signupUser(data);
+  const signup = useCallback(
+    async (data: SignupData): Promise<void> => {
+      const response = await signupUser(data);
 
-    setAccessToken(response.data.access_token);
-  }, []);
+      setToken(response.data.access_token);
+    },
+    [setToken]
+  );
 
   const logout = useCallback(async (): Promise<void> => {
     try {
@@ -125,10 +139,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (error) {
       console.error("Logout failed:", error);
     } finally {
-      setAccessToken(null);
+      setToken(null);
       queryClient.clear();
     }
-  }, [queryClient]);
+  }, [queryClient, setToken]);
 
   const contextValue = useMemo(() => {
     const userData = profileQuery.data?.data ?? null;

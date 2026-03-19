@@ -25,16 +25,14 @@ export function getFallbackProjectId(projects: ProjectMinimal[]) {
 
 export function getReconciledProjectId({
   selectedProjectId,
-  isSelectedProjectValid,
   hasProjects,
   fallbackProjectId,
 }: {
   selectedProjectId: string | null;
-  isSelectedProjectValid: boolean;
   hasProjects: boolean;
   fallbackProjectId: string | null;
 }) {
-  if (isSelectedProjectValid) {
+  if (selectedProjectId) {
     return selectedProjectId;
   }
   if (!hasProjects) {
@@ -47,7 +45,6 @@ export function getSelectionReconcileAction({
   isLoadingProjects,
   hasProjects,
   selectedProjectId,
-  isSelectedProjectValid,
   fallbackProjectId,
   lastSelectedAt,
   now,
@@ -55,7 +52,6 @@ export function getSelectionReconcileAction({
   isLoadingProjects: boolean;
   hasProjects: boolean;
   selectedProjectId: string | null;
-  isSelectedProjectValid: boolean;
   fallbackProjectId: string | null;
   lastSelectedAt: number;
   now: number;
@@ -73,12 +69,28 @@ export function getSelectionReconcileAction({
     return undefined;
   }
 
-  if (!selectedProjectId && fallbackProjectId && !withinGracePeriod) {
+  if (!selectedProjectId && fallbackProjectId) {
     return fallbackProjectId;
   }
 
-  if (!isSelectedProjectValid && fallbackProjectId && !withinGracePeriod) {
-    return fallbackProjectId;
+  return undefined;
+}
+
+export function getHydrationRecoverySelection({
+  shouldHydrateSelectedProject,
+  hydrationErrorStatus,
+  fallbackProjectId,
+}: {
+  shouldHydrateSelectedProject: boolean;
+  hydrationErrorStatus: number | null;
+  fallbackProjectId: string | null;
+}) {
+  if (!shouldHydrateSelectedProject) {
+    return undefined;
+  }
+
+  if (hydrationErrorStatus === 404) {
+    return fallbackProjectId ?? null;
   }
 
   return undefined;

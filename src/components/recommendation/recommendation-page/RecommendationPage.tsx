@@ -2,13 +2,15 @@
 
 import { useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { AlertCircle } from "lucide-react";
 import {
   useEvaluationDetails,
   useReconciledProjectSelection,
 } from "@/hooks/evaluation";
-import { adaptEvaluationToRecommendations } from "@/utils/evaluation";
+import {
+  adaptEvaluationToRecommendations,
+  adaptEvaluationToProjectProposal,
+  adaptAnalysisSummary,
+} from "@/utils/evaluation";
 import {
   NoProjectSelectedState,
   NoProjectsEmptyState,
@@ -20,44 +22,52 @@ import { RecommendationActions } from "@/components/recommendation/recommendatio
 import { RecommendationsList } from "@/components/recommendation/recommendations-list";
 import { AISummarySection } from "@/components/recommendation/ai-summary-section";
 import { RecommendationFeedback } from "@/components/recommendation/recommendation-feedback";
+import { EvaluationErrorCard } from "@/components/evaluation/EvaluationErrorCard";
+import { ProjectProposal } from "@/types/prediction";
 
 /**
  * RecommendationPage - Displays AI-generated recommendations for project improvement
  */
 export function RecommendationPage() {
   const router = useRouter();
-  const { hasProjects, isLoadingProjects, reconciledProjectId } =
+  const { projects, hasProjects, isLoadingProjects, reconciledProjectId } =
     useReconciledProjectSelection();
   const {
     data: evaluationResponse,
     isLoading,
     error,
+    refetch,
+    isFetching,
   } = useEvaluationDetails(reconciledProjectId);
+  const hasEvaluationError = Boolean(reconciledProjectId && error);
 
-  const recommendations = useMemo(() => {
-    if (!evaluationResponse?.data) return [];
-    return adaptEvaluationToRecommendations(evaluationResponse.data);
-  }, [evaluationResponse]);
-
-  const adaptedProject = useMemo(() => {
+  const { selectedProject, aiAnalysis, recommendations } = useMemo(() => {
     if (!evaluationResponse?.data) {
       return {
-        id: reconciledProjectId || "",
-        title: "Unknown Project",
-        successRate: 0,
+        selectedProject: {
+          id: reconciledProjectId || "",
+          title: "Unknown Project",
+          successRate: 0,
+        } as unknown as ProjectProposal,
+        aiAnalysis: null,
+        recommendations: [],
       };
     }
 
     const evaluation = evaluationResponse.data;
     return {
-      id: evaluation.project_id,
-      title: evaluation.project_title || "Unknown Project",
-      successRate: Math.round(evaluation.meta_evaluation.overall_success_rate),
+      selectedProject: adaptEvaluationToProjectProposal(evaluation),
+      aiAnalysis: adaptAnalysisSummary(evaluation),
+      recommendations: adaptEvaluationToRecommendations(evaluation),
     };
   }, [evaluationResponse, reconciledProjectId]);
 
-  const onNavigate = (page: "prediction" | "reports") => {
-    router.push(page === "prediction" ? "/prediction" : "/reports");
+  const onNavigateToPrediction = () => {
+    const destination = reconciledProjectId
+      ? `/prediction?projectId=${encodeURIComponent(reconciledProjectId)}`
+      : "/prediction";
+
+    router.push(destination);
   };
 
   return (
@@ -87,7 +97,12 @@ export function RecommendationPage() {
       )}
 
       {/* Show ProjectSelector only when projects exist */}
-      {!isLoadingProjects && hasProjects && <ProjectSelector />}
+      {!isLoadingProjects && hasProjects && !hasEvaluationError && (
+        <ProjectSelector
+          projects={projects}
+          isLoadingProjects={isLoadingProjects}
+        />
+      )}
 
       {/* Empty State - show when no projects exist */}
       {!isLoadingProjects && !hasProjects && (
@@ -102,22 +117,35 @@ export function RecommendationPage() {
           {!reconciledProjectId ? (
             <NoProjectSelectedState />
           ) : error ? (
-            <Alert className="border-destructive bg-red-50">
-              <AlertCircle className="w-4 h-4 text-destructive" />
-              <AlertDescription className="text-destructive">
-                <strong>Failed to load evaluation data.</strong>
-                <br />
-                {error.message}
-              </AlertDescription>
-            </Alert>
+            <EvaluationErrorCard
+              error={error}
+              onRetry={() => {
+                void refetch();
+              }}
+              isRetrying={isFetching}
+              projectSelector={
+                <ProjectSelector
+                  projects={projects}
+                  isLoadingProjects={isLoadingProjects}
+                  variant="plain"
+                />
+              }
+            />
           ) : isLoading || !evaluationResponse?.data ? (
             <RecommendationsContentSkeleton />
           ) : (
             <>
               <RecommendationsList recommendations={recommendations} />
-              <AISummarySection selectedProject={adaptedProject} />
+              <AISummarySection
+                aiSummary={evaluationResponse.data.ai_summary}
+              />
               <RecommendationFeedback recommendations={recommendations} />
-              <RecommendationActions onNavigate={onNavigate} />
+              {selectedProject && aiAnalysis && (
+                <RecommendationActions
+                  onNavigateToPrediction={onNavigateToPrediction}
+                  selectedProject={selectedProject}
+                />
+              )}
             </>
           )}
         </>

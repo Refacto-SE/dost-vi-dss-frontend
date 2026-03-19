@@ -3,15 +3,16 @@ export interface User {
   name: string;
   email: string;
   role: "admin" | "evaluator";
-  status: "active" | "inactive" | "suspended";
+  status: "active" | "deactivated";
   evaluations: number;
+  created_at?: string | null;
   office?: string;
   position?: string;
 }
 
 // Backend API types
 export type UserRole = "ADMIN" | "EVALUATOR";
-export type UserStatus = "ACTIVE" | "INACTIVE" | "SUSPENDED";
+export type UserStatus = "ACTIVE" | "DEACTIVATED";
 
 export interface CreateUser {
   id: string | number;
@@ -27,6 +28,7 @@ export interface CreateUser {
   evaluations?: number | null;
   evaluationsCount?: number | null;
   evaluation_count?: number | null;
+  created_at?: string | null;
 }
 
 export interface SummaryEnvelope {
@@ -62,3 +64,15 @@ export interface UsersResponse {
   users: User[];
   pagination: PaginationMeta;
 }
+
+export type UserSortOption =
+  | "name-asc"
+  | "name-desc"
+  | "created-desc"
+  | "created-asc"
+  | "evaluations-desc"
+  | "evaluations-asc";
+
+export type UserRoleFilter = "all" | "admin" | "evaluator";
+
+export type UserStatusFilter = "all" | "active" | "deactivated";

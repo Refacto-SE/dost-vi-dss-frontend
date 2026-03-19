@@ -8,7 +8,7 @@ export function AdminDashboard() {
     <div className="max-w-5xl mx-auto space-y-6">
       {/* Header */}
       <div>
-        <h1 className="mt-7 text-2xl font-bold text-[#0033A0]">
+        <h1 className="mt-7 text-3xl font-bold text-primary">
           Admin Dashboard
         </h1>
         <p className="text-muted-foreground">

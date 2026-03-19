@@ -27,7 +27,7 @@ export function SecurityTab({
   return (
     <div>
       <TabsContent value="security" className="space-y-6">
-        <Card className="border-[#0033A0]/20 shadow-md">
+        <Card className="border-[#0033A0]/20 shadow-md min-h-100">
           <div className="flex justify-between gap-6">
             <ChangePassword
               passwordData={password}

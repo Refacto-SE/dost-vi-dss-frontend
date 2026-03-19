@@ -1,44 +1,59 @@
 import { Card, CardContent } from "@/components/ui";
-import { DashboardData } from "@/types/dashboard";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, TrendingUp } from "lucide-react";
 
 interface SuccessRateProps {
-  successRateVal: DashboardData;
+  selectedSector: string;
+  activeSectorLabel: string;
+  avgSuccessRate: number | null;
+  totalProjects: number;
+  trendChange: number;
 }
 
-export function SuccessRate({ successRateVal }: SuccessRateProps) {
-  const { successRate, totalProjects } = successRateVal.statsData;
-  const successfulProjects = Math.round(
-    (successRate ?? 0 / 100) * totalProjects
-  );
-
+export function SuccessRate({
+  selectedSector,
+  activeSectorLabel,
+  avgSuccessRate,
+  totalProjects,
+  trendChange,
+}: SuccessRateProps) {
   return (
     <div>
       <Card>
-        <CardContent className="p-4">
+        <CardContent>
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-muted-foreground">Success Rate</p>
-              {successRate !== null ? (
+              <p className="text-sm text-muted-foreground">
+                {selectedSector === "All Sectors"
+                  ? "Overall Success Rate"
+                  : activeSectorLabel}
+              </p>
+
+              {avgSuccessRate !== null && totalProjects > 0 ? (
                 <>
                   <p className="text-2xl font-bold text-[#0033A0]">
-                    {successRate}%
+                    {avgSuccessRate.toFixed(2)}%
                   </p>
-                  <p className="text-xs text-muted-foreground">
-                    {successfulProjects} of {totalProjects} projects successful
+                  <p
+                    className={`text-xs flex items-center gap-1 ${
+                      trendChange >= 0 ? "text-green-600" : "text-[#CE1126]"
+                    }`}
+                  >
+                    <TrendingUp
+                      className={`w-3 h-3 ${trendChange < 0 ? "rotate-180" : ""}`}
+                    />
+                    {trendChange >= 0 ? "+" : ""}
+                    {trendChange.toFixed(2)}% from last period
                   </p>
                 </>
               ) : (
                 <>
-                  <p className="text-2xl font-bold text-[#0033A0]">
+                  <p className="text-xl font-bold text-[#0033A0]">
                     No Data Available
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    - of - projects successful
                   </p>
                 </>
               )}
             </div>
+
             <div className="w-12 h-12 bg-[#0033A0]/10 rounded-lg flex items-center justify-center">
               <CheckCircle className="w-6 h-6 text-[#0033A0]" />
             </div>

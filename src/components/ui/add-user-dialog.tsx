@@ -70,14 +70,14 @@ export function AddUserDialog({
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button className="bg-[#0033A0] hover:bg-[#0033A0]/90">
+        <Button className="cursor-pointer bg-primary hover:bg-primary/90">
           <UserPlus className="w-4 h-4 mr-2" /> Add New User
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[500px]">
         <DialogHeader className="pr-12">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#0033A0]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-primary">
               Step {step} of {totalSteps}
             </span>
             <div className="flex gap-1.5 pr-2">
@@ -86,7 +86,7 @@ export function AddUserDialog({
                   key={s}
                   className={cn(
                     "h-1.5 w-8 rounded-full transition-colors",
-                    s <= step ? "bg-[#0033A0]" : "bg-[#0033A0]/10"
+                    s <= step ? "bg-primary" : "bg-primary/10"
                   )}
                 />
               ))}
@@ -127,7 +127,7 @@ export function AddUserDialog({
               type="button"
               variant="outline"
               onClick={prevStep}
-              className="px-4"
+              className="cursor-pointer px-4"
               size="sm"
             >
               <ChevronLeft className="w-4 h-4 mr-1" /> Back
@@ -137,7 +137,7 @@ export function AddUserDialog({
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
-              className="px-4 border-muted-foreground/20"
+              className="cursor-pointer border-muted-foreground/20 px-4"
             >
               Cancel
             </Button>
@@ -148,7 +148,7 @@ export function AddUserDialog({
               type="button"
               onClick={nextStep}
               disabled={!isStepValid()}
-              className="px-6 bg-[#0033A0] hover:bg-[#0033A0]/90 ml-auto"
+              className="ml-auto cursor-pointer bg-primary px-6 hover:bg-primary/90"
             >
               Next Step <ChevronRight className="w-4 h-4 ml-2" />
             </Button>
@@ -156,7 +156,7 @@ export function AddUserDialog({
             <Button
               onClick={onAddUser}
               disabled={!isStepValid()}
-              className="px-6 bg-[#0033A0] hover:bg-[#0033A0]/90 ml-auto shadow-md"
+              className="ml-auto cursor-pointer bg-primary px-6 shadow-md hover:bg-primary/90"
             >
               <UserPlus className="w-4 h-4 mr-2" /> Complete Registration
             </Button>

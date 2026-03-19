@@ -4,18 +4,20 @@ import { Brain, Loader2 } from "lucide-react";
 interface UploadSubmitButtonProps {
   isProcessing: boolean;
   uploadStep: "idle" | "uploading" | "evaluating" | "success" | "error";
+  hasFileErrors?: boolean;
 }
 
 export function UploadSubmitButton({
   isProcessing,
   uploadStep,
+  hasFileErrors = false,
 }: UploadSubmitButtonProps) {
   return (
     <Button
       type="submit"
-      className="w-full h-12 bg-primary hover:bg-primary/90 text-white shadow-lg hover:shadow-xl transition-all"
+      className="w-full h-12 bg-primary hover:bg-primary/90 text-white cursor-pointer shadow-lg hover:shadow-xl transition-all"
       size="lg"
-      disabled={isProcessing || uploadStep === "success"}
+      disabled={isProcessing || uploadStep === "success" || hasFileErrors}
     >
       {isProcessing ? (
         <>

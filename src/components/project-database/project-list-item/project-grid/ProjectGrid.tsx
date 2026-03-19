@@ -105,7 +105,7 @@ export function ProjectInfoGrid({
         >
           <SelectTrigger
             id={selectId}
-            className="h-5 text-xs border-0 bg-sky-50"
+            className="h-5 text-xs border-0 bg-sky-50 cursor-pointer"
           >
             <SelectValue />
           </SelectTrigger>
