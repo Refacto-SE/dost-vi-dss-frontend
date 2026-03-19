@@ -62,11 +62,10 @@ export function RecommendationPage() {
     };
   }, [evaluationResponse, reconciledProjectId]);
 
-  const onNavigate = (page: "prediction" | "reports") => {
-    const targetPath = page === "prediction" ? "/prediction" : "/reports";
+  const onNavigateToPrediction = () => {
     const destination = reconciledProjectId
-      ? `${targetPath}?projectId=${encodeURIComponent(reconciledProjectId)}`
-      : targetPath;
+      ? `/prediction?projectId=${encodeURIComponent(reconciledProjectId)}`
+      : "/prediction";
 
     router.push(destination);
   };
@@ -143,7 +142,7 @@ export function RecommendationPage() {
               <RecommendationFeedback recommendations={recommendations} />
               {selectedProject && aiAnalysis && (
                 <RecommendationActions
-                  onNavigate={onNavigate}
+                  onNavigateToPrediction={onNavigateToPrediction}
                   selectedProject={selectedProject}
                 />
               )}

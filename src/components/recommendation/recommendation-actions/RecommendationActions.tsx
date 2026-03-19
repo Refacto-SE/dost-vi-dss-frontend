@@ -4,12 +4,12 @@ import { ProjectProposal } from "@/types/prediction";
 import { useIndividualProjectExport } from "@/hooks/export";
 
 interface RecommendationActionsProps {
-  onNavigate: (page: "prediction" | "reports") => void;
+  onNavigateToPrediction: () => void;
   selectedProject: ProjectProposal;
 }
 
 export function RecommendationActions({
-  onNavigate,
+  onNavigateToPrediction,
   selectedProject,
 }: RecommendationActionsProps) {
   const { exportProjectPdf, isExporting } = useIndividualProjectExport();
@@ -18,7 +18,7 @@ export function RecommendationActions({
     <div className="flex gap-3 justify-center mb-6">
       <Button
         variant="outline"
-        onClick={() => onNavigate("prediction")}
+        onClick={onNavigateToPrediction}
         className="border-primary cursor-pointer text-primary hover:bg-primary/10"
       >
         Back to Predictions
