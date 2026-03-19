@@ -33,6 +33,24 @@ export function UserManagement() {
     handleResendTempPassword,
   } = useUserManagementPage();
 
+  // Use the pagination data returned directly from the backend
+  const serverPagination = useMemo(() => {
+    return (
+      usersData?.pagination || {
+        page: currentPage,
+        limit: ITEMS_PER_PAGE,
+        itemCount: 0,
+        pageCount: 1,
+        totalCount: 0,
+        hasPreviousPage: false,
+        hasNextPage: false,
+      }
+    );
+  }, [usersData?.pagination, currentPage, ITEMS_PER_PAGE]);
+
+  // The users are already paginated by the API, so we just use the filtered/sorted result
+  const paginatedUsers = filteredAndSortedUsers;
+
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       <div className="flex items-center justify-between mt-7">
