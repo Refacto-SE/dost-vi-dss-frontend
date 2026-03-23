@@ -1,1 +1,0 @@
-export { FeedbackFooter } from "./FeedbackFooter";
