@@ -23,14 +23,11 @@ import {
  * Used across Prediction and Recommendation pages
  */
 
-const STATUS_MAP: Record<
-  string,
-  "Under Review" | "Analyzed" | "Approved" | "Rejected"
-> = {
-  "Under Review": "Under Review",
-  Analyzed: "Analyzed",
-  Approved: "Approved",
-  Rejected: "Rejected",
+const STATUS_MAP: Record<string, ProjectProposal["status"]> = {
+  "Likely Successful": "Likely Successful",
+  "Moderate Risk": "Moderate Risk",
+  "At Risk": "At Risk",
+  "Needs Revision": "Needs Revision",
 };
 
 /**
@@ -64,6 +61,18 @@ export function mapImpactLevel(impactLevel: string): ImpactLevel {
 export function adaptEvaluationToProjectProposal(
   evaluation: EvaluationDetails
 ): ProjectProposal {
+  const successRate = Math.round(
+    evaluation.meta_evaluation.overall_success_rate
+  );
+  const fallbackStatus: ProjectProposal["status"] =
+    successRate >= 85
+      ? "Likely Successful"
+      : successRate >= 70
+        ? "Moderate Risk"
+        : successRate >= 50
+          ? "At Risk"
+          : "Needs Revision";
+
   return {
     id: evaluation.project_id,
     title: evaluation.project_title,
@@ -76,8 +85,9 @@ export function adaptEvaluationToProjectProposal(
     submissionDate: new Date(evaluation.evaluated_at)
       .toISOString()
       .split("T")[0],
-    status: STATUS_MAP[evaluation.meta_evaluation.status_label] || "Analyzed",
-    successRate: Math.round(evaluation.meta_evaluation.overall_success_rate),
+    status:
+      STATUS_MAP[evaluation.meta_evaluation.status_label] ?? fallbackStatus,
+    successRate,
     confidence: Math.round(evaluation.meta_evaluation.overall_confidence),
     analysisDate: new Date(evaluation.evaluated_at).toISOString().split("T")[0],
   };
