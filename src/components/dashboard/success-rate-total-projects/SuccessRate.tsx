@@ -6,6 +6,7 @@ interface SuccessRateProps {
   activeSectorLabel: string;
   avgSuccessRate: number | null;
   totalProjects: number;
+  successfulProjects: number;
   trendChange: number;
 }
 
@@ -14,6 +15,7 @@ export function SuccessRate({
   activeSectorLabel,
   avgSuccessRate,
   totalProjects,
+  successfulProjects,
   trendChange,
 }: SuccessRateProps) {
   return (
@@ -33,16 +35,14 @@ export function SuccessRate({
                   <p className="text-2xl font-bold text-[#0033A0]">
                     {avgSuccessRate.toFixed(2)}%
                   </p>
-                  <p
-                    className={`text-xs flex items-center gap-1 ${
-                      trendChange >= 0 ? "text-green-600" : "text-[#CE1126]"
-                    }`}
-                  >
+                  <p className="text-xs flex items-center gap-1">
                     <TrendingUp
                       className={`w-3 h-3 ${trendChange < 0 ? "rotate-180" : ""}`}
                     />
                     {trendChange >= 0 ? "+" : ""}
-                    {trendChange.toFixed(2)}% from last period
+                    {trendChange.toFixed(2)}% from last period |{" "}
+                    {successfulProjects} out of {totalProjects} projects are
+                    likely successful
                   </p>
                 </>
               ) : (

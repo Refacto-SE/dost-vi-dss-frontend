@@ -3,8 +3,8 @@ import { allDashboardData, DashboardData } from "@/types/dashboard";
 // automated - generates multiple mockData
 
 //============================= controls mock data values
-const projectAmount = 5;
-const from = 2023;
+const projectAmount = 50;
+const from = 2026;
 const to = 2026;
 //=============================
 

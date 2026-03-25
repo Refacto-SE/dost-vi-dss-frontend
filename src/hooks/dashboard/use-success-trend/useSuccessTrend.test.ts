@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { computeSuccessTrendPerMonth } from "./useSuccessTrendPerMonth";
+import { computeSuccessTrend } from "./useSuccessTrend";
 import { DashboardData } from "@/types/dashboard";
 
 const sample: DashboardData[] = [
@@ -29,22 +29,18 @@ const sample: DashboardData[] = [
 
 describe("computeSuccessTrendPerMonth", () => {
   it("returns empty trend for no projects", () => {
-    const { trend } = computeSuccessTrendPerMonth([], "Energy", "auto");
+    const { trend } = computeSuccessTrend([], "Energy", "auto");
     expect(trend).toEqual([]);
   });
 
   it("groups daily when span < 1 month", () => {
-    const { trend, resolved } = computeSuccessTrendPerMonth(
-      sample,
-      "Energy",
-      "auto"
-    );
+    const { trend, resolved } = computeSuccessTrend(sample, "Energy", "auto");
     expect(resolved).toBe("daily");
     expect(trend.length).toBe(2);
   });
 
   it("computes delta and direction", () => {
-    const { trend } = computeSuccessTrendPerMonth(sample, "Energy", "daily");
+    const { trend } = computeSuccessTrend(sample, "Energy", "daily");
     expect(trend[1].delta).toBeLessThan(0);
     expect(trend[1].direction).toBe("down");
   });
