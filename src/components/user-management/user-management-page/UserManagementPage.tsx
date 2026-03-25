@@ -18,10 +18,7 @@ import {
   INITIAL_USER_FORM_STATE,
   USER_MANAGEMENT_MESSAGES,
 } from "@/constant/user-management";
-import {
-  isPasswordValid,
-  calculateUsersSummary,
-} from "@/utils/user-management";
+import { calculateUsersSummary } from "@/utils/user-management";
 import {
   UserRoleFilter,
   UserStatusFilter,
@@ -133,14 +130,11 @@ export function UserManagement() {
       !newUser.firstName ||
       !newUser.lastName ||
       !newUser.email ||
-      !newUser.password
+      !newUser.office ||
+      !newUser.position ||
+      !newUser.role
     ) {
       toast.error(USER_MANAGEMENT_MESSAGES.MISSING_REQUIRED_FIELDS);
-      return;
-    }
-
-    if (!isPasswordValid(newUser.password)) {
-      toast.error(USER_MANAGEMENT_MESSAGES.INVALID_PASSWORD);
       return;
     }
 
