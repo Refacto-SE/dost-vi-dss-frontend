@@ -1,7 +1,12 @@
 import { Card } from "@/components/ui";
 import { AssessmentCard } from "./collapsible-assessment-card";
+import { ProjectProposal } from "@/types/prediction";
 
-export function EvalFeedback() {
+interface EvalFeedbackProps {
+  proposal: ProjectProposal;
+}
+
+export function EvalFeedback({ proposal }: EvalFeedbackProps) {
   return (
     <div>
       <Card

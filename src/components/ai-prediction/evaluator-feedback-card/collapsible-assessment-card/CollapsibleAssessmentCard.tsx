@@ -4,17 +4,19 @@ import { Info, ThumbsUp, ThumbsDown } from "lucide-react";
 import {
   AssessmentButtons,
   AssessmentReasons,
-  EvalComment,
   RevisionDropdown,
-} from "./assessment-card-items";
+} from "./assessment-card-items-new";
 import { useState } from "react";
 import { CollapsibleAssessmentHeader } from "./CollapsibleAssessmentHeader";
 import { toast } from "sonner";
+import { ProjectProposal } from "@/types/prediction";
 
-export function AssessmentCard() {
+interface AssessmentCardProps {
+  proposal: ProjectProposal;
+}
+
+export function AssessmentCard({ proposal }: AssessmentCardProps) {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
-  const [otherReason, setOtherReason] = useState("");
-  const [evaluatorComment, setEvaluatorComment] = useState("");
   const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
   const [feedbackChoice, setFeedbackChoice] = useState<
     "agree" | "disagree" | null
@@ -32,14 +34,6 @@ export function AssessmentCard() {
       setFeedbackOpen(false);
       setFeedbackChoice(null);
     }, 1000);
-  };
-
-  const handleReasonToggle = (reason: string) => {
-    setAssessmentReasons((prev: string[]) =>
-      prev.includes(reason)
-        ? prev.filter((r) => r !== reason)
-        : [...prev, reason]
-    );
   };
 
   const handleFeedbackSubmit = () => {
@@ -60,8 +54,6 @@ export function AssessmentCard() {
     setTimeout(() => {
       setFeedbackChoice(null);
       setAssessmentReasons([]);
-      setOtherReason("");
-      setEvaluatorComment("");
     }, 500);
   };
 
@@ -85,7 +77,7 @@ export function AssessmentCard() {
             {!feedbackChoice && (
               <div className="space-y-3">
                 <Label className="text-base font-medium text-gray-900">
-                  Do you agree with the AI`&apos;`s prediction?
+                  Do you agree with the AI&apos;s prediction?
                 </Label>
                 <div className="grid grid-cols-2 gap-3">
                   <Button
@@ -124,19 +116,9 @@ export function AssessmentCard() {
                     revisedLabel={revisedLabel}
                     setRevisedLabel={setRevisedLabel}
                   />
-                  <AssessmentReasons
-                    assessmentReasons={assessmentReasons}
-                    handleReasonToggle={handleReasonToggle}
-                    otherReason={otherReason}
-                  />
-                  <EvalComment
-                    evaluatorComment={evaluatorComment}
-                    setEvaluatorComment={setEvaluatorComment}
-                  />
+                  <AssessmentReasons proposal={proposal} />
                 </div>
                 <AssessmentButtons
-                  setOtherReason={setOtherReason}
-                  setEvaluatorComment={setEvaluatorComment}
                   setFeedbackChoice={setFeedbackChoice}
                   setRevisedLabel={setRevisedLabel}
                   setAssessmentReasons={setAssessmentReasons}

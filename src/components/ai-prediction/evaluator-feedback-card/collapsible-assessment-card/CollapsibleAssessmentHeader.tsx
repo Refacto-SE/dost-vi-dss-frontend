@@ -23,9 +23,7 @@ export function CollapsibleAssessmentHeader({
           <div>
             <div className="flex items-center gap-2 mb-1 flex-wrap">
               <Brain className="w-5 h-5 text-primary" />
-              <CardTitle className="text-primary">
-                Evaluator Feedback & Corrections
-              </CardTitle>
+              <CardTitle className="text-primary">Evaluator Feedback</CardTitle>
               {feedbackSubmitted && (
                 <Badge className="bg-green-100 text-green-700 hover:bg-green-100 border-green-200">
                   <CheckCircle className="w-3 h-3 mr-1" />
