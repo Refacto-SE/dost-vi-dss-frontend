@@ -45,17 +45,6 @@ export function useUserManagementPage() {
   const [loadingUserIds, setLoadingUserIds] = useState<Set<string>>(new Set());
   const [newUser, setNewUser] = useState<SignupData>(INITIAL_USER_FORM_STATE);
 
-  useEffect(() => {
-    const onTourModal = (event: Event) => {
-      const detail = (event as CustomEvent<{ showModal: boolean }>).detail;
-      if (detail && typeof detail.showModal === "boolean") {
-        setIsAddUserOpen(detail.showModal);
-      }
-    };
-    window.addEventListener("tour-modal", onTourModal);
-    return () => window.removeEventListener("tour-modal", onTourModal);
-  }, []);
-
   const {
     data: usersData,
     error: usersError,

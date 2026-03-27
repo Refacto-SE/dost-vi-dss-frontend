@@ -11,6 +11,7 @@ import {
 import {
   TOUR_USER_LIST_DROPDOWN,
   type TourUserListDropdownDetail,
+  type TourUserListDropdownMode,
 } from "@/constant/user-management/productTour.constants";
 import { UserListFilterDropdown } from "./user-list-filter-dropdown";
 import { UserListSortDropdown } from "./user-list-sort-dropdown";
@@ -42,9 +43,8 @@ export function UserListControls({
   selectedStatusLabel,
   selectedSortLabel,
 }: UserListControlsProps) {
-  const [tourListAssist, setTourListAssist] = useState<
-    "closed" | "filter" | "sort"
-  >("closed");
+  const [tourListAssist, setTourListAssist] =
+    useState<TourUserListDropdownMode>("closed");
   const [filterMenuOpen, setFilterMenuOpen] = useState(false);
   const [sortMenuOpen, setSortMenuOpen] = useState(false);
   const [filterRoleOpen, setFilterRoleOpen] = useState(false);
@@ -113,10 +113,10 @@ export function UserListControls({
     return () => window.removeEventListener(TOUR_USER_LIST_DROPDOWN, handler);
   }, []);
 
-  const filterContentZ = tourListAssist === "filter" ? "z-118" : "";
-  const filterSubZ = tourListAssist === "filter" ? "z-119" : "";
-  const sortContentZ = tourListAssist === "sort" ? "z-118" : "";
-  const sortSubZ = tourListAssist === "sort" ? "z-119" : "";
+  const filterContentZ = tourListAssist === "filter" ? "z-[118]" : "";
+  const filterSubZ = tourListAssist === "filter" ? "z-[119]" : "";
+  const sortContentZ = tourListAssist === "sort" ? "z-[118]" : "";
+  const sortSubZ = tourListAssist === "sort" ? "z-[119]" : "";
 
   return (
     <>
