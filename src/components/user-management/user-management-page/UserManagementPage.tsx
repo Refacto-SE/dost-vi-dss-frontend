@@ -127,11 +127,11 @@ export function UserManagement() {
 
   const handleAddUser = async () => {
     if (
-      !newUser.firstName ||
-      !newUser.lastName ||
-      !newUser.email ||
-      !newUser.office ||
-      !newUser.position ||
+      !newUser.firstName?.trim() ||
+      !newUser.lastName?.trim() ||
+      !newUser.email?.trim() ||
+      !newUser.office?.trim() ||
+      !newUser.position?.trim() ||
       !newUser.role
     ) {
       toast.error(USER_MANAGEMENT_MESSAGES.MISSING_REQUIRED_FIELDS);

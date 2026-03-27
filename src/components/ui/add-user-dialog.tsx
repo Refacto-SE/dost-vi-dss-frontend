@@ -17,6 +17,7 @@ import {
   Step1PersonalInfo,
   Step2OfficeRole,
 } from "@/components/ui/add-user-dialog-steps";
+import { validateEmail } from "@/utils/user-management/userManagementHelper";
 
 interface AddUserDialogProps {
   open: boolean;
@@ -46,10 +47,11 @@ export function AddUserDialog({
 
   const isStepValid = () => {
     if (step === 1) {
+      const emailValid = newUser.email?.trim()
+        ? !validateEmail(newUser.email).errorMessage
+        : false;
       return (
-        newUser.firstName?.trim() &&
-        newUser.lastName?.trim() &&
-        newUser.email?.trim()
+        newUser.firstName?.trim() && newUser.lastName?.trim() && emailValid
       );
     }
     if (step === 2) {
