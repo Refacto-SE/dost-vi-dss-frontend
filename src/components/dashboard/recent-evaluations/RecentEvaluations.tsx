@@ -53,27 +53,27 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
       case "Likely Successful":
         return {
           variant: "default",
-          className: "bg-green-100 text-green-700 hover:bg-green-100",
-        };
-      case "Moderate Risk":
-        return {
-          variant: "destructive",
-          className: "bg-red-100 text-red-700 hover:bg-red-100",
+          className: "bg-green-200 text-green-900 hover:bg-green-200",
         };
       case "At Risk":
         return {
+          variant: "destructive",
+          className: "bg-orange-200 text-orange-900 hover:bg-orange-200",
+        };
+      case "Moderate Risk":
+        return {
           variant: "secondary",
-          className: "bg-yellow-100 text-yellow-700 hover:bg-yellow-100",
+          className: "bg-yellow-200 text-yellow-900 hover:bg-yellow-200",
         };
       case "Needs Revision":
         return {
           variant: "outline",
-          className: "bg-blue-100 text-blue-700 hover:bg-blue-100",
+          className: "bg-red-200 text-red-900 hover:bg-red-200",
         };
       default:
         return {
           variant: "secondary",
-          className: "bg-gray-100 text-gray-700 hover:bg-gray-100",
+          className: "bg-gray-200 text-gray-900 hover:bg-gray-200",
         };
     }
   }
