@@ -14,10 +14,7 @@ import {
   INITIAL_USER_FORM_STATE,
   USER_MANAGEMENT_MESSAGES,
 } from "@/constant/user-management";
-import {
-  isPasswordValid,
-  calculateUsersSummary,
-} from "@/utils/user-management";
+import { calculateUsersSummary } from "@/utils/user-management";
 import {
   UserRoleFilter,
   UserStatusFilter,
