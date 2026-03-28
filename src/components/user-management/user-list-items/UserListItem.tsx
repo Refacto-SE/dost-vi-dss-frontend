@@ -185,6 +185,7 @@ export function UserListItem({
                       size="icon"
                       className="cursor-pointer"
                       disabled={isLoading}
+                      data-tour="user-actions"
                       onClick={(event) => event.stopPropagation()}
                       onKeyDown={(event) => event.stopPropagation()}
                     >

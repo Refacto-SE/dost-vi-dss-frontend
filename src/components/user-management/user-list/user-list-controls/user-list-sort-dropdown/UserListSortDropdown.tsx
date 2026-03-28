@@ -1,0 +1,163 @@
+"use client";
+
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { ArrowUpDown, ChevronDown } from "lucide-react";
+import { UserSortOption } from "@/types/user-management/user.type";
+import { cn } from "@/lib/utils";
+
+const SELECTED_ITEM_CLASS =
+  "bg-blue-50 text-blue-700 font-medium focus:bg-blue-50 focus:text-blue-700";
+
+interface UserListSortDropdownProps {
+  sortMenuOpen: boolean;
+  onSortMenuOpenChange: (open: boolean) => void;
+  sortNameOpen: boolean;
+  onSortNameOpenChange: (open: boolean) => void;
+  sortDateOpen: boolean;
+  onSortDateOpenChange: (open: boolean) => void;
+  sortEvalOpen: boolean;
+  onSortEvalOpenChange: (open: boolean) => void;
+  selectedSort: UserSortOption;
+  onSortChange: (sort: UserSortOption) => void;
+  selectedSortLabel: string;
+  sortContentZ: string;
+  sortSubZ: string;
+}
+
+export function UserListSortDropdown({
+  sortMenuOpen,
+  onSortMenuOpenChange,
+  sortNameOpen,
+  onSortNameOpenChange,
+  sortDateOpen,
+  onSortDateOpenChange,
+  sortEvalOpen,
+  onSortEvalOpenChange,
+  selectedSort,
+  onSortChange,
+  selectedSortLabel,
+  sortContentZ,
+  sortSubZ,
+}: UserListSortDropdownProps) {
+  return (
+    <DropdownMenu
+      open={sortMenuOpen}
+      onOpenChange={(open) => {
+        onSortMenuOpenChange(open);
+        if (!open) {
+          onSortNameOpenChange(false);
+          onSortDateOpenChange(false);
+          onSortEvalOpenChange(false);
+        }
+      }}
+    >
+      <DropdownMenuTrigger asChild>
+        <Button
+          variant="outline"
+          className="h-9 cursor-pointer gap-2"
+          data-tour="sort-users"
+        >
+          <ArrowUpDown className="h-4 w-4" />
+          <span className="text-muted-foreground">Sort:</span>
+          <span>{selectedSortLabel}</span>
+          <ChevronDown className="h-4 w-4 text-muted-foreground" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className={cn("w-56", sortContentZ)}>
+        <DropdownMenuSub
+          open={sortNameOpen}
+          onOpenChange={onSortNameOpenChange}
+        >
+          <DropdownMenuSubTrigger className="cursor-pointer">
+            Name
+          </DropdownMenuSubTrigger>
+          <DropdownMenuSubContent className={sortSubZ}>
+            <DropdownMenuItem
+              className={cn(
+                "cursor-pointer",
+                selectedSort === "name-asc" && SELECTED_ITEM_CLASS
+              )}
+              onClick={() => onSortChange("name-asc")}
+            >
+              A-Z
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              className={cn(
+                "cursor-pointer",
+                selectedSort === "name-desc" && SELECTED_ITEM_CLASS
+              )}
+              onClick={() => onSortChange("name-desc")}
+            >
+              Z-A
+            </DropdownMenuItem>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+        <DropdownMenuSub
+          open={sortDateOpen}
+          onOpenChange={onSortDateOpenChange}
+        >
+          <DropdownMenuSubTrigger className="cursor-pointer">
+            Date Created
+          </DropdownMenuSubTrigger>
+          <DropdownMenuSubContent className={sortSubZ}>
+            <DropdownMenuItem
+              className={cn(
+                "cursor-pointer",
+                selectedSort === "created-desc" && SELECTED_ITEM_CLASS
+              )}
+              onClick={() => onSortChange("created-desc")}
+            >
+              Newest
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              className={cn(
+                "cursor-pointer",
+                selectedSort === "created-asc" && SELECTED_ITEM_CLASS
+              )}
+              onClick={() => onSortChange("created-asc")}
+            >
+              Oldest
+            </DropdownMenuItem>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+        <DropdownMenuSub
+          open={sortEvalOpen}
+          onOpenChange={onSortEvalOpenChange}
+        >
+          <DropdownMenuSubTrigger className="cursor-pointer">
+            Evaluations
+          </DropdownMenuSubTrigger>
+          <DropdownMenuSubContent className={sortSubZ}>
+            <DropdownMenuItem
+              className={cn(
+                "cursor-pointer",
+                selectedSort === "evaluations-desc" && SELECTED_ITEM_CLASS
+              )}
+              onClick={() => onSortChange("evaluations-desc")}
+            >
+              Highest
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              className={cn(
+                "cursor-pointer",
+                selectedSort === "evaluations-asc" && SELECTED_ITEM_CLASS
+              )}
+              onClick={() => onSortChange("evaluations-asc")}
+            >
+              Lowest
+            </DropdownMenuItem>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
