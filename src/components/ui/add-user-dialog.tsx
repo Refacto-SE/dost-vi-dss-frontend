@@ -13,12 +13,11 @@ import { Button } from "@/components/ui/button";
 import { UserPlus, ChevronRight, ChevronLeft } from "lucide-react";
 import { SignupData } from "@/types/auth/auth.types";
 import { cn } from "@/lib/utils";
-import { isPasswordValid as validatePassword } from "@/utils/user-management/passwordValidation";
 import {
   Step1PersonalInfo,
   Step2OfficeRole,
-  Step3AccountSecurity,
 } from "@/components/ui/add-user-dialog-steps";
+import { validateEmail } from "@/utils/user-management/userManagementHelper";
 
 interface AddUserDialogProps {
   open: boolean;
@@ -36,14 +35,10 @@ export function AddUserDialog({
   onAddUser,
 }: AddUserDialogProps) {
   const [step, setStep] = useState(1);
-  const [showPassword, setShowPassword] = useState(false);
-  const totalSteps = 3;
+  const totalSteps = 2;
 
   const handleOpenChange = (newOpen: boolean) => {
     if (newOpen) setStep(1);
-    if (!newOpen) {
-      setShowPassword(false);
-    }
     onOpenChange(newOpen);
   };
 
@@ -52,17 +47,15 @@ export function AddUserDialog({
 
   const isStepValid = () => {
     if (step === 1) {
+      const emailValid = newUser.email?.trim()
+        ? !validateEmail(newUser.email).errorMessage
+        : false;
       return (
-        newUser.firstName?.trim() &&
-        newUser.lastName?.trim() &&
-        newUser.email?.trim()
+        newUser.firstName?.trim() && newUser.lastName?.trim() && emailValid
       );
     }
     if (step === 2) {
       return newUser.office?.trim() && newUser.position?.trim();
-    }
-    if (step === 3) {
-      return validatePassword(newUser.password ?? "");
     }
     return true;
   };
@@ -81,7 +74,7 @@ export function AddUserDialog({
               Step {step} of {totalSteps}
             </span>
             <div className="flex gap-1.5 pr-2">
-              {[1, 2, 3].map((s) => (
+              {[1, 2].map((s) => (
                 <div
                   key={s}
                   className={cn(
@@ -95,12 +88,10 @@ export function AddUserDialog({
           <DialogTitle>
             {step === 1 && "Personal Information"}
             {step === 2 && "Office & Role"}
-            {step === 3 && "Account Security"}
           </DialogTitle>
           <DialogDescription>
             {step === 1 && "Start by identifying the new user"}
             {step === 2 && "Specify their workspace and permissions"}
-            {step === 3 && "Set up their access credentials"}
           </DialogDescription>
         </DialogHeader>
 
@@ -110,14 +101,6 @@ export function AddUserDialog({
           )}
           {step === 2 && (
             <Step2OfficeRole newUser={newUser} setNewUser={setNewUser} />
-          )}
-          {step === 3 && (
-            <Step3AccountSecurity
-              newUser={newUser}
-              setNewUser={setNewUser}
-              showPassword={showPassword}
-              setShowPassword={setShowPassword}
-            />
           )}
         </div>
 

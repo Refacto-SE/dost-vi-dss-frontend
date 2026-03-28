@@ -66,7 +66,6 @@ export async function createUserByAdmin(payload: SignupData): Promise<User> {
   const response = await api.post(API_ROUTES.USERS.CREATE_NEW, {
     name,
     email: payload.email.trim(),
-    password: payload.password,
     role: payload.role,
     ...(payload.office?.trim() ? { office: payload.office.trim() } : {}),
     ...(payload.position?.trim() ? { position: payload.position.trim() } : {}),
