@@ -126,16 +126,14 @@ export function useUserManagementPage() {
 
   const handleAddUser = async () => {
     if (
-      !newUser.firstName ||
-      !newUser.lastName ||
-      !newUser.email ||
-      !newUser.password
+      !newUser.firstName?.trim() ||
+      !newUser.lastName?.trim() ||
+      !newUser.email?.trim() ||
+      !newUser.office?.trim() ||
+      !newUser.role?.trim() ||
+      !newUser.position?.trim()
     ) {
       toast.error(USER_MANAGEMENT_MESSAGES.MISSING_REQUIRED_FIELDS);
-      return;
-    }
-    if (!isPasswordValid(newUser.password)) {
-      toast.error(USER_MANAGEMENT_MESSAGES.INVALID_PASSWORD);
       return;
     }
     try {
