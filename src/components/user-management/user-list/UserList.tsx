@@ -25,7 +25,7 @@ import type {
   UserSortOption,
 } from "@/types/user-management";
 import { generatePaginationItems } from "@/utils/user-management";
-import { UserListControls } from "@/components/user-management/user-list/UserListControls";
+import { UserListControls } from "@/components/user-management/user-list/user-list-controls";
 
 interface UserListProps {
   users: User[];
