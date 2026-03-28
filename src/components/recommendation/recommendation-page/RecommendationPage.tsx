@@ -21,7 +21,6 @@ import { ProjectSelector } from "@/components/project-selector";
 import { RecommendationActions } from "@/components/recommendation/recommendation-actions";
 import { RecommendationsList } from "@/components/recommendation/recommendations-list";
 import { AISummarySection } from "@/components/recommendation/ai-summary-section";
-import { RecommendationFeedback } from "@/components/recommendation/recommendation-feedback";
 import { EvaluationErrorCard } from "@/components/evaluation/EvaluationErrorCard";
 import { ProjectProposal } from "@/types/prediction";
 
@@ -139,7 +138,6 @@ export function RecommendationPage() {
               <AISummarySection
                 aiSummary={evaluationResponse.data.ai_summary}
               />
-              <RecommendationFeedback recommendations={recommendations} />
               {selectedProject && aiAnalysis && (
                 <RecommendationActions
                   onNavigateToPrediction={onNavigateToPrediction}

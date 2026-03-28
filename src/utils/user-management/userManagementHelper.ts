@@ -64,18 +64,13 @@ export const toUiUser = (user: CreateUser): User => {
   };
 };
 
-/**
- * Generate page numbers with ellipsis for pagination
- * @param currentPage - The currently active page
- * @param totalPages - Total number of pages
- * @returns Array of page numbers and "ellipsis" strings
- */
+// Generate page numbers with ellipsis for pagination
 export function generatePaginationItems(
   currentPage: number,
   totalPages: number
 ): (number | "ellipsis")[] {
   const items: (number | "ellipsis")[] = [];
-  const delta = 1; // Number of pages to show on each side of current page
+  const delta = 1;
 
   if (totalPages <= 7) {
     // Show all pages if total is 7 or less
@@ -112,11 +107,6 @@ export function generatePaginationItems(
   return items;
 }
 
-/**
- * Convert text to title case (capitalize first letter of each word)
- * @param text - The text to convert
- * @returns Text in title case
- */
 export function toTitleCase(text: string): string {
   return text
     .toLowerCase()
@@ -125,11 +115,6 @@ export function toTitleCase(text: string): string {
     .join(" ");
 }
 
-/**
- * Validate email format (clean + minimal errors)
- * @param email - The email to validate
- * @returns Object with isValid boolean and optional errorMessage
- */
 export function validateEmail(email: string): {
   isValid: boolean;
   errorMessage?: string;
