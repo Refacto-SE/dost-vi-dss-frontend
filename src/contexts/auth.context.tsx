@@ -29,21 +29,33 @@ import { configureAuth } from "@/lib/api/client";
 
 interface AuthContextType {
   user: UserProfile | null;
-  login: (credentials: LoginCredentials) => Promise<void>;
+  login: (credentials: LoginCredentials) => Promise<boolean>;
   signup: (data: SignupData) => Promise<void>;
   logout: () => Promise<void>;
   isAuthenticated: boolean;
   isLoading: boolean;
   ready: boolean;
+  requiresPasswordChange: boolean;
+  setRequiresPasswordChange: (value: boolean) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
+const AUTH_REQUIRES_PASSWORD_CHANGE_KEY = "requiresPasswordChange";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [requiresPasswordChange, setRequiresPasswordChangeState] =
+    useState(false);
   const tokenRef = useRef<string | null>(null);
   const [ready, setReady] = useState(false);
   const queryClient = useQueryClient();
+
+  const setRequiresPasswordChange = useCallback((value: boolean) => {
+    setRequiresPasswordChangeState(value);
+    if (typeof window === "undefined") return;
+
+    localStorage.setItem(AUTH_REQUIRES_PASSWORD_CHANGE_KEY, String(value));
+  }, []);
 
   // Synchronously updates the ref (so the Axios request interceptor sees the
   // latest token immediately) and schedules the React state update for re-renders.
@@ -91,6 +103,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [getToken, handleRefreshToken]);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const storedValue = localStorage.getItem(AUTH_REQUIRES_PASSWORD_CHANGE_KEY);
+    setRequiresPasswordChangeState(storedValue === "true");
+  }, []);
+
+  useEffect(() => {
     let isActive = true;
 
     const bootstrapSession = async () => {
@@ -116,12 +135,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [queryClient, setToken]);
 
   const login = useCallback(
-    async (credentials: LoginCredentials): Promise<void> => {
+    async (credentials: LoginCredentials): Promise<boolean> => {
       const response = await loginUser(credentials);
+      const nextRequiresPasswordChange =
+        response.data.password_change_required ?? false;
 
       setToken(response.data.access_token);
+      setRequiresPasswordChange(nextRequiresPasswordChange);
+
+      return nextRequiresPasswordChange;
     },
-    [setToken]
+    [setRequiresPasswordChange, setToken]
   );
 
   const signup = useCallback(
@@ -140,9 +164,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       console.error("Logout failed:", error);
     } finally {
       setToken(null);
+      setRequiresPasswordChange(false);
       queryClient.clear();
     }
-  }, [queryClient, setToken]);
+  }, [queryClient, setRequiresPasswordChange, setToken]);
 
   const contextValue = useMemo(() => {
     const userData = profileQuery.data?.data ?? null;
@@ -158,6 +183,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       login,
       signup,
       logout,
+      requiresPasswordChange,
+      setRequiresPasswordChange,
       isAuthenticated,
       isLoading,
       ready: isReady,
@@ -173,6 +200,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     login,
     signup,
     logout,
+    requiresPasswordChange,
+    setRequiresPasswordChange,
   ]);
 
   return (

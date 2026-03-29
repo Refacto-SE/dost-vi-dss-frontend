@@ -18,6 +18,60 @@ import { useLogin } from "@/hooks/auth";
 import { getErrorMessage } from "@/lib/errors";
 import { AlertCircle } from "lucide-react";
 
+const EXPIRED_INVITATION_MESSAGE =
+  "Invitation has expired. Please contact your administrator.";
+
+function isExpiredInvitationError(error: unknown): boolean {
+  const normalizedKnownCodes = [
+    "EXPIRED",
+    "INVITATION_EXPIRED",
+    "TEMPORARY_PASSWORD_EXPIRED",
+  ];
+
+  if (typeof error === "string") {
+    return normalizedKnownCodes.includes(error.toUpperCase());
+  }
+
+  if (typeof error !== "object" || error === null) {
+    return false;
+  }
+
+  const apiError = error as Record<string, unknown>;
+
+  const codeCandidates = [
+    apiError.code,
+    apiError.errorCode,
+    typeof apiError.meta === "object" && apiError.meta !== null
+      ? (apiError.meta as Record<string, unknown>).code
+      : undefined,
+  ];
+
+  const hasKnownCode = codeCandidates.some(
+    (code) =>
+      typeof code === "string" &&
+      normalizedKnownCodes.includes(code.toUpperCase())
+  );
+  if (hasKnownCode) {
+    return true;
+  }
+
+  const messageCandidates = [
+    apiError.message,
+    typeof apiError.error === "string" ? apiError.error : undefined,
+  ];
+
+  return messageCandidates.some((message) => {
+    if (typeof message !== "string") return false;
+
+    const normalized = message.toLowerCase();
+    return (
+      normalized.includes("expired") &&
+      (normalized.includes("temporary password") ||
+        normalized.includes("invitation"))
+    );
+  });
+}
+
 export default function LoginCard() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -74,7 +128,11 @@ export default function LoginCard() {
     login({ email: email.trim(), password });
   };
 
-  const errorMessage = loginError ? getErrorMessage(loginError) : null;
+  const errorMessage = loginError
+    ? isExpiredInvitationError(loginError)
+      ? EXPIRED_INVITATION_MESSAGE
+      : getErrorMessage(loginError)
+    : null;
 
   return (
     <Card className="shadow-2xl border-0">
@@ -99,7 +157,6 @@ export default function LoginCard() {
             passwordError={touched.password ? passwordError : ""}
             onBlur={handlePasswordBlur}
           />
-
 
           {errorMessage && (
             <Alert className="border-destructive/50 bg-destructive/10">

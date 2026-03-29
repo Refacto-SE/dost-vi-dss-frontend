@@ -5,6 +5,7 @@ import {
   SignupData,
   AuthResponse,
   ProfileResponse,
+  ForceChangePasswordData,
 } from "@/types/auth";
 
 export async function loginUser(
@@ -33,5 +34,18 @@ export async function logoutUser(): Promise<void> {
 
 export async function getUserProfile(): Promise<ProfileResponse> {
   const response = await api.get<ProfileResponse>(API_ROUTES.AUTH.PROFILE);
+  return response.data;
+}
+
+export async function forceChangePassword(
+  data: ForceChangePasswordData
+): Promise<{ message: string }> {
+  const response = await api.patch<{ message: string }>(
+    API_ROUTES.USERS.CHANGE_PASSWORD,
+    {
+      current_password: data.currentPassword,
+      new_password: data.newPassword,
+    }
+  );
   return response.data;
 }
