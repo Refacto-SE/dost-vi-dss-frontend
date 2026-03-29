@@ -34,4 +34,5 @@ export const USER_MANAGEMENT_MESSAGES = {
   UPDATE_STATUS_SUCCESS: (name: string) => `${name} status updated`,
   MISSING_REQUIRED_FIELDS: "Please fill in all required fields",
   INVALID_PASSWORD: PASSWORD_VALIDATION_MESSAGE,
+  RESEND_TEMP_PASSWORD_SUCCESS: "Temporary password resent successfully",
 } as const;

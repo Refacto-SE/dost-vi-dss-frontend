@@ -18,7 +18,6 @@ export function UserManagement() {
     setSelectedSort,
     isAddUserOpen,
     setIsAddUserOpen,
-    pendingVerificationUserIds,
     loadingUserIds,
     newUser,
     setNewUser,
@@ -30,6 +29,7 @@ export function UserManagement() {
     handleAddUser,
     handleToggleStatus,
     handleDeleteUser,
+    handleResendTempPassword,
   } = useUserManagementPage();
 
   return (
@@ -60,7 +60,7 @@ export function UserManagement() {
 
       <UserList
         users={paginatedUsers}
-        pendingVerificationUserIds={pendingVerificationUserIds}
+        onResendTempPassword={handleResendTempPassword}
         loadingUserIds={loadingUserIds}
         searchQuery={searchQuery}
         onSearchQueryChange={(query) => {

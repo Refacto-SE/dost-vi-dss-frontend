@@ -88,3 +88,7 @@ export async function updateUserStatus({
 export async function deleteUser(userId: string): Promise<void> {
   await api.delete(API_ROUTES.USERS.DELETE(userId));
 }
+
+export async function resendTempPassword(userId: string): Promise<void> {
+  await api.patch(API_ROUTES.USERS.RESEND_TEMP_PASSWORD(userId));
+}

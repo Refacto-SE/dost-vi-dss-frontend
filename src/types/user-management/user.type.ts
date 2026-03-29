@@ -3,16 +3,27 @@ export interface User {
   name: string;
   email: string;
   role: "admin" | "evaluator";
-  status: "active" | "deactivated";
+  status: UiUserStatus;
   evaluations: number;
   created_at?: string | null;
   office?: string;
   position?: string;
 }
 
+export type UiUserStatus =
+  | "active"
+  | "deactivated"
+  | "pending-verification"
+  | "unverified";
+
 // Backend API types
 export type UserRole = "ADMIN" | "EVALUATOR";
-export type UserStatus = "ACTIVE" | "DEACTIVATED";
+export type UserStatus =
+  | "ACTIVE"
+  | "DEACTIVATED"
+  | "PENDING"
+  | "EXPIRED"
+  | "UNVERIFIED";
 
 export interface CreateUser {
   id: string | number;
@@ -45,11 +56,12 @@ export interface UsersSummary {
   totalEvaluations: number;
 }
 
+export type AdminPatchUserStatus = "ACTIVE" | "DEACTIVATED";
+
 export interface UpdateUserStatusPayload {
   userId: string;
-  status: UserStatus;
+  status: AdminPatchUserStatus;
 }
-
 export interface PaginationMeta {
   page: number;
   limit: number;
@@ -75,4 +87,9 @@ export type UserSortOption =
 
 export type UserRoleFilter = "all" | "admin" | "evaluator";
 
-export type UserStatusFilter = "all" | "active" | "deactivated";
+export type UserStatusFilter =
+  | "all"
+  | "active"
+  | "deactivated"
+  | "pending-verification"
+  | "unverified";

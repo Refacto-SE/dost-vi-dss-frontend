@@ -29,7 +29,6 @@ import { UserListControls } from "@/components/user-management/user-list/user-li
 
 interface UserListProps {
   users: User[];
-  pendingVerificationUserIds: string[];
   searchQuery: string;
   onSearchQueryChange: (query: string) => void;
   onToggleStatus: (userId: string) => void;
@@ -45,11 +44,11 @@ interface UserListProps {
   onStatusChange: (status: UserStatusFilter) => void;
   selectedSort: UserSortOption;
   onSortChange: (sort: UserSortOption) => void;
+  onResendTempPassword: (userId: string) => void;
 }
 
 export function UserList({
   users,
-  pendingVerificationUserIds,
   searchQuery,
   onSearchQueryChange,
   onToggleStatus,
@@ -65,6 +64,7 @@ export function UserList({
   onStatusChange,
   selectedSort,
   onSortChange,
+  onResendTempPassword,
 }: UserListProps) {
   const pageCount = pagination?.pageCount || 1;
   const selectedSortLabel =
@@ -90,7 +90,11 @@ export function UserList({
       ? "All Status"
       : selectedStatus === "active"
         ? "Active"
-        : "Deactivated";
+        : selectedStatus === "deactivated"
+          ? "Deactivated"
+          : selectedStatus === "pending-verification"
+            ? "Pending verification"
+            : "Unverified";
 
   return (
     <Card>
@@ -159,9 +163,7 @@ export function UserList({
                 <UserListItem
                   key={user.id}
                   user={user}
-                  isPendingVerification={pendingVerificationUserIds.includes(
-                    user.id
-                  )}
+                  onResendTempPassword={onResendTempPassword}
                   onToggleStatus={onToggleStatus}
                   onDelete={onDelete}
                   isLoading={loadingUserIds.has(user.id)}
