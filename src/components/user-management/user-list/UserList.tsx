@@ -94,7 +94,7 @@ export function UserList({
           ? "Deactivated"
           : selectedStatus === "pending-verification"
             ? "Pending verification"
-            : "Unverified";
+            : "Expired verification";
 
   return (
     <Card>

@@ -160,7 +160,7 @@ export function UserListFilterDropdown({
               )}
               onClick={() => onStatusChange("unverified")}
             >
-              Unverified
+              Expired verification
             </DropdownMenuItem>
           </DropdownMenuSubContent>
         </DropdownMenuSub>

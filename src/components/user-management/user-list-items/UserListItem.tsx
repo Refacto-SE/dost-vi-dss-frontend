@@ -149,7 +149,7 @@ export function UserListItem({
                       variant="outline"
                       className="border-stone-200 bg-stone-100 text-stone-700 hover:bg-stone-100"
                     >
-                      – unverified
+                      – expired verification
                     </Badge>
                   )}
                   {(user.status === "active" ||
@@ -185,23 +185,7 @@ export function UserListItem({
               </div>
             </div>
             <div className="flex items-center gap-2 ml-4 shrink-0">
-              {!isCurrentUser && user.status === "unverified" && (
-                <Button
-                  type="button"
-                  variant="link"
-                  size="sm"
-                  className="h-auto p-0 cursor-pointer underline text-stone-700"
-                  disabled={isLoading}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onResendTempPassword(user.id);
-                  }}
-                >
-                  <RefreshCw className="w-4 h-4 mr-1" />
-                  Resend temp password
-                </Button>
-              )}
-              {!isCurrentUser && user.status !== "unverified" && (
+              {!isCurrentUser && (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button
@@ -217,6 +201,19 @@ export function UserListItem({
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="start" sideOffset={6}>
+                    {user.status === "unverified" && (
+                      <DropdownMenuItem
+                        className="cursor-pointer flex items-center gap-2"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onResendTempPassword(user.id);
+                        }}
+                        disabled={isLoading}
+                      >
+                        <RefreshCw className="w-4 h-4" />
+                        Resend Verification
+                      </DropdownMenuItem>
+                    )}
                     {canToggleActivation && (
                       <DropdownMenuItem
                         className="cursor-pointer flex items-center gap-2"
