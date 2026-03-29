@@ -14,7 +14,7 @@ export function AISummarySection({ aiSummary }: AISummarySectionProps) {
   }
 
   return (
-    <Card className="border-primary/20 bg-linear-to-br from-primary/10 via-background to-background">
+    <Card className="tour-ai-insights border-primary/20 bg-linear-to-br from-primary/10 via-background to-background">
       <CardContent className="pt-5 pb-5 space-y-3">
         <div className="flex items-center gap-2">
           <div className="flex items-center justify-center w-6 h-6 rounded-full bg-primary/15">

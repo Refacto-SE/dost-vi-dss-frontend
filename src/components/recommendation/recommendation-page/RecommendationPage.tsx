@@ -23,6 +23,7 @@ import { RecommendationsList } from "@/components/recommendation/recommendations
 import { AISummarySection } from "@/components/recommendation/ai-summary-section";
 import { EvaluationErrorCard } from "@/components/evaluation/EvaluationErrorCard";
 import { ProjectProposal } from "@/types/prediction";
+import { RecommendationPageTour } from "@/components/recommendation/recommendation-page-tour";
 
 /**
  * RecommendationPage - Displays AI-generated recommendations for project improvement
@@ -148,6 +149,15 @@ export function RecommendationPage() {
           )}
         </>
       )}
+
+      <RecommendationPageTour
+        isReady={
+          !isLoadingProjects &&
+          hasProjects &&
+          !isLoading &&
+          !!evaluationResponse?.data
+        }
+      />
     </div>
   );
 }

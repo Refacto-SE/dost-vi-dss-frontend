@@ -27,7 +27,7 @@ export function ProjectSelectDropdown({
   const selectedProject = projects.find((p) => p.id === selectedProjectId);
 
   return (
-    <div>
+    <div className="tour-project-selector">
       <label className=" text-gray-600 text-sm font-medium mb-2 block -mt-8">
         Select Project Proposal to Analyze
       </label>
