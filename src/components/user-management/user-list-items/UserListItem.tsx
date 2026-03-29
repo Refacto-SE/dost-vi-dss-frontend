@@ -83,6 +83,7 @@ export function UserListItem({
         isCurrentUser={isCurrentUser}
       />
       <div
+        {...(!isLoading ? { "data-tour": "user-card" as const } : {})}
         className={`flex items-center justify-between p-4 border rounded-lg transition-colors ${
           isLoading
             ? ""

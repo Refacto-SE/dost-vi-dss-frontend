@@ -41,9 +41,17 @@ const USER_MANAGEMENT_TOUR_STEPS: TourStep[] = [
     position: "top",
   },
   {
+    id: "view-user-details",
+    title: "User details",
+    description:
+      "Click a user card to view full user details — email, role, office, evaluations, and more.",
+    target: '[data-tour="user-card"]',
+    position: "bottom",
+  },
+  {
     id: "user-actions",
     title: "Manage Users",
-    description: "Deactivate or delete a user from here.",
+    description: "Deactivate or activate and delete a user from here.",
     target: '[data-tour="user-actions"]',
     position: "left",
   },
