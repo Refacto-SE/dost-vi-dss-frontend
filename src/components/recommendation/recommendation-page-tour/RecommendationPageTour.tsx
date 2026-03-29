@@ -1,17 +1,8 @@
 "use client";
 
-import { useState, useEffect, useLayoutEffect, useRef } from "react";
-import { ProductTour } from "@/components/product-tour";
+import { useState, useEffect, useRef } from "react";
+import { RecommendationProductTour } from "@/components/recommendation/recommendation-page-tour/modified-product-tour/RecommendationProductTour";
 import { TourStep } from "@/types/product-tour";
-
-const SPOTLIGHT_DIM_FIX_STYLE_ID = "recommendation-page-tour-spotlight-dim-fix";
-
-/** Scoped CSS: four-panel spotlight dims use independent transitions and can gap when rects jump (e.g. steps 3↔4). */
-const SPOTLIGHT_DIM_FIX_CSS = `
-html[data-recommendation-page-tour="true"] div.fixed.z-100[class*="bg-black"] {
-  transition: none !important;
-}
-`;
 
 const RESIZE_POLL_MS = 16;
 const RESIZE_POLL_DURATION_MS = 650;
@@ -20,8 +11,7 @@ const TOUR_STEPS: TourStep[] = [
   {
     id: "project-selector",
     title: "Select a Project",
-    description:
-      "Use this dropdown to switch between your evaluated project proposals to view their specific recommendations.",
+    description: "Choose a project to see its recommendations.",
     target: ".tour-project-selector",
     position: "bottom",
   },
@@ -85,28 +75,6 @@ export function RecommendationPageTour({
     }
   }, [isReady]);
 
-  useLayoutEffect(() => {
-    if (!runTour) return;
-
-    const root = document.documentElement;
-    root.setAttribute("data-recommendation-page-tour", "true");
-
-    let styleEl = document.getElementById(
-      SPOTLIGHT_DIM_FIX_STYLE_ID
-    ) as HTMLStyleElement | null;
-    if (!styleEl) {
-      styleEl = document.createElement("style");
-      styleEl.id = SPOTLIGHT_DIM_FIX_STYLE_ID;
-      styleEl.textContent = SPOTLIGHT_DIM_FIX_CSS;
-      document.head.appendChild(styleEl);
-    }
-
-    return () => {
-      root.removeAttribute("data-recommendation-page-tour");
-      styleEl?.remove();
-    };
-  }, [runTour]);
-
   useEffect(() => {
     return () => {
       if (resizePollRef.current) {
@@ -138,14 +106,13 @@ export function RecommendationPageTour({
       if (step) {
         const element = document.querySelector(step.target);
         if (element) {
-          requestAnimationFrame(() => {
-            element.scrollIntoView({
-              behavior: "auto",
-              block: "center",
-            });
+          // Synchronous scroll so RecommendationProductTour measures after scroll.
+          element.scrollIntoView({
+            behavior: "auto",
+            block: "center",
           });
 
-          // Nested scroll containers don't always fire window scroll; poll resize so ProductTour's highlight stays in sync.
+          // Nested scroll containers don't always fire window scroll; poll resize so the highlight stays in sync.
           const start = Date.now();
           resizePollRef.current = setInterval(() => {
             window.dispatchEvent(new Event("resize"));
@@ -165,7 +132,7 @@ export function RecommendationPageTour({
   if (!runTour) return null;
 
   return (
-    <ProductTour
+    <RecommendationProductTour
       steps={TOUR_STEPS}
       onComplete={handleComplete}
       onStepChange={handleStepChange}
