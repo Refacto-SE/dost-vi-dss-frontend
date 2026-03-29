@@ -57,11 +57,16 @@ export function UserListControls({
             value={searchQuery}
             onChange={(e) => onSearchQueryChange(e.target.value)}
             className="h-9 pl-10"
+            data-tour="search-bar"
           />
         </div>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" className="h-9 cursor-pointer gap-2">
+            <Button
+              variant="outline"
+              className="h-9 cursor-pointer gap-2"
+              data-tour="filter-users"
+            >
               <Funnel className="h-4 w-4" />
               Filter
               <ChevronDown className="h-4 w-4 text-muted-foreground" />
@@ -140,7 +145,11 @@ export function UserListControls({
         </DropdownMenu>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" className="h-9 cursor-pointer gap-2">
+            <Button
+              variant="outline"
+              className="h-9 cursor-pointer gap-2"
+              data-tour="sort-users"
+            >
               <ArrowUpDown className="h-4 w-4" />
               <span className="text-muted-foreground">Sort:</span>
               <span>{selectedSortLabel}</span>

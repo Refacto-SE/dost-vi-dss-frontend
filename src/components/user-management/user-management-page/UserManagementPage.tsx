@@ -1,10 +1,20 @@
 "use client";
+import { useState } from "react";
 import { UserList } from "@/components/user-management/user-list";
 import { UserStatsCards } from "@/components/user-management/user-stats";
 import { AddUserDialog } from "@/components/ui/";
+import { UserManagementTour } from "@/components/user-management/user-management-tour/UserManegementTour";
 import { useUserManagementPage } from "@/hooks/user-management";
 
 export function UserManagement() {
+  const [showTour, setShowTour] = useState(() => {
+    // Check localStorage to see if tour has been seen before
+    if (typeof window !== "undefined") {
+      const tourSeen = localStorage.getItem("userGuideSeen");
+      return !tourSeen;
+    }
+    return false;
+  });
   const {
     searchQuery,
     setSearchQuery,
@@ -33,23 +43,9 @@ export function UserManagement() {
     handleResendTempPassword,
   } = useUserManagementPage();
 
-  // Use the pagination data returned directly from the backend
-  const serverPagination = useMemo(() => {
-    return (
-      usersData?.pagination || {
-        page: currentPage,
-        limit: ITEMS_PER_PAGE,
-        itemCount: 0,
-        pageCount: 1,
-        totalCount: 0,
-        hasPreviousPage: false,
-        hasNextPage: false,
-      }
-    );
-  }, [usersData?.pagination, currentPage, ITEMS_PER_PAGE]);
-
-  // The users are already paginated by the API, so we just use the filtered/sorted result
-  const paginatedUsers = filteredAndSortedUsers;
+  const handleTourComplete = () => {
+    setShowTour(false);
+  };
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
@@ -106,6 +102,8 @@ export function UserManagement() {
         selectedSort={selectedSort}
         onSortChange={setSelectedSort}
       />
+
+      {showTour && <UserManagementTour onComplete={handleTourComplete} />}
     </div>
   );
 }

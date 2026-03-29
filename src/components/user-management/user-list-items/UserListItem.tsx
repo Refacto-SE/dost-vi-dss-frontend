@@ -20,7 +20,12 @@ import {
   RefreshCw,
 } from "lucide-react";
 import type { User } from "@/types/user-management";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
+import {
+  TOUR_USER_ACTIONS_MENU,
+  type TourUserActionsMenuDetail,
+} from "@/constant/user-management/productTour.constants";
 import { useAuth } from "@/contexts/auth.context";
 import { UserDetailsDialog } from "@/components/user-management/user-list-items/user-details-dialog/UserDetailsDialog";
 import { DeleteUserDialog } from "@/components/user-management/user-list-items/delete-user-dialog/DeleteUserDialog";
@@ -44,6 +49,9 @@ export function UserListItem({
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [confirmStatusOpen, setConfirmStatusOpen] = useState(false);
   const [viewDetailsOpen, setViewDetailsOpen] = useState(false);
+  const [userActionsMenuOpen, setUserActionsMenuOpen] = useState(false);
+  const [userActionsTourZ, setUserActionsTourZ] = useState(false);
+  const userActionsTriggerRef = useRef<HTMLButtonElement>(null);
   const { user: loggedInUser } = useAuth();
   const isCurrentUser = loggedInUser?.id === user.id;
   const canToggleActivation =
@@ -186,15 +194,23 @@ export function UserListItem({
             </div>
             <div className="flex items-center gap-2 ml-4 shrink-0">
               {!isCurrentUser && (
-                <DropdownMenu>
+                <DropdownMenu
+                  open={userActionsMenuOpen}
+                  onOpenChange={(open) => {
+                    setUserActionsMenuOpen(open);
+                    if (!open) setUserActionsTourZ(false);
+                  }}
+                >
                   <DropdownMenuTrigger asChild>
                     <Button
+                      ref={userActionsTriggerRef}
                       variant="ghost"
                       size="icon"
                       className="cursor-pointer"
                       disabled={isLoading}
                       onClick={(event) => event.stopPropagation()}
                       onKeyDown={(event) => event.stopPropagation()}
+                      data-tour="user-actions"
                     >
                       <MoreVertical className="w-4 h-4" />
                     </Button>
