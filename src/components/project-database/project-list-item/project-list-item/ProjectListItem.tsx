@@ -24,12 +24,14 @@ interface ProjectListItemProps {
     newClassification: ProjectStatus
   ) => void;
   onNavigate: (page: string) => void;
+  isTourRowAnchor?: boolean;
 }
 
 export function ProjectListItemComponent({
   project,
   onClassificationSelect,
   onNavigate,
+  isTourRowAnchor = false,
 }: ProjectListItemProps) {
   const { setSelectedProjectId } = useProjectSelection();
   const deleteProject = useDeleteProject();
@@ -89,6 +91,7 @@ export function ProjectListItemComponent({
             onExport={() => exportProjectPdf(project?.id)}
             onDelete={() => setIsDeleteDialogOpen(true)}
             isExporting={isExporting}
+            dataTourAnchor={isTourRowAnchor}
           />
         </div>
       </div>

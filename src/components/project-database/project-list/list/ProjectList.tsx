@@ -179,12 +179,13 @@ export function ProjectList({
         ) : (
           <>
             <div className="space-y-3 -mt-4">
-              {projects.map((project) => (
+              {projects.map((project, index) => (
                 <ProjectListItemComponent
                   key={project.id}
                   project={project}
                   onClassificationSelect={onClassificationSelect}
                   onNavigate={onNavigate}
+                  isTourRowAnchor={index === 0}
                 />
               ))}
             </div>

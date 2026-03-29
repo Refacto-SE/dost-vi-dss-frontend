@@ -21,6 +21,7 @@ import {
   createQueryString,
   buildListParams,
 } from "@/utils/project-database/queryParamHelper";
+import { ProjectDatabaseTourProvider } from "@/components/project-database/project-database-tour";
 
 export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const router = useRouter();
@@ -114,58 +115,65 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   };
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6 pb-5 pt-5">
-      <div className="text-center">
-        <div className="flex items-center justify-center gap-2 mb-2">
-          <Database className="w-8 h-8 text-primary" />
-          <h1 className="text-3xl font-bold text-primary">Projects Database</h1>
+    <ProjectDatabaseTourProvider>
+      <div className="max-w-7xl mx-auto space-y-6 pb-5 pt-5">
+        <div className="text-center">
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <Database className="w-8 h-8 text-primary" />
+            <h1 className="text-3xl font-bold text-primary">
+              Projects Database
+            </h1>
+          </div>
+          <p className="text-muted-foreground">
+            View and manage all project proposals with their evaluation status
+          </p>
         </div>
-        <p className="text-muted-foreground">
-          View and manage all project proposals with their evaluation status
-        </p>
+
+        <SearchCard
+          searchTerm={searchTerm}
+          onSearchChange={handleSearchChange}
+        />
+
+        <SummaryCards
+          statusCounts={statusCounts}
+          isLoading={isCountsLoading || isCountsFetching}
+          selectedStatus={statusFilter}
+          onStatusSelect={handleStatusSelect}
+        />
+
+        <ProjectList
+          projects={projectsFromApi}
+          isLoading={isLoading}
+          isFetching={isFetching}
+          totalProjectsCount={paginationMeta?.totalCount ?? 0}
+          totalAllProjects={totalAllProjects}
+          itemCount={projectsFromApi.length}
+          currentPage={paginationMeta?.page ?? currentPage}
+          pageCount={paginationMeta?.pageCount ?? 1}
+          hasNextPage={paginationMeta?.hasNextPage ?? false}
+          hasPreviousPage={paginationMeta?.hasPreviousPage ?? currentPage > 1}
+          onPageChange={handlePageChange}
+          hasSearchTerm={normalizedSearchTerm.length > 0 || !!statusFilter}
+          onClassificationSelect={handleClassificationSelect}
+          onNavigate={onNavigate}
+          currentStatus={statusFilter}
+        />
+
+        <ConfirmationDialog
+          open={!!confirmDialog}
+          onOpenChange={(open) => !open && setConfirmDialog(null)}
+          title="Confirm Classification Change"
+          description={
+            <>
+              Are you sure you want to change{" "}
+              <strong>&quot;{confirmDialog?.projectTitle}&quot;</strong> to{" "}
+              <strong>{confirmDialog?.newStatus}</strong>?
+            </>
+          }
+          onConfirm={confirmClassificationChange}
+          isLoading={updateStatus.isPending}
+        />
       </div>
-
-      <SearchCard searchTerm={searchTerm} onSearchChange={handleSearchChange} />
-
-      <SummaryCards
-        statusCounts={statusCounts}
-        isLoading={isCountsLoading || isCountsFetching}
-        selectedStatus={statusFilter}
-        onStatusSelect={handleStatusSelect}
-      />
-
-      <ProjectList
-        projects={projectsFromApi}
-        isLoading={isLoading}
-        isFetching={isFetching}
-        totalProjectsCount={paginationMeta?.totalCount ?? 0}
-        totalAllProjects={totalAllProjects}
-        itemCount={projectsFromApi.length}
-        currentPage={paginationMeta?.page ?? currentPage}
-        pageCount={paginationMeta?.pageCount ?? 1}
-        hasNextPage={paginationMeta?.hasNextPage ?? false}
-        hasPreviousPage={paginationMeta?.hasPreviousPage ?? currentPage > 1}
-        onPageChange={handlePageChange}
-        hasSearchTerm={normalizedSearchTerm.length > 0 || !!statusFilter}
-        onClassificationSelect={handleClassificationSelect}
-        onNavigate={onNavigate}
-        currentStatus={statusFilter}
-      />
-
-      <ConfirmationDialog
-        open={!!confirmDialog}
-        onOpenChange={(open) => !open && setConfirmDialog(null)}
-        title="Confirm Classification Change"
-        description={
-          <>
-            Are you sure you want to change{" "}
-            <strong>&quot;{confirmDialog?.projectTitle}&quot;</strong> to{" "}
-            <strong>{confirmDialog?.newStatus}</strong>?
-          </>
-        }
-        onConfirm={confirmClassificationChange}
-        isLoading={updateStatus.isPending}
-      />
-    </div>
+    </ProjectDatabaseTourProvider>
   );
 }
