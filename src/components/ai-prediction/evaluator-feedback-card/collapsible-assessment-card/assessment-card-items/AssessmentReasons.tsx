@@ -18,6 +18,34 @@ export function AssessmentReasons({
   disabled = false,
   onLabelChange,
 }: AssessmentReasonsProps) {
+  // Temporary Converter for factor scores to new ranges
+  const converter = (
+    raw: { factor: string; score: number; category: string }[]
+  ) =>
+    raw.map((item) => ({
+      ...item,
+      result: item.score < 30 ? "Low" : item.score === 100 ? "High" : "Medium",
+    }));
+
+  const convertedValues = converter(contributingFactors);
+
+  const initialScores: Record<string, "low" | "medium" | "high"> =
+    Object.fromEntries(
+      convertedValues.map((cf) => [
+        cf.factor,
+        cf.result
+          ? (cf.result.toLowerCase() as "low" | "medium" | "high")
+          : "medium",
+      ])
+    );
+
+  const [scores, setScores] =
+    useState<Record<string, "low" | "medium" | "high">>(initialScores);
+
+  const handleChange = (factor: string, level: "low" | "medium" | "high") => {
+    setScores((prev) => ({ ...prev, [factor]: level }));
+  };
+
   return (
     <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-white">
       {FEEDBACK_ASPECTS.map((aspect, idx) => (
