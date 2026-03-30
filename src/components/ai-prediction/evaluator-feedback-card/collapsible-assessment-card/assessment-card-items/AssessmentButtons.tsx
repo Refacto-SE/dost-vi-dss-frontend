@@ -2,20 +2,12 @@ import { Button } from "@/components/ui";
 import { Send } from "lucide-react";
 
 interface AssessmentButtonProps {
-  setOtherReason: (reason: string) => void;
-  setEvaluatorComment: (comment: string) => void;
   setFeedbackChoice: (choice: "agree" | "disagree" | null) => void;
-  setRevisedLabel: (label: string) => void;
-  setAssessmentReasons: (reasons: string[]) => void;
   handleFeedbackSubmit: () => void;
 }
 
 export function AssessmentButtons({
-  setOtherReason,
-  setEvaluatorComment,
   setFeedbackChoice,
-  setRevisedLabel,
-  setAssessmentReasons,
   handleFeedbackSubmit,
 }: AssessmentButtonProps) {
   return (
@@ -30,10 +22,6 @@ export function AssessmentButtons({
       <Button
         onClick={() => {
           setFeedbackChoice(null);
-          setRevisedLabel("");
-          setAssessmentReasons([]);
-          setOtherReason("");
-          setEvaluatorComment("");
         }}
         variant="outline"
         className="px-6"

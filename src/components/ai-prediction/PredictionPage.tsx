@@ -130,7 +130,10 @@ export function PredictionPage() {
               <PredictionCard selectedProject={selectedProject} />
               <ContributionBar contributingFactors={contributingFactors} />
               <AnalysisSummary aiAnalysis={aiAnalysis} />
-              <EvalFeedback proposal={selectedProject} />
+              <EvalFeedback
+                proposal={selectedProject}
+                contributingFactors={contributingFactors}
+              />
               <ButtonsGroup selectedProject={selectedProject} />
             </>
           )}

@@ -1,28 +1,26 @@
 import { Button, CardContent, Label } from "@/components/ui";
 import { Collapsible, CollapsibleContent } from "@radix-ui/react-collapsible";
 import { Info, ThumbsUp, ThumbsDown } from "lucide-react";
-import {
-  AssessmentButtons,
-  AssessmentReasons,
-  RevisionDropdown,
-} from "./assessment-card-items-new";
+import { AssessmentButtons, AssessmentReasons } from "./assessment-card-items";
 import { useState } from "react";
 import { CollapsibleAssessmentHeader } from "./CollapsibleAssessmentHeader";
 import { toast } from "sonner";
-import { ProjectProposal } from "@/types/prediction";
+import { ContributingFactor, ProjectProposal } from "@/types/prediction";
 
 interface AssessmentCardProps {
   proposal: ProjectProposal;
+  contributingFactors: ContributingFactor[];
 }
 
-export function AssessmentCard({ proposal }: AssessmentCardProps) {
+export function AssessmentCard({
+  proposal,
+  contributingFactors,
+}: AssessmentCardProps) {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
   const [feedbackChoice, setFeedbackChoice] = useState<
     "agree" | "disagree" | null
   >(null);
-  const [revisedLabel, setRevisedLabel] = useState("");
-  const [assessmentReasons, setAssessmentReasons] = useState<string[]>([]);
 
   const handleAgree = () => {
     setFeedbackChoice("agree");
@@ -37,23 +35,12 @@ export function AssessmentCard({ proposal }: AssessmentCardProps) {
   };
 
   const handleFeedbackSubmit = () => {
-    if (
-      feedbackChoice === "disagree" &&
-      (!revisedLabel || assessmentReasons.length === 0)
-    ) {
-      toast.error(
-        "Please provide a revised classification and select at least one assessment reason"
-      );
-      return;
-    }
-
     toast.success("Correction submitted! Thank you for improving AI accuracy.");
     setFeedbackSubmitted(true);
     setFeedbackOpen(false);
 
     setTimeout(() => {
       setFeedbackChoice(null);
-      setAssessmentReasons([]);
     }, 500);
   };
 
@@ -112,16 +99,13 @@ export function AssessmentCard({ proposal }: AssessmentCardProps) {
             {feedbackChoice === "disagree" && (
               <div className="space-y-5 border-t pt-5">
                 <div className="space-y-4">
-                  <RevisionDropdown
-                    revisedLabel={revisedLabel}
-                    setRevisedLabel={setRevisedLabel}
+                  <AssessmentReasons
+                    proposal={proposal}
+                    contributingFactors={contributingFactors}
                   />
-                  <AssessmentReasons proposal={proposal} />
                 </div>
                 <AssessmentButtons
                   setFeedbackChoice={setFeedbackChoice}
-                  setRevisedLabel={setRevisedLabel}
-                  setAssessmentReasons={setAssessmentReasons}
                   handleFeedbackSubmit={handleFeedbackSubmit}
                 />
               </div>

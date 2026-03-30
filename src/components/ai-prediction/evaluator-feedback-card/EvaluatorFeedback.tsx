@@ -1,19 +1,23 @@
 import { Card } from "@/components/ui";
 import { AssessmentCard } from "./collapsible-assessment-card";
-import { ProjectProposal } from "@/types/prediction";
+import { ContributingFactor, ProjectProposal } from "@/types/prediction";
 
 interface EvalFeedbackProps {
   proposal: ProjectProposal;
+  contributingFactors: ContributingFactor[];
 }
 
-export function EvalFeedback({ proposal }: EvalFeedbackProps) {
+export function EvalFeedback({
+  proposal,
+  contributingFactors,
+}: EvalFeedbackProps) {
   return (
     <div>
-      <Card
-        id="prediction-eval-feedback"
-        className="border-gray-200 bg-white shadow-sm"
-      >
-        <AssessmentCard />
+      <Card className="border-gray-200 bg-white shadow-sm">
+        <AssessmentCard
+          proposal={proposal}
+          contributingFactors={contributingFactors}
+        />
       </Card>
     </div>
   );

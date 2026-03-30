@@ -45,3 +45,13 @@ export interface ProjectContextType {
   getAnalyzedProjects: () => ProjectProposal[];
   updateProject: (projectId: string, updates: Partial<ProjectProposal>) => void;
 }
+
+// Factors for Evaluator Feedback field
+export const factors = [
+  "Technical Viability",
+  "Financial Viability",
+  "Market Potential",
+  "Management Capability",
+  "Socio-Economic Impact",
+  "Environmental and Health Impact & Gender Sensitivity",
+];
