@@ -41,6 +41,16 @@ export function RecommendationPage() {
   } = useEvaluationDetails(reconciledProjectId);
   const hasEvaluationError = Boolean(reconciledProjectId && error);
 
+  // tour ready only after projects exist
+  const isRecommendationTourReady =
+    !isLoadingProjects &&
+    hasProjects &&
+    Boolean(reconciledProjectId) &&
+    !hasEvaluationError &&
+    !error &&
+    !isLoading &&
+    Boolean(evaluationResponse?.data?.evaluated_at);
+
   const { selectedProject, aiAnalysis, recommendations } = useMemo(() => {
     if (!evaluationResponse?.data) {
       return {
@@ -150,14 +160,7 @@ export function RecommendationPage() {
         </>
       )}
 
-      <RecommendationPageTour
-        isReady={
-          !isLoadingProjects &&
-          hasProjects &&
-          !isLoading &&
-          !!evaluationResponse?.data
-        }
-      />
+      <RecommendationPageTour isReady={isRecommendationTourReady} />
     </div>
   );
 }

@@ -53,6 +53,8 @@ interface RecommendationPageTourProps {
   isReady: boolean;
 }
 
+const TOUR_COMPLETED_KEY = "recommendation-page-tour-completed";
+
 export function RecommendationPageTour({
   isReady,
 }: RecommendationPageTourProps) {
@@ -62,18 +64,17 @@ export function RecommendationPageTour({
   useEffect(() => {
     if (!isReady) return;
 
-    // Check if tour has been completed before
-    const hasSeenTour = localStorage.getItem(
-      "recommendation-page-tour-completed"
-    );
-    if (!hasSeenTour) {
-      // Small delay to ensure all animations and DOM updates are complete
-      const timer = setTimeout(() => {
-        setRunTour(true);
-      }, 500);
-      return () => clearTimeout(timer);
-    }
+    // First-time on this device: skip if they already finished or skipped the tour
+    const hasCompletedTour = localStorage.getItem(TOUR_COMPLETED_KEY);
+    if (hasCompletedTour) return;
+
+    const timer = setTimeout(() => {
+      setRunTour(true);
+    }, 500);
+    return () => clearTimeout(timer);
   }, [isReady]);
+
+  const showTour = isReady && runTour;
 
   useEffect(() => {
     return () => {
@@ -129,14 +130,14 @@ export function RecommendationPageTour({
     }
   };
 
-  if (!runTour) return null;
+  if (!showTour) return null;
 
   return (
     <RecommendationProductTour
       steps={TOUR_STEPS}
       onComplete={handleComplete}
       onStepChange={handleStepChange}
-      storageKey="recommendation-page-tour-completed"
+      storageKey={TOUR_COMPLETED_KEY}
     />
   );
 }
