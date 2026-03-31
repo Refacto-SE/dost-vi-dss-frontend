@@ -19,8 +19,6 @@ export interface ProductTourProps {
   ) => void;
   // localStorage key to mark the tour as seen when finished.
   storageKey?: string;
-  // Measure highlight before paint, retry until the target exists, and follow resize.
-  eagerTargetMeasurement?: boolean;
   // When false, the blue spotlight ring snaps to the target instead of animating position/size.
   highlightRingTransition?: boolean;
 }
