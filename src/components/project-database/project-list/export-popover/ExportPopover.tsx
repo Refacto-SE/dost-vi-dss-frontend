@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Download,
   FileText,
@@ -14,9 +14,6 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { useProjectDatabaseTourActiveStep } from "@/components/project-database/project-database-tour";
-import { PROJECT_DATABASE_TOUR_STEP_EXPORT_ALL } from "@/constant/project-database";
 import { CustomDateRangePicker } from "./CustomDateRangePicker";
 
 export type DateRangeOption = "all" | "3m" | "6m" | "1y" | "custom";
@@ -50,13 +47,7 @@ export function ExportPopover({
   filteredCount,
   isFetchingCount,
 }: ExportPopoverProps) {
-  const activeTourStepId = useProjectDatabaseTourActiveStep();
-  const tourLocksOpen = useMemo(
-    () => activeTourStepId === PROJECT_DATABASE_TOUR_STEP_EXPORT_ALL,
-    [activeTourStepId]
-  );
   const [isOpen, setIsOpen] = useState(false);
-  const popoverOpen = tourLocksOpen || isOpen;
   const [selectedRange, setSelectedRange] = useState<DateRangeOption>("all");
   const [fromDate, setFromDate] = useState<Date>();
   const [toDate, setToDate] = useState<Date>();
@@ -132,13 +123,7 @@ export function ExportPopover({
   };
 
   return (
-    <Popover
-      open={popoverOpen}
-      onOpenChange={(next) => {
-        if (tourLocksOpen && !next) return;
-        setIsOpen(next);
-      }}
-    >
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
         <Button
           type="button"
@@ -158,14 +143,10 @@ export function ExportPopover({
       </PopoverTrigger>
       <PopoverContent
         data-project-db-tour="export-popover-panel"
-        className={cn(
-          "relative w-[320px] p-0 rounded-xl shadow-lg border-slate-200",
-          tourLocksOpen && "z-130"
-        )}
+        className="relative w-[320px] p-0 rounded-xl shadow-lg border-slate-200"
         align="end"
-        side={tourLocksOpen ? "top" : "bottom"}
-        sideOffset={tourLocksOpen ? 8 : 4}
-        avoidCollisions={!tourLocksOpen}
+        side="bottom"
+        sideOffset={4}
       >
         <div className="flex items-center justify-between p-4 pb-2">
           <h4 className="font-bold text-[16px] text-slate-900 tracking-tight">

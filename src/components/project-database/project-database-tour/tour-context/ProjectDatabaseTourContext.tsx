@@ -10,6 +10,7 @@ import {
 } from "react";
 import { ProjectDatabaseTour } from "@/components/project-database/project-database-tour/ProjectDatabaseTour";
 import { ProjectDatabaseExportTourTooltipSync } from "@/components/project-database/project-database-tour/tooltip-sync/ProjectDatabaseExportTourTooltipSync";
+import { ProjectDatabaseRowTourStepsScrollSync } from "@/components/project-database/project-database-tour/tooltip-sync/ProjectDatabaseRowTourStepsScrollSync";
 
 type ProjectDatabaseTourContextValue = {
   activeStepId: string | null;
@@ -26,8 +27,11 @@ export function useProjectDatabaseTourActiveStep(): string | null {
 // Wraps the database page: exposes activeStepId, mounts the tour, and export-tooltip alignment.
 export function ProjectDatabaseTourProvider({
   children,
+  tourEnabled = true,
 }: {
   children: ReactNode;
+  /** Run the first-visit tour only when true (e.g. at least one project exists after counts load). */
+  tourEnabled?: boolean;
 }) {
   const [activeStepId, setActiveStepId] = useState<string | null>(null);
   const value = useMemo(() => ({ activeStepId }), [activeStepId]);
@@ -42,7 +46,11 @@ export function ProjectDatabaseTourProvider({
     <ProjectDatabaseTourContext.Provider value={value}>
       {children}
       <ProjectDatabaseExportTourTooltipSync activeStepId={activeStepId} />
-      <ProjectDatabaseTour syncActiveStepId={syncActiveStepId} />
+      <ProjectDatabaseRowTourStepsScrollSync activeStepId={activeStepId} />
+      <ProjectDatabaseTour
+        enabled={tourEnabled}
+        syncActiveStepId={syncActiveStepId}
+      />
     </ProjectDatabaseTourContext.Provider>
   );
 }

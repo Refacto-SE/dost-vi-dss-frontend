@@ -68,11 +68,14 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     counts: statusCounts,
     isLoading: isCountsLoading,
     isFetching: isCountsFetching,
+    isSuccess: isStatusCountsSuccess,
   } = useProjectStatusCounts();
 
   const totalAllProjects = useMemo(() => {
     return Object.values(statusCounts).reduce((sum, count) => sum + count, 0);
   }, [statusCounts]);
+
+  const showProjectDatabaseTour = isStatusCountsSuccess && totalAllProjects > 0;
 
   const handleSearchChange = (value: string) => {
     const limitedValue = value.slice(0, 100);
@@ -115,7 +118,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   };
 
   return (
-    <ProjectDatabaseTourProvider>
+    <ProjectDatabaseTourProvider tourEnabled={showProjectDatabaseTour}>
       <div className="max-w-7xl mx-auto space-y-6 pb-5 pt-5">
         <div className="text-center">
           <div className="flex items-center justify-center gap-2 mb-2">

@@ -2,11 +2,15 @@
  * Positions the shared ProductTour card on the export step without changing
  * `@/components/product-tour`, `@/utils/product-tour`, or `@/types/product-tour`.
  *
- * Uses the export popover panel node from `ExportPopover`.
+ * Uses the open export popover panel when visible; otherwise the Export trigger
+ * (`ExportPopover`) so the tour stays aligned when the popover is collapsed.
  */
 
 export const PROJECT_DB_EXPORT_TOUR_PANEL_SELECTOR =
   '[data-project-db-tour="export-popover-panel"]';
+
+export const PROJECT_DB_EXPORT_TOUR_TRIGGER_SELECTOR =
+  '[data-tour="project-database-export"]';
 
 const VIEWPORT_PAD = 12;
 const GAP_FROM_PANEL = 16;
@@ -25,12 +29,25 @@ export function findProductTourCardElement(): HTMLElement | null {
   return null;
 }
 
-export function applyExportStepTourTooltipPosition(): void {
+function getExportStepAnchorRect(): DOMRect | null {
   const panel = document.querySelector(PROJECT_DB_EXPORT_TOUR_PANEL_SELECTOR);
-  const card = findProductTourCardElement();
-  if (!panel || !card) return;
+  if (panel instanceof HTMLElement) {
+    const r = panel.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) return r;
+  }
+  const trigger = document.querySelector(
+    PROJECT_DB_EXPORT_TOUR_TRIGGER_SELECTOR
+  );
+  if (trigger instanceof HTMLElement) {
+    return trigger.getBoundingClientRect();
+  }
+  return null;
+}
 
-  const pr = panel.getBoundingClientRect();
+export function applyExportStepTourTooltipPosition(): void {
+  const pr = getExportStepAnchorRect();
+  const card = findProductTourCardElement();
+  if (!pr || !card) return;
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const w = card.offsetWidth;

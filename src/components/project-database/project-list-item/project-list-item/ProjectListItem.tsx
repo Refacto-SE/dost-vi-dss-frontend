@@ -107,6 +107,7 @@ export function ProjectListItemComponent({
           onClassificationSelect(project.id, project.project_title ?? "", value)
         }
         isStatusDisabled={(project.status ?? "INPROGRESS") !== "INPROGRESS"}
+        dataTourAnchor={isTourRowAnchor}
       />
 
       {/* Delete Confirmation Dialog */}

@@ -79,7 +79,7 @@ export function useUpdateProjectStatus() {
 
 // update project status counts
 export function useProjectStatusCounts() {
-  const { data, isLoading, isFetching } = useQuery({
+  const { data, isLoading, isFetching, isSuccess } = useQuery({
     queryKey: projectKeys.statusCounts(),
     queryFn: () => projectService.getStatusCounts(),
     placeholderData: keepPreviousData,
@@ -90,7 +90,7 @@ export function useProjectStatusCounts() {
     return acc;
   }, {} as StatusCounts);
 
-  return { counts, isLoading, isFetching };
+  return { counts, isLoading, isFetching, isSuccess };
 }
 
 // delete project
