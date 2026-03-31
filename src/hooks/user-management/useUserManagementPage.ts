@@ -192,6 +192,10 @@ export function useUserManagementPage() {
   const handleResendTempPassword = async (userId: string) => {
     const user = users.find((u) => u.id === userId);
     if (!user) return;
+    if (user.status !== "unverified") {
+      toast.error(USER_MANAGEMENT_MESSAGES.RESEND_TEMP_PASSWORD_INVALID_STATUS);
+      return;
+    }
     setLoadingUserIds((prev) => new Set(prev).add(userId));
     try {
       await resendTempPasswordMutation.mutateAsync(userId);

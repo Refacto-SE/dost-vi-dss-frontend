@@ -22,6 +22,7 @@ export type UserStatus =
   | "ACTIVE"
   | "DEACTIVATED"
   | "PENDING"
+  | "PENDING_VERIFICATION"
   | "EXPIRED"
   | "UNVERIFIED";
 

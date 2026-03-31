@@ -24,6 +24,7 @@ import type {
   UserStatusFilter,
   UserSortOption,
 } from "@/types/user-management";
+import { STATUS_FILTER_LABELS } from "@/constant/user-management/userManagementConstants";
 import { generatePaginationItems } from "@/utils/user-management";
 import { UserListControls } from "@/components/user-management/user-list/user-list-controls";
 
@@ -85,16 +86,7 @@ export function UserList({
       : selectedRole === "admin"
         ? "Admin"
         : "Evaluator";
-  const selectedStatusLabel =
-    selectedStatus === "all"
-      ? "All Status"
-      : selectedStatus === "active"
-        ? "Active"
-        : selectedStatus === "deactivated"
-          ? "Deactivated"
-          : selectedStatus === "pending-verification"
-            ? "Pending verification"
-            : "Expired verification";
+  const selectedStatusLabel = STATUS_FILTER_LABELS[selectedStatus];
 
   return (
     <Card>

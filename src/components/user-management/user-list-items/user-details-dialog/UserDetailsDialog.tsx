@@ -102,7 +102,7 @@ export function UserDetailsDialog({
                   <Badge
                     variant="outline"
                     className={cn(
-                      "px-2 py-0.5 font-semibold",
+                      "px-2 py-0.5 font-semibold capitalize",
                       user.status === "active" &&
                         "border-emerald-200 bg-emerald-100 text-emerald-700",
                       user.status === "deactivated" &&
@@ -121,7 +121,7 @@ export function UserDetailsDialog({
                     {user.status === "pending-verification"
                       ? "Pending verification"
                       : user.status === "unverified"
-                        ? "– Unverified"
+                        ? "Expired verification"
                         : user.status}
                   </Badge>
                 </div>
