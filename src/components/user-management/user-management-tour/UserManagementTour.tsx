@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ProductTour } from "@/components/product-tour";
 import type { TourStep } from "@/types/product-tour";
 import {
@@ -57,11 +57,83 @@ const USER_MANAGEMENT_TOUR_STEPS: TourStep[] = [
   },
 ];
 
+const FIRST_STEP_TARGET = '[data-tour="add-user-button"]';
+
+// Active only while this tour component is mounted.
+const USER_MANAGEMENT_TOUR_BODY_STYLES = `
+  body > div.fixed.z-100.pointer-events-auto {
+    transition: none !important;
+  }
+  body > div.fixed.z-106 {
+    transition: none !important;
+  }
+  body > div.fixed.z-120.max-w-sm {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+`;
+
+function waitForWindowLoad(): Promise<void> {
+  if (typeof document === "undefined") return Promise.resolve();
+  if (document.readyState === "complete") return Promise.resolve();
+  return new Promise((resolve) => {
+    window.addEventListener("load", () => resolve(), { once: true });
+  });
+}
+
+function getFirstTourTargetRect(): DOMRect | null {
+  const el = document.querySelector<HTMLElement>(FIRST_STEP_TARGET);
+  if (!el) return null;
+  return el.getBoundingClientRect();
+}
+
 interface UserManagementTourProps {
   onComplete: () => void;
 }
 
 export function UserManagementTour({ onComplete }: UserManagementTourProps) {
+  const [tourReady, setTourReady] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+
+    const run = async () => {
+      await waitForWindowLoad();
+      if (cancelled) return;
+
+      if (document.fonts?.ready) {
+        try {
+          await document.fonts.ready;
+        } catch {
+          /* ignore */
+        }
+      }
+      if (cancelled) return;
+
+      const deadline = Date.now() + 4000;
+      while (Date.now() < deadline) {
+        const rect = getFirstTourTargetRect();
+        if (rect && rect.width >= 1 && rect.height >= 1) break;
+        await new Promise((r) => setTimeout(r, 32));
+        if (cancelled) return;
+      }
+
+      // Let the current React commit and any shell/layout transitions finish.
+      await new Promise((r) => setTimeout(r, 0));
+      if (cancelled) return;
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (!cancelled) setTourReady(true);
+        });
+      });
+    };
+
+    void run();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   // Close dropdowns on unmount (e.g. tour dismissed mid-way).
   useEffect(() => {
     return () => {
@@ -79,15 +151,10 @@ export function UserManagementTour({ onComplete }: UserManagementTourProps) {
   }, []);
 
   const handleStepChange = (
-    stepIndex: number,
+    _stepIndex: number,
     stepId: string,
     isComplete: boolean
   ) => {
-    // Always close the add-user dialog on each step.
-    window.dispatchEvent(
-      new CustomEvent("tour-modal", { detail: { showModal: false } })
-    );
-
     if (isComplete) {
       window.dispatchEvent(
         new CustomEvent<TourUserListDropdownDetail>(TOUR_USER_LIST_DROPDOWN, {
@@ -130,9 +197,6 @@ export function UserManagementTour({ onComplete }: UserManagementTourProps) {
       })
     );
     window.dispatchEvent(
-      new CustomEvent("tour-modal", { detail: { showModal: false } })
-    );
-    window.dispatchEvent(
       new CustomEvent<TourUserListDropdownDetail>(TOUR_USER_LIST_DROPDOWN, {
         detail: { mode: "closed" },
       })
@@ -145,12 +209,17 @@ export function UserManagementTour({ onComplete }: UserManagementTourProps) {
     onComplete();
   };
 
+  if (!tourReady) return null;
+
   return (
-    <ProductTour
-      steps={USER_MANAGEMENT_TOUR_STEPS}
-      onComplete={handleComplete}
-      onStepChange={handleStepChange}
-      storageKey="userGuideSeen"
-    />
+    <>
+      <style>{USER_MANAGEMENT_TOUR_BODY_STYLES}</style>
+      <ProductTour
+        steps={USER_MANAGEMENT_TOUR_STEPS}
+        onComplete={handleComplete}
+        onStepChange={handleStepChange}
+        storageKey="userGuideSeen"
+      />
+    </>
   );
 }

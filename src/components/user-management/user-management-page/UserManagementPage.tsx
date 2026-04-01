@@ -3,7 +3,7 @@ import { useState } from "react";
 import { UserList } from "@/components/user-management/user-list";
 import { UserStatsCards } from "@/components/user-management/user-stats";
 import { AddUserDialog } from "@/components/ui/";
-import { UserManagementTour } from "@/components/user-management/user-management-tour/UserManegementTour";
+import { UserManagementTour } from "@/components/user-management/user-management-tour";
 import { useUserManagementPage } from "@/hooks/user-management";
 
 export function UserManagement() {
