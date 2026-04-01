@@ -5,8 +5,7 @@ import { ProductTour } from "@/components/product-tour";
 import type { ProductTourProps } from "@/types/product-tour";
 import type { TourStep } from "@/types/product-tour";
 
-const SUBMIT_BUTTON_SELECTOR =
-  'form:has(#proposal-upload) button[type="submit"]';
+const SUBMIT_BUTTON_SELECTOR = '[data-tour="upload-submit"]';
 
 const uploadPageTourSteps: TourStep[] = [
   {
@@ -52,9 +51,18 @@ function getVerticalScrollParent(element: HTMLElement): HTMLElement | null {
   return null;
 }
 
-const SCROLL_STYLE = `
+// Active only while this tour component is mounted.
+const UPLOAD_PAGE_TOUR_BODY_STYLES = `
   body.tour-is-scrolling .z-100,
   body.tour-is-scrolling .z-106 {
+    transition: none !important;
+  }
+  /* Dim mask: no fade/slide on show. */
+  body > div.fixed.z-100.pointer-events-auto {
+    transition: none !important;
+  }
+  /* Highlight ring: snap to target immediately (SpotlightOverlay uses transition-all duration-300). */
+  body > div.fixed.z-106 {
     transition: none !important;
   }
 `;
@@ -68,15 +76,28 @@ function scrollSubmitButtonIntoView() {
   const scroller = getVerticalScrollParent(el);
 
   document.body.classList.add("tour-is-scrolling");
-  let scrollTimeout: ReturnType<typeof setTimeout>;
+  let scrollTimeout: ReturnType<typeof setTimeout> | undefined;
+  const cleanup = () => {
+    if (scrollTimeout !== undefined) {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = undefined;
+    }
+    document.body.classList.remove("tour-is-scrolling");
+    window.removeEventListener("scroll", onScroll, true);
+  };
   const onScroll = () => {
-    clearTimeout(scrollTimeout);
+    if (scrollTimeout !== undefined) {
+      clearTimeout(scrollTimeout);
+    }
     scrollTimeout = setTimeout(() => {
-      document.body.classList.remove("tour-is-scrolling");
-      window.removeEventListener("scroll", onScroll, true);
+      cleanup();
     }, 150);
   };
   window.addEventListener("scroll", onScroll, true);
+  // Fallback cleanup if no scroll events fire
+  scrollTimeout = setTimeout(() => {
+    cleanup();
+  }, 500);
 
   if (scroller) {
     const sRect = scroller.getBoundingClientRect();
@@ -124,7 +145,7 @@ export function UploadPageTour({
 
   return (
     <>
-      <style>{SCROLL_STYLE}</style>
+      <style>{UPLOAD_PAGE_TOUR_BODY_STYLES}</style>
       <ProductTour
         steps={uploadPageTourSteps}
         onComplete={onComplete}
