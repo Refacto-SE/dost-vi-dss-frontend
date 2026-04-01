@@ -26,7 +26,9 @@ export function RecommendationActions({
         </Button>
         <Button
           className="bg-primary cursor-pointer hover:bg-primary/90"
-          title="Export functionality coming soon"
+          title={
+            isExporting ? "Export in progress..." : "Export full result as PDF"
+          }
           onClick={() => exportProjectPdf(selectedProject?.id)}
           disabled={isExporting}
         >

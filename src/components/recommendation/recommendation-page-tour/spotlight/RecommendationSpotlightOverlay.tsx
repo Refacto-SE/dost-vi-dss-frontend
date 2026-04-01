@@ -1,6 +1,7 @@
 import { SPOTLIGHT_PAD } from "@/utils/product-tour";
 
-const DIM_CLASS = "fixed z-100 bg-black/60 pointer-events-auto transition-none";
+const DIM_CLASS =
+  "fixed z-[100] bg-black/60 pointer-events-auto transition-none";
 
 function SpotlightFrame({ rect }: { rect: DOMRect }) {
   const t = Math.max(0, rect.top - SPOTLIGHT_PAD);
@@ -54,7 +55,7 @@ export function RecommendationSpotlightOverlay({
         <>
           <SpotlightFrame rect={highlightRect} />
           <div
-            className="fixed z-106 pointer-events-none transition-none rounded-lg"
+            className="fixed z-[106] pointer-events-none transition-none rounded-lg"
             style={{
               left: `${highlightRect.left - SPOTLIGHT_PAD}px`,
               top: `${highlightRect.top - SPOTLIGHT_PAD}px`,
@@ -68,18 +69,18 @@ export function RecommendationSpotlightOverlay({
             aria-hidden
           />
           <div
-            className="fixed inset-0 z-108 bg-transparent pointer-events-auto"
+            className="fixed inset-0 z-[108] bg-transparent pointer-events-auto"
             aria-hidden
           />
         </>
       ) : (
         <>
           <div
-            className="fixed inset-0 z-100 bg-black/60 pointer-events-auto"
+            className="fixed inset-0 z-[100] bg-black/60 pointer-events-auto"
             aria-hidden
           />
           <div
-            className="fixed inset-0 z-108 bg-transparent pointer-events-auto"
+            className="fixed inset-0 z-[108] bg-transparent pointer-events-auto"
             aria-hidden
           />
         </>

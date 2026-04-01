@@ -94,12 +94,12 @@ export function RecommendationPageTour({
     _stepId: string,
     isComplete?: boolean
   ) => {
-    if (isComplete) return;
-
     if (resizePollRef.current) {
       clearInterval(resizePollRef.current);
       resizePollRef.current = null;
     }
+
+    if (isComplete) return;
 
     // Scroll for step 3 (Edit Details), step 4 (AI Insights) and step 5 (Export & Navigate)
     if (stepIndex >= 2) {
