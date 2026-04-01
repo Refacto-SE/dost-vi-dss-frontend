@@ -46,7 +46,7 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
   }
 
   return (
-    <div>
+    <div id="dash-recent-evaluations">
       <Card>
         <CardHeader>
           <CardTitle>Recent Evaluations</CardTitle>

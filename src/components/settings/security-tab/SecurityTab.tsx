@@ -25,7 +25,7 @@ export function SecurityTab({
   const [password, setPassword] = useState(passwordData);
   const [system, setSystem] = useState(systemSettings);
   return (
-    <div>
+    <div id="settings-security-tab">
       <TabsContent value="security" className="space-y-6">
         <Card className="border-[#0033A0]/20 shadow-md min-h-100">
           <div className="flex justify-between gap-6">

@@ -25,7 +25,7 @@ export function GeneralTab({
 }: GeneralTabProps) {
   const [thresholds, setThresholds] = useState(thresholdSettings);
   return (
-    <div>
+    <div id="settings-general-tab">
       {isAdmin && (
         <TabsContent value="general" className="space-y-6">
           <Card className="border-[#0033A0]/20 gap-2 shadow-md flex flex-row h-100">
