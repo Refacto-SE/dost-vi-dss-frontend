@@ -9,8 +9,8 @@ import {
   type ReactNode,
 } from "react";
 import { ProjectDatabaseTour } from "@/components/project-database/project-database-tour/ProjectDatabaseTour";
-import { ProjectDatabaseExportTourTooltipSync } from "@/components/project-database/project-database-tour/tooltip-sync/ProjectDatabaseExportTourTooltipSync";
-import { ProjectDatabaseRowTourStepsScrollSync } from "@/components/project-database/project-database-tour/tooltip-sync/ProjectDatabaseRowTourStepsScrollSync";
+import { ProjectDatabaseExportTourTooltipSync } from "@/components/project-database/project-database-tour/sync/ProjectDatabaseExportTourTooltipSync";
+import { ProjectDatabaseRowTourStepsScrollSync } from "@/components/project-database/project-database-tour/sync/ProjectDatabaseRowTourStepsScrollSync";
 
 type ProjectDatabaseTourContextValue = {
   activeStepId: string | null;

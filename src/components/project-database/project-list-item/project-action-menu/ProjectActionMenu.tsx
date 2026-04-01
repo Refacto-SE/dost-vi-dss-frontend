@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { MoreVertical, Download, Trash2 } from "lucide-react";
 import {
@@ -36,13 +36,21 @@ export function ProjectActionMenu({
   );
 
   const [menuOpen, setMenuOpen] = useState(false);
-  const [prevTourLocksOpen, setPrevTourLocksOpen] = useState(tourLocksOpen);
-  if (tourLocksOpen !== prevTourLocksOpen) {
-    setPrevTourLocksOpen(tourLocksOpen);
+
+  useEffect(() => {
     if (!tourLocksOpen) {
-      setMenuOpen(false);
+      let cancelled = false;
+      // Use queueMicrotask to ensure the menu is closed after the tour locks are released.
+      queueMicrotask(() => {
+        if (!cancelled) {
+          setMenuOpen(false);
+        }
+      });
+      return () => {
+        cancelled = true;
+      };
     }
-  }
+  }, [tourLocksOpen]);
 
   const handleOpenChange = (nextOpen: boolean) => {
     if (tourLocksOpen) return;
@@ -67,7 +75,10 @@ export function ProjectActionMenu({
           <MoreVertical className="w-4 h-4 text-slate-600" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className={cn(tourLocksOpen && "z-130")}>
+      <DropdownMenuContent
+        align="end"
+        className={cn(tourLocksOpen && "z-[130]")}
+      >
         <DropdownMenuItem
           onClick={(e) => {
             if (isExporting) {
