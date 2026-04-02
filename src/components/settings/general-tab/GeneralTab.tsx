@@ -28,7 +28,7 @@ export function GeneralTab({
     <div id="settings-general-tab">
       {isAdmin && (
         <TabsContent value="general" className="space-y-6">
-          <Card className="border-[#0033A0]/20 gap-2 shadow-md flex flex-row h-100">
+          <Card className="border-[#0033A0]/20 gap-2 shadow-md flex flex-row min-h-100">
             <div className="w-2/3">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 mt-2 text-[#0033A0]">
