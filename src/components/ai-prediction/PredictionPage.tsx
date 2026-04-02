@@ -24,6 +24,8 @@ import { AnalysisSummary } from "./project-analysis-summary";
 import { EvalFeedback } from "./evaluator-feedback-card";
 import { ButtonsGroup } from "./buttons-group";
 import { EvaluationErrorCard } from "@/components/evaluation/EvaluationErrorCard";
+import { PREDICTION_TOUR_STORAGE_KEY, PredictionTour } from "./prediction-tour";
+import React from "react";
 
 /**
  * PredictionPage - Displays AI evaluation results with success predictions
@@ -56,6 +58,14 @@ export function PredictionPage() {
       aiAnalysis: adaptAnalysisSummary(evaluation),
     };
   }, [evaluationResponse]);
+
+  const [showUploadTour, setShowUploadTour] = React.useState(false);
+
+  React.useEffect(() => {
+    const completed =
+      localStorage.getItem(PREDICTION_TOUR_STORAGE_KEY) === "true";
+    if (!completed) setShowUploadTour(true);
+  }, []);
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
@@ -130,6 +140,13 @@ export function PredictionPage() {
             </>
           )}
         </>
+      )}
+
+      {showUploadTour && (
+        <PredictionTour
+          storageKey={PREDICTION_TOUR_STORAGE_KEY}
+          onComplete={() => setShowUploadTour(false)}
+        />
       )}
 
       <Toaster />

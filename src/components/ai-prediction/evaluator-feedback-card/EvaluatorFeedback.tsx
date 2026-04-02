@@ -4,7 +4,10 @@ import { AssessmentCard } from "./collapsible-assessment-card";
 export function EvalFeedback() {
   return (
     <div>
-      <Card className="border-gray-200 bg-white shadow-sm">
+      <Card
+        id="prediction-eval-feedback"
+        className="border-gray-200 bg-white shadow-sm"
+      >
         <AssessmentCard />
       </Card>
     </div>

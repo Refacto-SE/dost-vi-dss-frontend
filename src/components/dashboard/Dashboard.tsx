@@ -20,7 +20,7 @@ import { DASHBOARD_TOUR_STORAGE_KEY, DashboardTour } from "./dashboard-tour";
 import React from "react";
 
 export function Dashboard() {
-  const [showUploadTour, setShowUploadTour] = React.useState(true);
+  const [showUploadTour, setShowUploadTour] = React.useState(false);
 
   React.useEffect(() => {
     const completed =

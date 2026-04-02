@@ -40,7 +40,7 @@ export function Settings() {
 
   const isAdmin = user?.role === "ADMIN";
 
-  const [showUploadTour, setShowUploadTour] = React.useState(true);
+  const [showUploadTour, setShowUploadTour] = React.useState(false);
   const [activeTab, setActiveTab] = useState(isAdmin ? "general" : "profile");
 
   React.useEffect(() => {
