@@ -65,7 +65,7 @@ export function Settings() {
     generalData ?? mockThresholdSettings
   );
 
-  const userProfile = ProfileSettings(profileData?.data ?? mockUserProfile);
+  const userProfile = ProfileSettings(profileData ?? mockUserProfile);
   const securitySettings = SecuritySettings(
     securityData ?? {
       system: mockSystemSettings,
@@ -77,7 +77,7 @@ export function Settings() {
     return <SettingsSkeleton />;
   }
 
-  const handleSaveProfile = (profile: SettingsProfile) => {
+  const handleSaveProfile = async (profile: SettingsProfile) => {
     if (!profile.name || !profile.office || !profile.position) {
       toast.error("All fields must be filled out before saving.");
       return;
@@ -88,8 +88,8 @@ export function Settings() {
       new_office: profile.office,
       new_position: profile.position,
     };
+
     updateProfile(update);
-    toast.success(profileData?.message);
   };
 
   const handleChangePassword = async (
