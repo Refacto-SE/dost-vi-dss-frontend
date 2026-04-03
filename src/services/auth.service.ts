@@ -1,3 +1,4 @@
+import { AxiosResponse } from "axios";
 import { api } from "@/lib/api/client";
 import { API_ROUTES } from "@/lib/api/routes";
 import {
@@ -39,13 +40,13 @@ export async function getUserProfile(): Promise<ProfileResponse> {
 
 export async function forceChangePassword(
   data: ForceChangePasswordData
-): Promise<{ message: string }> {
-  const response = await api.patch<{ message: string }>(
+): Promise<AxiosResponse<AuthResponse>> {
+  const response = await api.patch<AuthResponse>(
     API_ROUTES.USERS.CHANGE_PASSWORD,
     {
       current_password: data.currentPassword,
       new_password: data.newPassword,
     }
   );
-  return response.data;
+  return response;
 }

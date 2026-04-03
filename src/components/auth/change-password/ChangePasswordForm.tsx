@@ -79,7 +79,7 @@ function validatePasswords(
 
 export function ChangePasswordForm() {
   const router = useRouter();
-  const { setRequiresPasswordChange } = useAuth();
+  const { setAccessToken, setRequiresPasswordChange } = useAuth();
 
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -96,7 +96,8 @@ export function ChangePasswordForm() {
     isPending,
     error,
   } = useForceChangePassword({
-    onSuccess: () => {
+    onSuccess: (response) => {
+      setAccessToken(response.data.data.access_token);
       setRequiresPasswordChange(false);
       router.push("/dashboard");
     },

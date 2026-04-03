@@ -25,13 +25,14 @@ import {
   UserProfile,
   ProfileResponse,
 } from "@/types/auth";
-import { configureAuth } from "@/lib/api/client";
+import { configureAuth, setAuthorizationHeader } from "@/lib/api/client";
 
 interface AuthContextType {
   user: UserProfile | null;
   login: (credentials: LoginCredentials) => Promise<boolean>;
   signup: (data: SignupData) => Promise<void>;
   logout: () => Promise<void>;
+  setAccessToken: (token: string | null) => void;
   isAuthenticated: boolean;
   isLoading: boolean;
   ready: boolean;
@@ -43,7 +44,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 const AUTH_REQUIRES_PASSWORD_CHANGE_KEY = "requiresPasswordChange";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [accessToken, setAccessToken] = useState<string | null>(null);
+  const [accessToken, setAccessTokenState] = useState<string | null>(null);
   const [requiresPasswordChange, setRequiresPasswordChangeState] =
     useState(false);
   const tokenRef = useRef<string | null>(null);
@@ -61,7 +62,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // latest token immediately) and schedules the React state update for re-renders.
   const setToken = useCallback((token: string | null) => {
     tokenRef.current = token;
-    setAccessToken(token);
+    setAccessTokenState(token);
+    setAuthorizationHeader(token);
   }, []);
 
   const profileQuery = useQuery<ProfileResponse, AxiosError>({
@@ -183,6 +185,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       login,
       signup,
       logout,
+      setAccessToken: setToken,
       requiresPasswordChange,
       setRequiresPasswordChange,
       isAuthenticated,
@@ -200,6 +203,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     login,
     signup,
     logout,
+    setToken,
     requiresPasswordChange,
     setRequiresPasswordChange,
   ]);
