@@ -20,7 +20,8 @@ import {
   RefreshCw,
 } from "lucide-react";
 import type { User } from "@/types/user-management";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useTourSyncedUserActionsMenu } from "@/hooks/user-management/useTourSyncedUserActionsMenu";
 import { useAuth } from "@/contexts/auth.context";
 import { UserDetailsDialog } from "@/components/user-management/user-list-items/user-details-dialog/UserDetailsDialog";
 import { DeleteUserDialog } from "@/components/user-management/user-list-items/delete-user-dialog/DeleteUserDialog";
@@ -44,6 +45,12 @@ export function UserListItem({
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [confirmStatusOpen, setConfirmStatusOpen] = useState(false);
   const [viewDetailsOpen, setViewDetailsOpen] = useState(false);
+  const userActionsTriggerRef = useRef<HTMLButtonElement>(null);
+  const {
+    open: userActionsMenuOpen,
+    onOpenChange: onUserActionsMenuOpenChange,
+    contentClassName: userActionsMenuContentClassName,
+  } = useTourSyncedUserActionsMenu(userActionsTriggerRef);
   const { user: loggedInUser } = useAuth();
   const isCurrentUser = loggedInUser?.id === user.id;
   const canToggleActivation =
@@ -75,6 +82,7 @@ export function UserListItem({
         isCurrentUser={isCurrentUser}
       />
       <div
+        {...(!isLoading ? { "data-tour": "user-card" as const } : {})}
         className={`flex items-center justify-between p-4 border rounded-lg transition-colors ${
           isLoading
             ? ""
@@ -186,21 +194,29 @@ export function UserListItem({
             </div>
             <div className="flex items-center gap-2 ml-4 shrink-0">
               {!isCurrentUser && (
-                <DropdownMenu>
+                <DropdownMenu
+                  open={userActionsMenuOpen}
+                  onOpenChange={onUserActionsMenuOpenChange}
+                >
                   <DropdownMenuTrigger asChild>
                     <Button
+                      ref={userActionsTriggerRef}
                       variant="ghost"
                       size="icon"
                       className="cursor-pointer"
                       disabled={isLoading}
-                      data-tour="user-actions"
                       onClick={(event) => event.stopPropagation()}
                       onKeyDown={(event) => event.stopPropagation()}
+                      data-tour="user-actions"
                     >
                       <MoreVertical className="w-4 h-4" />
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="start" sideOffset={6}>
+                  <DropdownMenuContent
+                    align="start"
+                    sideOffset={6}
+                    className={userActionsMenuContentClassName}
+                  >
                     {user.status === "unverified" && (
                       <DropdownMenuItem
                         className="cursor-pointer flex items-center gap-2"

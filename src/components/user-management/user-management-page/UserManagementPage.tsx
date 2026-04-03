@@ -1,10 +1,20 @@
 "use client";
+import { useState } from "react";
 import { UserList } from "@/components/user-management/user-list";
 import { UserStatsCards } from "@/components/user-management/user-stats";
 import { AddUserDialog } from "@/components/ui/";
+import { UserManagementTour } from "@/components/user-management/user-management-tour";
 import { useUserManagementPage } from "@/hooks/user-management";
 
 export function UserManagement() {
+  const [showTour, setShowTour] = useState(() => {
+    // Check localStorage to see if tour has been seen before
+    if (typeof window !== "undefined") {
+      const tourSeen = localStorage.getItem("userGuideSeen");
+      return !tourSeen;
+    }
+    return false;
+  });
   const {
     searchQuery,
     setSearchQuery,
@@ -32,6 +42,10 @@ export function UserManagement() {
     handleDeleteUser,
     handleResendTempPassword,
   } = useUserManagementPage();
+
+  const handleTourComplete = () => {
+    setShowTour(false);
+  };
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
@@ -88,6 +102,8 @@ export function UserManagement() {
         selectedSort={selectedSort}
         onSortChange={setSelectedSort}
       />
+
+      {showTour && <UserManagementTour onComplete={handleTourComplete} />}
     </div>
   );
 }

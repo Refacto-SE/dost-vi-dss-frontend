@@ -67,8 +67,8 @@ export function AddUserDialog({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         <Button
-          data-tour="add-user-button"
           className="cursor-pointer bg-primary hover:bg-primary/90"
+          data-tour="add-user-button"
         >
           <UserPlus className="w-4 h-4 mr-2" /> Add New User
         </Button>
