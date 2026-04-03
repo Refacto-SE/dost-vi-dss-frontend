@@ -26,6 +26,7 @@ export function UserManagement() {
     serverPagination,
     usersLoading,
     summaryLoading,
+    isCreatingUser,
     handleAddUser,
     handleToggleStatus,
     handleDeleteUser,
@@ -47,6 +48,7 @@ export function UserManagement() {
           newUser={newUser}
           setNewUser={setNewUser}
           onAddUser={handleAddUser}
+          isSubmitting={isCreatingUser}
         />
       </div>
 

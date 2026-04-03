@@ -123,6 +123,8 @@ export function useUserManagementPage() {
   );
 
   const handleAddUser = async () => {
+    if (createUserMutation.isPending) return;
+
     if (
       !newUser.firstName?.trim() ||
       !newUser.lastName?.trim() ||
@@ -232,6 +234,7 @@ export function useUserManagementPage() {
     serverPagination,
     usersLoading,
     summaryLoading,
+    isCreatingUser: createUserMutation.isPending,
     handleAddUser,
     handleToggleStatus,
     handleDeleteUser,
