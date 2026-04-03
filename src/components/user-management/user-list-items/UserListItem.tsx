@@ -17,6 +17,7 @@ import {
   Trash2,
   UserX,
   UserCheck,
+  RefreshCw,
 } from "lucide-react";
 import type { User } from "@/types/user-management";
 import { useState } from "react";
@@ -27,7 +28,7 @@ import { ToggleStatusDialog } from "@/components/user-management/user-list-items
 
 interface UserListItemProps {
   user: User;
-  isPendingVerification?: boolean;
+  onResendTempPassword: (userId: string) => void;
   onToggleStatus: (userId: string) => void;
   onDelete: (userId: string) => void;
   isLoading?: boolean;
@@ -35,7 +36,7 @@ interface UserListItemProps {
 
 export function UserListItem({
   user,
-  isPendingVerification = false,
+  onResendTempPassword,
   onToggleStatus,
   onDelete,
   isLoading = false,
@@ -45,6 +46,9 @@ export function UserListItem({
   const [viewDetailsOpen, setViewDetailsOpen] = useState(false);
   const { user: loggedInUser } = useAuth();
   const isCurrentUser = loggedInUser?.id === user.id;
+  const canToggleActivation =
+    user.status === "active" || user.status === "deactivated";
+
   return (
     <>
       <UserDetailsDialog
@@ -131,34 +135,39 @@ export function UserListItem({
                       • You
                     </Badge>
                   )}
-                  {!isPendingVerification && (
-                    <Badge
-                      variant="outline"
-                      className={
-                        user.status === "active"
-                          ? "border-green-200 text-green-700 bg-green-50"
-                          : user.status === "deactivated"
-                            ? "border-red-200 text-red-700 bg-red-50"
-                            : "border-gray-200 text-gray-700 bg-gray-50"
-                      }
-                    >
-                      {user.status === "active" ? (
-                        <CheckCircle className="w-3 h-3 mr-1" />
-                      ) : user.status === "deactivated" ? (
-                        <XCircle className="w-3 h-3 mr-1" />
-                      ) : (
-                        <XCircle className="w-3 h-3 mr-1" />
-                      )}
-                      {user.status}
-                    </Badge>
-                  )}
-                  {isPendingVerification && (
+                  {user.status === "pending-verification" && (
                     <Badge
                       variant="outline"
                       className="border-amber-200 text-amber-700 bg-amber-50"
                     >
                       <Clock3 className="w-3 h-3 mr-1" />
-                      Pending Verification
+                      pending verification
+                    </Badge>
+                  )}
+                  {user.status === "unverified" && (
+                    <Badge
+                      variant="outline"
+                      className="border-stone-200 bg-stone-100 text-stone-700 hover:bg-stone-100"
+                    >
+                      – expired verification
+                    </Badge>
+                  )}
+                  {(user.status === "active" ||
+                    user.status === "deactivated") && (
+                    <Badge
+                      variant="outline"
+                      className={
+                        user.status === "active"
+                          ? "border-green-200 text-green-700 bg-green-50"
+                          : "border-red-200 text-red-700 bg-red-50"
+                      }
+                    >
+                      {user.status === "active" ? (
+                        <CheckCircle className="w-3 h-3 mr-1" />
+                      ) : (
+                        <XCircle className="w-3 h-3 mr-1" />
+                      )}
+                      {user.status}
                     </Badge>
                   )}
                 </div>
@@ -175,8 +184,7 @@ export function UserListItem({
                 </div>
               </div>
             </div>
-            <div className="flex items-center gap-2 ml-4">
-              {/* Only show status/delete buttons if not current user */}
+            <div className="flex items-center gap-2 ml-4 shrink-0">
               {!isCurrentUser && (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
@@ -193,24 +201,39 @@ export function UserListItem({
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="start" sideOffset={6}>
-                    <DropdownMenuItem
-                      className="cursor-pointer flex items-center gap-2"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setConfirmStatusOpen(true);
-                      }}
-                      disabled={isLoading}
-                    >
-                      {user.status === "active" ? (
-                        <>
-                          <UserX className="w-4 h-4" /> Deactivate
-                        </>
-                      ) : (
-                        <>
-                          <UserCheck className="w-4 h-4" /> Activate
-                        </>
-                      )}
-                    </DropdownMenuItem>
+                    {user.status === "unverified" && (
+                      <DropdownMenuItem
+                        className="cursor-pointer flex items-center gap-2"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onResendTempPassword(user.id);
+                        }}
+                        disabled={isLoading}
+                      >
+                        <RefreshCw className="w-4 h-4" />
+                        Resend Verification
+                      </DropdownMenuItem>
+                    )}
+                    {canToggleActivation && (
+                      <DropdownMenuItem
+                        className="cursor-pointer flex items-center gap-2"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setConfirmStatusOpen(true);
+                        }}
+                        disabled={isLoading}
+                      >
+                        {user.status === "active" ? (
+                          <>
+                            <UserX className="w-4 h-4" /> Deactivate
+                          </>
+                        ) : (
+                          <>
+                            <UserCheck className="w-4 h-4" /> Activate
+                          </>
+                        )}
+                      </DropdownMenuItem>
+                    )}
                     <DropdownMenuItem
                       onClick={(e) => {
                         e.stopPropagation();

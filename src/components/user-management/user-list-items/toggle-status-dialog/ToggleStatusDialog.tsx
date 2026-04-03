@@ -25,7 +25,30 @@ export function ToggleStatusDialog({
   isLoading = false,
   isCurrentUser = false,
 }: ToggleStatusDialogProps) {
+  const canToggle = user.status === "active" || user.status === "deactivated";
   const isDeactivating = user.status === "active";
+
+  if (!canToggle) {
+    return (
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Change status</DialogTitle>
+          </DialogHeader>
+          <p className="text-sm text-muted-foreground">
+            Activate and deactivate are only available for accounts that are
+            already active or deactivated.
+          </p>
+          <Button
+            className="w-full cursor-pointer"
+            onClick={() => onOpenChange(false)}
+          >
+            Close
+          </Button>
+        </DialogContent>
+      </Dialog>
+    );
+  }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
