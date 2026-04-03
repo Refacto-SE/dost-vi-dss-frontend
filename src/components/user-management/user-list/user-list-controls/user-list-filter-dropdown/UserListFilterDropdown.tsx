@@ -144,6 +144,24 @@ export function UserListFilterDropdown({
             >
               Deactivated
             </DropdownMenuItem>
+            <DropdownMenuItem
+              className={cn(
+                "cursor-pointer",
+                selectedStatus === "pending-verification" && SELECTED_ITEM_CLASS
+              )}
+              onClick={() => onStatusChange("pending-verification")}
+            >
+              Pending verification
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              className={cn(
+                "cursor-pointer",
+                selectedStatus === "unverified" && SELECTED_ITEM_CLASS
+              )}
+              onClick={() => onStatusChange("unverified")}
+            >
+              Expired verification
+            </DropdownMenuItem>
           </DropdownMenuSubContent>
         </DropdownMenuSub>
       </DropdownMenuContent>

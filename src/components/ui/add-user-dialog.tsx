@@ -10,7 +10,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { UserPlus, ChevronRight, ChevronLeft } from "lucide-react";
+import { UserPlus, ChevronRight, ChevronLeft, Loader2 } from "lucide-react";
 import { SignupData } from "@/types/auth/auth.types";
 import { cn } from "@/lib/utils";
 import {
@@ -25,6 +25,7 @@ interface AddUserDialogProps {
   newUser: SignupData;
   setNewUser: (user: SignupData) => void;
   onAddUser: () => void;
+  isSubmitting?: boolean;
 }
 
 export function AddUserDialog({
@@ -33,11 +34,13 @@ export function AddUserDialog({
   newUser,
   setNewUser,
   onAddUser,
+  isSubmitting = false,
 }: AddUserDialogProps) {
   const [step, setStep] = useState(1);
   const totalSteps = 2;
 
   const handleOpenChange = (newOpen: boolean) => {
+    if (isSubmitting && !newOpen) return;
     if (newOpen) setStep(1);
     onOpenChange(newOpen);
   };
@@ -70,7 +73,15 @@ export function AddUserDialog({
           <UserPlus className="w-4 h-4 mr-2" /> Add New User
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[500px]">
+      <DialogContent
+        className="sm:max-w-[500px]"
+        onEscapeKeyDown={(event) => {
+          if (isSubmitting) event.preventDefault();
+        }}
+        onInteractOutside={(event) => {
+          if (isSubmitting) event.preventDefault();
+        }}
+      >
         <DialogHeader className="pr-12">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">
@@ -113,6 +124,7 @@ export function AddUserDialog({
               type="button"
               variant="outline"
               onClick={prevStep}
+              disabled={isSubmitting}
               className="cursor-pointer px-4"
               size="sm"
             >
@@ -123,6 +135,7 @@ export function AddUserDialog({
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
+              disabled={isSubmitting}
               className="cursor-pointer border-muted-foreground/20 px-4"
             >
               Cancel
@@ -141,10 +154,19 @@ export function AddUserDialog({
           ) : (
             <Button
               onClick={onAddUser}
-              disabled={!isStepValid()}
+              disabled={!isStepValid() || isSubmitting}
               className="ml-auto cursor-pointer bg-primary px-6 shadow-md hover:bg-primary/90"
             >
-              <UserPlus className="w-4 h-4 mr-2" /> Complete Registration
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Completing...
+                </>
+              ) : (
+                <>
+                  <UserPlus className="w-4 h-4 mr-2" /> Complete Registration
+                </>
+              )}
             </Button>
           )}
         </div>

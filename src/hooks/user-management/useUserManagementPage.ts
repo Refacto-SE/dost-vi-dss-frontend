@@ -9,6 +9,7 @@ import {
   useUpdateUserStatus,
   useUsers,
   useUserSummary,
+  useResendTempPassword,
 } from "@/hooks/user-management";
 import {
   INITIAL_USER_FORM_STATE,
@@ -36,9 +37,6 @@ export function useUserManagementPage() {
   const [selectedStatus, setSelectedStatus] = useState<UserStatusFilter>("all");
   const [selectedSort, setSelectedSort] = useState<UserSortOption>("name-asc");
   const [isAddUserOpen, setIsAddUserOpen] = useState(false);
-  const [pendingVerificationUserIds, setPendingVerificationUserIds] = useState<
-    string[]
-  >([]);
   const [loadingUserIds, setLoadingUserIds] = useState<Set<string>>(new Set());
   const [newUser, setNewUser] = useState<SignupData>(INITIAL_USER_FORM_STATE);
 
@@ -125,6 +123,8 @@ export function useUserManagementPage() {
   );
 
   const handleAddUser = async () => {
+    if (createUserMutation.isPending) return;
+
     if (
       !newUser.firstName?.trim() ||
       !newUser.lastName?.trim() ||
@@ -138,9 +138,6 @@ export function useUserManagementPage() {
     }
     try {
       const createdUser = await createUserMutation.mutateAsync(newUser);
-      setPendingVerificationUserIds((prev) =>
-        prev.includes(createdUser.id) ? prev : [...prev, createdUser.id]
-      );
       setNewUser(INITIAL_USER_FORM_STATE);
       setIsAddUserOpen(false);
       toast.success(
@@ -154,6 +151,7 @@ export function useUserManagementPage() {
   const handleToggleStatus = async (userId: string) => {
     const user = users.find((u) => u.id === userId);
     if (!user) return;
+    if (user.status !== "active" && user.status !== "deactivated") return;
     setLoadingUserIds((prev) => new Set(prev).add(userId));
     try {
       const nextStatus = user.status === "active" ? "DEACTIVATED" : "ACTIVE";
@@ -178,9 +176,6 @@ export function useUserManagementPage() {
     setLoadingUserIds((prev) => new Set(prev).add(userId));
     try {
       await deleteUserMutation.mutateAsync(userId);
-      setPendingVerificationUserIds((prev) =>
-        prev.filter((id) => id !== userId)
-      );
       if (user)
         toast.success(USER_MANAGEMENT_MESSAGES.DELETE_USER_SUCCESS(user.name));
     } catch (error) {
@@ -190,6 +185,30 @@ export function useUserManagementPage() {
         const updated = new Set(prev);
         updated.delete(userId);
         return updated;
+      });
+    }
+  };
+
+  const resendTempPasswordMutation = useResendTempPassword();
+
+  const handleResendTempPassword = async (userId: string) => {
+    const user = users.find((u) => u.id === userId);
+    if (!user) return;
+    if (user.status !== "unverified") {
+      toast.error(USER_MANAGEMENT_MESSAGES.RESEND_TEMP_PASSWORD_INVALID_STATUS);
+      return;
+    }
+    setLoadingUserIds((prev) => new Set(prev).add(userId));
+    try {
+      await resendTempPasswordMutation.mutateAsync(userId);
+      toast.success(USER_MANAGEMENT_MESSAGES.RESEND_TEMP_PASSWORD_SUCCESS);
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    } finally {
+      setLoadingUserIds((prev) => {
+        const next = new Set(prev);
+        next.delete(userId);
+        return next;
       });
     }
   };
@@ -207,7 +226,6 @@ export function useUserManagementPage() {
     setSelectedSort,
     isAddUserOpen,
     setIsAddUserOpen,
-    pendingVerificationUserIds,
     loadingUserIds,
     newUser,
     setNewUser,
@@ -216,8 +234,10 @@ export function useUserManagementPage() {
     serverPagination,
     usersLoading,
     summaryLoading,
+    isCreatingUser: createUserMutation.isPending,
     handleAddUser,
     handleToggleStatus,
     handleDeleteUser,
+    handleResendTempPassword,
   };
 }

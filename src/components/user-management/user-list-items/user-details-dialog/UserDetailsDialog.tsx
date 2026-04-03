@@ -8,6 +8,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import type { User } from "@/types/user-management";
+import { cn } from "@/lib/utils";
 import {
   BriefcaseBusiness,
   Building2,
@@ -100,13 +101,28 @@ export function UserDetailsDialog({
                   </Badge>
                   <Badge
                     variant="outline"
-                    className={`px-2 py-0.5 font-semibold capitalize ${
-                      user.status === "active"
-                        ? "border-emerald-200 bg-emerald-100 text-emerald-700"
-                        : "border-slate-300 bg-slate-200 text-slate-700"
-                    }`}
+                    className={cn(
+                      "px-2 py-0.5 font-semibold capitalize",
+                      user.status === "active" &&
+                        "border-emerald-200 bg-emerald-100 text-emerald-700",
+                      user.status === "deactivated" &&
+                        "border-red-200 bg-red-100 text-red-700",
+                      user.status === "pending-verification" &&
+                        "border-amber-200 bg-amber-50 text-amber-800",
+                      user.status === "unverified" &&
+                        "border-stone-200 bg-stone-100 text-stone-700",
+                      user.status !== "active" &&
+                        user.status !== "deactivated" &&
+                        user.status !== "pending-verification" &&
+                        user.status !== "unverified" &&
+                        "border-slate-300 bg-slate-200 text-slate-700"
+                    )}
                   >
-                    {user.status}
+                    {user.status === "pending-verification"
+                      ? "Pending verification"
+                      : user.status === "unverified"
+                        ? "Expired verification"
+                        : user.status}
                   </Badge>
                 </div>
               </div>

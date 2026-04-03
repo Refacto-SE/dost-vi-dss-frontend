@@ -43,5 +43,7 @@ export const API_ROUTES = {
     UPDATE_STATUS: (userId: string) => `/users/${userId}/status`,
     DELETE: (userId: string) => `/users/${userId}/delete`,
     SUMMARY: "/users/summary",
+    RESEND_TEMP_PASSWORD: (userId: string) =>
+      `/users/${userId}/resend-temp-password`,
   },
 } as const;

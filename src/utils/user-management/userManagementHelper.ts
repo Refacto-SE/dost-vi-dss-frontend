@@ -1,4 +1,4 @@
-import type { User, CreateUser } from "@/types/user-management";
+import type { User, CreateUser, UiUserStatus } from "@/types/user-management";
 import type { ApiResponse } from "@/types/api";
 
 // Type guard: Check if response is wrapped with data property
@@ -52,10 +52,7 @@ export const toUiUser = (user: CreateUser): User => {
     email: user.email,
     role:
       user.role?.toUpperCase() === "ADMIN" ? "admin" : ("evaluator" as const),
-    status:
-      user.status?.toUpperCase() === "ACTIVE"
-        ? "active"
-        : ("deactivated" as const),
+    status: mapApiStatusToUi(user.status),
     evaluations:
       user.evaluation_count ?? user.evaluations ?? user.evaluationsCount ?? 0,
     created_at: user.created_at ?? undefined,
@@ -63,6 +60,16 @@ export const toUiUser = (user: CreateUser): User => {
     position: user.position ?? "",
   };
 };
+
+function mapApiStatusToUi(raw: string | undefined | null): UiUserStatus {
+  const s = raw?.toUpperCase() ?? "";
+  if (s === "ACTIVE") return "active";
+  if (s === "DEACTIVATED") return "deactivated";
+  if (s === "PENDING" || s === "PENDING_VERIFICATION")
+    return "pending-verification";
+  if (s === "EXPIRED" || s === "UNVERIFIED") return "unverified";
+  return "deactivated";
+}
 
 // Generate page numbers with ellipsis for pagination
 export function generatePaginationItems(
