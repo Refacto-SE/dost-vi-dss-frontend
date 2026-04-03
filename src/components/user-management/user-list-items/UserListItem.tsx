@@ -20,12 +20,8 @@ import {
   RefreshCw,
 } from "lucide-react";
 import type { User } from "@/types/user-management";
-import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
-import {
-  TOUR_USER_ACTIONS_MENU,
-  type TourUserActionsMenuDetail,
-} from "@/constant/user-management/productTour.constants";
+import { useRef, useState } from "react";
+import { useTourSyncedUserActionsMenu } from "@/hooks/user-management/useTourSyncedUserActionsMenu";
 import { useAuth } from "@/contexts/auth.context";
 import { UserDetailsDialog } from "@/components/user-management/user-list-items/user-details-dialog/UserDetailsDialog";
 import { DeleteUserDialog } from "@/components/user-management/user-list-items/delete-user-dialog/DeleteUserDialog";
@@ -49,9 +45,12 @@ export function UserListItem({
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [confirmStatusOpen, setConfirmStatusOpen] = useState(false);
   const [viewDetailsOpen, setViewDetailsOpen] = useState(false);
-  const [userActionsMenuOpen, setUserActionsMenuOpen] = useState(false);
-  const [userActionsTourZ, setUserActionsTourZ] = useState(false);
   const userActionsTriggerRef = useRef<HTMLButtonElement>(null);
+  const {
+    open: userActionsMenuOpen,
+    onOpenChange: onUserActionsMenuOpenChange,
+    contentClassName: userActionsMenuContentClassName,
+  } = useTourSyncedUserActionsMenu(userActionsTriggerRef);
   const { user: loggedInUser } = useAuth();
   const isCurrentUser = loggedInUser?.id === user.id;
   const canToggleActivation =
@@ -197,10 +196,7 @@ export function UserListItem({
               {!isCurrentUser && (
                 <DropdownMenu
                   open={userActionsMenuOpen}
-                  onOpenChange={(open) => {
-                    setUserActionsMenuOpen(open);
-                    if (!open) setUserActionsTourZ(false);
-                  }}
+                  onOpenChange={onUserActionsMenuOpenChange}
                 >
                   <DropdownMenuTrigger asChild>
                     <Button
@@ -216,7 +212,11 @@ export function UserListItem({
                       <MoreVertical className="w-4 h-4" />
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="start" sideOffset={6}>
+                  <DropdownMenuContent
+                    align="start"
+                    sideOffset={6}
+                    className={userActionsMenuContentClassName}
+                  >
                     {user.status === "unverified" && (
                       <DropdownMenuItem
                         className="cursor-pointer flex items-center gap-2"
