@@ -90,6 +90,7 @@ export function Step2OfficeRole({ newUser, setNewUser }: StepProps) {
         <Input
           id="office"
           placeholder="e.g., Regional Office"
+          maxLength={100}
           value={newUser.office || ""}
           onChange={(e) => setNewUser({ ...newUser, office: e.target.value })}
         />
@@ -101,6 +102,7 @@ export function Step2OfficeRole({ newUser, setNewUser }: StepProps) {
         <Input
           id="position"
           placeholder="e.g., Regional Director"
+          maxLength={50}
           value={newUser.position || ""}
           onChange={(e) => setNewUser({ ...newUser, position: e.target.value })}
         />
