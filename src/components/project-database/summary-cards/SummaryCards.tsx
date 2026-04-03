@@ -24,7 +24,10 @@ export function SummaryCards({
   const withdrawnCount = statusCounts.WITHDRAWN;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+    <div
+      className="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-5xl mx-auto"
+      data-tour="project-database-summary"
+    >
       <Card
         className={cn(
           "border-0 shadow-md transition-all duration-200 cursor-pointer h-20",

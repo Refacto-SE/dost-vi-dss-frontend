@@ -16,7 +16,10 @@ interface SearchCardProps {
 
 export function SearchCard({ searchTerm, onSearchChange }: SearchCardProps) {
   return (
-    <Card className="bg-linear-to-r from-blue-50 to-red-50 border-blue/20 shadow-md max-w-5xl mx-auto">
+    <Card
+      className="bg-linear-to-r from-blue-50 to-red-50 border-blue/20 shadow-md max-w-5xl mx-auto"
+      data-tour="project-database-search"
+    >
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>

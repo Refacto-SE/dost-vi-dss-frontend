@@ -75,6 +75,13 @@ export function ProjectList({
     isFetchingCount,
   } = useProjectExport();
 
+  const tourRowAnchorIndex = React.useMemo(() => {
+    const idx = projects.findIndex(
+      (p) => (p.status ?? "INPROGRESS") === "INPROGRESS"
+    );
+    return idx >= 0 ? idx : 0;
+  }, [projects]);
+
   if (isLoading) {
     return (
       <Card className="shadow-md max-w-5xl mx-auto">
@@ -179,12 +186,13 @@ export function ProjectList({
         ) : (
           <>
             <div className="space-y-3 -mt-4">
-              {projects.map((project) => (
+              {projects.map((project, index) => (
                 <ProjectListItemComponent
                   key={project.id}
                   project={project}
                   onClassificationSelect={onClassificationSelect}
                   onNavigate={onNavigate}
+                  isTourRowAnchor={index === tourRowAnchorIndex}
                 />
               ))}
             </div>
