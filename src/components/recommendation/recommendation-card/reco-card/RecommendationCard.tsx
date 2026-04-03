@@ -56,7 +56,7 @@ export function RecommendationCard({
 
   return (
     <Card
-      className={`transition-all duration-200 hover:shadow-md ${
+      className={`tour-reco-card transition-all duration-200 hover:shadow-md ${
         isExpanded ? "ring-2 ring-primary/20" : ""
       } ${isEditing ? "ring-2 ring-accent" : "cursor-pointer"}`}
       onClick={() => !isEditing && !isSaving && onToggleExpand()}

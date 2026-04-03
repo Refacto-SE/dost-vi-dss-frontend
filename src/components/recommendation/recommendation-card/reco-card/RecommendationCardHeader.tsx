@@ -76,7 +76,7 @@ export function RecommendationCardHeader({
         </div>
       </div>
       {!isEditing && (
-        <div className="flex items-center gap-2 shrink-0 ml-2">
+        <div className="tour-reco-edit flex items-center gap-2 shrink-0 ml-2">
           <TooltipButton
             tooltip="Edit this recommendation"
             onClick={onEditClick}
