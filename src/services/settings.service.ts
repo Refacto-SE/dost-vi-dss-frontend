@@ -52,7 +52,7 @@ export async function patchSettingsProfile(
 }
 
 export async function patchSettingsSecurity(
-  newPassword: Partial<SettingsChangePassword>
+  newPassword: SettingsChangePassword
 ): Promise<{
   data: SettingsChangePassword;
   message: string;

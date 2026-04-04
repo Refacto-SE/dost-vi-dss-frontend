@@ -85,25 +85,6 @@ export function Settings() {
     passwordData: PasswordData,
     setPasswordData: React.Dispatch<React.SetStateAction<PasswordData>>
   ) => {
-    // Frontend validators
-    if (
-      !passwordData.currentPassword ||
-      !passwordData.newPassword ||
-      !passwordData.confirmPassword
-    ) {
-      toast.error("Please fill in all password fields");
-      return;
-    }
-
-    if (
-      passwordData.newPassword.length < 8 ||
-      passwordData.newPassword.length > 128 ||
-      !/\d/.test(passwordData.newPassword)
-    ) {
-      toast.error("Password requirements not met. Please try again.");
-      return;
-    }
-
     try {
       const res = await changePassword({
         current_password: passwordData.currentPassword,

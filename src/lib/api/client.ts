@@ -30,6 +30,15 @@ export function configureAuth(
   refreshTokenFn = refreshFn;
 }
 
+export function setAuthorizationHeader(token: string | null): void {
+  if (token) {
+    api.defaults.headers.common.Authorization = `Bearer ${token}`;
+    return;
+  }
+
+  delete api.defaults.headers.common.Authorization;
+}
+
 export const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL,
   timeout: API_TIMEOUT,

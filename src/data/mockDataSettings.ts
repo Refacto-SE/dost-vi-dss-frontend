@@ -43,7 +43,7 @@ export const mockProfileSettings: SettingsProfile = {
   email: mockUserProfile.email,
   role: mockUserProfile.role as "ADMIN" | "EVALUATOR",
   name: mockUserProfile.name,
-  status: mockUserProfile.status as "ACTIVE" | "INACTIVE" | "SUSPENDED",
+  status: mockUserProfile.status,
   position: mockUserProfile.position,
   office: mockUserProfile.office,
 };
