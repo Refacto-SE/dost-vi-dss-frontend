@@ -114,12 +114,12 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
                   >
                     <div className="min-w-0 flex-1">
                       <h4 className="text-sm font-medium">
-                        <span className="block wrap-break-word whitespace-normal">
+                        <span className="block break-words whitespace-normal">
                           {formatStr(evaluation.project_title)}
                         </span>
                       </h4>
                       <p className="text-xs text-muted-foreground">
-                        <span className="block wrap-break-word whitespace-normal">
+                        <span className="block break-words whitespace-normal">
                           {formatStr(evaluation.proponent_name)}
                         </span>
                       </p>
