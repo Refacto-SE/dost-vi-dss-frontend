@@ -41,7 +41,7 @@ describe("computeSuccessTrendPerMonth", () => {
 
   it("computes delta and direction", () => {
     const { trend } = computeSuccessTrend(sample, "Energy", "daily");
-    expect(trend[1].delta).toBeLessThan(0);
+    expect(trend[1].delta).toBeCloseTo(-13.33, 2);
     expect(trend[1].direction).toBe("down");
   });
 });

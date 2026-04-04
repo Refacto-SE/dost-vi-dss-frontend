@@ -97,7 +97,10 @@ export function computeSuccessTrend(
         ? arr[idx - 1][1].reduce((sum, p) => sum + p.success_score, 0) /
           arr[idx - 1][1].length
         : null;
-    const delta = prevAvg !== null ? avg - prevAvg : null;
+
+    // Formula for relative trend (percentage based)
+    const delta =
+      prevAvg && prevAvg !== 0 ? ((avg - prevAvg) / prevAvg) * 100 : null;
 
     let direction: TrendDirection = null;
     if (delta !== null) {
