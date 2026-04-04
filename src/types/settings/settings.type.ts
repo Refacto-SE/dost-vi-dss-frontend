@@ -1,3 +1,5 @@
+import type { UserProfile } from "@/types/auth";
+
 export interface SystemSettings {
   autoRefreshData: boolean;
   enableNotifications: boolean;
@@ -29,7 +31,7 @@ export interface SettingsProfile {
   email: string;
   role: "ADMIN" | "EVALUATOR";
   name: string | null;
-  status: "ACTIVE" | "INACTIVE" | "SUSPENDED";
+  status: UserProfile["status"];
   position?: string | null;
   office?: string | null;
 }
@@ -54,13 +56,15 @@ export function GeneralSettings(data: ThresholdSettings): ThresholdSettings {
   };
 }
 
-export function ProfileSettings(data: SettingsProfile): SettingsProfile {
+export function ProfileSettings(
+  data: SettingsProfile | UserProfile
+): SettingsProfile {
   return {
     id: data.id,
     email: data.email,
     role: data.role as "ADMIN" | "EVALUATOR",
     name: data.name,
-    status: data.status as "ACTIVE" | "INACTIVE" | "SUSPENDED",
+    status: data.status,
     position: data.position,
     office: data.office,
   };
