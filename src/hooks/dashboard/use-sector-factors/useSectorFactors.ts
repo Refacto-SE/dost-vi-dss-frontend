@@ -1,19 +1,6 @@
 import { DashboardData } from "@/types/dashboard";
 import { useMemo } from "react";
-
-type SuccessLabel = "High" | "Medium" | "Low";
-
-const LABEL_WEIGHT: Record<SuccessLabel, number> = {
-  High: 3,
-  Medium: 2,
-  Low: 1,
-};
-
-const LABEL_PRIORITY: Record<SuccessLabel, number> = {
-  High: 3,
-  Medium: 2,
-  Low: 1,
-};
+import { SUCCESS_LABEL_RANK, type SuccessLabel } from "@/utils/classification";
 
 export interface SectorFactorAnalytics {
   factor_name: string;
@@ -61,15 +48,15 @@ export function computeSectorFactors(rawData: DashboardData[], sector: string) {
     if (total_count === 0) return;
 
     const weightedTotal =
-      labelCounts.High * LABEL_WEIGHT.High +
-      labelCounts.Medium * LABEL_WEIGHT.Medium +
-      labelCounts.Low * LABEL_WEIGHT.Low;
+      labelCounts.High * SUCCESS_LABEL_RANK.High +
+      labelCounts.Medium * SUCCESS_LABEL_RANK.Medium +
+      labelCounts.Low * SUCCESS_LABEL_RANK.Low;
 
     const dominant_label = (
       Object.entries(labelCounts) as Array<[SuccessLabel, number]>
     ).sort((left, right) => {
       if (right[1] !== left[1]) return right[1] - left[1];
-      return LABEL_PRIORITY[right[0]] - LABEL_PRIORITY[left[0]];
+      return SUCCESS_LABEL_RANK[right[0]] - SUCCESS_LABEL_RANK[left[0]];
     })[0]?.[0];
 
     analytics.push({

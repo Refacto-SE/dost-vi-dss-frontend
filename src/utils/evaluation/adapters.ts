@@ -30,12 +30,6 @@ const STATUS_MAP: Record<string, ProjectProposal["status"]> = {
   "Needs Revision": "Needs Revision",
 };
 
-function mapSuccessLabelToScore(label: "High" | "Medium" | "Low"): number {
-  if (label === "High") return 85;
-  if (label === "Medium") return 65;
-  return 45;
-}
-
 /**
  * Maps backend impact_level to valid ImpactLevel literal values.
  * Handles formats like "High Impact", "critical", "Medium", etc.
@@ -241,7 +235,6 @@ export function adaptEvaluationToRecommendations(
         color: iconConfig.color,
         bgColor: iconConfig.bgColor,
         borderColor: iconConfig.borderColor,
-        score: mapSuccessLabelToScore(sectionResult.success_label),
         description: rec.description,
         impact: normalizedImpact,
         actionItems,

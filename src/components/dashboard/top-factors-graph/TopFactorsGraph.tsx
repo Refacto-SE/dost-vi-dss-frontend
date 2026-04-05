@@ -14,6 +14,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { SectorFactorAnalytics } from "@/hooks/dashboard/use-sector-factors/useSectorFactors";
+import { SUCCESS_LABEL_BADGE_CLASSES } from "@/utils/classification";
 
 interface TopFactorsProps {
   factorsList: SectorFactorAnalytics[];
@@ -26,20 +27,6 @@ export function TopFactorsBarGraph({
   selectedSector,
   activeSectorInfo,
 }: TopFactorsProps) {
-  const badgeClassByLabel: Record<
-    SectorFactorAnalytics["dominant_label"],
-    string
-  > = {
-    High: "bg-green-100 text-green-800 border-green-200",
-    Medium: "bg-amber-100 text-amber-800 border-amber-200",
-    Low: "bg-red-100 text-red-800 border-red-200",
-  };
-
-  const formattedFactors = factorsList.map((factor) => ({
-    ...factor,
-    factor: factor.factor_name,
-  }));
-
   const ringStyle = (factor: SectorFactorAnalytics) => {
     const highEnd = factor.high_pct;
     const mediumEnd = factor.high_pct + factor.medium_pct;
@@ -105,7 +92,7 @@ export function TopFactorsBarGraph({
           ) : (
             <div className="h-[300px] flex flex-col gap-2">
               <div className="space-y-1.5">
-                {formattedFactors.map((factor) => (
+                {factorsList.map((factor) => (
                   <div
                     key={factor.factor_name}
                     className="grid grid-cols-[1fr_auto_auto] items-center gap-2 rounded-md border bg-muted/10 px-2 py-1.5"
@@ -120,12 +107,16 @@ export function TopFactorsBarGraph({
                     <div
                       className="relative h-8 w-8 rounded-full"
                       style={ringStyle(factor)}
+                      role="img"
+                      aria-label={`${factor.factor_name} distribution: High ${factor.high_count}, Medium ${factor.medium_count}, Low ${factor.low_count}`}
                     >
                       <div className="absolute inset-1 rounded-full bg-background" />
                     </div>
                     <Badge
                       variant="outline"
-                      className={badgeClassByLabel[factor.dominant_label]}
+                      className={
+                        SUCCESS_LABEL_BADGE_CLASSES[factor.dominant_label]
+                      }
                     >
                       {factor.dominant_label}
                     </Badge>

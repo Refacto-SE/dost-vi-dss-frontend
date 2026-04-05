@@ -8,18 +8,12 @@ import {
 } from "@/components/ui";
 import { BarChart3 } from "lucide-react";
 import { ContributingFactor } from "@/types/prediction";
+import { SUCCESS_LABEL_BADGE_CLASSES } from "@/utils/classification";
 
 interface ContributionBarProps {
   contributingFactors: ContributingFactor[];
 }
 export function ContributionBar({ contributingFactors }: ContributionBarProps) {
-  const badgeClassByLabel: Record<ContributingFactor["success_label"], string> =
-    {
-      High: "bg-green-100 text-green-800 border-green-200",
-      Medium: "bg-amber-100 text-amber-800 border-amber-200",
-      Low: "bg-red-100 text-red-800 border-red-200",
-    };
-
   return (
     <div>
       <Card className="border-primary/20">
@@ -45,7 +39,9 @@ export function ContributionBar({ contributingFactors }: ContributionBarProps) {
                   </p>
                   <Badge
                     variant="outline"
-                    className={badgeClassByLabel[factor.success_label]}
+                    className={
+                      SUCCESS_LABEL_BADGE_CLASSES[factor.success_label]
+                    }
                   >
                     {factor.success_label}
                   </Badge>

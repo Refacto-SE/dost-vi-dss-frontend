@@ -9,13 +9,6 @@ const successVal = 75;
 const moderateRiskVal = 60;
 const atRiskVal = 40;
 
-export function getBarColor(score: number) {
-  if (score >= successVal) return successColor;
-  if (score >= moderateRiskVal) return moderateRiskColor;
-  if (score >= atRiskVal) return atRiskColor;
-  return needsRevisionColor;
-}
-
 export function getProgressColor(rate: number) {
   if (rate >= successVal) return successColor;
   if (rate >= moderateRiskVal) return moderateRiskColor;

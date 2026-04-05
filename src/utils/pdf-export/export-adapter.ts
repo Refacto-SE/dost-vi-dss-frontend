@@ -58,7 +58,6 @@ export function adaptExportDataToPdfProps(data: ExportProjectData) {
         color: iconConfig.color,
         bgColor: iconConfig.bgColor,
         borderColor: iconConfig.borderColor,
-        score: 0, // Fallback as score isn't per recommendation in export
         description: rec.description,
         impact: normalizedImpact,
         actionItems: rec.action_items.map((item, itemIndex) => ({
