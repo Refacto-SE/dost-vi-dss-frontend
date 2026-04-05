@@ -52,3 +52,11 @@ export function allDashboardData(
     success_score: data.success_score,
   }));
 }
+
+// Recent Evaluations status label types
+export type StatusBadgeVariant =
+  | "default"
+  | "destructive"
+  | "secondary"
+  | "outline"
+  | "static";
