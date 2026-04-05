@@ -16,8 +16,18 @@ import { SelectorIndicator } from "./sector-performance/selector-indicator";
 import { useSuccessTrendPerMonth } from "@/hooks/dashboard/use-success-trend-per-month";
 import { useSectorFactors } from "@/hooks/dashboard/use-sector-factors";
 import { useSectorIndicators } from "@/hooks/dashboard/use-sector-indicators";
+import { DASHBOARD_TOUR_STORAGE_KEY, DashboardTour } from "./dashboard-tour";
+import React from "react";
 
 export function Dashboard() {
+  const [showUploadTour, setShowUploadTour] = React.useState(false);
+
+  React.useEffect(() => {
+    const completed =
+      localStorage.getItem(DASHBOARD_TOUR_STORAGE_KEY) === "true";
+    if (!completed) setShowUploadTour(true);
+  }, []);
+
   const { data, isLoading, isError, error, refetch, isFetching } =
     useProjects();
 
@@ -128,6 +138,13 @@ export function Dashboard() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 mt-5">
+      {showUploadTour && data && data.length > 0 && (
+        <DashboardTour
+          storageKey={DASHBOARD_TOUR_STORAGE_KEY}
+          onComplete={() => setShowUploadTour(false)}
+        />
+      )}
+
       <FilterBar
         activeRange={activeRange}
         setActiveRange={setActiveRange}

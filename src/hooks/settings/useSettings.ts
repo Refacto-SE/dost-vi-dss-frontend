@@ -7,6 +7,8 @@ import {
   patchSettingsSecurity,
 } from "@/services/settings.service";
 import { userKeys } from "../user-management";
+import { SettingsUpdateProfile } from "@/types/settings";
+import { toast } from "sonner";
 
 // FETCH
 export function useSettingsGeneral() {
@@ -35,10 +37,14 @@ export function usePatchSettingsProfile() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: patchSettingsProfile,
-    onSuccess: () => {
+    mutationFn: (update: SettingsUpdateProfile) => patchSettingsProfile(update),
+    onSuccess: (result) => {
+      toast.success(result.message);
       queryClient.invalidateQueries({ queryKey: ["settingsProfile"] });
       queryClient.invalidateQueries({ queryKey: userKeys.lists() });
+    },
+    onError: () => {
+      toast.error("Failed to update profile.");
     },
   });
 }

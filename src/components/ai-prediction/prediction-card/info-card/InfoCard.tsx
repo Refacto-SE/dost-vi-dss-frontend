@@ -142,6 +142,7 @@ export function ProjectInfo({ selectedProject }: ProjectInfoProps) {
 
   return (
     <Card
+      id="prediction-proj-summary"
       className={`lg:col-span-2 border-primary/20 transition-all duration-200 h-full flex flex-col ${
         isEditing ? "ring-2 ring-accent" : ""
       }`}

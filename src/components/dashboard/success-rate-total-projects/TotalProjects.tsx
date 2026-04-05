@@ -17,7 +17,7 @@ export function TotalProjects({
   overallTotal,
 }: TotalProjectProps) {
   return (
-    <div>
+    <div id="dash-total-proj">
       <Card>
         <CardContent>
           <div className="flex items-center justify-between">

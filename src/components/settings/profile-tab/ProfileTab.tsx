@@ -32,7 +32,7 @@ export function ProfileTab({
   }
 
   return (
-    <div>
+    <div id="settings-profile-tab">
       <TabsContent value="profile" className="space-y-6">
         <Card className="border-[#0033A0]/20 shadow-md min-h-100">
           <CardHeader className="flex items-center justify-between">

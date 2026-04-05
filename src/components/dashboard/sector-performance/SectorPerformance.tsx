@@ -34,7 +34,7 @@ export function SectorPerformance({
   );
 
   return (
-    <div>
+    <div id="dash-sector-table">
       <Card className="border-[#0033A0]/20 shadow-md">
         <CardHeader className="pb-3">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -61,7 +61,7 @@ export function SectorPerformance({
                   Clear
                 </Button>
               )}
-              <div className="relative">
+              <div id="dash-sector-search-bar" className="relative">
                 <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
                 <Input
                   placeholder="Search sectors..."
@@ -81,7 +81,7 @@ export function SectorPerformance({
             <span className="text-center">Projects</span>
             <span className="text-center">Trend</span>
           </div>
-          <div className="max-h-[400px] overflow-y-auto">
+          <div id="dash-sector-list" className="max-h-[400px] overflow-y-auto">
             {sortedSectors.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-[200px] text-muted-foreground">
                 <List className="w-12 h-12 mb-2 text-[#0033A0]" />

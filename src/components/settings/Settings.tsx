@@ -32,11 +32,22 @@ import {
   SettingsUpdateProfile,
 } from "@/types/settings";
 import { toast } from "sonner";
+import { SETTINGS_TOUR_STORAGE_KEY, SettingsTour } from "./settings-tour";
+import React, { useState } from "react";
 
 export function Settings() {
   const { user } = useAuth();
 
   const isAdmin = user?.role === "ADMIN";
+
+  const [showUploadTour, setShowUploadTour] = React.useState(false);
+  const [activeTab, setActiveTab] = useState(isAdmin ? "general" : "profile");
+
+  React.useEffect(() => {
+    const completed =
+      localStorage.getItem(SETTINGS_TOUR_STORAGE_KEY) === "true";
+    if (!completed) setShowUploadTour(true);
+  }, []);
 
   const { mutate: updateProfile, isPending: isUpdatingProfile } =
     usePatchSettingsProfile();
@@ -54,7 +65,7 @@ export function Settings() {
     generalData ?? mockThresholdSettings
   );
 
-  const userProfile = ProfileSettings(profileData?.data ?? mockUserProfile);
+  const userProfile = ProfileSettings(profileData ?? mockUserProfile);
   const securitySettings = SecuritySettings(
     securityData ?? {
       system: mockSystemSettings,
@@ -66,7 +77,7 @@ export function Settings() {
     return <SettingsSkeleton />;
   }
 
-  const handleSaveProfile = (profile: SettingsProfile) => {
+  const handleSaveProfile = async (profile: SettingsProfile) => {
     if (!profile.name || !profile.office || !profile.position) {
       toast.error("All fields must be filled out before saving.");
       return;
@@ -77,8 +88,8 @@ export function Settings() {
       new_office: profile.office,
       new_position: profile.position,
     };
+
     updateProfile(update);
-    toast.success(profileData?.message);
   };
 
   const handleChangePassword = async (
@@ -110,10 +121,19 @@ export function Settings() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
+      {showUploadTour && (
+        <SettingsTour
+          storageKey={SETTINGS_TOUR_STORAGE_KEY}
+          onComplete={() => setShowUploadTour(false)}
+          setActiveTab={setActiveTab}
+        />
+      )}
+
       <SettingsHeader />
 
       <Tabs
-        defaultValue={isAdmin ? "general" : "profile"}
+        value={activeTab}
+        onValueChange={setActiveTab}
         className="space-y-6"
       >
         <TabsList
@@ -121,6 +141,7 @@ export function Settings() {
         >
           {isAdmin && (
             <TabsTrigger
+              id="general-tab-trigger"
               value="general"
               className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white cursor-pointer"
             >
@@ -129,6 +150,7 @@ export function Settings() {
             </TabsTrigger>
           )}
           <TabsTrigger
+            id="profile-tab-trigger"
             value="profile"
             className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white cursor-pointer"
           >
@@ -136,6 +158,7 @@ export function Settings() {
             Profile
           </TabsTrigger>
           <TabsTrigger
+            id="security-tab-trigger"
             value="security"
             className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white cursor-pointer"
           >

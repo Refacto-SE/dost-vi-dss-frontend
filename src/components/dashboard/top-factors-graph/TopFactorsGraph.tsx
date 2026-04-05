@@ -40,7 +40,7 @@ export function TopFactorsBarGraph({
     };
   });
   return (
-    <div>
+    <div id="dash-factor-graph">
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
