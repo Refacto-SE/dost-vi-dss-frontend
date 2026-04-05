@@ -3,7 +3,7 @@ import { allDashboardData, DashboardData } from "@/types/dashboard";
 // automated - generates multiple mockData
 
 //============================= controls mock data values
-const projectAmount = 50;
+const projectAmount = 5;
 const from = 2023;
 const to = 2026;
 //=============================
@@ -88,9 +88,12 @@ export const mockProjects: DashboardData[] = Array.from(
       proponent_name: proponent,
       sector: sectorObj.sector,
       success_score: 55 + Math.floor(Math.random() * 35),
-      status_label: ["Approved", "Evaluated", "Pending"][
-        Math.floor(Math.random() * 3)
-      ],
+      status_label: [
+        "At Risk",
+        "Needs Revision",
+        "Moderate Risk",
+        "Likely Successful",
+      ][Math.floor(Math.random() * 4)],
       section_factors: randomFactorScores(),
     };
   }

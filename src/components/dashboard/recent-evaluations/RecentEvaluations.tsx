@@ -8,7 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui";
 import { useProjectSelection } from "@/stores";
-import { DashboardData } from "@/types/dashboard";
+import { DashboardData, StatusBadgeVariant } from "@/types/dashboard";
 import { ClipboardList } from "lucide-react";
 
 interface RecentEvalProps {
@@ -45,6 +45,39 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
     return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
   }
 
+  function getStatusConfig(status: string): {
+    variant: StatusBadgeVariant;
+    className: string;
+  } {
+    switch (status) {
+      case "Likely Successful":
+        return {
+          variant: "default",
+          className: "bg-green-200 text-green-900 hover:bg-green-200",
+        };
+      case "At Risk":
+        return {
+          variant: "destructive",
+          className: "bg-orange-200 text-orange-900 hover:bg-orange-200",
+        };
+      case "Moderate Risk":
+        return {
+          variant: "secondary",
+          className: "bg-yellow-200 text-yellow-900 hover:bg-yellow-200",
+        };
+      case "Needs Revision":
+        return {
+          variant: "outline",
+          className: "bg-red-200 text-red-900 hover:bg-red-200",
+        };
+      default:
+        return {
+          variant: "secondary",
+          className: "bg-gray-200 text-gray-900 hover:bg-gray-200",
+        };
+    }
+  }
+
   return (
     <div>
       <Card>
@@ -60,62 +93,53 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
             </div>
           ) : (
             <div className="h-[300px] space-y-4 overflow-y-auto">
-              {evaluationList.map((evaluation) => (
-                <div
-                  key={evaluation.project_id}
-                  className="flex cursor-pointer items-center justify-between gap-2 rounded-lg bg-gray-50 p-3 transition-colors hover:bg-gray-100"
-                  onClick={() => handleEvaluationClick(evaluation.project_id)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                      event.preventDefault();
-                      handleEvaluationClick(evaluation.project_id);
-                    }
-                  }}
-                >
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-medium">
-                      <span className="block wrap-break-word whitespace-normal">
-                        {formatStr(evaluation.project_title)}
-                      </span>
-                    </h4>
-                    <p className="text-xs text-muted-foreground">
-                      <span className="block wrap-break-word whitespace-normal">
-                        {formatStr(evaluation.proponent_name)}
-                      </span>
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      {formatDate(evaluation.evaluated_at)}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    {evaluation.success_score && (
-                      <span className="text-sm font-medium">
-                        {evaluation.success_score}%
-                      </span>
-                    )}
-                    <Badge
-                      variant={
-                        evaluation.status_label === "Successful"
-                          ? "default"
-                          : evaluation.status_label === "At Risk"
-                            ? "destructive"
-                            : "secondary"
+              {evaluationList.map((evaluation) => {
+                const { variant, className } = getStatusConfig(
+                  evaluation.status_label
+                );
+
+                return (
+                  <div
+                    key={evaluation.project_id}
+                    className="flex cursor-pointer items-center justify-between gap-2 rounded-lg bg-gray-50 p-3 transition-colors hover:bg-gray-100"
+                    onClick={() => handleEvaluationClick(evaluation.project_id)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        handleEvaluationClick(evaluation.project_id);
                       }
-                      className={
-                        evaluation.status_label === "Successful"
-                          ? "bg-green-100 text-green-700 hover:bg-green-100"
-                          : evaluation.status_label === "At Risk"
-                            ? "bg-red-100 text-red-700 hover:bg-red-100"
-                            : "bg-yellow-100 text-yellow-700 hover:bg-yellow-100"
-                      }
-                    >
-                      {evaluation.status_label}
-                    </Badge>
+                    }}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <h4 className="text-sm font-medium">
+                        <span className="block break-words whitespace-normal">
+                          {formatStr(evaluation.project_title)}
+                        </span>
+                      </h4>
+                      <p className="text-xs text-muted-foreground">
+                        <span className="block break-words whitespace-normal">
+                          {formatStr(evaluation.proponent_name)}
+                        </span>
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {formatDate(evaluation.evaluated_at)}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {evaluation.success_score && (
+                        <span className="text-sm font-medium">
+                          {evaluation.success_score}%
+                        </span>
+                      )}
+                      <Badge variant={variant} className={className}>
+                        {evaluation.status_label}
+                      </Badge>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </CardContent>
