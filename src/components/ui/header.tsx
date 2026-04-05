@@ -50,7 +50,7 @@ export default function Header() {
               </Link>
             </TooltipTrigger>
             <TooltipContent>
-              <p>User Manual</p>
+              <p className="text-xs">User Manual</p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
