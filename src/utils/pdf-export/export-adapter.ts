@@ -27,13 +27,7 @@ export function adaptExportDataToPdfProps(data: ExportProjectData) {
   const contributingFactors: ContributingFactor[] = data.section_factors.map(
     (factor) => ({
       factor: factor.factor_name,
-      score: Math.round(factor.score),
-      category:
-        factor.score >= 75
-          ? "strong"
-          : factor.score >= 60
-            ? "moderate"
-            : "critical",
+      success_label: factor.success_label,
     })
   );
 
