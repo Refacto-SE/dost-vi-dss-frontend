@@ -13,7 +13,7 @@ export interface ExportRecommendation {
 
 export interface ExportSectionFactor {
   factor_name: string;
-  score: number;
+  success_label: "High" | "Medium" | "Low";
 }
 
 export interface ExportAnalysisSummary {
