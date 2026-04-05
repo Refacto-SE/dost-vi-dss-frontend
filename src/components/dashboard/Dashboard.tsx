@@ -138,7 +138,7 @@ export function Dashboard() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 mt-5">
-      {showUploadTour && (
+      {showUploadTour && data && data.length > 0 && (
         <DashboardTour
           storageKey={DASHBOARD_TOUR_STORAGE_KEY}
           onComplete={() => setShowUploadTour(false)}

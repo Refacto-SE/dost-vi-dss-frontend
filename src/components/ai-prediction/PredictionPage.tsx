@@ -142,7 +142,7 @@ export function PredictionPage() {
         </>
       )}
 
-      {showUploadTour && (
+      {showUploadTour && hasProjects && (
         <PredictionTour
           storageKey={PREDICTION_TOUR_STORAGE_KEY}
           onComplete={() => setShowUploadTour(false)}
