@@ -17,7 +17,7 @@ export function SuccessRate({
   trendChange,
 }: SuccessRateProps) {
   return (
-    <div>
+    <div id="dash-success-rate">
       <Card>
         <CardContent>
           <div className="flex items-center justify-between">
