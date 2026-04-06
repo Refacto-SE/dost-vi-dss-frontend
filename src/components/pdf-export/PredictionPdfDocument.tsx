@@ -119,7 +119,7 @@ export function PredictionPdfDocument({
             <Text
               style={[
                 styles.predictionValue,
-                { color: getProgressColor(selectedProject.successRate) },
+                { color: getProgressColor(selectedProject.status) },
               ]}
             >
               {selectedProject.successRate}%
@@ -133,7 +133,7 @@ export function PredictionPdfDocument({
             <Text
               style={[
                 styles.predictionValue,
-                { color: getProgressColor(selectedProject.confidence) },
+                { color: getProgressColor(selectedProject.status) },
               ]}
             >
               {selectedProject.confidence}%

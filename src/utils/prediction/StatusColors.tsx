@@ -9,18 +9,11 @@ const successVal = 75;
 const moderateRiskVal = 60;
 const atRiskVal = 40;
 
-export function getProgressColor(rate: number) {
-  if (rate >= successVal) return successColor;
-  if (rate >= moderateRiskVal) return moderateRiskColor;
-  if (rate >= atRiskVal) return atRiskColor;
+export function getProgressColor(status: string) {
+  if (status === "Likely Successful") return successColor;
+  if (status === "Moderate Risk") return moderateRiskColor;
+  if (status === "At Risk") return atRiskColor;
   return needsRevisionColor;
-}
-
-export function getStatus(rate: number) {
-  if (rate >= successVal) return "Likely Successful";
-  if (rate >= moderateRiskVal) return "Moderate Risk";
-  if (rate >= atRiskVal) return "At Risk";
-  return "Needs Revision";
 }
 
 type IconStatus = "success" | "moderate" | "atRisk" | "needsRevision";
@@ -53,17 +46,18 @@ export function StatusIcon({ rate }: StatusIconProps) {
   return <Icon className="w-4 h-4 mr-2" />;
 }
 
-export function getStatusColor(rate: number) {
-  if (rate >= successVal) return "text-green-600";
-  if (rate >= moderateRiskVal) return "text-accent";
-  if (rate >= atRiskVal) return "text-orange-600";
+export function getStatusColor(status: string) {
+  if (status === "Likely Successful") return "text-green-600";
+  if (status === "Moderate Risk") return "text-accent";
+  if (status === "At Risk") return "text-orange-600";
   return "text-destructive";
 }
 
-export function getStatusBgColor(rate: number) {
-  if (rate >= successVal) return "bg-green-500/10 border-green-500/30";
-  if (rate >= moderateRiskVal) return "bg-accent/10 border-accent/30";
-  if (rate >= atRiskVal) return "bg-orange-500/10 border-orange-500/30";
+export function getStatusBgColor(status: string) {
+  if (status === "Likely Successful")
+    return "bg-green-500/10 border-green-500/30";
+  if (status === "Moderate Risk") return "bg-accent/10 border-accent/30";
+  if (status === "At Risk") return "bg-orange-500/10 border-orange-500/30";
   return "bg-destructive/10 border-destructive/30";
 }
 
