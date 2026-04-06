@@ -95,23 +95,3 @@ export function getHydrationRecoverySelection({
 
   return undefined;
 }
-
-export function getHydrationRecoverySelection({
-  shouldHydrateSelectedProject,
-  hydrationErrorStatus,
-  fallbackProjectId,
-}: {
-  shouldHydrateSelectedProject: boolean;
-  hydrationErrorStatus: number | null;
-  fallbackProjectId: string | null;
-}) {
-  if (!shouldHydrateSelectedProject) {
-    return undefined;
-  }
-
-  if (hydrationErrorStatus === 404) {
-    return fallbackProjectId ?? null;
-  }
-
-  return undefined;
-}
