@@ -20,20 +20,17 @@ import { SelectorIndicator } from "./sector-performance/selector-indicator";
 import { useSuccessTrend } from "@/hooks/dashboard/use-success-trend";
 import { useSectorFactors } from "@/hooks/dashboard/use-sector-factors";
 import { useSectorIndicators } from "@/hooks/dashboard/use-sector-indicators";
-import { DASHBOARD_TOUR_STORAGE_KEY, DashboardTour } from "./dashboard-tour";
+import { DashboardTour } from "./dashboard-tour";
 import React from "react";
+import { useOnboardingTour } from "@/hooks/useOnboardingTour";
 
 export function Dashboard() {
-  const [showUploadTour, setShowUploadTour] = React.useState(false);
-
-  React.useEffect(() => {
-    const completed =
-      localStorage.getItem(DASHBOARD_TOUR_STORAGE_KEY) === "true";
-    if (!completed) setShowUploadTour(true);
-  }, []);
+  const { shouldShowTour, markPageTourDone } = useOnboardingTour();
 
   const { data, isLoading, isError, error, refetch, isFetching } =
     useProjects();
+
+  const showDashboardTour = shouldShowTour("dashboard");
 
   const [selectedSector, setSelectedSector] = useState("All Sectors");
   const [trendViewOverride, setTrendViewOverride] = useState<
@@ -152,11 +149,8 @@ export function Dashboard() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 mt-5">
-      {showUploadTour && data && data.length > 0 && (
-        <DashboardTour
-          storageKey={DASHBOARD_TOUR_STORAGE_KEY}
-          onComplete={() => setShowUploadTour(false)}
-        />
+      {showDashboardTour && data && data.length > 0 && (
+        <DashboardTour onComplete={() => markPageTourDone("dashboard")} />
       )}
 
       <FilterBar

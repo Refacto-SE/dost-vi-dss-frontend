@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { RecommendationProductTour } from "@/components/recommendation/recommendation-page-tour/modified-product-tour/RecommendationProductTour";
 import { TourStep } from "@/types/product-tour";
+import { useOnboardingTour } from "@/hooks/useOnboardingTour";
 
 const RESIZE_POLL_MS = 16;
 const RESIZE_POLL_DURATION_MS = 650;
@@ -53,26 +54,23 @@ interface RecommendationPageTourProps {
   isReady: boolean;
 }
 
-const TOUR_COMPLETED_KEY = "recommendation-page-tour-completed";
-
 export function RecommendationPageTour({
   isReady,
 }: RecommendationPageTourProps) {
+  const { shouldShowTour, markPageTourDone } = useOnboardingTour();
   const [runTour, setRunTour] = useState(false);
   const resizePollRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
     if (!isReady) return;
 
-    // First-time on this device: skip if they already finished or skipped the tour
-    const hasCompletedTour = localStorage.getItem(TOUR_COMPLETED_KEY);
-    if (hasCompletedTour) return;
+    if (!shouldShowTour("recommendation")) return;
 
     const timer = setTimeout(() => {
       setRunTour(true);
     }, 500);
     return () => clearTimeout(timer);
-  }, [isReady]);
+  }, [isReady, shouldShowTour]);
 
   const showTour = isReady && runTour;
 
@@ -87,6 +85,7 @@ export function RecommendationPageTour({
 
   const handleComplete = () => {
     setRunTour(false);
+    markPageTourDone("recommendation");
   };
 
   const handleStepChange = (
@@ -137,7 +136,6 @@ export function RecommendationPageTour({
       steps={TOUR_STEPS}
       onComplete={handleComplete}
       onStepChange={handleStepChange}
-      storageKey={TOUR_COMPLETED_KEY}
     />
   );
 }
