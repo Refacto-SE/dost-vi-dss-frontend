@@ -25,7 +25,6 @@ import { EvalFeedback } from "./evaluator-feedback-card";
 import { ButtonsGroup } from "./buttons-group";
 import { EvaluationErrorCard } from "@/components/evaluation/EvaluationErrorCard";
 import { PredictionTour } from "./prediction-tour";
-import React from "react";
 import { useOnboardingTour } from "@/hooks/useOnboardingTour";
 
 /**

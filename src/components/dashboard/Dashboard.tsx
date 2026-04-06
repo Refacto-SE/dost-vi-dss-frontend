@@ -21,7 +21,6 @@ import { useSuccessTrend } from "@/hooks/dashboard/use-success-trend";
 import { useSectorFactors } from "@/hooks/dashboard/use-sector-factors";
 import { useSectorIndicators } from "@/hooks/dashboard/use-sector-indicators";
 import { DashboardTour } from "./dashboard-tour";
-import React from "react";
 import { useOnboardingTour } from "@/hooks/useOnboardingTour";
 
 export function Dashboard() {

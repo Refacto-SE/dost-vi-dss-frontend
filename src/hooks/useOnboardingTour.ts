@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/contexts/auth.context";
 import { completeTour } from "@/services/user.service";
@@ -17,9 +17,34 @@ export type TourPageName =
 
 const COMPLETED_PAGES_STORAGE_KEY = "completed_tour_pages";
 
-function getInitialCompletedPages(): Record<string, boolean> {
+export function getOnboardingTourStorageKey(userId?: string | null) {
+  return userId
+    ? `${COMPLETED_PAGES_STORAGE_KEY}:${userId}`
+    : COMPLETED_PAGES_STORAGE_KEY;
+}
+
+export function getRequiredTourPages(role?: string | null): TourPageName[] {
+  const requiredPages: TourPageName[] = [
+    "dashboard",
+    "upload",
+    "ai-prediction",
+    "recommendation",
+    "project-database",
+    "settings",
+  ];
+
+  if (role === "ADMIN") {
+    requiredPages.push("user-management");
+  }
+
+  return requiredPages;
+}
+
+export function getInitialCompletedPages(
+  storageKey: string
+): Record<string, boolean> {
   try {
-    const stored = localStorage.getItem(COMPLETED_PAGES_STORAGE_KEY);
+    const stored = localStorage.getItem(storageKey);
     if (stored) {
       return JSON.parse(stored);
     }
@@ -32,9 +57,18 @@ function getInitialCompletedPages(): Record<string, boolean> {
 export function useOnboardingTour() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
+  const storageKey = getOnboardingTourStorageKey(user?.id);
   const [completedPages, setCompletedPages] = useState<Record<string, boolean>>(
-    getInitialCompletedPages
+    () => getInitialCompletedPages(storageKey)
   );
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    queueMicrotask(() => {
+      setCompletedPages(getInitialCompletedPages(storageKey));
+    });
+  }, [storageKey]);
 
   const completeTourMutation = useMutation({
     mutationFn: completeTour,
@@ -47,70 +81,60 @@ export function useOnboardingTour() {
     },
   });
 
-  const persistCompletedPages = (updatedPages: Record<string, boolean>) => {
-    setCompletedPages(updatedPages);
-    try {
-      localStorage.setItem(
-        COMPLETED_PAGES_STORAGE_KEY,
-        JSON.stringify(updatedPages)
-      );
-    } catch (err) {
-      console.error("Failed to save completed tour pages", err);
-    }
-  };
+  const persistCompletedPages = useCallback(
+    (
+      updater:
+        | Record<string, boolean>
+        | ((current: Record<string, boolean>) => Record<string, boolean>)
+    ) => {
+      setCompletedPages((current) => {
+        const nextPages =
+          typeof updater === "function" ? updater(current) : updater;
+
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(nextPages));
+        } catch (err) {
+          console.error("Failed to save completed tour pages", err);
+        }
+
+        return nextPages;
+      });
+    },
+    [storageKey]
+  );
 
   const markPageTourDone = useCallback(
     (pageName: TourPageName) => {
       if (!user?.is_first_login) return;
 
-      const updatedPages = { ...completedPages, [pageName]: true };
-      persistCompletedPages(updatedPages);
+      persistCompletedPages((current) => {
+        const nextPages = { ...current, [pageName]: true };
+        const allDone = getRequiredTourPages(user.role).every(
+          (page) => nextPages[page]
+        );
 
-      // Check if all required tours for this user's role are done
-      const requiredPages: TourPageName[] = [
-        "dashboard",
-        "upload",
-        "ai-prediction",
-        "recommendation",
-        "project-database",
-        "settings",
-      ];
+        if (allDone) {
+          completeTourMutation.mutate();
+        }
 
-      if (user.role === "ADMIN") {
-        requiredPages.push("user-management");
-      }
-
-      const allDone = requiredPages.every((p) => updatedPages[p]);
-      if (allDone) {
-        completeTourMutation.mutate();
-      }
+        return nextPages;
+      });
     },
-    [user, completedPages, completeTourMutation]
+    [user, completeTourMutation, persistCompletedPages]
   );
 
   const skipAllTours = useCallback(() => {
     if (!user?.is_first_login) return;
 
-    const requiredPages: TourPageName[] = [
-      "dashboard",
-      "upload",
-      "ai-prediction",
-      "recommendation",
-      "project-database",
-      "settings",
-    ];
-    if (user.role === "ADMIN") {
-      requiredPages.push("user-management");
-    }
-
-    const updatedPages = { ...completedPages };
-    requiredPages.forEach((p) => {
-      updatedPages[p] = true;
+    persistCompletedPages((current) => {
+      const nextPages = { ...current };
+      getRequiredTourPages(user.role).forEach((page) => {
+        nextPages[page] = true;
+      });
+      return nextPages;
     });
-
-    persistCompletedPages(updatedPages);
     completeTourMutation.mutate();
-  }, [user, completedPages, completeTourMutation]);
+  }, [user, completeTourMutation, persistCompletedPages]);
 
   const shouldShowTour = useCallback(
     (pageName: TourPageName) => {

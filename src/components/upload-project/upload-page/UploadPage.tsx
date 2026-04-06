@@ -1,5 +1,4 @@
 "use client";
-import React from "react";
 import { UploadPageHeader } from "@/components/upload-project/upload-header";
 import { UploadPageTour } from "@/components/upload-project/upload-page-tour";
 import { UploadDocumentsCard } from "./components/UploadDocumentsCard";
