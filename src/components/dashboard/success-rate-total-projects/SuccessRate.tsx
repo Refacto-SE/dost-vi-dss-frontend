@@ -1,5 +1,5 @@
 import { Card, CardContent } from "@/components/ui";
-import { CheckCircle, TrendingUp } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 
 interface SuccessRateProps {
   selectedSector: string;
@@ -16,7 +16,6 @@ export function SuccessRate({
   avgSuccessRate,
   totalProjects,
   successfulProjects,
-  trendChange,
 }: SuccessRateProps) {
   return (
     <div id="dash-success-rate">
@@ -36,13 +35,10 @@ export function SuccessRate({
                     {avgSuccessRate.toFixed(2)}%
                   </p>
                   <p className="text-xs flex items-center gap-1">
-                    <TrendingUp
-                      className={`w-3 h-3 ${trendChange < 0 ? "rotate-180" : ""}`}
-                    />
-                    {trendChange >= 0 ? "+" : ""}
-                    {trendChange.toFixed(2)}% from last period |{" "}
                     {successfulProjects} out of {totalProjects} projects are
-                    likely successful
+                    <span className="text-green-600 font-semibold">
+                      likely successful
+                    </span>
                   </p>
                 </>
               ) : (
