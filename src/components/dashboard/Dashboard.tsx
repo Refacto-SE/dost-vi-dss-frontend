@@ -91,6 +91,12 @@ export function Dashboard() {
     )
     .slice(0, 5);
 
+  const { trend, resolved } = useSuccessTrendPerMonth(
+    filteredProjectData,
+    selectedSector,
+    trendViewOverride
+  );
+
   const granularityOptions = [
     { value: "auto", label: "Auto", detail: resolved },
     { value: "monthly", label: "Monthly" },

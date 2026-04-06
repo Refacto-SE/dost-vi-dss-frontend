@@ -120,7 +120,7 @@ export interface ModelVersionInfo {
 export interface SectionResult {
   evaluation_id: string;
   section_name: string;
-  success_score: number;
+  success_label: "High" | "Medium" | "Low";
   confidence_score: number;
   explanation: ExplanationInfo;
   recommendation: RecommendationInfo;
