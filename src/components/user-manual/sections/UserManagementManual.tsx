@@ -17,8 +17,8 @@ export function UserManagementManual() {
         </h2>
         <p className="text-gray-500 leading-relaxed">
           View all registered users, create new accounts, manage user statuses,
-          and resend verification emails to expired accounts. Accessible only to
-          admins.
+          and resend verification emails to users with expired verification.
+          Accessible only to admins.
         </p>
       </div>
 
@@ -92,8 +92,8 @@ export function UserManagementManual() {
       </div>
 
       {/* User Cards & Status Badges */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-        <div className="bg-gray-50 px-5 py-4 border-b">
+      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+        <div className="bg-gray-50/80 px-5 py-4 border-b">
           <h3 className="font-semibold text-gray-700 text-sm">
             User Cards &amp; Status Badges
           </h3>
@@ -116,7 +116,7 @@ export function UserManagementManual() {
                 </p>
               </div>
               <div className="border rounded-lg p-3 bg-white flex items-start gap-3">
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-gray-100 text-gray-600 border border-gray-200 shrink-0 mt-0.5">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-red-50 text-red-700 border border-red-200 shrink-0 mt-0.5">
                   Deactivated
                 </span>
                 <p className="text-xs text-gray-500">
@@ -124,7 +124,7 @@ export function UserManagementManual() {
                 </p>
               </div>
               <div className="border rounded-lg p-3 bg-white flex items-start gap-3">
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-yellow-50 text-yellow-700 border border-yellow-200 shrink-0 mt-0.5">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-50 text-amber-700 border border-amber-200 shrink-0 mt-0.5">
                   Pending
                 </span>
                 <p className="text-xs text-gray-500">
@@ -133,8 +133,8 @@ export function UserManagementManual() {
                 </p>
               </div>
               <div className="border rounded-lg p-3 bg-white flex items-start gap-3">
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-red-50 text-red-700 border border-red-200 shrink-0 mt-0.5">
-                  Expired
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-stone-100 text-stone-700 border border-stone-200 shrink-0 mt-0.5">
+                  Expired Verification
                 </span>
                 <p className="text-xs text-gray-500">
                   Did not change temporary password within 3 days. Cannot log
@@ -160,12 +160,12 @@ export function UserManagementManual() {
                 Activate, Delete
               </p>
               <p>
-                <strong className="text-yellow-700">Pending</strong> &mdash;
+                <strong className="text-amber-700">Pending</strong> &mdash;
                 Delete
               </p>
               <p>
-                <strong className="text-red-700">Expired</strong> &mdash; Resend
-                Verification, Delete
+                <strong className="text-stone-700">Expired Verification</strong>{" "}
+                &mdash; Resend Verification, Delete
               </p>
             </div>
           </div>
@@ -179,17 +179,18 @@ export function UserManagementManual() {
           Resend Verification
         </h3>
         <p className="text-sm text-gray-600 leading-relaxed mb-2">
-          Available only for <strong>Expired</strong> users. This action:
+          Available only for <strong>Expired Verification</strong> users. This
+          action:
         </p>
         <ul className="list-disc list-inside space-y-1 pl-2 text-sm text-gray-500">
           <li>Generates a new temporary password</li>
           <li>Sends it to the user&apos;s registered email address</li>
-          <li>Resets the user status from Expired to Pending</li>
+          <li>Resets the user status from Expired Verification to Pending</li>
           <li>Starts a fresh 3-day expiry window</li>
         </ul>
         <p className="text-xs text-gray-400 mt-2">
-          If the email fails to send, the status remains Expired and an error is
-          shown.
+          If the email fails to send, the status remains Expired Verification
+          and an error is shown.
         </p>
       </div>
 

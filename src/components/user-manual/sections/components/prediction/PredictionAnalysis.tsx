@@ -13,8 +13,8 @@ export function PredictionAnalysis() {
   return (
     <div className="space-y-8">
       {/* Contributing Factors */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-        <div className="bg-gray-50 px-5 py-4 border-b flex items-center gap-2">
+      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+        <div className="bg-gray-50/80 px-5 py-4 border-b flex items-center gap-2">
           <BarChart2 className="w-4 h-4 text-gray-400" />
           <h3 className="font-semibold text-gray-700 text-sm">
             Contributing Factors to Success Rate
@@ -32,12 +32,20 @@ export function PredictionAnalysis() {
             {SECTION_FACTORS.map((label) => (
               <div
                 key={label}
-                className="flex items-center justify-between bg-gray-50 rounded-lg px-4 py-2.5 border border-gray-100"
+                className="flex items-center justify-between rounded-lg px-4 py-2.5 border border-slate-200 bg-white"
               >
                 <span className="text-sm text-gray-700">{label}</span>
-                <span className="px-2 py-0.5 rounded text-xs font-medium bg-green-50 text-green-700 border border-green-200">
-                  High / Medium / Low
-                </span>
+                <div className="flex items-center gap-1.5">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-green-50 text-green-700 border border-green-200">
+                    High
+                  </span>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                    Medium
+                  </span>
+                  <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-red-50 text-red-700 border border-red-200">
+                    Low
+                  </span>
+                </div>
               </div>
             ))}
           </div>
@@ -59,8 +67,8 @@ export function PredictionAnalysis() {
       </div>
 
       {/* AI Analysis Summary */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-        <div className="bg-gray-50 px-5 py-4 border-b flex items-center gap-2">
+      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+        <div className="bg-gray-50/80 px-5 py-4 border-b flex items-center gap-2">
           <BrainCircuit className="w-4 h-4 text-blue-500" />
           <h3 className="font-semibold text-gray-700 text-sm">
             AI Analysis Summary

@@ -18,9 +18,10 @@ export function RecommendationManual() {
         </h2>
         <p className="text-gray-500 leading-relaxed">
           Displays AI-generated recommendations per section for the selected
-          project. Evaluators can edit recommendations directly and generate an
-          AI summary. There is <strong>no feedback form</strong> on this page
-          &mdash; feedback is submitted on the AI Prediction page.
+          project. Evaluators can edit recommendations directly, and the AI
+          summary is shown automatically when available. There is{" "}
+          <strong>no feedback form</strong> on this page &mdash; feedback is
+          submitted on the AI Prediction page.
         </p>
       </div>
 
@@ -37,8 +38,8 @@ export function RecommendationManual() {
       </div>
 
       {/* Recommendation Cards */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-        <div className="bg-gray-50 px-5 py-4 border-b">
+      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+        <div className="bg-gray-50/80 px-5 py-4 border-b">
           <h3 className="font-semibold text-gray-700 text-sm">
             Recommendation Cards
           </h3>
@@ -129,9 +130,8 @@ export function RecommendationManual() {
         </h3>
         <p className="text-sm text-gray-600 leading-relaxed">
           A generated executive summary of all recommendations for the project.
-          Produced by clicking the{" "}
-          <strong>&ldquo;Generate AI Summary&rdquo;</strong> button. The summary
-          is shown below the recommendation cards.
+          It appears automatically below the recommendation cards when AI
+          summary content exists.
         </p>
       </div>
 

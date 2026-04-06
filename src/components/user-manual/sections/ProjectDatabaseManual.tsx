@@ -22,8 +22,8 @@ export function ProjectDatabaseManual() {
       </div>
 
       {/* Search Bar */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-        <div className="bg-gray-50 px-5 py-4 border-b flex items-center gap-2">
+      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+        <div className="bg-gray-50/80 px-5 py-4 border-b flex items-center gap-2">
           <Search className="w-4 h-4 text-gray-400" />
           <h3 className="font-semibold text-gray-700 text-sm">Search Bar</h3>
         </div>
@@ -37,8 +37,8 @@ export function ProjectDatabaseManual() {
       </div>
 
       {/* Status Count Filters */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-        <div className="bg-gray-50 px-5 py-4 border-b">
+      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+        <div className="bg-gray-50/80 px-5 py-4 border-b">
           <h3 className="font-semibold text-gray-700 text-sm">
             Status Count Filters
           </h3>
@@ -86,8 +86,8 @@ export function ProjectDatabaseManual() {
       </div>
 
       {/* Export Projects Section */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-        <div className="bg-gray-50 px-5 py-4 border-b flex items-center gap-2">
+      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+        <div className="bg-gray-50/80 px-5 py-4 border-b flex items-center gap-2">
           <Download className="w-4 h-4 text-gray-400" />
           <h3 className="font-semibold text-gray-700 text-sm">
             Export Projects
@@ -131,8 +131,8 @@ export function ProjectDatabaseManual() {
       </div>
 
       {/* Project Cards */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-        <div className="bg-gray-50 px-5 py-4 border-b">
+      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+        <div className="bg-gray-50/80 px-5 py-4 border-b">
           <h3 className="font-semibold text-gray-700 text-sm">Project Cards</h3>
           <p className="text-xs text-gray-400 mt-0.5">
             Each evaluated project appears as a card
@@ -153,28 +153,36 @@ export function ProjectDatabaseManual() {
           </ul>
 
           {/* Mock card */}
-          <div className="border border-gray-200 rounded-xl p-4 bg-white space-y-2 mt-4">
-            <p className="font-medium text-sm text-gray-800">
-              Sample Project Title
-            </p>
-            <p className="text-xs text-gray-400">Sample Company Name</p>
+          <div className="border border-slate-200 rounded-xl p-4 bg-white shadow-sm space-y-3 mt-4">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="font-medium text-sm text-gray-800">
+                  Sample Project Title
+                </p>
+                <p className="text-xs text-gray-400">Sample Company Name</p>
+              </div>
+              <span className="text-[10px] px-2 py-0.5 rounded-full border border-green-200 bg-green-50 text-green-700">
+                Successful
+              </span>
+            </div>
             <div className="flex flex-wrap items-center gap-3 text-xs text-gray-500">
               <span className="bg-blue-50 text-blue-700 px-2 py-0.5 rounded font-medium border border-blue-200">
                 Sector
               </span>
-              <span>₱ —</span>
+              <span>Budget: ₱ —</span>
               <span>
                 Success Rate: <strong>—%</strong>
               </span>
-              <span className="bg-yellow-50 text-yellow-700 border border-yellow-200 px-2 py-0.5 rounded">
+              <span className="bg-blue-100 text-blue-700 border border-blue-200 px-2 py-0.5 rounded inline-flex items-center gap-1">
                 In Progress ▾
               </span>
             </div>
+            <p className="text-xs text-gray-400">Last updated: —</p>
             <div className="flex gap-2 mt-1">
-              <span className="border rounded px-3 py-1 text-xs text-gray-600 flex items-center gap-1">
+              <span className="border rounded px-3 py-1 text-xs text-gray-600 flex items-center gap-1 bg-white">
                 <Eye className="w-3 h-3" /> View Details
               </span>
-              <span className="border rounded px-3 py-1 text-xs text-gray-600 flex items-center gap-1">
+              <span className="border rounded px-3 py-1 text-xs text-gray-600 flex items-center gap-1 bg-white">
                 <MoreVertical className="w-3 h-3" />
               </span>
             </div>

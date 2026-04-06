@@ -85,14 +85,14 @@ export function UserManual() {
         </div>
       </div>
 
-      {/* Horizontal Tab Navigation — sits below the header separator */}
-      <div className="mb-8">
-        <nav className="flex gap-0 overflow-x-auto scrollbar-none border-b border-gray-200">
+      {/* Horizontal Tab Navigation — full-width sticky bar */}
+      <div className="sticky -top-1 z-30 -mx-6 px-6 mb-8 bg-white border-b border-gray-200">
+        <nav className="flex gap-0 overflow-x-auto scrollbar-none">
           {visibleSections.map((section) => (
             <button
               key={section.id}
               onClick={() => setActiveSectionId(section.id)}
-              className={`whitespace-nowrap px-4 py-2.5 text-sm font-medium transition-all border-b-2 -mb-px ${
+              className={`whitespace-nowrap px-4 py-2.5 text-sm font-medium transition-all border-b-2 ${
                 activeSectionId === section.id
                   ? "border-blue-600 text-blue-700 bg-blue-50/50"
                   : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
@@ -105,11 +105,13 @@ export function UserManual() {
       </div>
 
       {/* Content */}
-      <div className="flex-1">
-        <div className="max-w-4xl">{renderActiveSection()}</div>
+      <div className="flex-1 flex flex-col items-center">
+        <div className="w-full max-w-5xl rounded-2xl border border-gray-200/80 bg-linear-to-b from-white to-slate-50 p-6 shadow-sm">
+          {renderActiveSection()}
+        </div>
 
         {/* Prev / Next navigation */}
-        <div className="max-w-4xl mt-12 pt-6 border-t border-gray-100 flex items-center justify-between">
+        <div className="w-full max-w-5xl mt-12 pt-6 border-t border-gray-100 flex items-center justify-between">
           {prevSection ? (
             <button
               onClick={() => setActiveSectionId(prevSection.id)}

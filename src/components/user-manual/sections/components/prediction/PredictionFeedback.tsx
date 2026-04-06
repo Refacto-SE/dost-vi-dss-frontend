@@ -2,8 +2,8 @@ import { MessageSquare } from "lucide-react";
 
 export function PredictionFeedback() {
   return (
-    <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-      <div className="bg-gray-50 px-5 py-4 border-b flex items-center gap-2">
+    <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+      <div className="bg-gray-50/80 px-5 py-4 border-b flex items-center gap-2">
         <MessageSquare className="w-4 h-4 text-gray-400" />
         <h3 className="font-semibold text-gray-700 text-sm">
           Evaluator Feedback

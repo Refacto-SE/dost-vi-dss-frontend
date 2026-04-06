@@ -24,8 +24,8 @@ export function PredictionManual() {
       </div>
 
       {/* Project Selector */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-        <div className="bg-gray-50 px-5 py-4 border-b flex items-center gap-2">
+      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+        <div className="bg-gray-50/80 px-5 py-4 border-b flex items-center gap-2">
           <FileText className="w-4 h-4 text-gray-400" />
           <h3 className="font-semibold text-gray-700 text-sm">
             Project Selector Dropdown
@@ -96,10 +96,13 @@ export function PredictionManual() {
                 Likely Successful
               </span>
               <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-yellow-50 text-yellow-700 border border-yellow-200">
-                Moderate
+                Moderate Risk
+              </span>
+              <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-orange-50 text-orange-700 border border-orange-200">
+                At Risk
               </span>
               <span className="px-2.5 py-1 rounded-full text-xs font-medium bg-red-50 text-red-700 border border-red-200">
-                At Risk
+                Needs Revision
               </span>
             </div>
             <p className="text-xs text-gray-500 mt-2">

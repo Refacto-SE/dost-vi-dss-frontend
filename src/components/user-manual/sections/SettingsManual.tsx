@@ -21,8 +21,8 @@ export function SettingsManual() {
       </div>
 
       {/* GENERAL TAB */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-        <div className="bg-gray-50 px-5 py-4 border-b flex items-center gap-2">
+      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+        <div className="bg-gray-50/80 px-5 py-4 border-b flex items-center gap-2">
           <SlidersHorizontal className="w-4 h-4 text-blue-600" />
           <h3 className="font-semibold text-gray-700 text-sm">
             General &mdash; Success Rate Classification
@@ -145,8 +145,8 @@ export function SettingsManual() {
       </div>
 
       {/* PROFILE TAB */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-        <div className="bg-gray-50 px-5 py-4 border-b flex items-center gap-2">
+      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+        <div className="bg-gray-50/80 px-5 py-4 border-b flex items-center gap-2">
           <User className="w-4 h-4 text-blue-600" />
           <h3 className="font-semibold text-gray-700 text-sm">
             Profile &mdash; Profile Information
@@ -204,8 +204,8 @@ export function SettingsManual() {
       </div>
 
       {/* SECURITY TAB */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-        <div className="bg-gray-50 px-5 py-4 border-b flex items-center gap-2">
+      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+        <div className="bg-gray-50/80 px-5 py-4 border-b flex items-center gap-2">
           <Shield className="w-4 h-4 text-blue-600" />
           <h3 className="font-semibold text-gray-700 text-sm">
             Security &mdash; Password &amp; Session

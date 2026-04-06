@@ -1,11 +1,4 @@
-import {
-  Clock,
-  BarChart2,
-  TrendingUp,
-  List,
-  Lightbulb,
-  ShieldCheck,
-} from "lucide-react";
+import { Clock, BarChart2, TrendingUp, List, Lightbulb } from "lucide-react";
 
 export function DashboardManual() {
   return (
@@ -22,8 +15,8 @@ export function DashboardManual() {
       </div>
 
       {/* Date Range Filter */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-        <div className="bg-gray-50 px-5 py-4 border-b flex items-center gap-2">
+      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+        <div className="bg-gray-50/80 px-5 py-4 border-b flex items-center gap-2">
           <Clock className="w-4 h-4 text-gray-400" />
           <h3 className="font-semibold text-gray-700 text-sm">
             Date Range Filter
@@ -58,8 +51,8 @@ export function DashboardManual() {
       </div>
 
       {/* Sector Performance */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm">
-        <div className="bg-gray-50 px-5 py-4 border-b flex items-center gap-2">
+      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+        <div className="bg-gray-50/80 px-5 py-4 border-b flex items-center gap-2">
           <BarChart2 className="w-4 h-4 text-gray-400" />
           <h3 className="font-semibold text-gray-700 text-sm">
             Sector Performance
@@ -101,9 +94,8 @@ export function DashboardManual() {
             </p>
             <p className="text-2xl font-bold text-gray-900">—%</p>
             <p className="text-sm text-gray-500 mt-2">
-              The percentage of projects that meet the{" "}
-              <strong>High Success</strong> classification threshold. Updates
-              when filters change.
+              The average predicted success rate of projects matching the
+              current filters. Updates when filters change.
             </p>
           </div>
           <div className="border border-gray-200 rounded-xl p-5 bg-white shadow-sm">
@@ -143,8 +135,9 @@ export function DashboardManual() {
             Top Success Factors Chart
           </h4>
           <p className="text-sm text-gray-500 leading-relaxed">
-            A horizontal bar chart showing the average score per section factor
-            across all projects matching the current filter.
+            A donut chart showing the distribution of section-factor
+            classifications (High, Medium, and Low) across all projects matching
+            the current filter.
           </p>
           <div className="flex items-center gap-4 text-xs text-gray-500 mt-3">
             <span className="flex items-center gap-1">
@@ -181,23 +174,6 @@ export function DashboardManual() {
             to the AI Prediction page for that project.
           </span>
         </div>
-      </div>
-
-      {/* Admin-only Model Status */}
-      <div className="border border-amber-200 bg-amber-50 rounded-xl p-5">
-        <h4 className="font-semibold text-amber-900 text-sm mb-2 flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-amber-600" />
-          Model Status Section{" "}
-          <span className="text-xs font-normal bg-amber-200 text-amber-800 px-2 py-0.5 rounded-full">
-            Admin only
-          </span>
-        </h4>
-        <p className="text-sm text-amber-800 leading-relaxed">
-          Only visible to admins. Shows the current model version, last
-          retrained date, training samples count, and pending feedback entries
-          count. This section is <strong>read-only</strong> — no actions are
-          available.
-        </p>
       </div>
     </div>
   );
