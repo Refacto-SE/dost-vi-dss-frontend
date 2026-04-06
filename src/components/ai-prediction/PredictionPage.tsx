@@ -24,13 +24,16 @@ import { AnalysisSummary } from "./project-analysis-summary";
 import { EvalFeedback } from "./evaluator-feedback-card";
 import { ButtonsGroup } from "./buttons-group";
 import { EvaluationErrorCard } from "@/components/evaluation/EvaluationErrorCard";
-import { PREDICTION_TOUR_STORAGE_KEY, PredictionTour } from "./prediction-tour";
-import React from "react";
+import { PredictionTour } from "./prediction-tour";
+import { useOnboardingTour } from "@/hooks/useOnboardingTour";
 
 /**
  * PredictionPage - Displays AI evaluation results with success predictions
  */
 export function PredictionPage() {
+  const { shouldShowTour, markPageTourDone } = useOnboardingTour();
+  const showPredictionTour = shouldShowTour("ai-prediction");
+
   const { projects, hasProjects, isLoadingProjects, reconciledProjectId } =
     useReconciledProjectSelection();
   const {
@@ -58,14 +61,6 @@ export function PredictionPage() {
       aiAnalysis: adaptAnalysisSummary(evaluation),
     };
   }, [evaluationResponse]);
-
-  const [showUploadTour, setShowUploadTour] = React.useState(false);
-
-  React.useEffect(() => {
-    const completed =
-      localStorage.getItem(PREDICTION_TOUR_STORAGE_KEY) === "true";
-    if (!completed) setShowUploadTour(true);
-  }, []);
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
@@ -142,11 +137,8 @@ export function PredictionPage() {
         </>
       )}
 
-      {showUploadTour && hasProjects && (
-        <PredictionTour
-          storageKey={PREDICTION_TOUR_STORAGE_KEY}
-          onComplete={() => setShowUploadTour(false)}
-        />
+      {showPredictionTour && hasProjects && (
+        <PredictionTour onComplete={() => markPageTourDone("ai-prediction")} />
       )}
 
       <Toaster />

@@ -1,16 +1,9 @@
 "use client";
 
-import {
-  useCallback,
-  useLayoutEffect,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useCallback, useLayoutEffect } from "react";
 import { ProductTour } from "@/components/product-tour";
-import {
-  PROJECT_DATABASE_TOUR_STORAGE_KEY,
-  PROJECT_DATABASE_TOUR_STEPS,
-} from "@/constant/project-database";
+import { PROJECT_DATABASE_TOUR_STEPS } from "@/constant/project-database";
+import { useOnboardingTour } from "@/hooks/useOnboardingTour";
 
 const PROJECT_DATABASE_TOUR_NO_ANIM_STYLE_ID =
   "project-database-tour-no-enter-animation";
@@ -33,26 +26,12 @@ export type ProjectDatabaseTourProps = {
   enabled?: boolean;
 };
 
-const noopSubscribe = () => () => {};
-
-function readTourNotCompleted(): boolean {
-  try {
-    return localStorage.getItem(PROJECT_DATABASE_TOUR_STORAGE_KEY) == null;
-  } catch {
-    return true;
-  }
-}
-
 export function ProjectDatabaseTour({
   syncActiveStepId,
   enabled = true,
 }: ProjectDatabaseTourProps) {
-  const [, bump] = useState(0);
-  const tourNotCompleted = useSyncExternalStore(
-    noopSubscribe,
-    readTourNotCompleted,
-    () => false
-  );
+  const { shouldShowTour, markPageTourDone } = useOnboardingTour();
+  const showTour = shouldShowTour("project-database");
 
   const handleStepChange = useCallback(
     (_index: number, stepId: string, isComplete: boolean) => {
@@ -63,11 +42,11 @@ export function ProjectDatabaseTour({
 
   const handleComplete = useCallback(() => {
     syncActiveStepId?.(null);
-    bump((n) => n + 1);
-  }, [syncActiveStepId]);
+    markPageTourDone("project-database");
+  }, [syncActiveStepId, markPageTourDone]);
 
   useLayoutEffect(() => {
-    if (!enabled || !tourNotCompleted) return;
+    if (!enabled || !showTour) return;
     if (document.getElementById(PROJECT_DATABASE_TOUR_NO_ANIM_STYLE_ID)) {
       return;
     }
@@ -78,14 +57,13 @@ export function ProjectDatabaseTour({
     return () => {
       document.getElementById(PROJECT_DATABASE_TOUR_NO_ANIM_STYLE_ID)?.remove();
     };
-  }, [enabled, tourNotCompleted]);
+  }, [enabled, showTour]);
 
-  if (!enabled || !tourNotCompleted) return null;
+  if (!enabled || !showTour) return null;
 
   return (
     <ProductTour
       steps={PROJECT_DATABASE_TOUR_STEPS}
-      storageKey={PROJECT_DATABASE_TOUR_STORAGE_KEY}
       onStepChange={handleStepChange}
       onComplete={handleComplete}
     />

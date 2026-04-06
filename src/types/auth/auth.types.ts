@@ -36,6 +36,7 @@ export interface UserProfile {
 
   position?: string | null;
   office?: string | null;
+  is_first_login?: boolean;
 }
 
 export type AuthResponse = ApiResponse<AuthData>;

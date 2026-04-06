@@ -22,6 +22,7 @@ import {
 } from "@/data/mockDataSettings";
 import { SettingsSkeleton } from "./SettingsSkeleton";
 import { useAuth } from "@/contexts/auth.context";
+import { useOnboardingTour } from "@/hooks/useOnboardingTour";
 import {
   emptyPasswordData,
   GeneralSettings,
@@ -32,22 +33,17 @@ import {
   SettingsUpdateProfile,
 } from "@/types/settings";
 import { toast } from "sonner";
-import { SETTINGS_TOUR_STORAGE_KEY, SettingsTour } from "./settings-tour";
+import { SettingsTour } from "./settings-tour";
 import React, { useState } from "react";
 
 export function Settings() {
   const { user } = useAuth();
+  const { shouldShowTour, markPageTourDone } = useOnboardingTour();
 
   const isAdmin = user?.role === "ADMIN";
 
-  const [showUploadTour, setShowUploadTour] = React.useState(false);
+  const showSettingsTour = shouldShowTour("settings");
   const [activeTab, setActiveTab] = useState(isAdmin ? "general" : "profile");
-
-  React.useEffect(() => {
-    const completed =
-      localStorage.getItem(SETTINGS_TOUR_STORAGE_KEY) === "true";
-    if (!completed) setShowUploadTour(true);
-  }, []);
 
   const { mutate: updateProfile, isPending: isUpdatingProfile } =
     usePatchSettingsProfile();
@@ -121,10 +117,9 @@ export function Settings() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
-      {showUploadTour && (
+      {showSettingsTour && (
         <SettingsTour
-          storageKey={SETTINGS_TOUR_STORAGE_KEY}
-          onComplete={() => setShowUploadTour(false)}
+          onComplete={() => markPageTourDone("settings")}
           setActiveTab={setActiveTab}
         />
       )}
