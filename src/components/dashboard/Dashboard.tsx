@@ -3,7 +3,11 @@
 import { TopFactorsBarGraph } from "./top-factors-graph";
 import { SuccessRateGraph } from "./success-rate-graph";
 import { RecentEvaluations } from "./recent-evaluations";
-import { allDashboardData, DashboardData } from "@/types/dashboard";
+import {
+  allDashboardData,
+  DashboardData,
+  SectorIndicatorData,
+} from "@/types/dashboard";
 import { useProjects } from "@/hooks/dashboard/useDashboard";
 import { DashboardSkeleton } from "./DashboardSkeleton";
 import { AlertCircle, RefreshCcw } from "lucide-react";
@@ -13,7 +17,7 @@ import { FilterBar } from "./filter-bar";
 import { SectorPerformance } from "./sector-performance/SectorPerformance";
 import { TopStats } from "./success-rate-total-projects/TopStats";
 import { SelectorIndicator } from "./sector-performance/selector-indicator";
-import { useSuccessTrendPerMonth } from "@/hooks/dashboard/use-success-trend-per-month";
+import { useSuccessTrend } from "@/hooks/dashboard/use-success-trend";
 import { useSectorFactors } from "@/hooks/dashboard/use-sector-factors";
 import { useSectorIndicators } from "@/hooks/dashboard/use-sector-indicators";
 import { DASHBOARD_TOUR_STORAGE_KEY, DashboardTour } from "./dashboard-tour";
@@ -57,11 +61,27 @@ export function Dashboard() {
     });
   }, [projectData, dateRange]);
 
+  const { trend, resolved } = useSuccessTrend(
+    filteredProjectData,
+    selectedSector,
+    trendViewOverride
+  );
+
+  const latestTrend = trend.length > 0 ? trend[trend.length - 1] : null;
+  const allSectorsIndicator: SectorIndicatorData | null = latestTrend
+    ? {
+        sector: "All Sectors",
+        projects: filteredProjectData.length,
+        success: latestTrend.average,
+        trend: latestTrend.delta ?? 0,
+      }
+    : null;
+
   const sectorIndicators = useSectorIndicators(filteredProjectData);
   const activeSectorInfo =
     selectedSector !== "All Sectors"
       ? sectorIndicators.find((s) => s.sector === selectedSector) || null
-      : null;
+      : allSectorsIndicator;
 
   const sectorFactors = useSectorFactors(filteredProjectData, selectedSector);
   const recentProjects = [...filteredProjectData]
@@ -70,12 +90,6 @@ export function Dashboard() {
         new Date(b.evaluated_at).getTime() - new Date(a.evaluated_at).getTime()
     )
     .slice(0, 5);
-
-  const { trend, resolved } = useSuccessTrendPerMonth(
-    filteredProjectData,
-    selectedSector,
-    trendViewOverride
-  );
 
   const granularityOptions = [
     { value: "auto", label: "Auto", detail: resolved },

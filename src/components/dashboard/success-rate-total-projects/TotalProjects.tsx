@@ -32,7 +32,7 @@ export function TotalProjects({
                   <p className="text-2xl font-bold">{totalProjects}</p>
                   <p className="text-xs text-[#0033A0]">
                     {selectedSector === "All Sectors"
-                      ? `Across ${sectorCount} priority sectors`
+                      ? `Across ${sectorCount} priority ${sectorCount === 1 ? "sector" : "sectors"}`
                       : `Out of ${overallTotal} total`}
                   </p>
                 </>

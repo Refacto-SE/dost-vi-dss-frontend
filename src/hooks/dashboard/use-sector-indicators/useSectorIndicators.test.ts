@@ -36,11 +36,11 @@ describe("computeSectorIndicators", () => {
 
   it("computes average success", () => {
     const result = computeSectorIndicators(sample);
-    expect(result[0].success).toBe(70); // (75+65)/2
+    expect(result[0].success).toBe(70);
   });
 
-  it("computes trend from last two projects", () => {
+  it("computes trend as percentage change from last two projects", () => {
     const result = computeSectorIndicators(sample);
-    expect(result[0].trend).toBe(-10); // 65 - 75
+    expect(result[0].trend).toBeCloseTo(-13.33, 2);
   });
 });
