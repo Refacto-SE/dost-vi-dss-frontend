@@ -92,3 +92,7 @@ export async function deleteUser(userId: string): Promise<void> {
 export async function resendTempPassword(userId: string): Promise<void> {
   await api.patch(API_ROUTES.USERS.RESEND_TEMP_PASSWORD(userId));
 }
+
+export async function completeTour(): Promise<void> {
+  await api.patch(API_ROUTES.USERS.COMPLETE_TOUR);
+}
