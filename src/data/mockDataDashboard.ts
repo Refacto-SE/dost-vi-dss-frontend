@@ -53,15 +53,20 @@ function randomDate(year: number, month: number) {
 }
 
 function randomFactorScores() {
+  const randomLabel = (): "High" | "Medium" | "Low" => {
+    const labels: Array<"High" | "Medium" | "Low"> = ["High", "Medium", "Low"];
+    return labels[Math.floor(Math.random() * labels.length)];
+  };
+
   return [
-    { factor_name: "Technical Viability", score: 60 + Math.random() * 40 },
-    { factor_name: "Financial Viability", score: 50 + Math.random() * 50 },
-    { factor_name: "Market Potential", score: 40 + Math.random() * 60 },
-    { factor_name: "Management Capability", score: 50 + Math.random() * 30 },
-    { factor_name: "Socio-Economic Impact", score: 55 + Math.random() * 45 },
+    { factor_name: "Technical Viability", success_label: randomLabel() },
+    { factor_name: "Financial Viability", success_label: randomLabel() },
+    { factor_name: "Market Potential", success_label: randomLabel() },
+    { factor_name: "Management Capability", success_label: randomLabel() },
+    { factor_name: "Socio-Economic Impact", success_label: randomLabel() },
     {
       factor_name: "Environmental and Health Impact & Gender Sensitivity",
-      score: Math.random() * 100,
+      success_label: randomLabel(),
     },
   ];
 }

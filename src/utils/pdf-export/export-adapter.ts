@@ -27,13 +27,7 @@ export function adaptExportDataToPdfProps(data: ExportProjectData) {
   const contributingFactors: ContributingFactor[] = data.section_factors.map(
     (factor) => ({
       factor: factor.factor_name,
-      score: Math.round(factor.score),
-      category:
-        factor.score >= 75
-          ? "strong"
-          : factor.score >= 60
-            ? "moderate"
-            : "critical",
+      success_label: factor.success_label,
     })
   );
 
@@ -64,7 +58,6 @@ export function adaptExportDataToPdfProps(data: ExportProjectData) {
         color: iconConfig.color,
         bgColor: iconConfig.bgColor,
         borderColor: iconConfig.borderColor,
-        score: 0, // Fallback as score isn't per recommendation in export
         description: rec.description,
         impact: normalizedImpact,
         actionItems: rec.action_items.map((item, itemIndex) => ({

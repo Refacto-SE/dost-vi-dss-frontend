@@ -35,7 +35,6 @@ export interface Recommendation {
   color: string;
   bgColor: string;
   borderColor: string;
-  score: number;
   actionItems: RecommendationActionItem[];
 }
 

@@ -34,9 +34,6 @@ export function PredictionPdfDocument({
   recommendations,
   generatedAt,
 }: PredictionPdfDocumentProps) {
-  const sortedFactors = [...contributingFactors].sort(
-    (first, second) => second.score - first.score
-  );
   const formattedBudget = formatBudgetWithPeso(selectedProject.budget);
   const hasPeso = formattedBudget.includes("\u20B1");
   const budgetValue = formattedBudget.replace("\u20B1", "");
@@ -147,12 +144,12 @@ export function PredictionPdfDocument({
         <Text style={styles.sectionTitle}>Contributing Factors Assessment</Text>
         <View style={styles.factorHeaderRow}>
           <Text style={styles.factorHeaderTextLeft}>Evaluation Criteria</Text>
-          <Text style={styles.factorHeaderTextRight}>Score</Text>
+          <Text style={styles.factorHeaderTextRight}>Classification</Text>
         </View>
-        {sortedFactors.map((factor) => (
+        {contributingFactors.map((factor) => (
           <View style={styles.factorRow} key={factor.factor}>
             <Text style={styles.factorTextLeft}>{factor.factor}</Text>
-            <Text style={styles.factorTextRight}>{factor.score}%</Text>
+            <Text style={styles.factorTextRight}>{factor.success_label}</Text>
           </View>
         ))}
 

@@ -21,8 +21,7 @@ export interface Proponent {
 
 export interface ContributingFactor {
   factor: string;
-  score: number;
-  category: string;
+  success_label: "High" | "Medium" | "Low";
 }
 
 export interface KeyMetrics {

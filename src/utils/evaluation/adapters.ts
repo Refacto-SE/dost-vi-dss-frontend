@@ -98,13 +98,7 @@ export function adaptSectionScoresToContributingFactors(
 ): ContributingFactor[] {
   return evaluation.section_results.map((sectionResult) => ({
     factor: sectionResult.section_name,
-    score: Math.round(sectionResult.success_score),
-    category:
-      sectionResult.success_score >= 75
-        ? "strong"
-        : sectionResult.success_score >= 60
-          ? "moderate"
-          : "critical",
+    success_label: sectionResult.success_label,
   }));
 }
 
@@ -241,7 +235,6 @@ export function adaptEvaluationToRecommendations(
         color: iconConfig.color,
         bgColor: iconConfig.bgColor,
         borderColor: iconConfig.borderColor,
-        score: Math.round(sectionResult.success_score),
         description: rec.description,
         impact: normalizedImpact,
         actionItems,
