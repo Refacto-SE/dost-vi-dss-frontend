@@ -1,13 +1,20 @@
 "use client";
 
-import { PanelsLeftBottom } from "lucide-react";
+import { PanelsLeftBottom, CircleHelp } from "lucide-react";
 import { useSidebar } from "@/components/ui/sidebar";
+import Link from "next/link";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export default function Header() {
   const { state, toggleSidebar } = useSidebar();
 
   return (
-    <header className="w-full flex items-center px-4 py-2 bg-white min-w-0">
+    <header className="w-full flex items-center px-4 py-2 bg-white min-w-0 justify-between">
       <div className="flex items-center gap-3 min-w-0 flex-1 overflow-hidden">
         <button
           className="p-2 rounded-full hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer shrink-0"
@@ -28,6 +35,25 @@ export default function Header() {
             SETUP Program Evaluation Platform
           </span>
         </div>
+      </div>
+
+      <div className="flex items-center gap-3 shrink-0 ml-4">
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Link
+                href="/user-manual"
+                className="p-2 rounded-full hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer text-gray-500 hover:text-blue-700 transition-colors"
+                aria-label="User Manual"
+              >
+                <CircleHelp className="h-6 w-6" />
+              </Link>
+            </TooltipTrigger>
+            <TooltipContent>
+              <p className="text-xs">User Manual</p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
       </div>
     </header>
   );

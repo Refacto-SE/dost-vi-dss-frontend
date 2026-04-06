@@ -138,7 +138,7 @@ export function UserDetailsDialog({
           <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div className="p-3.5">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-red-500">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-rose-500 to-red-500">
                   <BriefcaseBusiness className="h-5 w-5 text-white" />
                 </div>
                 <div>
@@ -154,7 +154,7 @@ export function UserDetailsDialog({
 
             <div className="p-3.5">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-green-500">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-emerald-500 to-green-500">
                   <Building2 className="h-5 w-5 text-white" />
                 </div>
                 <div>
@@ -170,7 +170,7 @@ export function UserDetailsDialog({
 
             <div className="p-3">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-500">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-blue-500 to-indigo-500">
                   <Check className="h-5 w-5 text-white" />
                 </div>
                 <div>
@@ -186,7 +186,7 @@ export function UserDetailsDialog({
 
             <div className="p-3.5">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-purple-500">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-violet-500 to-purple-500">
                   <CalendarDays className="h-5 w-5 text-white" />
                 </div>
                 <div>

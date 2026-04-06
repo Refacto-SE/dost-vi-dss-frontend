@@ -33,7 +33,7 @@ export function UploadPage() {
   });
 
   useUploadNavigationGuard(uploadStepInfo.step);
-
+  
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
       {showUploadTour && (

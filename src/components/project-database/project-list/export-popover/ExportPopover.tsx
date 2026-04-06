@@ -183,7 +183,7 @@ export function ExportPopover({
                         : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300"
                     }`}
                 >
-                  {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                  {isSelected && <Check className="w-3 h-3 stroke-3" />}
                   {option.label}
                 </button>
               );
