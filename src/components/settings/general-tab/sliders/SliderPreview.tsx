@@ -7,7 +7,7 @@ interface SliderPreview {
 
 export function SliderPreview({ thresholdSettings }: SliderPreview) {
   return (
-    <div className="p-3 bg-gradient-to-br from-[#0033A0]/5 to-[#FCD116]/5 mr-6 h-full rounded-lg border border-[#0033A0]/20">
+    <div className="p-3 bg-linear-to-br from-[#0033A0]/5 to-[#FCD116]/5 mr-6 h-full rounded-lg border border-[#0033A0]/20">
       <h4 className="font-semibold mb-2 flex items-center gap-2 truncate">
         <SettingsIcon className="w-4 h-4 text-[#0033A0]" />
         Current Classification Ranges

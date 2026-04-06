@@ -99,7 +99,7 @@ export function TopFactorsBarGraph({
                     title={`High: ${factor.high_count} | Medium: ${factor.medium_count} | Low: ${factor.low_count}`}
                   >
                     <div className="min-w-0">
-                      <p className="text-[13px] leading-tight font-medium text-foreground break-words whitespace-normal">
+                      <p className="text-[13px] leading-tight font-medium text-foreground wrap-break-words whitespace-normal">
                         {factor.factor_name}
                       </p>
                     </div>
