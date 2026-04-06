@@ -34,8 +34,9 @@ export function SuccessRate({
                   <p className="text-2xl font-bold text-[#0033A0]">
                     {avgSuccessRate.toFixed(2)}%
                   </p>
-                  <p className="text-xs flex items-center gap-1">
-                    {successfulProjects} out of {totalProjects} projects are
+                  <p className="text-xs flex items-center gap-1 whitespace-nowrap">
+                    {successfulProjects} out of {totalProjects} projects{" "}
+                    {successfulProjects === 1 ? "is" : "are"}{" "}
                     <span className="text-green-600 font-semibold">
                       likely successful
                     </span>
