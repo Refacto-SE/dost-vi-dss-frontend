@@ -24,11 +24,16 @@ import { AnalysisSummary } from "./project-analysis-summary";
 import { EvalFeedback } from "./evaluator-feedback-card";
 import { ButtonsGroup } from "./buttons-group";
 import { EvaluationErrorCard } from "@/components/evaluation/EvaluationErrorCard";
+import { PredictionTour } from "./prediction-tour";
+import { useOnboardingTour } from "@/hooks/useOnboardingTour";
 
 /**
  * PredictionPage - Displays AI evaluation results with success predictions
  */
 export function PredictionPage() {
+  const { shouldShowTour, markPageTourDone } = useOnboardingTour();
+  const showPredictionTour = shouldShowTour("ai-prediction");
+
   const { projects, hasProjects, isLoadingProjects, reconciledProjectId } =
     useReconciledProjectSelection();
   const {
@@ -130,6 +135,10 @@ export function PredictionPage() {
             </>
           )}
         </>
+      )}
+
+      {showPredictionTour && hasProjects && (
+        <PredictionTour onComplete={() => markPageTourDone("ai-prediction")} />
       )}
 
       <Toaster />

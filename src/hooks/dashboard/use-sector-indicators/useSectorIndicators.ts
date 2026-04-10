@@ -29,7 +29,7 @@ export function computeSectorIndicators(
       );
       const last = sorted[sorted.length - 1].success_score;
       const prev = sorted[sorted.length - 2].success_score;
-      trend = last - prev;
+      trend = prev !== 0 ? ((last - prev) / prev) * 100 : 0;
     }
 
     return {

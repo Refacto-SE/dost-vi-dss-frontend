@@ -12,7 +12,12 @@ export function useLogin() {
 
   return useMutation({
     mutationFn: login,
-    onSuccess: () => {
+    onSuccess: (requiresPasswordChange) => {
+      if (requiresPasswordChange) {
+        router.push("/change-password");
+        return;
+      }
+
       queryClient.invalidateQueries();
       router.push("/dashboard");
     },

@@ -19,7 +19,10 @@ export function ButtonsGroup({ selectedProject }: ButtonsGroupProps) {
     : "/recommendation";
 
   return (
-    <div className="flex flex-col sm:flex-row gap-4 justify-center">
+    <div
+      id="prediction-export-nav"
+      className="flex flex-col sm:flex-row gap-4 justify-center"
+    >
       <Button
         onClick={() => router.push(recommendationPath)}
         className="bg-primary cursor-pointer hover:bg-primary/90 shadow-lg hover:shadow-xl transition-all"

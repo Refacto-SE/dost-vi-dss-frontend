@@ -31,7 +31,10 @@ export function ProjectSelector({
   }
 
   return (
-    <Card className="tour-project-selector bg-linear-to-r from-blue-50 to-red-50 border-blue/20 animate-in fade-in-50 duration-300">
+    <Card
+      id="prediction-proj-selector"
+      className="tour-project-selector bg-linear-to-r from-blue-50 to-red-50 border-blue/20 animate-in fade-in-50 duration-300"
+    >
       <CardContent className="p-6">
         <ProjectSelectDropdown
           projects={projects}

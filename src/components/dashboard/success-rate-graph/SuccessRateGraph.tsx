@@ -34,7 +34,7 @@ export function SuccessRateGraph({
   filteredTrend,
 }: SuccessRateGraphProps) {
   return (
-    <div className="grid grid-cols-1 gap-6">
+    <div id="dash-success-trend-graph" className="grid grid-cols-1 gap-6">
       <Card>
         <CardHeader>
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -47,7 +47,10 @@ export function SuccessRateGraph({
                 {trendDescription || "Project success rate per month"}
               </CardDescription>
             </div>
-            <div className="flex items-center gap-1 bg-gray-100 rounded-lg p-0.5">
+            <div
+              id="dash-success-trend-filter"
+              className="flex items-center gap-1 bg-gray-100 rounded-lg p-0.5"
+            >
               {granularityOptions.map((opt) => (
                 <button
                   key={opt.value}

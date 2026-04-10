@@ -75,10 +75,7 @@ export function ProjectActionMenu({
           <MoreVertical className="w-4 h-4 text-slate-600" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="end"
-        className={cn(tourLocksOpen && "z-[130]")}
-      >
+      <DropdownMenuContent align="end" className={cn(tourLocksOpen && "z-130")}>
         <DropdownMenuItem
           onClick={(e) => {
             if (isExporting) {

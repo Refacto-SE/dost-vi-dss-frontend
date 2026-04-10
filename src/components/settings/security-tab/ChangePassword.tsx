@@ -1,14 +1,66 @@
-import { Check, Lock, XIcon } from "lucide-react";
+import { Lock } from "lucide-react";
 import {
   Button,
   CardContent,
   CardHeader,
   CardTitle,
-  Input,
   Label,
 } from "@/components/ui";
+import { PasswordInput } from "@/components/auth/change-password/PasswordInput";
 import { PasswordData } from "@/types/settings";
 import { useState } from "react";
+
+type FormErrors = {
+  currentPassword?: string;
+  newPassword?: string;
+  confirmPassword?: string;
+};
+
+const MIN_PASSWORD_LENGTH = 8;
+
+function getPasswordCriteria(password: string) {
+  return {
+    minLength: password.length >= MIN_PASSWORD_LENGTH,
+    uppercase: /[A-Z]/.test(password),
+    lowercase: /[a-z]/.test(password),
+    number: /\d/.test(password),
+    special: /[^A-Za-z0-9]/.test(password),
+  };
+}
+
+function validatePasswords(passwordData: PasswordData): FormErrors {
+  const errors: FormErrors = {};
+
+  if (!passwordData.currentPassword) {
+    errors.currentPassword = "Current password is required.";
+  }
+
+  if (!passwordData.newPassword) {
+    errors.newPassword = "New password is required.";
+  } else if (passwordData.newPassword.length < MIN_PASSWORD_LENGTH) {
+    errors.newPassword = `Password must be at least ${MIN_PASSWORD_LENGTH} characters.`;
+  } else {
+    const criteria = getPasswordCriteria(passwordData.newPassword);
+    const isStrongPassword =
+      criteria.uppercase &&
+      criteria.lowercase &&
+      criteria.number &&
+      criteria.special;
+
+    if (!isStrongPassword) {
+      errors.newPassword =
+        "Password must include uppercase, lowercase, number, and special character.";
+    }
+  }
+
+  if (!passwordData.confirmPassword) {
+    errors.confirmPassword = "Please confirm your new password.";
+  } else if (passwordData.newPassword !== passwordData.confirmPassword) {
+    errors.confirmPassword = "Passwords do not match.";
+  }
+
+  return errors;
+}
 
 interface ChangePasswordProps {
   passwordData: PasswordData;
@@ -26,7 +78,54 @@ export function ChangePassword({
   handleChangePassword,
   isPending,
 }: ChangePasswordProps) {
-  const [isEditing, setIsEditing] = useState(false);
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [touched, setTouched] = useState({
+    currentPassword: false,
+    newPassword: false,
+    confirmPassword: false,
+  });
+
+  const handleBlur = (field: keyof PasswordData) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    const validation = validatePasswords(passwordData);
+    setErrors((prev) => ({ ...prev, [field]: validation[field] }));
+  };
+
+  const handlePasswordDataChange = (
+    field: keyof PasswordData,
+    value: string
+  ) => {
+    const nextPasswordData = { ...passwordData, [field]: value };
+    setPasswordData(nextPasswordData);
+
+    if (
+      errors.currentPassword ||
+      errors.newPassword ||
+      errors.confirmPassword
+    ) {
+      setErrors(validatePasswords(nextPasswordData));
+    }
+  };
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    setTouched({
+      currentPassword: true,
+      newPassword: true,
+      confirmPassword: true,
+    });
+
+    const validationErrors = validatePasswords(passwordData);
+    setErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length > 0) {
+      return;
+    }
+
+    handleChangePassword(passwordData, setPasswordData);
+  };
+
   return (
     <div className="w-1/2">
       <CardHeader>
@@ -36,111 +135,80 @@ export function ChangePassword({
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
-        <div className="max-w-md space-y-4">
+        <form className="max-w-md space-y-4" onSubmit={handleSubmit} noValidate>
           <div className="mb-10">
             <Label htmlFor="current-password" className="mb-1">
               Current Password
             </Label>
-            <Input
+            <PasswordInput
               id="current-password"
-              type="password"
               value={passwordData.currentPassword}
-              onChange={(e) =>
-                setPasswordData({
-                  ...passwordData,
-                  currentPassword: e.target.value,
-                })
+              onChange={(event) =>
+                handlePasswordDataChange("currentPassword", event.target.value)
               }
+              onBlur={() => handleBlur("currentPassword")}
+              aria-invalid={Boolean(
+                errors.currentPassword && touched.currentPassword
+              )}
+              autoComplete="current-password"
             />
+            {errors.currentPassword && touched.currentPassword ? (
+              <p className="text-sm text-destructive mt-1">
+                {errors.currentPassword}
+              </p>
+            ) : null}
           </div>
           <div className="mt-6">
             <Label htmlFor="new-password" className="mb-1">
               New Password
             </Label>
-            <Input
+            <PasswordInput
               id="new-password"
-              type="password"
               value={passwordData.newPassword}
-              onFocus={() => setIsEditing(true)}
-              onBlur={() => setIsEditing(false)}
-              onChange={(e) =>
-                setPasswordData({
-                  ...passwordData,
-                  newPassword: e.target.value,
-                })
+              onChange={(event) =>
+                handlePasswordDataChange("newPassword", event.target.value)
               }
+              onBlur={() => handleBlur("newPassword")}
+              aria-invalid={Boolean(errors.newPassword && touched.newPassword)}
+              autoComplete="new-password"
             />
-            {passwordData.newPassword && (
-              <div className="mt-1 space-y-1 text-sm text-red-500">
-                {passwordData.newPassword.length > 128 && (
-                  <p>Password should not exceed 128 characters</p>
-                )}
-              </div>
-            )}
-            {isEditing && (
-              <ul className="mt-2 space-y-1 text-sm">
-                <li
-                  className={`flex items-center ${
-                    passwordData.newPassword.length >= 8
-                      ? "text-green-600"
-                      : "text-red-500"
-                  }`}
-                >
-                  {passwordData.newPassword.length >= 8 ? (
-                    <Check className="w-4 h-4 mr-1" />
-                  ) : (
-                    <XIcon className="w-4 h-4 mr-1" />
-                  )}
-                  At least 8 characters
-                </li>
-                <li
-                  className={`flex items-center ${
-                    /\d/.test(passwordData.newPassword)
-                      ? "text-green-600"
-                      : "text-red-500"
-                  }`}
-                >
-                  {/\d/.test(passwordData.newPassword) ? (
-                    <Check className="w-4 h-4 mr-1" />
-                  ) : (
-                    <XIcon className="w-4 h-4 mr-1" />
-                  )}
-                  Must contain a number
-                </li>
-              </ul>
-            )}
+            {errors.newPassword && touched.newPassword ? (
+              <p className="text-sm text-destructive mt-1">
+                {errors.newPassword}
+              </p>
+            ) : null}
           </div>
           <div className="mb-10">
             <Label htmlFor="confirm-password" className="mb-1">
               Confirm New Password
             </Label>
-            <Input
+            <PasswordInput
               id="confirm-password"
-              type="password"
               value={passwordData.confirmPassword}
-              onChange={(e) =>
-                setPasswordData({
-                  ...passwordData,
-                  confirmPassword: e.target.value,
-                })
+              onChange={(event) =>
+                handlePasswordDataChange("confirmPassword", event.target.value)
               }
-            />
-            {passwordData.confirmPassword &&
-              passwordData.confirmPassword !== passwordData.newPassword && (
-                <p className="text-sm text-red-500 mt-1">
-                  Passwords does not match
-                </p>
+              onBlur={() => handleBlur("confirmPassword")}
+              aria-invalid={Boolean(
+                errors.confirmPassword && touched.confirmPassword
               )}
+              autoComplete="new-password"
+            />
+            {errors.confirmPassword && touched.confirmPassword ? (
+              <p className="text-sm text-destructive mt-1">
+                {errors.confirmPassword}
+              </p>
+            ) : null}
           </div>
           <Button
-            onClick={() => handleChangePassword(passwordData, setPasswordData)}
+            type="submit"
             disabled={isPending}
             className="w-full bg-[#0033A0] hover:bg-[#0033A0]/90 cursor-pointer"
           >
             <Lock className="w-4 h-4 mr-2" />
             {isPending ? "Changing..." : "Change Password"}
           </Button>
-        </div>
+        </form>
       </CardContent>
     </div>
   );

@@ -21,15 +21,9 @@ export async function fetchSettingsGeneral(): Promise<ThresholdSettings> {
   return Promise.resolve(mockThresholdSettingsData);
 }
 
-export async function fetchSettingsProfile(): Promise<{
-  data: SettingsProfile;
-  message: string;
-}> {
+export async function fetchSettingsProfile(): Promise<SettingsProfile> {
   const response = await api.get(API_ROUTES.AUTH.PROFILE);
-  return {
-    data: response.data.data,
-    message: response.data.message,
-  };
+  return response.data.data;
 }
 
 export async function fetchSettingsSecurity(): Promise<SecurityData> {
@@ -46,13 +40,19 @@ export async function fetchSettingsSecurity(): Promise<SecurityData> {
 
 export async function patchSettingsProfile(
   update: Partial<SettingsUpdateProfile>
-): Promise<SettingsProfile> {
+): Promise<{
+  data: SettingsProfile;
+  message: string;
+}> {
   const response = await api.patch(API_ROUTES.USERS.UPDATE_PROFILE, update);
-  return response.data.data;
+  return {
+    data: response.data.data,
+    message: response.data.message,
+  };
 }
 
 export async function patchSettingsSecurity(
-  newPassword: Partial<SettingsChangePassword>
+  newPassword: SettingsChangePassword
 ): Promise<{
   data: SettingsChangePassword;
   message: string;

@@ -22,6 +22,7 @@ import {
 } from "@/data/mockDataSettings";
 import { SettingsSkeleton } from "./SettingsSkeleton";
 import { useAuth } from "@/contexts/auth.context";
+import { useOnboardingTour } from "@/hooks/useOnboardingTour";
 import {
   emptyPasswordData,
   GeneralSettings,
@@ -32,11 +33,17 @@ import {
   SettingsUpdateProfile,
 } from "@/types/settings";
 import { toast } from "sonner";
+import { SettingsTour } from "./settings-tour";
+import React, { useState } from "react";
 
 export function Settings() {
   const { user } = useAuth();
+  const { shouldShowTour, markPageTourDone } = useOnboardingTour();
 
   const isAdmin = user?.role === "ADMIN";
+
+  const showSettingsTour = shouldShowTour("settings");
+  const [activeTab, setActiveTab] = useState(isAdmin ? "general" : "profile");
 
   const { mutate: updateProfile, isPending: isUpdatingProfile } =
     usePatchSettingsProfile();
@@ -54,7 +61,7 @@ export function Settings() {
     generalData ?? mockThresholdSettings
   );
 
-  const userProfile = ProfileSettings(profileData?.data ?? mockUserProfile);
+  const userProfile = ProfileSettings(profileData ?? mockUserProfile);
   const securitySettings = SecuritySettings(
     securityData ?? {
       system: mockSystemSettings,
@@ -66,7 +73,7 @@ export function Settings() {
     return <SettingsSkeleton />;
   }
 
-  const handleSaveProfile = (profile: SettingsProfile) => {
+  const handleSaveProfile = async (profile: SettingsProfile) => {
     if (!profile.name || !profile.office || !profile.position) {
       toast.error("All fields must be filled out before saving.");
       return;
@@ -77,33 +84,14 @@ export function Settings() {
       new_office: profile.office,
       new_position: profile.position,
     };
+
     updateProfile(update);
-    toast.success(profileData?.message);
   };
 
   const handleChangePassword = async (
     passwordData: PasswordData,
     setPasswordData: React.Dispatch<React.SetStateAction<PasswordData>>
   ) => {
-    // Frontend validators
-    if (
-      !passwordData.currentPassword ||
-      !passwordData.newPassword ||
-      !passwordData.confirmPassword
-    ) {
-      toast.error("Please fill in all password fields");
-      return;
-    }
-
-    if (
-      passwordData.newPassword.length < 8 ||
-      passwordData.newPassword.length > 128 ||
-      !/\d/.test(passwordData.newPassword)
-    ) {
-      toast.error("Password requirements not met. Please try again.");
-      return;
-    }
-
     try {
       const res = await changePassword({
         current_password: passwordData.currentPassword,
@@ -129,10 +117,18 @@ export function Settings() {
 
   return (
     <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
+      {showSettingsTour && (
+        <SettingsTour
+          onComplete={() => markPageTourDone("settings")}
+          setActiveTab={setActiveTab}
+        />
+      )}
+
       <SettingsHeader />
 
       <Tabs
-        defaultValue={isAdmin ? "general" : "profile"}
+        value={activeTab}
+        onValueChange={setActiveTab}
         className="space-y-6"
       >
         <TabsList
@@ -140,6 +136,7 @@ export function Settings() {
         >
           {isAdmin && (
             <TabsTrigger
+              id="general-tab-trigger"
               value="general"
               className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white cursor-pointer"
             >
@@ -148,6 +145,7 @@ export function Settings() {
             </TabsTrigger>
           )}
           <TabsTrigger
+            id="profile-tab-trigger"
             value="profile"
             className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white cursor-pointer"
           >
@@ -155,6 +153,7 @@ export function Settings() {
             Profile
           </TabsTrigger>
           <TabsTrigger
+            id="security-tab-trigger"
             value="security"
             className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white cursor-pointer"
           >

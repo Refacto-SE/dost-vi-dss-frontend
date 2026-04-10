@@ -19,7 +19,7 @@ export interface DashboardData {
 }
 export interface SectionFactorsData {
   factor_name: string;
-  score: number;
+  success_label: "High" | "Medium" | "Low";
 }
 
 // Raw database data interface; update fields here if database schema changes
@@ -29,7 +29,10 @@ export interface DashboardDBFormat {
   project_id: string;
   project_title: string;
   proponent_name: string;
-  section_factors: { factor_name: string; score: number }[];
+  section_factors: {
+    factor_name: string;
+    success_label: "High" | "Medium" | "Low";
+  }[];
   sector: string;
   status_label: string;
   success_score: number;
@@ -52,3 +55,11 @@ export function allDashboardData(
     success_score: data.success_score,
   }));
 }
+
+// Recent Evaluations status label types
+export type StatusBadgeVariant =
+  | "default"
+  | "destructive"
+  | "secondary"
+  | "outline"
+  | "static";
