@@ -46,6 +46,7 @@ export async function searchProjects(
 export async function updateProjectStatus({
   projectId,
   status,
+  repayment_rate,
 }: UpdateProjectStatusParams): Promise<ProjectListItem> {
   const id = Number(projectId);
   if (!projectId || id <= 0) {
@@ -54,7 +55,7 @@ export async function updateProjectStatus({
 
   const response = await api.patch<ProjectListItem | { data: ProjectListItem }>(
     API_ROUTES.PROJECT.UPDATE_STATUS(String(projectId)),
-    { status }
+    repayment_rate === undefined ? { status } : { status, repayment_rate }
   );
 
   const project = unwrapSingleApiResponse(response.data);

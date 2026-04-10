@@ -19,6 +19,13 @@ export interface ConfirmDialogState {
   newStatus: ProjectStatus;
 }
 
+export interface StatusUpdateDialogState {
+  open: boolean;
+  projectId: string;
+  projectTitle: string;
+  newStatus: ProjectStatus;
+}
+
 export interface Proponent {
   id: string;
   name: string;
@@ -58,6 +65,7 @@ export interface GetProjectsResponse {
 export interface UpdateProjectStatusParams {
   projectId: string;
   status: ProjectStatus;
+  repayment_rate?: number;
 }
 
 export interface CreateProjectParams {
