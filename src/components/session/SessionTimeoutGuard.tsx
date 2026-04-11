@@ -61,12 +61,12 @@ export function SessionTimeoutGuard() {
   );
 
   const clearTimers = useCallback(() => {
-    if (warningTimerRef.current) {
+    if (warningTimerRef.current !== null) {
       window.clearTimeout(warningTimerRef.current);
       warningTimerRef.current = null;
     }
 
-    if (logoutTimerRef.current) {
+    if (logoutTimerRef.current !== null) {
       window.clearTimeout(logoutTimerRef.current);
       logoutTimerRef.current = null;
     }

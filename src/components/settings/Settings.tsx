@@ -31,6 +31,7 @@ import {
   SettingsProfile,
   SettingsUpdateProfile,
 } from "@/types/settings";
+import { SESSION_TIMEOUT_FALLBACK_MINUTES } from "@/utils/session/sessionTimeout.helpers";
 import { toast } from "sonner";
 import { SettingsTour } from "./settings-tour";
 import React, { useState } from "react";
@@ -67,7 +68,7 @@ export function Settings() {
   const userProfile = ProfileSettings(profileData ?? mockUserProfile);
   const securitySettings = SecuritySettings(
     securityData ?? {
-      system: { sessionTimeout: 30 },
+      system: { sessionTimeout: SESSION_TIMEOUT_FALLBACK_MINUTES },
       password: emptyPasswordData,
     }
   );
