@@ -3,6 +3,7 @@
 import React, { useMemo, useCallback } from "react";
 import { Database } from "lucide-react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
+import { toast } from "sonner";
 import {
   ProjectStatus,
   SimpleDatabasePageProps,
@@ -115,7 +116,21 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
         projectTitle,
         newStatus: newClassification,
       });
+      return;
     }
+    setStatusUpdateDialog(null);
+    setRepaymentRateInput("");
+    setModalError(null);
+    void updateStatus
+      .mutateAsync({
+        projectId,
+        status: newClassification,
+      })
+      .catch((error) => {
+        const fallbackMessage =
+          "Failed to update project status. Please try again.";
+        toast.error(error instanceof Error ? error.message : fallbackMessage);
+      });
   };
 
   const closeStatusUpdateDialog = () => {

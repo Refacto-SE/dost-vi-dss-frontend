@@ -43,6 +43,7 @@ export interface ProjectListItem {
   created_at?: string;
   last_updated?: string;
   overall_success_rate?: number;
+  repayment_rate?: number;
   budget?: number;
   duration_months?: number;
   sector?: string;
