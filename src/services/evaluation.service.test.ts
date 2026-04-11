@@ -5,11 +5,15 @@ import {
   replaceRecommendationActionItems,
   updateProjectSummary,
   updateRecommendation,
+  evaluateProject,
+  uploadFiles,
 } from "./evaluation.service";
 import {
   ReplaceRecommendationActionItemsResponse,
   UpdateProjectSummaryResponse,
   UpdateRecommendationResponse,
+  EvaluateResponse,
+  UploadFilesResponse,
 } from "@/types/evaluation";
 
 vi.mock("@/lib/api/client", () => ({
@@ -20,11 +24,98 @@ vi.mock("@/lib/api/client", () => ({
   },
 }));
 
-describe("recommendation edit services", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
+beforeEach(() => {
+  vi.clearAllMocks();
+});
+
+describe("file upload and evaluation services", () => {
+  it("uploads TNA and project proposal files via POST /files/upload", async () => {
+    const tna = new File(["tna"], "needs-analysis.pdf", {
+      type: "application/pdf",
+    });
+    const projectProposal = new File(["proposal"], "project-proposal.pdf", {
+      type: "application/pdf",
+    });
+
+    const mockResponse: UploadFilesResponse = {
+      success: true,
+      statusCode: 201,
+      message: "Files uploaded successfully",
+      timestamp: "2024-02-03T10:00:00.000Z",
+      path: API_ROUTES.FILES.UPLOAD_FILES,
+      correlationId: "550e8400-e29b-41d4-a716-446655440000",
+      data: [
+        {
+          file_token: "tna-token",
+          original_filename: "needs-analysis.pdf",
+          file_size: tna.size,
+          uploaded_at: "2024-02-03T10:00:00.000Z",
+          document_type: "TNA",
+        },
+        {
+          file_token: "proposal-token",
+          original_filename: "project-proposal.pdf",
+          file_size: projectProposal.size,
+          uploaded_at: "2024-02-03T10:00:00.000Z",
+          document_type: "PROJECT_PROPOSAL",
+        },
+      ],
+    };
+
+    vi.mocked(api.post).mockResolvedValueOnce({ data: mockResponse });
+
+    const result = await uploadFiles(tna, projectProposal);
+
+    expect(api.post).toHaveBeenCalledWith(
+      API_ROUTES.FILES.UPLOAD_FILES,
+      expect.any(FormData),
+      {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+      }
+    );
+
+    const formData = vi.mocked(api.post).mock.calls[0]?.[1] as FormData;
+    expect(formData.get("tna")).toBe(tna);
+    expect(formData.get("project_proposal")).toBe(projectProposal);
+    expect(result).toEqual(mockResponse);
   });
 
+  it("starts evaluation via POST /evaluate with the request payload", async () => {
+    const payload = {
+      evaluator_id: "550e8400-e29b-41d4-a716-446655440111",
+      tna_file_token: "tna-token",
+      proposal_file_token: "proposal-token",
+    };
+
+    const mockResponse: EvaluateResponse = {
+      success: true,
+      statusCode: 200,
+      message: "Evaluation started successfully",
+      timestamp: "2024-02-03T10:00:00.000Z",
+      path: API_ROUTES.EVALUATION.EVALUATE,
+      correlationId: "550e8400-e29b-41d4-a716-446655440000",
+      data: {
+        projectId: "550e8400-e29b-41d4-a716-446655440222",
+        message: "Evaluation in progress",
+      },
+    };
+
+    vi.mocked(api.post).mockResolvedValueOnce({ data: mockResponse });
+
+    const result = await evaluateProject(payload);
+
+    expect(api.post).toHaveBeenCalledWith(
+      API_ROUTES.EVALUATION.EVALUATE,
+      payload,
+      { timeout: 300_000 }
+    );
+    expect(result).toEqual(mockResponse);
+  });
+});
+
+describe("recommendation edit services", () => {
   it("updates recommendation fields via PATCH /recommendations/:id", async () => {
     const recommendationId = "550e8400-e29b-41d4-a716-446655440111";
     const payload = {
