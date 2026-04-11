@@ -18,10 +18,6 @@ export const mockUserProfile: UserProfile = {
 };
 
 export const mockSystemSettings: SystemSettings = {
-  autoRefreshData: true,
-  enableNotifications: true,
-  defaultPredictionModel: "advanced",
-  maxFileSize: 50,
   sessionTimeout: 60,
 };
 
@@ -50,10 +46,6 @@ export const mockProfileSettings: SettingsProfile = {
 
 export const mockSecuritySettingsData: SecurityData = {
   system: {
-    autoRefreshData: mockSystemSettings.autoRefreshData,
-    enableNotifications: mockSystemSettings.enableNotifications,
-    defaultPredictionModel: mockSystemSettings.defaultPredictionModel,
-    maxFileSize: mockSystemSettings.maxFileSize,
     sessionTimeout: mockSystemSettings.sessionTimeout,
   },
   password: {
