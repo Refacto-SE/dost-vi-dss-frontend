@@ -26,6 +26,11 @@ import {
   ProfileResponse,
 } from "@/types/auth";
 import { configureAuth, setAuthorizationHeader } from "@/lib/api/client";
+import {
+  SESSION_TIMEOUT_FALLBACK_MINUTES,
+  SESSION_TIMEOUT_STORAGE_KEY,
+  SESSION_TIMEOUT_UPDATED_EVENT,
+} from "@/utils/session/sessionTimeout.helpers";
 
 interface AuthContextType {
   user: UserProfile | null;
@@ -207,6 +212,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     requiresPasswordChange,
     setRequiresPasswordChange,
   ]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    if (!contextValue.user) {
+      localStorage.removeItem(SESSION_TIMEOUT_STORAGE_KEY);
+      window.dispatchEvent(new Event(SESSION_TIMEOUT_UPDATED_EVENT));
+      return;
+    }
+
+    localStorage.setItem(
+      SESSION_TIMEOUT_STORAGE_KEY,
+      String(
+        contextValue.user.sessionTimeoutMinutes ??
+          SESSION_TIMEOUT_FALLBACK_MINUTES
+      )
+    );
+    window.dispatchEvent(new Event(SESSION_TIMEOUT_UPDATED_EVENT));
+  }, [contextValue.user]);
 
   return (
     <AuthContext.Provider value={contextValue}>{children}</AuthContext.Provider>
