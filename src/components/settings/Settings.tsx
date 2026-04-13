@@ -133,6 +133,7 @@ export function Settings() {
         <SettingsTour
           onComplete={() => markPageTourDone("settings")}
           setActiveTab={setActiveTab}
+          isAdmin={isAdmin}
         />
       )}
 
