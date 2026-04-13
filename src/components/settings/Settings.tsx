@@ -7,6 +7,7 @@ import { GeneralTab } from "./general-tab";
 import { ProfileTab } from "./profile-tab";
 import { SecurityTab } from "./security-tab";
 import {
+  usePatchSettingsSessionTimeout,
   usePatchSettingsProfile,
   usePatchSettingsSecurity,
   useSettingsGeneral,
@@ -15,8 +16,6 @@ import {
 } from "@/hooks/settings";
 import { handleSaveThresholds } from "@/utils/settings";
 import {
-  mockPasswordData,
-  mockSystemSettings,
   mockThresholdSettings,
   mockUserProfile,
 } from "@/data/mockDataSettings";
@@ -32,6 +31,7 @@ import {
   SettingsProfile,
   SettingsUpdateProfile,
 } from "@/types/settings";
+import { SESSION_TIMEOUT_FALLBACK_MINUTES } from "@/utils/session/sessionTimeout.helpers";
 import { toast } from "sonner";
 import { SettingsTour } from "./settings-tour";
 import React, { useState } from "react";
@@ -49,6 +49,10 @@ export function Settings() {
     usePatchSettingsProfile();
   const { mutateAsync: changePassword, isPending: isChangingPassword } =
     usePatchSettingsSecurity();
+  const {
+    mutateAsync: updateSessionTimeout,
+    isPending: isUpdatingSessionTimeout,
+  } = usePatchSettingsSessionTimeout();
 
   const { data: generalData, isLoading: isGeneralLoading } =
     useSettingsGeneral();
@@ -64,8 +68,8 @@ export function Settings() {
   const userProfile = ProfileSettings(profileData ?? mockUserProfile);
   const securitySettings = SecuritySettings(
     securityData ?? {
-      system: mockSystemSettings,
-      password: mockPasswordData,
+      system: { sessionTimeout: SESSION_TIMEOUT_FALLBACK_MINUTES },
+      password: emptyPasswordData,
     }
   );
 
@@ -112,6 +116,14 @@ export function Settings() {
       toast.error(
         "Failed to change password. Please check your fields and try again."
       );
+    }
+  };
+
+  const handleSessionTimeoutChange = async (nextTimeout: number) => {
+    const response = await updateSessionTimeout(nextTimeout);
+
+    if (response.status !== 200) {
+      throw new Error(response.message || "Failed to update session timeout");
     }
   };
 
@@ -177,6 +189,8 @@ export function Settings() {
           systemSettings={securitySettings.system}
           isAdmin={isAdmin}
           isPending={isChangingPassword}
+          onSessionTimeoutChange={handleSessionTimeoutChange}
+          isSavingSessionTimeout={isUpdatingSessionTimeout}
         />
       </Tabs>
     </div>

@@ -33,6 +33,7 @@ export interface UserProfile {
   role: "ADMIN" | "EVALUATOR";
   name: string | null;
   status: "ACTIVE" | "DEACTIVATED" | "PENDING" | "EXPIRED";
+  sessionTimeoutMinutes?: number;
 
   position?: string | null;
   office?: string | null;

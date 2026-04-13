@@ -14,14 +14,16 @@ import { SystemSettings } from "@/types/settings";
 
 interface SessionMgmtProps {
   systemSettings: SystemSettings;
-  setSystemSettings: (data: SystemSettings) => void;
+  onSessionTimeoutChange: (nextTimeout: number) => void;
   role: boolean;
+  isSaving: boolean;
 }
 
 export function SessionMgmt({
   systemSettings,
-  setSystemSettings,
+  onSessionTimeoutChange,
   role,
+  isSaving,
 }: SessionMgmtProps) {
   return (
     <div className="w-1/2">
@@ -42,12 +44,9 @@ export function SessionMgmt({
           <Select
             value={systemSettings.sessionTimeout.toString()}
             onValueChange={(value) =>
-              setSystemSettings({
-                ...systemSettings,
-                sessionTimeout: parseInt(value),
-              })
+              onSessionTimeoutChange(parseInt(value, 10))
             }
-            disabled={!role}
+            disabled={!role || isSaving}
           >
             <SelectTrigger className="w-32">
               <SelectValue />
