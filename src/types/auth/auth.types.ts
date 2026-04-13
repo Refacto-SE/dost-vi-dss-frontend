@@ -17,7 +17,14 @@ export interface SignupData {
 
 export interface AuthData {
   access_token: string;
+  password_change_required?: boolean;
   user?: UserProfile;
+}
+
+export interface ForceChangePasswordData {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
 }
 
 export interface UserProfile {
@@ -25,10 +32,12 @@ export interface UserProfile {
   email: string;
   role: "ADMIN" | "EVALUATOR";
   name: string | null;
-  status: "ACTIVE" | "INACTIVE" | "SUSPENDED";
+  status: "ACTIVE" | "DEACTIVATED" | "PENDING" | "EXPIRED";
+  sessionTimeoutMinutes?: number;
 
   position?: string | null;
   office?: string | null;
+  is_first_login?: boolean;
 }
 
 export type AuthResponse = ApiResponse<AuthData>;

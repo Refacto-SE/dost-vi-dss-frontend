@@ -3,6 +3,21 @@ import { ProjectProposal } from "@/types/prediction";
 import { buildSectorOptions } from "@/utils/prediction";
 import { SectorSelect } from "./sector-select/SectorSelect";
 
+function formatBudgetWithDecimals(budget: string): string {
+  const numericValue = Number(budget.replace(/[^0-9.]/g, ""));
+
+  if (!Number.isFinite(numericValue)) {
+    return budget;
+  }
+
+  return new Intl.NumberFormat("en-PH", {
+    style: "currency",
+    currency: "PHP",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(numericValue);
+}
+
 interface InfoCardFormData {
   title: string;
   proponent: string;
@@ -125,7 +140,9 @@ export function InfoCardFields({
             </p>
           </div>
         ) : (
-          <p className="wrap-break-word">{selectedProject.budget}</p>
+          <p className="wrap-break-word">
+            {formatBudgetWithDecimals(selectedProject.budget)}
+          </p>
         )}
       </div>
     </>

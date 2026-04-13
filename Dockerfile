@@ -2,57 +2,63 @@
 FROM node:22-alpine AS deps
 WORKDIR /app
 
-# Copy package files
 COPY package*.json ./
-
-# Install dependencies
 RUN npm ci
+
+# ─────────────────────────────────────────────────────────────────────────────
 
 # Stage 2: Build the application
 FROM node:22-alpine AS builder
 WORKDIR /app
 
-# Accept build arguments for environment variables
+# Accept build argument for public API URL.
+# IMPORTANT: NEXT_PUBLIC_* variables are inlined into the JS bundle at build
+# time. They cannot be overridden at runtime. The correct URL must be set in
+# .env (NEXT_PUBLIC_API_URL) before building the image.
 ARG NEXT_PUBLIC_API_URL=http://localhost:4000/api/v1
 
 # Copy dependencies from deps stage
 COPY --from=deps /app/node_modules ./node_modules
 
-# Copy all source code
+# Copy source code
 COPY . .
 
-# Disable Next.js telemetry
 ENV NEXT_TELEMETRY_DISABLED=1
-# Set the public API URL for the build
 ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
 
-# Build the app
 RUN npm run build
 
-# Stage 3: Production image
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Stage 3: Production runner (lean standalone image)
+#
+# next.config.ts `output: "standalone"` generates a self-contained server
+# bundle at .next/standalone — no node_modules install needed here.
+# Final image is ~150MB vs ~500MB+ without standalone mode.
 FROM node:22-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
 
-# Create non-root user (SECURITY FIX - this reduces vulnerabilities)
+# Create non-root user for security
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs
 
-# Copy only production dependencies
-COPY --from=builder /app/package*.json ./
-RUN npm ci --omit=dev --ignore-scripts
+# Copy static public assets
+COPY --from=builder /app/public ./public
 
-# Copy built application
-COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
-COPY --from=builder --chown=nextjs:nodejs /app/public ./public
+# Copy the standalone server bundle (includes a minimal node_modules subset)
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 
-# Switch to non-root user
+# Copy static file output (CSS, JS chunks, images)
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+
 USER nextjs
 
 EXPOSE 3000
 
-ENV PORT=3000
-
-CMD ["npm", "start"]
+# Start the standalone Next.js server
+CMD ["node", "server.js"]

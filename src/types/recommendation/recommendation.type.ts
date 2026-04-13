@@ -35,7 +35,6 @@ export interface Recommendation {
   color: string;
   bgColor: string;
   borderColor: string;
-  score: number;
   actionItems: RecommendationActionItem[];
 }
 
@@ -47,7 +46,7 @@ export interface ProjectProposal {
   budget: string;
   duration: string;
   submissionDate: string;
-  status: "Under Review" | "Analyzed" | "Approved" | "Rejected";
+  status: "Likely Successful" | "Moderate Risk" | "At Risk" | "Needs Revision";
   successRate: number;
   confidence: number;
   analysisDate?: string;

@@ -6,6 +6,7 @@ import {
   deleteUser,
   getAllUsersAdmin,
   getUsersSummary,
+  resendTempPassword,
   updateUserStatus,
 } from "@/services/user.service";
 
@@ -71,6 +72,20 @@ export function useUpdateUserStatus() {
 
   return useMutation({
     mutationFn: updateUserStatus,
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: userKeys.all }),
+        queryClient.invalidateQueries({ queryKey: userKeys.summaries() }),
+      ]);
+    },
+  });
+}
+
+export function useResendTempPassword() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: resendTempPassword,
     onSuccess: async () => {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: userKeys.all }),

@@ -91,7 +91,7 @@ export function FilterBar({
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div id="dash-date-filter" className="flex flex-wrap gap-2">
                 <AllBtn
                   activeRange={activeRange}
                   handleQuickDateRange={handleQuickDateRange}
@@ -118,6 +118,7 @@ export function FilterBar({
                 >
                   <PopoverTrigger asChild>
                     <Button
+                      id="custom-date-filter"
                       variant={activeRange === "custom" ? "default" : "outline"}
                       size="sm"
                       className={

@@ -1,4 +1,5 @@
 import type { SignupData } from "@/types/auth/auth.types";
+import type { UserStatusFilter } from "@/types/user-management";
 
 // Password validation rules
 export const PASSWORD_RULES = {
@@ -27,6 +28,15 @@ export const INITIAL_USER_FORM_STATE: SignupData = {
   position: "",
 };
 
+// User list status filter labels (dropdown + summary)
+export const STATUS_FILTER_LABELS: Record<UserStatusFilter, string> = {
+  all: "All Status",
+  active: "Active",
+  deactivated: "Deactivated",
+  "pending-verification": "Pending verification",
+  unverified: "Expired verification",
+};
+
 // Dialog messages
 export const USER_MANAGEMENT_MESSAGES = {
   ADD_USER_SUCCESS: (name: string) => `User ${name} added successfully`,
@@ -34,4 +44,7 @@ export const USER_MANAGEMENT_MESSAGES = {
   UPDATE_STATUS_SUCCESS: (name: string) => `${name} status updated`,
   MISSING_REQUIRED_FIELDS: "Please fill in all required fields",
   INVALID_PASSWORD: PASSWORD_VALIDATION_MESSAGE,
+  RESEND_TEMP_PASSWORD_SUCCESS: "Temporary password resent successfully",
+  RESEND_TEMP_PASSWORD_INVALID_STATUS:
+    "Verification can only be resent for users with expired verification.",
 } as const;

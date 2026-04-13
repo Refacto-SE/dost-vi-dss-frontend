@@ -6,8 +6,8 @@ import { ProjectProposal, ProjectContextType } from "@/types/prediction";
 const ProjectContext = createContext<ProjectContextType | undefined>(undefined);
 
 export function ProjectProvider({ children }: { children: ReactNode }) {
-  const analyzedProjects = project.filter(
-    (p: ProjectProposal) => p.status === "Analyzed"
+  const analyzedProjects = project.filter((p: ProjectProposal) =>
+    Boolean(p.analysisDate)
   );
   const [projects, setProjects] = useState<ProjectProposal[]>(project);
   const [selectedProject, setSelectedProject] = useState<ProjectProposal>(
@@ -16,7 +16,7 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
 
   const getAnalyzedProjects = () => {
     return projects
-      .filter((p) => p.status === "Analyzed")
+      .filter((p) => Boolean(p.analysisDate))
       .sort(
         (a, b) =>
           new Date(b.submissionDate).getTime() -

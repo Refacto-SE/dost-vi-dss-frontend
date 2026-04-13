@@ -11,22 +11,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SignupData } from "@/types/auth/auth.types";
-import { Eye, EyeOff } from "lucide-react";
-import {
-  getPasswordChecks,
-  toTitleCase,
-  validateEmail,
-} from "@/utils/user-management";
-import { PASSWORD_VALIDATION_HINTS } from "@/constant/user-management";
+import { toTitleCase, validateEmail } from "@/utils/user-management";
 
 interface StepProps {
   newUser: SignupData;
   setNewUser: (user: SignupData) => void;
-}
-
-interface Step3Props extends StepProps {
-  showPassword: boolean;
-  setShowPassword: (show: boolean) => void;
 }
 
 export function Step1PersonalInfo({ newUser, setNewUser }: StepProps) {
@@ -101,6 +90,7 @@ export function Step2OfficeRole({ newUser, setNewUser }: StepProps) {
         <Input
           id="office"
           placeholder="e.g., Regional Office"
+          maxLength={100}
           value={newUser.office || ""}
           onChange={(e) => setNewUser({ ...newUser, office: e.target.value })}
         />
@@ -112,6 +102,7 @@ export function Step2OfficeRole({ newUser, setNewUser }: StepProps) {
         <Input
           id="position"
           placeholder="e.g., Regional Director"
+          maxLength={50}
           value={newUser.position || ""}
           onChange={(e) => setNewUser({ ...newUser, position: e.target.value })}
         />
@@ -137,70 +128,6 @@ export function Step2OfficeRole({ newUser, setNewUser }: StepProps) {
             <SelectItem value="ADMIN">Administrator</SelectItem>
           </SelectContent>
         </Select>
-      </div>
-    </div>
-  );
-}
-
-export function Step3AccountSecurity({
-  newUser,
-  setNewUser,
-  showPassword,
-  setShowPassword,
-}: Step3Props) {
-  const password = newUser.password ?? "";
-  const passwordChecks = getPasswordChecks(password);
-
-  return (
-    <div className="space-y-4">
-      <div className="space-y-2">
-        <Label htmlFor="password">
-          Login Password <span className="text-red-500">*</span>
-        </Label>
-        <div className="relative">
-          <Input
-            id="password"
-            type={showPassword ? "text" : "password"}
-            placeholder="Create a strong password"
-            value={newUser.password || ""}
-            minLength={8}
-            maxLength={20}
-            className="pr-10"
-            onChange={(e) => {
-              setNewUser({
-                ...newUser,
-                password: e.target.value,
-              });
-            }}
-          />
-          <button
-            type="button"
-            onClick={() => setShowPassword(!showPassword)}
-            className="absolute inset-y-0 right-0 flex items-center px-3 text-muted-foreground hover:text-foreground"
-            aria-label={showPassword ? "Hide password" : "Show password"}
-          >
-            {showPassword ? (
-              <EyeOff className="w-4 h-4" />
-            ) : (
-              <Eye className="w-4 h-4" />
-            )}
-          </button>
-        </div>
-        <p className="text-[10px] text-muted-foreground mt-1">
-          Password must be 8-20 characters with at least one number.
-        </p>
-        <div className="mt-2 space-y-1">
-          <p
-            className={`text-[10px] ${passwordChecks.isLengthValid ? "text-green-600" : "text-muted-foreground"}`}
-          >
-            • {PASSWORD_VALIDATION_HINTS[0]}
-          </p>
-          <p
-            className={`text-[10px] ${passwordChecks.hasNumber ? "text-green-600" : "text-muted-foreground"}`}
-          >
-            • {PASSWORD_VALIDATION_HINTS[1]}
-          </p>
-        </div>
       </div>
     </div>
   );

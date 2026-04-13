@@ -42,12 +42,12 @@ export const getRangeText = (
     return `${format(fromDate, "MMM dd, yyyy")} - ${format(toDate, "MMM dd, yyyy")}`;
   }
   const rangeTextMap: Record<string, string> = {
-    all: "All Dates",
+    all: "All-Time",
     "3m": "Last 3 Months",
     "6m": "Last 6 Months",
     "1y": "Last 1 Year",
   };
-  return rangeTextMap[range] || "All Dates";
+  return rangeTextMap[range] || "All-Time";
 };
 
 export const filterByDateRange = (

@@ -1,4 +1,5 @@
 import {
+  Badge,
   Card,
   CardHeader,
   CardTitle,
@@ -6,18 +7,8 @@ import {
   CardContent,
 } from "@/components/ui";
 import { BarChart3 } from "lucide-react";
-import {
-  ResponsiveContainer,
-  CartesianGrid,
-  XAxis,
-  YAxis,
-  Bar,
-  BarChart,
-  Cell,
-  Tooltip as RechartsTooltip,
-} from "recharts";
-import { getBarColor } from "@/utils/prediction";
 import { ContributingFactor } from "@/types/prediction";
+import { SUCCESS_LABEL_BADGE_CLASSES } from "@/utils/classification";
 
 interface ContributionBarProps {
   contributingFactors: ContributingFactor[];
@@ -36,58 +27,44 @@ export function ContributionBar({ contributingFactors }: ContributionBarProps) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <ResponsiveContainer width="100%" height={350}>
-            <BarChart
-              data={contributingFactors}
-              layout="vertical"
-              margin={{ top: 5, right: 30, left: 180, bottom: 5 }}
-            >
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-              <XAxis
-                type="number"
-                domain={[0, 100]}
-                stroke="#6b7280"
-                label={{
-                  value: "Score (%)",
-                  position: "insideBottom",
-                  offset: -5,
-                  fill: "#374151",
-                }}
-              />
-              <YAxis
-                type="category"
-                dataKey="factor"
-                stroke="#6b7280"
-                width={170}
-              />
-              <RechartsTooltip
-                contentStyle={{
-                  backgroundColor: "white",
-                  border: "1px solid #e5e7eb",
-                  borderRadius: "8px",
-                  boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1)",
-                }}
-                cursor={{ fill: "rgba(0, 51, 160, 0.05)" }}
-              />
-              <Bar dataKey="score" radius={[0, 8, 8, 0]}>
-                {contributingFactors.map((entry, index) => (
-                  <Cell key={`cell-${index}`} fill={getBarColor(entry.score)} />
-                ))}
-              </Bar>
-            </BarChart>
-          </ResponsiveContainer>
-          <div className="flex items-center justify-center gap-6 mt-4 text-sm">
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-green-600 rounded"></div>
-              <span className="text-gray-600">Strong (75-100%)</span>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              {contributingFactors.map((factor) => (
+                <div
+                  key={factor.factor}
+                  className="flex items-center justify-between gap-3 border-b pb-2 last:border-b-0 last:pb-0"
+                >
+                  <p className="text-sm font-medium text-foreground">
+                    {factor.factor}
+                  </p>
+                  <Badge
+                    variant="outline"
+                    className={
+                      SUCCESS_LABEL_BADGE_CLASSES[factor.success_label]
+                    }
+                  >
+                    {factor.success_label}
+                  </Badge>
+                </div>
+              ))}
             </div>
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-accent rounded"></div>
-              <span className="text-gray-600">Moderate (60-74%)</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 bg-destructive rounded"></div>
-              <span className="text-gray-600">Weak (&lt;60%)</span>
+
+            <div className="rounded-md border bg-muted/20 p-3 text-sm space-y-1">
+              <p className="font-semibold text-foreground">
+                Classification Legend
+              </p>
+              <p>
+                <span className="font-medium text-green-700">High:</span> Strong
+                alignment / Highly viable
+              </p>
+              <p>
+                <span className="font-medium text-amber-700">Medium:</span>{" "}
+                Moderate alignment / Acceptable with minor gaps
+              </p>
+              <p>
+                <span className="font-medium text-red-700">Low:</span> Weak
+                alignment / Significant gaps requiring attention
+              </p>
             </div>
           </div>
         </CardContent>

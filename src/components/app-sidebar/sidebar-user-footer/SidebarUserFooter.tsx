@@ -34,8 +34,8 @@ export function SidebarUserFooter({ expanded }: SidebarUserFooterProps) {
     setShowLogoutDialog(false);
   };
 
-  const userName = user?.data.name?.trim() || "Guest";
-  const userRole = user?.data.role || "EVALUATOR";
+  const userName = user?.name?.trim() || "Guest";
+  const userRole = user?.role || "EVALUATOR";
   const isAdmin = userRole === "ADMIN";
   const roleLabel = isAdmin ? "Admin" : "Evaluator";
   const avatarFallbackClassName = isAdmin ? "bg-red-600" : "bg-blue-950";

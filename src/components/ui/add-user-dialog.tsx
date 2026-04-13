@@ -10,15 +10,14 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { UserPlus, ChevronRight, ChevronLeft } from "lucide-react";
+import { UserPlus, ChevronRight, ChevronLeft, Loader2 } from "lucide-react";
 import { SignupData } from "@/types/auth/auth.types";
 import { cn } from "@/lib/utils";
-import { isPasswordValid as validatePassword } from "@/utils/user-management/passwordValidation";
 import {
   Step1PersonalInfo,
   Step2OfficeRole,
-  Step3AccountSecurity,
 } from "@/components/ui/add-user-dialog-steps";
+import { validateEmail } from "@/utils/user-management/userManagementHelper";
 
 interface AddUserDialogProps {
   open: boolean;
@@ -26,6 +25,7 @@ interface AddUserDialogProps {
   newUser: SignupData;
   setNewUser: (user: SignupData) => void;
   onAddUser: () => void;
+  isSubmitting?: boolean;
 }
 
 export function AddUserDialog({
@@ -34,16 +34,14 @@ export function AddUserDialog({
   newUser,
   setNewUser,
   onAddUser,
+  isSubmitting = false,
 }: AddUserDialogProps) {
   const [step, setStep] = useState(1);
-  const [showPassword, setShowPassword] = useState(false);
-  const totalSteps = 3;
+  const totalSteps = 2;
 
   const handleOpenChange = (newOpen: boolean) => {
+    if (isSubmitting && !newOpen) return;
     if (newOpen) setStep(1);
-    if (!newOpen) {
-      setShowPassword(false);
-    }
     onOpenChange(newOpen);
   };
 
@@ -52,17 +50,15 @@ export function AddUserDialog({
 
   const isStepValid = () => {
     if (step === 1) {
+      const emailValid = newUser.email?.trim()
+        ? !validateEmail(newUser.email).errorMessage
+        : false;
       return (
-        newUser.firstName?.trim() &&
-        newUser.lastName?.trim() &&
-        newUser.email?.trim()
+        newUser.firstName?.trim() && newUser.lastName?.trim() && emailValid
       );
     }
     if (step === 2) {
       return newUser.office?.trim() && newUser.position?.trim();
-    }
-    if (step === 3) {
-      return validatePassword(newUser.password ?? "");
     }
     return true;
   };
@@ -70,18 +66,29 @@ export function AddUserDialog({
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button className="cursor-pointer bg-primary hover:bg-primary/90">
+        <Button
+          className="cursor-pointer bg-primary hover:bg-primary/90"
+          data-tour="add-user-button"
+        >
           <UserPlus className="w-4 h-4 mr-2" /> Add New User
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[500px]">
+      <DialogContent
+        className="sm:max-w-[500px]"
+        onEscapeKeyDown={(event) => {
+          if (isSubmitting) event.preventDefault();
+        }}
+        onInteractOutside={(event) => {
+          if (isSubmitting) event.preventDefault();
+        }}
+      >
         <DialogHeader className="pr-12">
           <div className="flex items-center justify-between mb-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">
               Step {step} of {totalSteps}
             </span>
             <div className="flex gap-1.5 pr-2">
-              {[1, 2, 3].map((s) => (
+              {[1, 2].map((s) => (
                 <div
                   key={s}
                   className={cn(
@@ -95,12 +102,10 @@ export function AddUserDialog({
           <DialogTitle>
             {step === 1 && "Personal Information"}
             {step === 2 && "Office & Role"}
-            {step === 3 && "Account Security"}
           </DialogTitle>
           <DialogDescription>
             {step === 1 && "Start by identifying the new user"}
             {step === 2 && "Specify their workspace and permissions"}
-            {step === 3 && "Set up their access credentials"}
           </DialogDescription>
         </DialogHeader>
 
@@ -111,14 +116,6 @@ export function AddUserDialog({
           {step === 2 && (
             <Step2OfficeRole newUser={newUser} setNewUser={setNewUser} />
           )}
-          {step === 3 && (
-            <Step3AccountSecurity
-              newUser={newUser}
-              setNewUser={setNewUser}
-              showPassword={showPassword}
-              setShowPassword={setShowPassword}
-            />
-          )}
         </div>
 
         <div className="flex items-center justify-between gap-3 pt-2">
@@ -127,6 +124,7 @@ export function AddUserDialog({
               type="button"
               variant="outline"
               onClick={prevStep}
+              disabled={isSubmitting}
               className="cursor-pointer px-4"
               size="sm"
             >
@@ -137,6 +135,7 @@ export function AddUserDialog({
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
+              disabled={isSubmitting}
               className="cursor-pointer border-muted-foreground/20 px-4"
             >
               Cancel
@@ -155,10 +154,19 @@ export function AddUserDialog({
           ) : (
             <Button
               onClick={onAddUser}
-              disabled={!isStepValid()}
+              disabled={!isStepValid() || isSubmitting}
               className="ml-auto cursor-pointer bg-primary px-6 shadow-md hover:bg-primary/90"
             >
-              <UserPlus className="w-4 h-4 mr-2" /> Complete Registration
+              {isSubmitting ? (
+                <>
+                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  Completing...
+                </>
+              ) : (
+                <>
+                  <UserPlus className="w-4 h-4 mr-2" /> Complete Registration
+                </>
+              )}
             </Button>
           )}
         </div>

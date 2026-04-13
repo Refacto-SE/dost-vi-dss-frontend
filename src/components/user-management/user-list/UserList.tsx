@@ -24,12 +24,12 @@ import type {
   UserStatusFilter,
   UserSortOption,
 } from "@/types/user-management";
+import { STATUS_FILTER_LABELS } from "@/constant/user-management/userManagementConstants";
 import { generatePaginationItems } from "@/utils/user-management";
-import { UserListControls } from "@/components/user-management/user-list/UserListControls";
+import { UserListControls } from "@/components/user-management/user-list/user-list-controls";
 
 interface UserListProps {
   users: User[];
-  pendingVerificationUserIds: string[];
   searchQuery: string;
   onSearchQueryChange: (query: string) => void;
   onToggleStatus: (userId: string) => void;
@@ -45,11 +45,11 @@ interface UserListProps {
   onStatusChange: (status: UserStatusFilter) => void;
   selectedSort: UserSortOption;
   onSortChange: (sort: UserSortOption) => void;
+  onResendTempPassword: (userId: string) => void;
 }
 
 export function UserList({
   users,
-  pendingVerificationUserIds,
   searchQuery,
   onSearchQueryChange,
   onToggleStatus,
@@ -65,6 +65,7 @@ export function UserList({
   onStatusChange,
   selectedSort,
   onSortChange,
+  onResendTempPassword,
 }: UserListProps) {
   const pageCount = pagination?.pageCount || 1;
   const selectedSortLabel =
@@ -85,12 +86,7 @@ export function UserList({
       : selectedRole === "admin"
         ? "Admin"
         : "Evaluator";
-  const selectedStatusLabel =
-    selectedStatus === "all"
-      ? "All Status"
-      : selectedStatus === "active"
-        ? "Active"
-        : "Deactivated";
+  const selectedStatusLabel = STATUS_FILTER_LABELS[selectedStatus];
 
   return (
     <Card>
@@ -159,9 +155,7 @@ export function UserList({
                 <UserListItem
                   key={user.id}
                   user={user}
-                  isPendingVerification={pendingVerificationUserIds.includes(
-                    user.id
-                  )}
+                  onResendTempPassword={onResendTempPassword}
                   onToggleStatus={onToggleStatus}
                   onDelete={onDelete}
                   isLoading={loadingUserIds.has(user.id)}

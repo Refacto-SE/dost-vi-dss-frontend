@@ -6,11 +6,7 @@ import {
   CardContent,
   Badge,
 } from "@/components/ui";
-import {
-  getStatusBgColor,
-  getStatusColor,
-  getStatus,
-} from "@/utils/prediction";
+import { getStatusBgColor, getStatusColor } from "@/utils/prediction";
 import { ProjectProposal } from "@/types/prediction";
 import { getProgressColor, StatusIcon } from "@/utils/prediction";
 
@@ -19,7 +15,7 @@ interface PredictionResultsProps {
 }
 
 export function PredictionResults({ selectedProject }: PredictionResultsProps) {
-  const progressColor = getProgressColor(selectedProject.successRate);
+  const progressColor = getProgressColor(selectedProject.status);
 
   return (
     <div className="lg:col-span-3 border-primary/20 h-full">
@@ -32,7 +28,7 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
         </CardHeader>
         <CardContent className="space-y-6">
           <div
-            className={`text-center p-8 rounded-xl border-2 ${getStatusBgColor(selectedProject.successRate)}`}
+            className={`text-center p-8 rounded-xl border-2 ${getStatusBgColor(selectedProject.status)}`}
           >
             <div className="mb-6">
               <div className="w-40 h-40 mx-auto relative">
@@ -82,11 +78,11 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
                   Predicted Success Rate
                 </h3>
                 <Badge
-                  className={`text-sm px-4 py-2 ${getStatusColor(selectedProject.successRate)} border-2`}
+                  className={`text-sm px-4 py-2 ${getStatusColor(selectedProject.status)} border-2`}
                   variant="outline"
                 >
                   <StatusIcon rate={selectedProject.successRate} />
-                  {getStatus(selectedProject.successRate)}
+                  {selectedProject.status}
                 </Badge>
               </div>
 

@@ -32,6 +32,8 @@ interface ProjectInfoGridProps {
   status: ProjectStatus;
   onStatusChange: (value: ProjectStatus) => void;
   isStatusDisabled: boolean;
+  /** When true, this row’s status block is the product-tour highlight target. */
+  dataTourAnchor?: boolean;
 }
 
 export function ProjectInfoGrid({
@@ -42,6 +44,7 @@ export function ProjectInfoGrid({
   status,
   onStatusChange,
   isStatusDisabled,
+  dataTourAnchor = false,
 }: ProjectInfoGridProps) {
   const selectId = useId();
 
@@ -96,7 +99,11 @@ export function ProjectInfoGrid({
       </div>
 
       {/* Project Status */}
-      <div>
+      <div
+        {...(dataTourAnchor
+          ? { "data-tour": "project-database-row-status" }
+          : {})}
+      >
         <p className="text-xs text-muted-foreground mb-1">Project Status</p>
         <Select
           value={status ?? "INPROGRESS"}

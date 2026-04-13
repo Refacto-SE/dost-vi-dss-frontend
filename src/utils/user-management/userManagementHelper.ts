@@ -1,4 +1,4 @@
-import type { User, CreateUser } from "@/types/user-management";
+import type { User, CreateUser, UiUserStatus } from "@/types/user-management";
 import type { ApiResponse } from "@/types/api";
 
 // Type guard: Check if response is wrapped with data property
@@ -52,10 +52,7 @@ export const toUiUser = (user: CreateUser): User => {
     email: user.email,
     role:
       user.role?.toUpperCase() === "ADMIN" ? "admin" : ("evaluator" as const),
-    status:
-      user.status?.toUpperCase() === "ACTIVE"
-        ? "active"
-        : ("deactivated" as const),
+    status: mapApiStatusToUi(user.status),
     evaluations:
       user.evaluation_count ?? user.evaluations ?? user.evaluationsCount ?? 0,
     created_at: user.created_at ?? undefined,
@@ -64,18 +61,23 @@ export const toUiUser = (user: CreateUser): User => {
   };
 };
 
-/**
- * Generate page numbers with ellipsis for pagination
- * @param currentPage - The currently active page
- * @param totalPages - Total number of pages
- * @returns Array of page numbers and "ellipsis" strings
- */
+function mapApiStatusToUi(raw: string | undefined | null): UiUserStatus {
+  const s = raw?.toUpperCase() ?? "";
+  if (s === "ACTIVE") return "active";
+  if (s === "DEACTIVATED") return "deactivated";
+  if (s === "PENDING" || s === "PENDING_VERIFICATION")
+    return "pending-verification";
+  if (s === "EXPIRED" || s === "UNVERIFIED") return "unverified";
+  return "deactivated";
+}
+
+// Generate page numbers with ellipsis for pagination
 export function generatePaginationItems(
   currentPage: number,
   totalPages: number
 ): (number | "ellipsis")[] {
   const items: (number | "ellipsis")[] = [];
-  const delta = 1; // Number of pages to show on each side of current page
+  const delta = 1;
 
   if (totalPages <= 7) {
     // Show all pages if total is 7 or less
@@ -112,11 +114,6 @@ export function generatePaginationItems(
   return items;
 }
 
-/**
- * Convert text to title case (capitalize first letter of each word)
- * @param text - The text to convert
- * @returns Text in title case
- */
 export function toTitleCase(text: string): string {
   return text
     .toLowerCase()
@@ -125,11 +122,6 @@ export function toTitleCase(text: string): string {
     .join(" ");
 }
 
-/**
- * Validate email format (clean + minimal errors)
- * @param email - The email to validate
- * @returns Object with isValid boolean and optional errorMessage
- */
 export function validateEmail(email: string): {
   isValid: boolean;
   errorMessage?: string;

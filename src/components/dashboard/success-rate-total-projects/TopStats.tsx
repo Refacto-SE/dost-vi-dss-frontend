@@ -22,6 +22,11 @@ export function TopStats({
   const totalProjects = sectorProjects.length;
   const overallTotal = projectData.length;
 
+  const successfulStatuses = ["likely successful", "Likely Successful"];
+  const successfulProjects = sectorProjects.filter((p) =>
+    successfulStatuses.includes(p.status_label)
+  ).length;
+
   const avgSuccessRate =
     totalProjects > 0
       ? sectorProjects.reduce((sum, p) => sum + p.success_score, 0) /
@@ -41,6 +46,7 @@ export function TopStats({
         }
         avgSuccessRate={avgSuccessRate}
         totalProjects={totalProjects}
+        successfulProjects={successfulProjects}
         trendChange={trendChange}
       />
       <TotalProjects

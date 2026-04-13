@@ -4,6 +4,7 @@ import { useState, ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthProvider } from "@/contexts/auth.context";
 import { UploadProvider } from "@/contexts/upload.context";
+import { SessionTimeoutGuard } from "@/components/session/SessionTimeoutGuard";
 
 interface ProvidersProps {
   children: ReactNode;
@@ -27,6 +28,7 @@ export function Providers({ children }: ProvidersProps) {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
+        <SessionTimeoutGuard />
         <UploadProvider>{children}</UploadProvider>
       </AuthProvider>
     </QueryClientProvider>

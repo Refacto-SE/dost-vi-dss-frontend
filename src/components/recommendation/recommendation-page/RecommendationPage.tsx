@@ -21,9 +21,9 @@ import { ProjectSelector } from "@/components/project-selector";
 import { RecommendationActions } from "@/components/recommendation/recommendation-actions";
 import { RecommendationsList } from "@/components/recommendation/recommendations-list";
 import { AISummarySection } from "@/components/recommendation/ai-summary-section";
-import { RecommendationFeedback } from "@/components/recommendation/recommendation-feedback";
 import { EvaluationErrorCard } from "@/components/evaluation/EvaluationErrorCard";
 import { ProjectProposal } from "@/types/prediction";
+import { RecommendationPageTour } from "@/components/recommendation/recommendation-page-tour";
 
 /**
  * RecommendationPage - Displays AI-generated recommendations for project improvement
@@ -40,6 +40,16 @@ export function RecommendationPage() {
     isFetching,
   } = useEvaluationDetails(reconciledProjectId);
   const hasEvaluationError = Boolean(reconciledProjectId && error);
+
+  // tour ready only after projects exist
+  const isRecommendationTourReady =
+    !isLoadingProjects &&
+    hasProjects &&
+    Boolean(reconciledProjectId) &&
+    !hasEvaluationError &&
+    !error &&
+    !isLoading &&
+    Boolean(evaluationResponse?.data?.evaluated_at);
 
   const { selectedProject, aiAnalysis, recommendations } = useMemo(() => {
     if (!evaluationResponse?.data) {
@@ -139,7 +149,6 @@ export function RecommendationPage() {
               <AISummarySection
                 aiSummary={evaluationResponse.data.ai_summary}
               />
-              <RecommendationFeedback recommendations={recommendations} />
               {selectedProject && aiAnalysis && (
                 <RecommendationActions
                   onNavigateToPrediction={onNavigateToPrediction}
@@ -150,6 +159,8 @@ export function RecommendationPage() {
           )}
         </>
       )}
+
+      <RecommendationPageTour isReady={isRecommendationTourReady} />
     </div>
   );
 }

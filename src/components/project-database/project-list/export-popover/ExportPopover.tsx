@@ -126,8 +126,10 @@ export function ExportPopover({
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
         <Button
+          type="button"
           variant="outline"
           className="gap-2 relative border-slate-200 text-blue-600 cursor-pointer hover:bg-slate-50 hover:text-blue-700"
+          data-tour="project-database-export"
         >
           <Download className="w-4 h-4" />
           Export
@@ -140,14 +142,18 @@ export function ExportPopover({
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        className="w-[320px] p-0 rounded-xl shadow-lg border-slate-200"
+        data-project-db-tour="export-popover-panel"
+        className="relative w-[320px] p-0 rounded-xl shadow-lg border-slate-200"
         align="end"
+        side="bottom"
+        sideOffset={4}
       >
         <div className="flex items-center justify-between p-4 pb-2">
           <h4 className="font-bold text-[16px] text-slate-900 tracking-tight">
             Export Projects
           </h4>
           <button
+            type="button"
             onClick={() => setIsOpen(false)}
             className="text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
           >
@@ -177,7 +183,7 @@ export function ExportPopover({
                         : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300"
                     }`}
                 >
-                  {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                  {isSelected && <Check className="w-3 h-3 stroke-3" />}
                   {option.label}
                 </button>
               );
