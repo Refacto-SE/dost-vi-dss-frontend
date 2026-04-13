@@ -1,15 +1,1 @@
-export type {
-  ProjectStatus,
-  SimpleDatabasePageProps,
-  Proponent,
-  ProjectListItem,
-  GetProjectsParams,
-  GetProjectsResponse,
-  UpdateProjectStatusParams,
-  CreateProjectParams,
-  SearchProjectsParams,
-  ProjectSearchResult,
-  PaginatedProjectsResponse,
-  PaginatedProjectSearchResponse,
-  StatusCounts,
-} from "./project.type";
+export * from "./project.type";
