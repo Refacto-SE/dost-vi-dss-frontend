@@ -156,9 +156,10 @@ export function formatStatusLabel(status: ProjectStatus): string {
     case "WITHDRAWN":
       return "Withdrawn";
     case "INPROGRESS":
-    default:
       return "In Progress";
   }
+  const exhaustiveCheck: never = status;
+  return exhaustiveCheck;
 }
 
 export function isValidRepaymentRateInput(value: string): boolean {

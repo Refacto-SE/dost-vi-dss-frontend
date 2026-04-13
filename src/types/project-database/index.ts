@@ -1,7 +1,6 @@
 export type {
   ProjectStatus,
   SimpleDatabasePageProps,
-  ConfirmDialogState,
   Proponent,
   ProjectListItem,
   GetProjectsParams,

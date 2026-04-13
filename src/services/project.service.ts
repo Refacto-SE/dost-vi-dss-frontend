@@ -43,19 +43,23 @@ export async function searchProjects(
 }
 
 // Update project status
-export async function updateProjectStatus({
-  projectId,
-  status,
-  repayment_rate,
-}: UpdateProjectStatusParams): Promise<ProjectListItem> {
+export async function updateProjectStatus(
+  params: UpdateProjectStatusParams
+): Promise<ProjectListItem> {
+  const { projectId, status } = params;
   const id = Number(projectId);
   if (!projectId || id <= 0) {
     throw new Error("Invalid projectId");
   }
 
+  const body =
+    "repayment_rate" in params
+      ? { status, repayment_rate: params.repayment_rate }
+      : { status };
+
   const response = await api.patch<ProjectListItem | { data: ProjectListItem }>(
     API_ROUTES.PROJECT.UPDATE_STATUS(String(projectId)),
-    repayment_rate === undefined ? { status } : { status, repayment_rate }
+    body
   );
 
   const project = unwrapSingleApiResponse(response.data);

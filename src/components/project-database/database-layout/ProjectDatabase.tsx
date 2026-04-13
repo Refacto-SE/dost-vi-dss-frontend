@@ -27,6 +27,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Input } from "@/components/ui/input";
 import {
   createQueryString,
   buildListParams,
@@ -124,7 +125,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     void updateStatus
       .mutateAsync({
         projectId,
-        status: newClassification,
+        status: newClassification as "INPROGRESS",
       })
       .catch((error) => {
         const fallbackMessage =
@@ -246,7 +247,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
               >
                 Repayment Rate(%)
               </label>
-              <input
+              <Input
                 id="repayment-rate"
                 type="number"
                 min={0}
@@ -256,7 +257,6 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
                   setRepaymentRateInput(e.target.value);
                   setModalError(null);
                 }}
-                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none ring-offset-background focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 placeholder="0 - 100"
               />
               <p className="text-xs text-muted-foreground">
