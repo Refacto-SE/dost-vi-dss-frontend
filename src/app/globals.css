@@ -127,4 +127,37 @@
     background-color: #edf4f7;
     overscroll-behavior-y: none;
   }
+
+  .premium-page {
+    position: relative;
+  }
+
+  .premium-page::before {
+    content: "";
+    position: fixed;
+    inset: 69px 0 0 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(
+        700px circle at 20% 12%,
+        rgba(0, 51, 160, 0.05),
+        transparent 60%
+      ),
+      radial-gradient(
+        520px circle at 85% 12%,
+        rgba(206, 17, 38, 0.045),
+        transparent 58%
+      ),
+      radial-gradient(
+        420px circle at 55% 0%,
+        rgba(252, 209, 22, 0.04),
+        transparent 56%
+      );
+  }
+
+  .premium-page > * {
+    position: relative;
+    z-index: 1;
+  }
 }
