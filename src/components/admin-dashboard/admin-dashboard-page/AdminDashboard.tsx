@@ -93,8 +93,10 @@ export function AdminDashboard() {
     <div className="max-w-5xl mx-auto space-y-6 mt-5 px-4 sm:px-6 lg:px-8">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-primary">Admin Dashboard</h1>
-        <p className="text-muted-foreground">
+        <h1 className="mt-7 text-3xl font-semibold tracking-tight text-primary">
+          Admin Dashboard
+        </h1>
+        <p className="text-slate-600">
           System-wide overview and management controls
         </p>
       </div>
