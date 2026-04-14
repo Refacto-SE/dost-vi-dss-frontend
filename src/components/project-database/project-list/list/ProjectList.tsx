@@ -84,10 +84,10 @@ export function ProjectList({
 
   if (isLoading) {
     return (
-      <Card className="shadow-md max-w-5xl mx-auto">
+      <Card className="max-w-5xl mx-auto border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle className=" text-lg font-bold text-primary">
+            <CardTitle className="text-lg font-semibold tracking-tight text-primary">
               Project Proposals
             </CardTitle>
           </div>
@@ -157,10 +157,10 @@ export function ProjectList({
   };
 
   return (
-    <Card className=" shadow-md max-w-5xl mx-auto">
+    <Card className="max-w-5xl mx-auto border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle className=" text-lg font-bold text-primary">
+          <CardTitle className="text-lg font-semibold tracking-tight text-primary">
             Project Proposals
           </CardTitle>
           <div className="flex items-center gap-4">
@@ -200,7 +200,7 @@ export function ProjectList({
             {isDatabaseEmpty && (
               <div className="text-center py-12">
                 <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
-                <p className="text-muted-foreground text-lg font-medium">
+                <p className="text-muted-foreground text-lg font-medium tracking-tight">
                   No projects in the database yet
                 </p>
                 <p className="text-muted-foreground text-sm mt-2">
@@ -212,7 +212,7 @@ export function ProjectList({
             {isFilteredEmpty && (
               <div className="text-center py-12">
                 <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
-                <p className="text-muted-foreground text-lg">
+                <p className="text-lg text-muted-foreground tracking-tight">
                   {getEmptyStateMessage()}
                 </p>
               </div>

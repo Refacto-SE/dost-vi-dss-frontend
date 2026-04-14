@@ -71,16 +71,16 @@ export function FilterBar({
 
   return (
     <div>
-      <Card className="border-[#0033A0]/20 shadow-sm">
+      <Card className="border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
         <CardContent>
           <div className="flex flex-col gap-3">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 bg-[#0033A0]/10 rounded-lg flex items-center justify-center">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0033A0]/10 ring-1 ring-[#0033A0]/15">
                   <Calendar className="w-4 h-4 text-[#0033A0]" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-sm text-[#0033A0]">
+                  <h3 className="text-sm font-semibold tracking-tight text-[#0033A0]">
                     Dashboard Period
                   </h3>
                   <p className="text-xs text-muted-foreground">

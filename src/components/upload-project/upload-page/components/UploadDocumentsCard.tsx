@@ -48,7 +48,7 @@ export function UploadDocumentsCard({
     uploadStepInfo.step === "success";
 
   return (
-    <Card className="shadow-lg border-primary/10">
+    <Card className="border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-primary">
           <FileText className="w-5 h-5" />
@@ -87,7 +87,7 @@ export function UploadDocumentsCard({
         )}
 
         {shouldShowUploadedSummary && (
-          <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-3 space-y-2">
+          <div className="space-y-2 rounded-lg border border-blue-200 bg-blue-50/60 p-3">
             <p className="text-xs font-semibold text-blue-900 uppercase tracking-wide">
               Uploaded Files
             </p>

@@ -34,7 +34,7 @@ export function ProfileTab({
   return (
     <div id="settings-profile-tab">
       <TabsContent value="profile" className="space-y-6">
-        <Card className="border-[#0033A0]/20 shadow-md min-h-100">
+        <Card className="min-h-100 border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
           <CardHeader className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2 text-[#0033A0]">
               <User className="w-5 h-5" />
@@ -163,7 +163,7 @@ export function ProfileTab({
                     setIsEditing(false);
                   }}
                   disabled={isPending}
-                  className="bg-[#0033A0] hover:bg-[#0033A0]/90 cursor-pointer"
+                  className="cursor-pointer bg-[#0033A0] hover:bg-[#0033A0]/90"
                 >
                   <Save className="w-4 h-4" />
                   {isPending ? "Saving..." : "Save Profile"}

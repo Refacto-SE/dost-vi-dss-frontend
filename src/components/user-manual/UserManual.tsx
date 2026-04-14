@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useAuth } from "@/contexts/auth.context";
 import { MANUAL_SECTIONS } from "./constants";
 import { AuthLoadingScreen } from "@/components/auth/AuthLoadingScreen";
+import { BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
 import { DashboardManual } from "./sections/DashboardManual";
 import { UploadProjectManual } from "./sections/UploadProjectManual";
 import { ProjectDatabaseManual } from "./sections/ProjectDatabaseManual";
@@ -19,23 +20,23 @@ export function UserManual() {
   const [activeSectionId, setActiveSectionId] =
     useState<string>("getting-started");
 
-  if (!ready || !user) {
-    return <AuthLoadingScreen />;
-  }
-
   const visibleSections = MANUAL_SECTIONS.filter((section) =>
-    section.allowedRoles.includes(user.role)
+    user ? section.allowedRoles.includes(user.role) : false
   );
 
   const isCurrentVisible = visibleSections.some(
     (sec) => sec.id === activeSectionId
   );
-  if (!isCurrentVisible && visibleSections.length > 0) {
-    setActiveSectionId(visibleSections[0].id);
+  const displayedSectionId = isCurrentVisible
+    ? activeSectionId
+    : (visibleSections[0]?.id ?? "");
+
+  if (!ready || !user) {
+    return <AuthLoadingScreen />;
   }
 
   const currentIndex = visibleSections.findIndex(
-    (sec) => sec.id === activeSectionId
+    (sec) => sec.id === displayedSectionId
   );
   const prevSection =
     currentIndex > 0 ? visibleSections[currentIndex - 1] : null;
@@ -45,7 +46,7 @@ export function UserManual() {
       : null;
 
   const renderActiveSection = () => {
-    switch (activeSectionId) {
+    switch (displayedSectionId) {
       case "getting-started":
         return <GettingStartedManual />;
       case "dashboard":
@@ -70,32 +71,32 @@ export function UserManual() {
   };
 
   return (
-    <div className="flex flex-col min-h-0">
-      {/* Page Header — given extra vertical breathing room vs the app header above */}
-      <div className="pb-6 mb-2 border-b border-gray-200">
-        <div className="flex items-center justify-center gap-3 mt-4">
-          <div className="flex flex-col items-center">
-            <h1 className="text-xl justify-center font-bold text-gray-900 leading-tight">
-              User Manual
-            </h1>
-            <p className="text-xs text-gray-400 mt-0.5">
-              Step-by-step documentation for every module in the system
-            </p>
+    <div className="flex min-h-0 flex-col pb-5 pt-5">
+      <div className="mb-4 text-center">
+        <div className="mb-2 flex items-center justify-center gap-2">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
+            <BookOpen className="h-5 w-5 text-primary" />
           </div>
+          <h1 className="text-3xl font-semibold tracking-tight text-primary">
+            User Manual
+          </h1>
         </div>
+        <p className="text-slate-600">
+          Practical guide for using each module in DOST VI DSS
+        </p>
       </div>
 
-      {/* Horizontal Tab Navigation — full-width sticky bar */}
-      <div className="sticky -top-1 z-30 -mx-6 px-6 mb-8 bg-white border-b border-gray-200">
-        <nav className="flex gap-0 overflow-x-auto scrollbar-none">
+      <div className="sticky top-2 z-30 mb-6 rounded-2xl border border-slate-200/80 bg-white/70 p-2 shadow-[0_8px_24px_rgba(2,6,23,0.08)] backdrop-blur-md supports-[backdrop-filter]:bg-white/65">
+        <div className="pointer-events-none absolute inset-x-0 -bottom-3 h-3 rounded-b-2xl bg-gradient-to-b from-slate-200/25 to-transparent" />
+        <nav className="flex flex-wrap gap-2">
           {visibleSections.map((section) => (
             <button
               key={section.id}
               onClick={() => setActiveSectionId(section.id)}
-              className={`whitespace-nowrap px-4 py-2.5 text-sm font-medium transition-all border-b-2 ${
-                activeSectionId === section.id
-                  ? "border-blue-600 text-blue-700 bg-blue-50/50"
-                  : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+              className={`cursor-pointer rounded-lg px-3 py-2 text-[13px] leading-none font-medium transition-colors sm:text-sm ${
+                displayedSectionId === section.id
+                  ? "bg-[#0033A0] text-white shadow-[0_4px_10px_rgba(0,51,160,0.24)]"
+                  : "text-slate-700 hover:bg-[#FCD116]/35 hover:text-slate-900"
               }`}
             >
               {section.title}
@@ -104,23 +105,19 @@ export function UserManual() {
         </nav>
       </div>
 
-      {/* Content */}
-      <div className="flex-1 flex flex-col items-center">
-        <div className="w-full max-w-5xl rounded-2xl border border-gray-200/80 bg-linear-to-b from-white to-slate-50 p-6 shadow-sm">
+      <div className="flex flex-1 flex-col items-center">
+        <div className="w-full max-w-5xl rounded-2xl border border-slate-200/80 bg-white/90 p-6 shadow-sm backdrop-blur-sm">
           {renderActiveSection()}
         </div>
 
-        {/* Prev / Next navigation */}
-        <div className="w-full max-w-5xl mt-12 pt-6 border-t border-gray-100 flex items-center justify-between">
+        <div className="mt-8 flex w-full max-w-5xl items-center justify-between border-t border-slate-200 pt-6">
           {prevSection ? (
             <button
               onClick={() => setActiveSectionId(prevSection.id)}
-              className="group flex flex-col items-start"
+              className="group flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-slate-50"
             >
-              <span className="text-xs text-gray-400 mb-0.5">Previous</span>
-              <span className="text-sm font-medium text-blue-600 group-hover:text-blue-800 transition-colors">
-                ← {prevSection.title}
-              </span>
+              <ChevronLeft className="h-4 w-4 text-slate-500" />
+              <span className="font-medium">{prevSection.title}</span>
             </button>
           ) : (
             <div />
@@ -129,12 +126,10 @@ export function UserManual() {
           {nextSection ? (
             <button
               onClick={() => setActiveSectionId(nextSection.id)}
-              className="group flex flex-col items-end"
+              className="group flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-slate-50"
             >
-              <span className="text-xs text-gray-400 mb-0.5">Next</span>
-              <span className="text-sm font-medium text-blue-600 group-hover:text-blue-800 transition-colors">
-                {nextSection.title} →
-              </span>
+              <span className="font-medium">{nextSection.title}</span>
+              <ChevronRight className="h-4 w-4 text-slate-500" />
             </button>
           ) : (
             <div />

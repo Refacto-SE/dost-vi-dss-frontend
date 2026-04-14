@@ -137,7 +137,7 @@ export function Dashboard() {
   if (!data) {
     return (
       <div className="max-w-5xl mx-auto mt-5">
-        <Alert>
+        <Alert className="border-slate-200/80 bg-white/85 shadow-sm">
           <AlertDescription className="text-sm text-muted-foreground">
             No project data available yet.
           </AlertDescription>
@@ -147,7 +147,7 @@ export function Dashboard() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 mt-5">
+    <div className="mt-5 mx-auto max-w-5xl space-y-6">
       {showDashboardTour && data && data.length > 0 && (
         <DashboardTour onComplete={() => markPageTourDone("dashboard")} />
       )}
