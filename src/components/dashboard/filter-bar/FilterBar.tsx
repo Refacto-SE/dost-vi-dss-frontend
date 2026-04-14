@@ -76,11 +76,11 @@ export function FilterBar({
           <div className="flex flex-col gap-3">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 ring-1 ring-primary/15">
-                  <Calendar className="h-4 w-4 text-primary" />
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0033A0]/10 ring-1 ring-[#0033A0]/15">
+                  <Calendar className="w-4 h-4 text-[#0033A0]" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold tracking-tight text-primary">
+                  <h3 className="text-sm font-semibold tracking-tight text-[#0033A0]">
                     Dashboard Period
                   </h3>
                   <p className="text-xs text-muted-foreground">

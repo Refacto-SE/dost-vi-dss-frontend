@@ -148,12 +148,13 @@ export function Settings() {
       >
         <TabsList
           className={`grid w-full ${isAdmin ? "grid-cols-3" : "grid-cols-2"} border border-slate-200/80 bg-white/80 p-1 shadow-sm backdrop-blur-sm`}
+          className={`grid w-full ${isAdmin ? "grid-cols-3" : "grid-cols-2"} border border-slate-200/80 bg-white/80 p-1 shadow-sm backdrop-blur-sm`}
         >
           {isAdmin && (
             <TabsTrigger
               id="general-tab-trigger"
               value="general"
-              className="flex items-center gap-2 cursor-pointer data-[state=active]:bg-primary data-[state=active]:text-white"
+              className="flex items-center gap-2 cursor-pointer data-[state=active]:bg-[#0033A0] data-[state=active]:text-white"
             >
               <SlidersIcon className="w-4 h-4" />
               General
@@ -162,7 +163,7 @@ export function Settings() {
           <TabsTrigger
             id="profile-tab-trigger"
             value="profile"
-            className="flex items-center gap-2 cursor-pointer data-[state=active]:bg-primary data-[state=active]:text-white"
+            className="flex items-center gap-2 cursor-pointer data-[state=active]:bg-[#0033A0] data-[state=active]:text-white"
           >
             <User className="w-4 h-4" />
             Profile
@@ -170,7 +171,7 @@ export function Settings() {
           <TabsTrigger
             id="security-tab-trigger"
             value="security"
-            className="flex items-center gap-2 cursor-pointer data-[state=active]:bg-primary data-[state=active]:text-white"
+            className="flex items-center gap-2 cursor-pointer data-[state=active]:bg-[#0033A0] data-[state=active]:text-white"
           >
             <Shield className="w-4 h-4" />
             Security

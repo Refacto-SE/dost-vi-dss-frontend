@@ -265,7 +265,7 @@ export function UserListItem({
                         e.stopPropagation();
                         setConfirmDeleteOpen(true);
                       }}
-                      className="flex cursor-pointer items-center gap-2 text-red-600 focus:bg-accent/80 focus:text-red-700"
+                      className="cursor-pointer text-red-600 focus:bg-[#FCD116]/80 focus:text-red-700 flex items-center gap-2"
                       disabled={isLoading}
                     >
                       <Trash2 className="w-4 h-4" /> Delete

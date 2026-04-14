@@ -163,7 +163,7 @@ export function ProfileTab({
                     setIsEditing(false);
                   }}
                   disabled={isPending}
-                  className="cursor-pointer bg-primary hover:bg-primary/90"
+                  className="cursor-pointer bg-[#0033A0] hover:bg-[#0033A0]/90"
                 >
                   <Save className="w-4 h-4" />
                   {isPending ? "Saving..." : "Save Profile"}

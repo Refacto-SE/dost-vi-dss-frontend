@@ -84,8 +84,10 @@ export function ProjectList({
   if (isLoading) {
     return (
       <Card className="max-w-5xl mx-auto border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
+      <Card className="max-w-5xl mx-auto border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
         <CardHeader>
           <div className="flex items-center justify-between">
+            <CardTitle className="text-lg font-semibold tracking-tight text-primary">
             <CardTitle className="text-lg font-semibold tracking-tight text-primary">
               Project Proposals
             </CardTitle>
@@ -118,8 +120,10 @@ export function ProjectList({
 
   return (
     <Card className="max-w-5xl mx-auto border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
+    <Card className="max-w-5xl mx-auto border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
       <CardHeader>
         <div className="flex items-center justify-between">
+          <CardTitle className="text-lg font-semibold tracking-tight text-primary">
           <CardTitle className="text-lg font-semibold tracking-tight text-primary">
             Project Proposals
           </CardTitle>
@@ -160,41 +164,24 @@ export function ProjectList({
             </div>
 
             {isDatabaseEmpty && (
-              <ProjectListEmptyState
-                variant="database"
-                title="No projects in the database yet"
-                description="Add your first project to get started."
-              />
+              <div className="text-center py-12">
+                <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
+                <p className="text-muted-foreground text-lg font-medium tracking-tight">
+                  No projects in the database yet
+                </p>
+                <p className="text-muted-foreground text-sm mt-2">
+                  Add your first project to get started.
+                </p>
+              </div>
             )}
 
             {isFilteredEmpty && (
-              <ProjectListEmptyState
-                variant="filtered"
-                title={getEmptyStateMessage()}
-                description="Try a different title, company, or sector."
-                clearActionLabel={
-                  hasSearchFilter && hasStatusFilter
-                    ? "Clear filters"
-                    : hasStatusFilter
-                      ? "Clear filter"
-                      : "Clear search"
-                }
-                onClearAction={() => {
-                  if (hasSearchFilter && hasStatusFilter && onClearFilters) {
-                    onClearFilters();
-                    return;
-                  }
-
-                  if (hasStatusFilter && onClearFilter) {
-                    onClearFilter();
-                    return;
-                  }
-
-                  if (onClearSearch) {
-                    onClearSearch();
-                  }
-                }}
-              />
+              <div className="text-center py-12">
+                <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
+                <p className="text-lg text-muted-foreground tracking-tight">
+                  {getEmptyStateMessage()}
+                </p>
+              </div>
             )}
           </>
         )}

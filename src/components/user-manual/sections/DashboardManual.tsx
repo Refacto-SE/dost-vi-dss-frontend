@@ -34,7 +34,7 @@ export function DashboardManual() {
                   key={label}
                   className={`px-3 py-1 rounded-full text-xs border font-medium ${
                     label === "All"
-                      ? "border-primary bg-primary text-white"
+                      ? "border-[#0033A0] bg-[#0033A0] text-white"
                       : "border-slate-300 bg-white text-slate-600"
                   }`}
                 >

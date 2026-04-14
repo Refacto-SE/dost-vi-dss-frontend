@@ -125,7 +125,7 @@ export function RecommendationManual() {
       {/* AI Insights */}
       <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-800">
-          <BrainCircuit className="h-4 w-4 text-primary" />
+          <BrainCircuit className="h-4 w-4 text-[#0033A0]" />
           AI Insights Section
         </h3>
         <p className="text-sm leading-relaxed text-slate-600">
