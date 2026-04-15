@@ -21,15 +21,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
       - name: Lint check
         run: npm run lint
 
       - name: Type check
         run: npx tsc --noEmit
 
-      - name: Run tests
+      - name: Run unit tests
         run: npm run test
-        continue-on-error: true
+
+      - name: Run e2e tests
+        run: npm run test:e2e
 
       - name: Build application
         run: npm run build
