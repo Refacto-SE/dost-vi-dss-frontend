@@ -64,7 +64,7 @@ export function RecommendationsPageSkeleton() {
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       {/* Header */}
-      <div className="text-center mt-7 space-y-2">
+      <div className="text-center space-y-2">
         <div className="flex items-center justify-center gap-2 mb-2">
           <Lightbulb className="w-8 h-8 text-accent" />
           <Skeleton className="h-9 w-96" />

@@ -71,7 +71,7 @@ export function UserManual() {
   };
 
   return (
-    <div className="flex min-h-0 flex-col pb-5 pt-5">
+    <div className="flex min-h-0 flex-col">
       <div className="mb-4 text-center">
         <div className="mb-2 flex items-center justify-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
@@ -86,8 +86,8 @@ export function UserManual() {
         </p>
       </div>
 
-      <div className="sticky top-2 z-30 mb-6 rounded-2xl border border-slate-200/80 bg-white/70 p-2 shadow-[0_8px_24px_rgba(2,6,23,0.08)] backdrop-blur-md supports-[backdrop-filter]:bg-white/65">
-        <div className="pointer-events-none absolute inset-x-0 -bottom-3 h-3 rounded-b-2xl bg-gradient-to-b from-slate-200/25 to-transparent" />
+      <div className="sticky -top-3 z-30 mb-6 rounded-2xl border border-slate-200/80 bg-white/70 p-2 shadow-[0_8px_24px_rgba(2,6,23,0.08)] backdrop-blur-md supports-backdrop-filter:bg-white/65">
+        <div className="pointer-events-none absolute inset-x-0 -bottom-3 h-3 rounded-b-2xl bg-linear-to-b from-slate-200/25 to-transparent" />
         <nav className="flex flex-wrap gap-2">
           {visibleSections.map((section) => (
             <button

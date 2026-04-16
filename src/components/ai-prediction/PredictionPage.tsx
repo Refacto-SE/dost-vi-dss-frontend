@@ -63,7 +63,7 @@ export function PredictionPage() {
   }, [evaluationResponse]);
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
+    <div className="max-w-5xl mx-auto space-y-6">
       <PredictionPageHeader />
 
       {/* Loading State - page-level skeleton */}

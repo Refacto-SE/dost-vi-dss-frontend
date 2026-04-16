@@ -117,7 +117,7 @@ export function PredictionContentSkeleton() {
  */
 export function PredictionPageSkeleton() {
   return (
-    <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
+    <div className="max-w-5xl mx-auto space-y-6">
       {/* Header Skeleton */}
       <div className="text-center space-y-2">
         <Skeleton className="h-8 w-48 mx-auto" />
