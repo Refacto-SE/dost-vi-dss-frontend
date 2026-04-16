@@ -7,7 +7,7 @@ import {
   Separator,
   TabsContent,
 } from "@/components/ui";
-import { TrendingUp, Save, Loader2 } from "lucide-react";
+import { TrendingUp, Save, Loader2, Edit, X } from "lucide-react";
 import {
   SliderPreview,
   HighThreshold,
@@ -53,18 +53,28 @@ export function GeneralTab({
   const [thresholds, setThresholds] = useState(() =>
     clampThresholds(thresholdSettings)
   );
+  const [isEditing, setIsEditing] = useState(false);
   const [isDirty, setIsDirty] = useState(false);
 
-  const effectiveThresholds = useState(() => {
-    if (!isDirty) {
-      return clampThresholds(thresholdSettings);
-    }
-    return thresholds;
-  })[0];
+  const effectiveThresholds = isDirty
+    ? thresholds
+    : clampThresholds(thresholdSettings);
 
   const updateThresholds = (next: ThresholdSettings) => {
     setThresholds(clampThresholds(next));
     setIsDirty(true);
+  };
+
+  const handleEditStart = () => {
+    setThresholds(clampThresholds(thresholdSettings));
+    setIsDirty(false);
+    setIsEditing(true);
+  };
+
+  const handleCancelEdit = () => {
+    setThresholds(clampThresholds(thresholdSettings));
+    setIsDirty(false);
+    setIsEditing(false);
   };
 
   const handleSave = () => {
@@ -86,6 +96,8 @@ export function GeneralTab({
     }
 
     handleSaveThresholds(effectiveThresholds);
+    setIsEditing(false);
+    setIsDirty(false);
   };
 
   return (
@@ -93,32 +105,47 @@ export function GeneralTab({
       {isAdmin && (
         <TabsContent value="general" className="space-y-4">
           <Card className="gap-0 border-border shadow-sm">
-            <CardHeader className="pb-3">
+            <CardHeader className="pb-3 flex items-center justify-between">
               <CardTitle className="flex items-center gap-2 text-base text-[#0033A0]">
                 <TrendingUp className="w-4 h-4" />
                 Success Rate Classification
               </CardTitle>
-              <p className="text-sm text-muted-foreground">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleEditStart}
+                className={`cursor-pointer text-[#0033A0] transition-opacity duration-200 ${
+                  isEditing ? "invisible" : "visible"
+                }`}
+                aria-label="Edit threshold settings"
+              >
+                <Edit className="w-5 h-5" />
+              </Button>
+            </CardHeader>
+            <CardContent className="pt-0">
+              <p className="text-sm text-muted-foreground mb-4">
                 Configure threshold values used to classify project success
                 rates.
               </p>
-            </CardHeader>
-            <CardContent className="pt-0">
+
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
                 <div className="lg:col-span-2 space-y-3">
                   <HighThreshold
                     thresholds={effectiveThresholds}
                     setThresholds={updateThresholds}
+                    disabled={!isEditing}
                   />
                   <Separator />
                   <ModerateThreshold
                     thresholds={effectiveThresholds}
                     setThresholds={updateThresholds}
+                    disabled={!isEditing}
                   />
                   <Separator />
                   <RiskThreshold
                     thresholds={effectiveThresholds}
                     setThresholds={updateThresholds}
+                    disabled={!isEditing}
                   />
                   <Separator />
                   <NeedsRevisionThreshold thresholds={effectiveThresholds} />
@@ -129,11 +156,24 @@ export function GeneralTab({
                 </div>
               </div>
 
-              <div className="mt-5 flex justify-end">
+              <div
+                className={`mt-5 flex min-h-11 justify-end gap-4 transition-opacity duration-200 ${
+                  isEditing ? "opacity-100" : "pointer-events-none opacity-0"
+                }`}
+                aria-hidden={!isEditing}
+              >
+                <Button
+                  type="button"
+                  onClick={handleCancelEdit}
+                  className="bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                  Cancel
+                </Button>
                 <Button
                   onClick={handleSave}
                   disabled={isSavingThresholds || !isDirty}
-                  className="bg-[#0033A0] hover:bg-[#0033A0]/90 min-w-52"
+                  className="bg-[#0033A0] hover:bg-[#0033A0]/90 min-w-52 cursor-pointer"
                 >
                   {isSavingThresholds ? (
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />

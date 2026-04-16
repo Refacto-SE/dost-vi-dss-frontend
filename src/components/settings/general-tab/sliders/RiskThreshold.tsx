@@ -4,11 +4,13 @@ import { ThresholdSettings } from "@/types/settings";
 interface RiskThresholdProps {
   thresholds: ThresholdSettings;
   setThresholds: (settings: ThresholdSettings) => void;
+  disabled?: boolean;
 }
 
 export function RiskThreshold({
   thresholds,
   setThresholds,
+  disabled = false,
 }: RiskThresholdProps) {
   const minValue = 30;
   const maxValue = Math.max(minValue, thresholds.moderateRiskMin - 1);
@@ -42,7 +44,8 @@ export function RiskThreshold({
         min={minValue}
         max={maxValue}
         step={1}
-        className="w-full cursor-pointer"
+        disabled={disabled}
+        className={`w-full ${disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
       />
 
       <div className="flex justify-between text-[11px] text-muted-foreground">

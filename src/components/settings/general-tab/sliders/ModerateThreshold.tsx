@@ -4,11 +4,13 @@ import { ThresholdSettings } from "@/types/settings";
 interface ModerateThresholdProps {
   thresholds: ThresholdSettings;
   setThresholds: (settings: ThresholdSettings) => void;
+  disabled?: boolean;
 }
 
 export function ModerateThreshold({
   thresholds,
   setThresholds,
+  disabled = false,
 }: ModerateThresholdProps) {
   const minValue = thresholds.atRiskMin + 1;
   const maxValue = Math.max(minValue, thresholds.likelySuccessfulMin - 1);
@@ -42,7 +44,8 @@ export function ModerateThreshold({
         min={minValue}
         max={maxValue}
         step={1}
-        className="w-full cursor-pointer"
+        disabled={disabled}
+        className={`w-full ${disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
       />
 
       <div className="flex justify-between text-[11px] text-muted-foreground">
