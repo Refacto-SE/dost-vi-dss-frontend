@@ -18,11 +18,11 @@ export function SliderPreview({ thresholdSettings }: SliderPreview) {
           <div className="flex items-center gap-1.5 mb-1">
             <div className="w-2.5 h-2.5 rounded-full bg-green-500"></div>
             <p className="text-xs sm:text-sm md:text-lg font-medium text-green-700 truncate">
-              High Success
+              Likely Successful
             </p>
           </div>
           <p className="text-sm sm:text-base md:text-xl font-semibold text-green-600 truncate">
-            {thresholdSettings.highSuccessMin}% – 100%
+            {thresholdSettings.likelySuccessfulMin}% – 100%
           </p>
         </div>
 
@@ -30,12 +30,25 @@ export function SliderPreview({ thresholdSettings }: SliderPreview) {
           <div className="flex items-center gap-1.5 mb-1">
             <div className="w-2.5 h-2.5 rounded-full bg-[#FCD116]"></div>
             <p className="text-xs sm:text-sm md:text-lg font-medium text-yellow-800 truncate">
-              Moderate Success
+              Moderate Risk
             </p>
           </div>
           <p className="text-sm sm:text-base md:text-xl font-semibold text-yellow-700 truncate">
-            {thresholdSettings.moderateSuccessMin}% –{" "}
-            {thresholdSettings.highSuccessMin - 1}%
+            {thresholdSettings.moderateRiskMin}% –{" "}
+            {thresholdSettings.likelySuccessfulMin - 1}%
+          </p>
+        </div>
+
+        <div className="p-2.5 bg-white rounded-md border border-orange-500/40 pl-5">
+          <div className="flex items-center gap-1.5 mb-1">
+            <div className="w-2.5 h-2.5 rounded-full bg-orange-500"></div>
+            <p className="text-xs sm:text-sm md:text-lg font-medium text-orange-600 truncate">
+              At Risk
+            </p>
+          </div>
+          <p className="text-sm sm:text-base md:text-xl font-semibold text-orange-600 truncate">
+            {thresholdSettings.atRiskMin}% –{" "}
+            {thresholdSettings.moderateRiskMin - 1}%
           </p>
         </div>
 
@@ -43,11 +56,11 @@ export function SliderPreview({ thresholdSettings }: SliderPreview) {
           <div className="flex items-center gap-1.5 mb-1">
             <div className="w-2.5 h-2.5 rounded-full bg-[#CE1126]"></div>
             <p className="text-xs sm:text-sm md:text-lg font-medium text-[#CE1126] truncate">
-              At Risk
+              Needs Revision
             </p>
           </div>
           <p className="text-sm sm:text-base md:text-xl font-semibold text-[#CE1126] truncate">
-            &lt; {thresholdSettings.moderateSuccessMin}%
+            &lt; {thresholdSettings.atRiskMin}%
           </p>
         </div>
       </div>

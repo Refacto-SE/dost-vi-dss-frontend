@@ -19,21 +19,21 @@ export function HighThreshold({
             High Success Threshold
           </Label>
           <p className="text-sm text-muted-foreground">
-            Projects with success rate ≥ {thresholds.highSuccessMin}% are
+            Projects with success rate ≥ {thresholds.likelySuccessfulMin}% are
             considered highly successful
           </p>
         </div>
         <Badge className="bg-green-100 text-green-700 hover:bg-green-100 text-base px-2 py-0.5">
-          {thresholds.highSuccessMin}%
+          {thresholds.likelySuccessfulMin}%
         </Badge>
       </div>
 
       <Slider
-        value={[thresholds.highSuccessMin]}
+        value={[thresholds.likelySuccessfulMin]}
         onValueChange={(value) =>
           setThresholds({
             ...thresholds,
-            highSuccessMin: value[0],
+            likelySuccessfulMin: value[0],
           })
         }
         min={50}

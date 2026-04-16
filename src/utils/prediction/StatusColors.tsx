@@ -7,7 +7,7 @@ const needsRevisionColor = "#CE1126";
 
 const successVal = 75;
 const moderateRiskVal = 60;
-const atRiskVal = 40;
+const atRiskVal = 45;
 
 export function getProgressColor(status: string) {
   if (status === "Likely Successful") return successColor;

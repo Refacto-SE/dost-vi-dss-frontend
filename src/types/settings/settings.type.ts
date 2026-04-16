@@ -5,10 +5,9 @@ export interface SystemSettings {
 }
 
 export interface ThresholdSettings {
-  highSuccessMin: number;
-  moderateSuccessMin: number;
-  atRiskMax: number;
-  confidenceMin: number;
+  likelySuccessfulMin: number;
+  moderateRiskMin: number;
+  atRiskMin: number;
 }
 
 export interface PasswordData {
@@ -49,10 +48,9 @@ export interface SessionConfigResponse {
 
 export function GeneralSettings(data: ThresholdSettings): ThresholdSettings {
   return {
-    highSuccessMin: data.highSuccessMin,
-    moderateSuccessMin: data.moderateSuccessMin,
-    atRiskMax: data.atRiskMax,
-    confidenceMin: data.confidenceMin,
+    likelySuccessfulMin: data.likelySuccessfulMin,
+    moderateRiskMin: data.moderateRiskMin,
+    atRiskMin: data.atRiskMin,
   };
 }
 

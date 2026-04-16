@@ -19,22 +19,21 @@ export function ModerateThreshold({
             Moderate Success Threshold
           </Label>
           <p className="text-sm text-muted-foreground">
-            Projects with success rate {thresholds.moderateSuccessMin}% –{" "}
-            {thresholds.highSuccessMin - 1}% are moderately successful
+            Projects with success rate {thresholds.moderateRiskMin}% –{" "}
+            {thresholds.likelySuccessfulMin - 1}% are moderate risk
           </p>
         </div>
         <Badge className="bg-[#FCD116]/20 text-yellow-800 hover:bg-[#FCD116]/20 text-base px-2 py-0.5">
-          {thresholds.moderateSuccessMin}%
+          {thresholds.moderateRiskMin}%
         </Badge>
       </div>
 
       <Slider
-        value={[thresholds.moderateSuccessMin]}
+        value={[thresholds.moderateRiskMin]}
         onValueChange={(value) =>
           setThresholds({
             ...thresholds,
-            moderateSuccessMin: value[0],
-            atRiskMax: value[0] - 1,
+            moderateRiskMin: value[0],
           })
         }
         min={30}

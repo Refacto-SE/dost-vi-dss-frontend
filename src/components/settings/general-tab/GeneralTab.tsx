@@ -8,22 +8,35 @@ import {
   TabsContent,
 } from "@/components/ui";
 import { TrendingUp, Save } from "lucide-react";
-import { SliderPreview, HighThreshold, ModerateThreshold } from "./sliders";
+import {
+  SliderPreview,
+  HighThreshold,
+  ModerateThreshold,
+  RiskThreshold,
+  NeedsRevisionThreshold,
+} from "./sliders";
 import { ThresholdSettings } from "@/types/settings";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface GeneralTabProps {
   isAdmin: boolean;
   handleSaveThresholds: (thresholdSettings: ThresholdSettings) => void;
+  isSavingThresholds: boolean;
   thresholdSettings: ThresholdSettings;
 }
 
 export function GeneralTab({
   isAdmin,
   handleSaveThresholds,
+  isSavingThresholds,
   thresholdSettings,
 }: GeneralTabProps) {
   const [thresholds, setThresholds] = useState(thresholdSettings);
+
+  useEffect(() => {
+    setThresholds(thresholdSettings);
+  }, [thresholdSettings]);
+
   return (
     <div id="settings-general-tab">
       {isAdmin && (
@@ -50,20 +63,28 @@ export function GeneralTab({
                     thresholds={thresholds}
                     setThresholds={setThresholds}
                   />
+                  <Separator />
+                  <RiskThreshold thresholds={thresholds} />
+                  <Separator />
+                  <NeedsRevisionThreshold thresholds={thresholds} />
+                  <Separator />
                 </div>
                 <div className="flex justify-center mt-10">
                   <Button
-                    onClick={() => handleSaveThresholds(thresholdSettings)}
+                    onClick={() => handleSaveThresholds(thresholds)}
+                    disabled={isSavingThresholds}
                     className="bg-[#0033A0] hover:bg-[#0033A0]/90 w-full text-sm px-2 py-1 cursor-pointer"
                   >
                     <Save className="w-4 h-4 mr-1" />
-                    Save Threshold Settings
+                    {isSavingThresholds
+                      ? "Saving Threshold Settings..."
+                      : "Save Threshold Settings"}
                   </Button>
                 </div>
               </CardContent>
             </div>
             <div className="w-1/3">
-              <SliderPreview thresholdSettings={thresholdSettings} />
+              <SliderPreview thresholdSettings={thresholds} />
             </div>
           </Card>
         </TabsContent>
