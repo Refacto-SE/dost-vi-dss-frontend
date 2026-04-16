@@ -162,6 +162,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
           onClassificationSelect={handleClassificationSelect}
           onNavigate={onNavigate}
           currentStatus={statusFilter}
+          onClearSearch={() => handleSearchChange("")}
         />
 
         <ConfirmationDialog
