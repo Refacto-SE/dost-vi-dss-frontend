@@ -15,7 +15,7 @@ import { ProjectListItemComponent } from "@/components/project-database/project-
 import { ProjectListSkeleton } from "../list-skeleton";
 import { ExportPopover } from "@/components/project-database/project-list/export-popover";
 import { useProjectExport } from "@/hooks/project-database/useProjectExport";
-import { ProjectListEmptyState, ProjectListPagination } from "./components";
+import { SearchX } from "lucide-react";
 
 interface ProjectListProps {
   projects: ProjectListItem[];
@@ -37,10 +37,7 @@ interface ProjectListProps {
   ) => void;
   onNavigate: (page: string) => void;
   currentStatus?: ProjectStatus | null;
-  searchTerm: string;
   onClearSearch?: () => void;
-  onClearFilter?: () => void;
-  onClearFilters?: () => void;
 }
 
 export function ProjectList({
@@ -59,10 +56,7 @@ export function ProjectList({
   onClassificationSelect,
   onNavigate,
   currentStatus,
-  searchTerm,
   onClearSearch,
-  onClearFilter,
-  onClearFilters,
 }: ProjectListProps) {
   const {
     exportToPdf,
@@ -164,7 +158,7 @@ export function ProjectList({
             </div>
 
             {isDatabaseEmpty && (
-              <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 py-12 text-center">
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-6 py-10 text-center shadow-sm">
                 <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
                   <Database className="h-7 w-7 text-[#0033A0]" />
                 </div>
@@ -178,13 +172,25 @@ export function ProjectList({
             )}
 
             {isFilteredEmpty && (
-              <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 py-12 text-center">
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-6 py-10 text-center shadow-sm">
                 <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
-                  <Database className="h-7 w-7 text-[#0033A0]" />
+                  <SearchX className="h-7 w-7 text-[#0033A0]" />
                 </div>
                 <p className="text-lg font-semibold tracking-tight text-slate-900">
                   {getEmptyStateMessage()}
                 </p>
+                <p className="mt-2 text-sm text-slate-500">
+                  Try a different title, company, or sector.
+                </p>
+                {onClearSearch && (
+                  <button
+                    type="button"
+                    onClick={onClearSearch}
+                    className="mt-5 inline-flex items-center rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-[#0033A0] shadow-sm transition-colors hover:bg-[#0033A0]/5"
+                  >
+                    Clear search
+                  </button>
+                )}
               </div>
             )}
           </>

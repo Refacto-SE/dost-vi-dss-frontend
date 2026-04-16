@@ -73,10 +73,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
           onClassificationSelect={handleClassificationSelect}
           onNavigate={onNavigate}
           currentStatus={statusFilter}
-          searchTerm={searchTerm}
           onClearSearch={() => handleSearchChange("")}
-          onClearFilter={() => updateUrl({ status: null, page: 1 })}
-          onClearFilters={handleClearFilters}
         />
 
         <RepaymentRateStatusDialog
