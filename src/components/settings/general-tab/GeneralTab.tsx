@@ -106,7 +106,7 @@ export function GeneralTab({
         <TabsContent value="general" className="space-y-4">
           <Card className="gap-0 border-border shadow-sm">
             <CardHeader className="pb-3 flex items-center justify-between">
-              <CardTitle className="flex items-center gap-2 text-base font-semibold tracking-tight text-primary">
+              <CardTitle className="flex items-center gap-2 text-base font-semibold tracking-tight text-[#0033A0]">
                 <TrendingUp className="h-4 w-4" />
                 Success Rate Classification
               </CardTitle>
@@ -114,15 +114,17 @@ export function GeneralTab({
                 variant="ghost"
                 size="icon"
                 onClick={handleEditStart}
-                className={`cursor-pointer rounded-full text-primary transition-opacity duration-200 hover:bg-blue-50 ${
+                className={`cursor-pointer rounded-full text-[#0033A0] transition-opacity duration-200 hover:bg-blue-50 ${
                   isEditing ? "invisible" : "visible"
                 }`}
                 aria-label="Edit threshold settings"
               >
                 <Edit className="h-5 w-5" />
+                <Edit className="h-5 w-5" />
               </Button>
             </CardHeader>
             <CardContent className="pt-0">
+              <p className="mb-4 text-sm text-slate-600">
               <p className="mb-4 text-sm text-slate-600">
                 Configure threshold values used to classify project success
                 rates.
@@ -166,7 +168,9 @@ export function GeneralTab({
                   type="button"
                   onClick={handleCancelEdit}
                   className="cursor-pointer border border-slate-200 bg-slate-100 text-slate-800 hover:bg-slate-200"
+                  className="cursor-pointer border border-slate-200 bg-slate-100 text-slate-800 hover:bg-slate-200"
                 >
+                  <X className="h-4 w-4" />
                   <X className="h-4 w-4" />
                   Cancel
                 </Button>
@@ -177,7 +181,9 @@ export function GeneralTab({
                 >
                   {isSavingThresholds ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   ) : (
+                    <Save className="mr-2 h-4 w-4" />
                     <Save className="mr-2 h-4 w-4" />
                   )}
                   Save Threshold Settings

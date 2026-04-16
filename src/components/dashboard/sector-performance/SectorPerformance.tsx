@@ -74,33 +74,32 @@ export function SectorPerformance({
           </div>
         </CardHeader>
         <CardContent className="pt-0">
-          <div className="overflow-x-auto">
-            <div className="grid grid-cols-[32px_1fr_72px_64px_56px] sm:grid-cols-[32px_1fr_80px_80px_64px] gap-x-2 px-5 py-1.5 text-[10px] text-muted-foreground uppercase tracking-wider border-b">
-              <span>#</span>
-              <span>Sector</span>
-              <span className="text-center">Success</span>
-              <span className="text-center">Projects</span>
-              <span className="text-center">Trend</span>
-            </div>
-            <div id="dash-sector-list" className="max-h-[400px] ">
-              {sortedSectors.length === 0 ? (
-                <div className="flex h-[200px] flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/70 text-slate-600">
-                  <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
-                    <List className="h-6 w-6 text-primary" />
-                  </div>
-                  <p className="text-base font-semibold tracking-tight text-slate-900">
-                    No Sector Data
-                  </p>
-                  <p className="text-sm text-slate-500">
-                    No sector performance data for the selected period
-                  </p>
+          <div className="grid grid-cols-[32px_1fr_72px_64px_56px] sm:grid-cols-[32px_1fr_80px_80px_64px] gap-x-2 px-5 py-1.5 text-[10px] text-muted-foreground uppercase tracking-wider border-b">
+            <span>#</span>
+            <span>Sector</span>
+            <span className="text-center">Success</span>
+            <span className="text-center">Projects</span>
+            <span className="text-center">Trend</span>
+          </div>
+          <div id="dash-sector-list" className="max-h-[400px] overflow-y-auto">
+            {sortedSectors.length === 0 ? (
+              <div className="flex h-[200px] flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/70 text-slate-600">
+                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
+                  <List className="h-6 w-6 text-[#0033A0]" />
                 </div>
-              ) : (
-                <>
-                  {sortedSectors.map((sector, index) => {
-                    const rank = index + 1;
-                    const isSelected = selectedSector === sector.sector;
-                    const color = getSectorColor(sector.success);
+                <p className="text-base font-semibold tracking-tight text-slate-900">
+                  No Sector Data
+                </p>
+                <p className="text-sm text-slate-500">
+                  No sector performance data for the selected period
+                </p>
+              </div>
+            ) : (
+              <>
+                {sortedSectors.map((sector, index) => {
+                  const rank = index + 1;
+                  const isSelected = selectedSector === sector.sector;
+                  const color = getSectorColor(sector.success);
 
                     return (
                       <div

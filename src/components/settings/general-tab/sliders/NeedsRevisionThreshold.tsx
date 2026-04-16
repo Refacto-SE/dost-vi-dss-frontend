@@ -13,7 +13,7 @@ export function NeedsRevisionThreshold({
       <div className="flex items-center justify-between">
         <div className="space-y-1">
           <Label className="flex items-center gap-2 text-sm font-semibold text-slate-800">
-            <div className="h-3 w-3 rounded-full bg-destructive" />
+            <div className="h-3 w-3 rounded-full bg-[#CE1126]" />
             Needs Revision Threshold
           </Label>
           <p className="text-xs text-slate-600">

@@ -142,18 +142,26 @@ export function Dashboard() {
 
   if (!data) {
     return (
-      <div className="max-w-5xl mx-auto mt-5">
-        <Alert className="border-slate-200/80 bg-white/85 shadow-sm">
-          <AlertDescription className="text-sm text-muted-foreground">
-            No project data available yet.
-          </AlertDescription>
-        </Alert>
+      <div className="max-w-5xl mx-auto">
+        <Card className="border-slate-200/80 bg-white/90 shadow-sm">
+          <CardContent className="flex h-56 flex-col items-center justify-center text-center">
+            <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
+              <Database className="h-7 w-7 text-[#0033A0]" />
+            </div>
+            <p className="text-lg font-semibold tracking-tight text-slate-900">
+              No Project Data Yet
+            </p>
+            <p className="mt-1 text-sm text-slate-500">
+              Upload and evaluate projects to populate your dashboard insights.
+            </p>
+          </CardContent>
+        </Card>
       </div>
     );
   }
 
   return (
-    <div className="mt-5 mx-auto max-w-5xl space-y-6">
+    <div className="mx-auto max-w-5xl space-y-6">
       {showDashboardTour && data && data.length > 0 && (
         <DashboardTour onComplete={() => markPageTourDone("dashboard")} />
       )}
