@@ -52,13 +52,11 @@ export async function patchSettingsGeneral(
   status: number;
 }> {
   const response = await api.patch(
-    API_ROUTES.SYSTEM_CONFIG.UPDATE,
+    API_ROUTES.SYSTEM_CONFIG.UPDATE_THRESHOLDS,
     {
-      thresholdSettings: {
-        likelySuccessfulMin: thresholdSettings.likelySuccessfulMin,
-        moderateRiskMin: thresholdSettings.moderateRiskMin,
-        atRiskMin: thresholdSettings.atRiskMin,
-      },
+      likelySuccessfulMin: thresholdSettings.likelySuccessfulMin,
+      moderateRiskMin: thresholdSettings.moderateRiskMin,
+      atRiskMin: thresholdSettings.atRiskMin,
     },
     {
       validateStatus: () => true,
@@ -119,7 +117,7 @@ export async function patchSettingsSessionTimeout(
   status: number;
 }> {
   const response = await api.patch(
-    API_ROUTES.SYSTEM_CONFIG.UPDATE,
+    API_ROUTES.SYSTEM_CONFIG.UPDATE_SESSION_TIMEOUT,
     {
       sessionTimeoutMinutes,
     },

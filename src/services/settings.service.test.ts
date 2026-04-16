@@ -62,13 +62,11 @@ describe("settings service", () => {
     });
 
     expect(api.patch).toHaveBeenCalledWith(
-      API_ROUTES.SYSTEM_CONFIG.UPDATE,
+      API_ROUTES.SYSTEM_CONFIG.UPDATE_THRESHOLDS,
       {
-        thresholdSettings: {
-          likelySuccessfulMin: 80,
-          moderateRiskMin: 65,
-          atRiskMin: 50,
-        },
+        likelySuccessfulMin: 80,
+        moderateRiskMin: 65,
+        atRiskMin: 50,
       },
       expect.objectContaining({
         validateStatus: expect.any(Function),
@@ -112,7 +110,7 @@ describe("settings service", () => {
     const result = await patchSettingsSessionTimeout(30);
 
     expect(api.patch).toHaveBeenCalledWith(
-      API_ROUTES.SYSTEM_CONFIG.UPDATE,
+      API_ROUTES.SYSTEM_CONFIG.UPDATE_SESSION_TIMEOUT,
       {
         sessionTimeoutMinutes: 30,
       },
