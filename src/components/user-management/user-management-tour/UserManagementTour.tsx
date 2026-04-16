@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ProductTour } from "@/components/product-tour";
 import type { TourStep } from "@/types/product-tour";
 import {
@@ -10,6 +10,11 @@ import {
   type TourAddUserWizardDetail,
   type TourUserActionsMenuDetail,
 } from "@/constant/user-management/productTour.constants";
+import {
+  waitForWindowLoad,
+  getFirstTourTargetRect,
+  promoteEligibleUserActions,
+} from "./userManagementTour.utils";
 
 const USER_MANAGEMENT_TOUR_STEPS: TourStep[] = [
   {
@@ -57,8 +62,6 @@ const USER_MANAGEMENT_TOUR_STEPS: TourStep[] = [
   },
 ];
 
-const FIRST_STEP_TARGET = '[data-tour="add-user-button"]';
-
 // Active only while this tour component is mounted.
 const USER_MANAGEMENT_TOUR_BODY_STYLES = `
   body > div.fixed.z-100.pointer-events-auto {
@@ -73,26 +76,15 @@ const USER_MANAGEMENT_TOUR_BODY_STYLES = `
   }
 `;
 
-function waitForWindowLoad(): Promise<void> {
-  if (typeof document === "undefined") return Promise.resolve();
-  if (document.readyState === "complete") return Promise.resolve();
-  return new Promise((resolve) => {
-    window.addEventListener("load", () => resolve(), { once: true });
-  });
-}
-
-function getFirstTourTargetRect(): DOMRect | null {
-  const el = document.querySelector<HTMLElement>(FIRST_STEP_TARGET);
-  if (!el) return null;
-  return el.getBoundingClientRect();
-}
-
 interface UserManagementTourProps {
   onComplete: () => void;
 }
 
 export function UserManagementTour({ onComplete }: UserManagementTourProps) {
   const [tourReady, setTourReady] = useState(false);
+  const [hasEligibleTarget, setHasEligibleTarget] = useState(true);
+  const promotionCleanupRef = useRef<(() => void) | null>(null);
+
   useEffect(() => {
     let cancelled = false;
 
@@ -117,6 +109,18 @@ export function UserManagementTour({ onComplete }: UserManagementTourProps) {
         if (cancelled) return;
       }
 
+      // Wait for user cards so we can inspect which ellipsis menus are eligible.
+      const cardDeadline = Date.now() + 2000;
+      while (Date.now() < cardDeadline) {
+        if (document.querySelector('[data-tour="user-card"]')) break;
+        await new Promise((r) => setTimeout(r, 32));
+        if (cancelled) return;
+      }
+
+      const { cleanup, found } = promoteEligibleUserActions();
+      promotionCleanupRef.current = cleanup;
+      setHasEligibleTarget(found);
+
       // Let the current React commit and any shell/layout transitions finish.
       await new Promise((r) => setTimeout(r, 0));
       if (cancelled) return;
@@ -134,9 +138,10 @@ export function UserManagementTour({ onComplete }: UserManagementTourProps) {
     };
   }, []);
 
-  // Close dropdowns on unmount (e.g. tour dismissed mid-way).
+  // Close dropdowns and restore demoted data-tour attributes on unmount.
   useEffect(() => {
     return () => {
+      promotionCleanupRef.current?.();
       window.dispatchEvent(
         new CustomEvent<TourUserListDropdownDetail>(TOUR_USER_LIST_DROPDOWN, {
           detail: { mode: "closed" },
@@ -167,6 +172,12 @@ export function UserManagementTour({ onComplete }: UserManagementTourProps) {
         })
       );
       return;
+    }
+
+    const stepDef = USER_MANAGEMENT_TOUR_STEPS.find((s) => s.id === stepId);
+    if (stepDef) {
+      const target = document.querySelector<HTMLElement>(stepDef.target);
+      target?.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     // Open the matching filter / sort dropdown so users can see it highlighted.
@@ -209,13 +220,18 @@ export function UserManagementTour({ onComplete }: UserManagementTourProps) {
     onComplete();
   };
 
+  const steps = useMemo(() => {
+    if (hasEligibleTarget) return USER_MANAGEMENT_TOUR_STEPS;
+    return USER_MANAGEMENT_TOUR_STEPS.filter((s) => s.id !== "user-actions");
+  }, [hasEligibleTarget]);
+
   if (!tourReady) return null;
 
   return (
     <>
       <style>{USER_MANAGEMENT_TOUR_BODY_STYLES}</style>
       <ProductTour
-        steps={USER_MANAGEMENT_TOUR_STEPS}
+        steps={steps}
         onComplete={handleComplete}
         onStepChange={handleStepChange}
         storageKey="userGuideSeen"
