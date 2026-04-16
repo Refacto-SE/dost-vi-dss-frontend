@@ -1,4 +1,5 @@
 import type { ApiPaginationMeta, ApiResponse } from "@/types/api";
+import type { ProjectStatus } from "@/types/project-database";
 
 // Type guard: Check if response is wrapped with data property
 export function isWrappedResponse<T>(body: unknown): body is { data: T } {
@@ -138,4 +139,35 @@ export function formatDate(value?: string): string {
     month: "short",
     day: "2-digit",
   });
+}
+
+export const STATUSES_REQUIRING_REPAYMENT_RATE: ProjectStatus[] = [
+  "GRADUATED",
+  "TERMINATED",
+  "WITHDRAWN",
+];
+
+export function formatStatusLabel(status: ProjectStatus): string {
+  switch (status) {
+    case "GRADUATED":
+      return "Graduated";
+    case "TERMINATED":
+      return "Terminated";
+    case "WITHDRAWN":
+      return "Withdrawn";
+    case "INPROGRESS":
+      return "In Progress";
+  }
+  const exhaustiveCheck: never = status;
+  return exhaustiveCheck;
+}
+
+export function isValidRepaymentRateInput(value: string): boolean {
+  const numericValue = Number(value);
+  return (
+    value.trim() !== "" &&
+    Number.isFinite(numericValue) &&
+    numericValue >= 0 &&
+    numericValue <= 100
+  );
 }

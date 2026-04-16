@@ -18,18 +18,13 @@ export const mockUserProfile: UserProfile = {
 };
 
 export const mockSystemSettings: SystemSettings = {
-  autoRefreshData: true,
-  enableNotifications: true,
-  defaultPredictionModel: "advanced",
-  maxFileSize: 50,
   sessionTimeout: 60,
 };
 
 export const mockThresholdSettings: ThresholdSettings = {
-  highSuccessMin: 80,
-  moderateSuccessMin: 60,
-  atRiskMax: 59,
-  confidenceMin: 75,
+  likelySuccessfulMin: 75,
+  moderateRiskMin: 60,
+  atRiskMin: 45,
 };
 
 export const mockPasswordData: PasswordData = {
@@ -50,10 +45,6 @@ export const mockProfileSettings: SettingsProfile = {
 
 export const mockSecuritySettingsData: SecurityData = {
   system: {
-    autoRefreshData: mockSystemSettings.autoRefreshData,
-    enableNotifications: mockSystemSettings.enableNotifications,
-    defaultPredictionModel: mockSystemSettings.defaultPredictionModel,
-    maxFileSize: mockSystemSettings.maxFileSize,
     sessionTimeout: mockSystemSettings.sessionTimeout,
   },
   password: {
@@ -64,8 +55,7 @@ export const mockSecuritySettingsData: SecurityData = {
 };
 
 export const mockThresholdSettingsData: ThresholdSettings = {
-  highSuccessMin: mockThresholdSettings.highSuccessMin,
-  moderateSuccessMin: mockThresholdSettings.moderateSuccessMin,
-  atRiskMax: mockThresholdSettings.atRiskMax,
-  confidenceMin: mockThresholdSettings.confidenceMin,
+  likelySuccessfulMin: mockThresholdSettings.likelySuccessfulMin,
+  moderateRiskMin: mockThresholdSettings.moderateRiskMin,
+  atRiskMin: mockThresholdSettings.atRiskMin,
 };

@@ -41,7 +41,15 @@ export function SettingsTour({
   onStepChange,
   storageKey,
   setActiveTab,
-}: SettingsTourProps & { setActiveTab: (val: string) => void }) {
+  isAdmin,
+}: SettingsTourProps & {
+  setActiveTab: (val: string) => void;
+  isAdmin?: boolean;
+}) {
+  const filteredSteps = isAdmin
+    ? settingsTourSteps
+    : settingsTourSteps.filter((step) => step.id !== "settings-general-tab");
+
   const handleStepChange = useCallback(
     (stepIndex: number, stepId: string, isComplete: boolean) => {
       if (!isComplete) {
@@ -51,6 +59,10 @@ export function SettingsTour({
           "settings-security-tab": "security",
         };
 
+        if (stepId === "settings-general-tab" && !isAdmin) {
+          return;
+        }
+
         const newValue = tabValueMap[stepId];
         if (newValue) {
           setActiveTab(newValue);
@@ -59,12 +71,12 @@ export function SettingsTour({
 
       onStepChange?.(stepIndex, stepId, isComplete);
     },
-    [onStepChange, setActiveTab]
+    [onStepChange, setActiveTab, isAdmin]
   );
 
   return (
     <ProductTour
-      steps={settingsTourSteps}
+      steps={filteredSteps}
       onComplete={onComplete}
       onStepChange={handleStepChange}
       storageKey={storageKey}

@@ -47,4 +47,9 @@ export const API_ROUTES = {
     RESEND_TEMP_PASSWORD: (userId: string) =>
       `/users/${userId}/resend-temp-password`,
   },
+  SYSTEM_CONFIG: {
+    GET: "/system-config",
+    UPDATE_SESSION_TIMEOUT: "/system-config/session-timeout",
+    UPDATE_THRESHOLDS: "/system-config/thresholds",
+  },
 } as const;

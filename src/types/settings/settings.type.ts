@@ -1,18 +1,13 @@
 import type { UserProfile } from "@/types/auth";
 
 export interface SystemSettings {
-  autoRefreshData: boolean;
-  enableNotifications: boolean;
-  defaultPredictionModel: string;
-  maxFileSize: number;
   sessionTimeout: number;
 }
 
 export interface ThresholdSettings {
-  highSuccessMin: number;
-  moderateSuccessMin: number;
-  atRiskMax: number;
-  confidenceMin: number;
+  likelySuccessfulMin: number;
+  moderateRiskMin: number;
+  atRiskMin: number;
 }
 
 export interface PasswordData {
@@ -47,12 +42,15 @@ export interface SettingsChangePassword {
   new_password: string;
 }
 
+export interface SessionConfigResponse {
+  sessionTimeoutMinutes: number;
+}
+
 export function GeneralSettings(data: ThresholdSettings): ThresholdSettings {
   return {
-    highSuccessMin: data.highSuccessMin,
-    moderateSuccessMin: data.moderateSuccessMin,
-    atRiskMax: data.atRiskMax,
-    confidenceMin: data.confidenceMin,
+    likelySuccessfulMin: data.likelySuccessfulMin,
+    moderateRiskMin: data.moderateRiskMin,
+    atRiskMin: data.atRiskMin,
   };
 }
 
@@ -73,10 +71,6 @@ export function ProfileSettings(
 export function SecuritySettings(data: SecurityData): SecurityData {
   return {
     system: {
-      autoRefreshData: data.system.autoRefreshData,
-      enableNotifications: data.system.enableNotifications,
-      defaultPredictionModel: data.system.defaultPredictionModel,
-      maxFileSize: data.system.maxFileSize,
       sessionTimeout: data.system.sessionTimeout,
     },
     password: {
