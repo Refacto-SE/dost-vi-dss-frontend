@@ -83,10 +83,14 @@ export function SectorPerformance({
           </div>
           <div id="dash-sector-list" className="max-h-[400px] overflow-y-auto">
             {sortedSectors.length === 0 ? (
-              <div className="flex flex-col items-center justify-center h-[200px] text-muted-foreground">
-                <List className="w-12 h-12 mb-2 text-[#0033A0]" />
-                <p className="text-lg font-bold">No Data Available</p>
-                <p className="text-sm">
+              <div className="flex h-[200px] flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/70 text-slate-600">
+                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
+                  <List className="h-6 w-6 text-[#0033A0]" />
+                </div>
+                <p className="text-base font-semibold tracking-tight text-slate-900">
+                  No Sector Data
+                </p>
+                <p className="text-sm text-slate-500">
                   No sector performance data for the selected period
                 </p>
               </div>

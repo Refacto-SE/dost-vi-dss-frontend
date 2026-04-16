@@ -75,7 +75,7 @@ export function UserStatsCards({
                 </div>
                 <div className="mt-0.5 text-xl font-semibold leading-none text-foreground">
                   {isLoading ? (
-                    <Skeleton className="h-4 w-8" />
+                    <Skeleton className="h-6 w-6 rounded-sm" />
                   ) : (
                     stat.value.toLocaleString()
                   )}

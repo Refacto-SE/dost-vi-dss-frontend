@@ -48,9 +48,10 @@ function LayoutContent({
       </div>
       {/* Main Content */}
       <main
-        className="relative z-10 min-h-screen flex-1 overflow-x-hidden overflow-y-auto px-6 pt-[72px] pb-6 transition-[margin-left] duration-300 ease-in-out"
+        className="fixed top-[69px] bottom-0 right-0 z-10 min-h-0 overflow-x-hidden overflow-y-auto px-6 pt-6 pb-6 transition-[left,width] duration-300 ease-in-out"
         style={{
-          marginLeft: sidebarWidth,
+          left: sidebarWidth,
+          width: `calc(100% - ${sidebarWidth})`,
         }}
       >
         <div className="min-h-full">{children}</div>

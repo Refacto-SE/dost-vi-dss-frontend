@@ -20,7 +20,7 @@ export function TotalProjects({
     <div id="dash-total-proj">
       <Card>
         <CardContent>
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-4">
             <div>
               <p className="text-sm text-muted-foreground">
                 {selectedSector === "All Sectors"
@@ -37,16 +37,17 @@ export function TotalProjects({
                   </p>
                 </>
               ) : (
-                <>
-                  <p className="text-xl font-bold text-[#0033A0]">
-                    No Data Available
+                <div className="inline-flex items-center gap-2 mt-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-2">
+                  <Building2 className="h-4 w-4 text-[#F5B800]" />
+                  <p className="text-sm font-semibold tracking-tight text-slate-700">
+                    No projects yet
                   </p>
-                </>
+                </div>
               )}
             </div>
 
-            <div className="w-12 h-12 bg-[#FCD116]/20 rounded-lg flex items-center justify-center">
-              <Building2 className="w-6 h-6 text-[#FCD116]" />
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#FCD116]/20 ring-1 ring-[#FCD116]/20">
+              <Building2 className="h-7 w-7 text-[#F5B800]" />
             </div>
           </div>
         </CardContent>

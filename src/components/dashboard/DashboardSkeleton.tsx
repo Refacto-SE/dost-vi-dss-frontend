@@ -16,7 +16,7 @@ import {
 
 export function DashboardSkeleton() {
   return (
-    <div className="max-w-5xl mx-auto space-y-6 mt-5">
+    <div className="max-w-5xl mx-auto space-y-6">
       <div>
         <Card className="border-[#0033A0]/20 shadow-sm">
           <CardContent>

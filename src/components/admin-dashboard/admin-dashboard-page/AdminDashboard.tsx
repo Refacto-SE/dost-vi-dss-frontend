@@ -8,7 +8,7 @@ export function AdminDashboard() {
     <div className="mx-auto max-w-5xl space-y-6">
       {/* Header */}
       <div>
-        <h1 className="mt-7 text-3xl font-semibold tracking-tight text-primary">
+        <h1 className="text-3xl font-semibold tracking-tight text-primary">
           Admin Dashboard
         </h1>
         <p className="text-slate-600">

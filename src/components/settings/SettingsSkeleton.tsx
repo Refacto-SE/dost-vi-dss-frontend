@@ -20,7 +20,7 @@ export function SettingsSkeleton() {
   const isAdmin = user?.role === "ADMIN";
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
+    <div className="max-w-5xl mx-auto space-y-6">
       <SettingsHeader />
 
       <Tabs
@@ -56,56 +56,53 @@ export function SettingsSkeleton() {
         </TabsList>
 
         {/* General */}
-        <TabsContent value="general" className="space-y-6">
-          <Card className="min-h-100 border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
-            <div className="flex gap-2">
-              <div className="w-2/3">
-                <CardHeader className="pb-4">
-                  <CardTitle className="flex items-center gap-2 text-[#0033A0] text-lg tracking-tight">
-                    <Skeleton className="h-5 w-5 rounded-full" />
-                    <Skeleton className="h-6 w-60 rounded" />
-                  </CardTitle>
-                  <Skeleton className="mt-1 h-4 w-92 max-w-full rounded" />
-                </CardHeader>
+        <TabsContent value="general" className="space-y-4">
+          <Card className="gap-0 border-border shadow-sm">
+            <CardHeader className="flex items-center justify-between pb-2.5 pt-5">
+              <CardTitle className="flex items-center gap-2 text-lg tracking-tight text-[#0033A0]">
+                <Skeleton className="h-5 w-5 rounded-full" />
+                <Skeleton className="h-6 w-60 rounded" />
+              </CardTitle>
+              <Skeleton className="h-9 w-9 rounded-full" />
+            </CardHeader>
 
-                <CardContent className="space-y-5">
-                  <div className="space-y-5">
-                    {[...Array(2)].map((_, i) => (
-                      <div key={i} className="space-y-3">
-                        <div className="flex items-center justify-between">
-                          <div className="space-y-2">
-                            <Skeleton className="h-6 w-64 rounded" />
-                            <Skeleton className="h-4 w-[430px] max-w-full rounded" />
-                          </div>
-                          <Skeleton className="h-8 w-18 rounded-md" />
+            <CardContent className="pt-0 pb-5">
+              <Skeleton className="mb-3 h-4 w-[420px] max-w-full rounded" />
+
+              <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+                <div className="space-y-3 lg:col-span-2">
+                  {[...Array(4)].map((_, i) => (
+                    <div key={i} className="space-y-2.5">
+                      <div className="flex items-center justify-between">
+                        <div className="space-y-2">
+                          <Skeleton className="h-4.5 w-64 rounded" />
+                          <Skeleton className="h-3.5 w-[430px] max-w-full rounded" />
                         </div>
-                        <Skeleton className="h-2.5 w-full rounded" />
-                        <div className="flex justify-between">
-                          <Skeleton className="h-4 w-8 rounded" />
-                          <Skeleton className="h-4 w-8 rounded" />
-                        </div>
-                        {i === 0 && <Separator />}
+                        <Skeleton className="h-7 w-20 rounded-md" />
                       </div>
-                    ))}
-                  </div>
+                      <Skeleton className="h-2 w-full rounded" />
+                      <div className="flex justify-between">
+                        <Skeleton className="h-3.5 w-8 rounded" />
+                        <Skeleton className="h-3.5 w-8 rounded" />
+                      </div>
+                      {i < 3 && <Separator />}
+                    </div>
+                  ))}
+                </div>
 
-                  <div className="flex justify-center pt-2">
-                    <Skeleton className="h-10 w-full rounded-md" />
-                  </div>
-                </CardContent>
-              </div>
-
-              <div className="w-1/3 pr-2">
-                <div className="mr-6 h-full rounded-lg border border-slate-200/80 bg-white/80 p-3 shadow-sm backdrop-blur-sm">
-                  <Skeleton className="mb-2 h-6 w-52 max-w-full rounded" />
-                  <div className="space-y-2">
-                    <Skeleton className="h-24 w-full rounded-md" />
-                    <Skeleton className="h-24 w-full rounded-md" />
-                    <Skeleton className="h-24 w-full rounded-md" />
+                <div className="lg:col-span-1">
+                  <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-3.5 shadow-sm">
+                    <Skeleton className="mb-3 h-5 w-52 max-w-full rounded" />
+                    <div className="space-y-2">
+                      <Skeleton className="h-14 w-full rounded-md" />
+                      <Skeleton className="h-14 w-full rounded-md" />
+                      <Skeleton className="h-14 w-full rounded-md" />
+                      <Skeleton className="h-14 w-full rounded-md" />
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            </CardContent>
           </Card>
         </TabsContent>
 
