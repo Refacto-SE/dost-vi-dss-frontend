@@ -128,21 +128,23 @@ export function ExportPopover({
         <Button
           type="button"
           variant="outline"
-          className="relative cursor-pointer gap-2 rounded-lg border-slate-200 bg-white px-4 py-2.5 text-primary shadow-sm transition-colors hover:bg-primary/5 hover:text-primary"
+          className="relative gap-2 cursor-pointer rounded-lg border-slate-200 bg-white px-4 py-2.5 text-[#0033A0] shadow-sm transition-colors hover:bg-[#0033A0]/5 hover:text-[#0033A0]"
           data-tour="project-database-export"
         >
+          <Download className="h-4 w-4" />
           <Download className="h-4 w-4" />
           Export
           {selectedRange !== "all" && (
             <span className="absolute top-0 right-0 -mt-1 -mr-1 flex h-3 w-3">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70"></span>
-              <span className="relative inline-flex h-3 w-3 rounded-full bg-accent"></span>
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FCD116] opacity-70"></span>
+              <span className="relative inline-flex h-3 w-3 rounded-full bg-[#FCD116]"></span>
             </span>
           )}
         </Button>
       </PopoverTrigger>
       <PopoverContent
         data-project-db-tour="export-popover-panel"
+        className="relative w-[340px] rounded-2xl border border-slate-200/80 bg-white/95 p-0 shadow-xl backdrop-blur-sm"
         className="relative w-[340px] rounded-2xl border border-slate-200/80 bg-white/95 p-0 shadow-xl backdrop-blur-sm"
         align="end"
         side="bottom"
@@ -151,25 +153,29 @@ export function ExportPopover({
       >
         <div className="flex items-center justify-between p-4 pb-2">
           <h4 className="text-[16px] font-semibold tracking-tight text-slate-900">
+          <h4 className="text-[16px] font-semibold tracking-tight text-slate-900">
             Export Projects
           </h4>
           <button
             type="button"
             onClick={() => setIsOpen(false)}
             className="cursor-pointer rounded-full p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+            className="cursor-pointer rounded-full p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
           >
+            <X className="h-4 w-4" />
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="px-4 pb-4">
           <div className="flex items-center gap-1.5 mb-2">
-            <CalendarIcon className="h-3.5 w-3.5 text-primary" />
+            <CalendarIcon className="h-3.5 w-3.5 text-[#0033A0]" />
             <label className="text-[12px] font-semibold uppercase tracking-[0.18em] text-slate-500">
               DATE RANGE
             </label>
           </div>
 
+          <div className="flex flex-wrap gap-2">
           <div className="flex flex-wrap gap-2">
             {rangeOptions.map((option) => {
               const isSelected = selectedRange === option.value;
@@ -178,12 +184,14 @@ export function ExportPopover({
                   key={option.value}
                   onClick={() => setSelectedRange(option.value)}
                   className={`flex items-center justify-center gap-1 rounded-lg border px-3.5 py-2 text-[13px] font-medium transition-all cursor-pointer
+                  className={`flex items-center justify-center gap-1 rounded-lg border px-3.5 py-2 text-[13px] font-medium transition-all cursor-pointer
                     ${
                       isSelected
-                        ? "border-primary bg-primary text-white shadow-sm"
-                        : "border-slate-200 bg-white text-slate-600 hover:border-primary/20 hover:bg-primary/5 hover:text-primary"
+                        ? "border-[#0033A0] bg-[#0033A0] text-white shadow-sm"
+                        : "border-slate-200 bg-white text-slate-600 hover:border-[#0033A0]/20 hover:bg-[#0033A0]/5 hover:text-[#0033A0]"
                     }`}
                 >
+                  {isSelected && <Check className="h-3 w-3 stroke-3" />}
                   {isSelected && <Check className="h-3 w-3 stroke-3" />}
                   {option.label}
                 </button>
@@ -202,17 +210,17 @@ export function ExportPopover({
             />
           )}
 
-          <div className="mt-4 flex items-center gap-2 rounded-xl border border-primary/10 bg-primary/5 px-3 py-3">
+          <div className="mt-4 flex items-center gap-2 rounded-xl border border-[#0033A0]/10 bg-[#0033A0]/5 px-3 py-3">
             {isFetchingCount ? (
               <div className="flex items-center gap-2">
-                <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                <Loader2 className="h-4 w-4 animate-spin text-[#0033A0]" />
                 <span className="text-[13px] text-slate-600">
                   Counting projects...
                 </span>
               </div>
             ) : hasProjects ? (
               <>
-                <span className="text-base font-semibold leading-none text-primary">
+                <span className="text-base font-semibold leading-none text-[#0033A0]">
                   {displayCount}
                 </span>
                 <span className="min-w-0 text-xs leading-snug text-slate-600 sm:text-[13px] sm:leading-normal">
@@ -221,7 +229,7 @@ export function ExportPopover({
                 </span>
               </>
             ) : (
-              <span className="text-[13px] font-medium text-brand-danger">
+              <span className="text-[13px] font-medium text-[#D11A2A]">
                 0 projects in selected range
               </span>
             )}
@@ -230,9 +238,10 @@ export function ExportPopover({
           <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             <Button
               className={`h-10 gap-1.5 rounded-lg border px-3 text-[13px] font-semibold transition-all cursor-pointer disabled:cursor-not-allowed ${
+              className={`h-10 gap-1.5 rounded-lg border px-3 text-[13px] font-semibold transition-all cursor-pointer disabled:cursor-not-allowed ${
                 areButtonsDisabled
-                  ? "border-slate-200 bg-primary/8 text-primary/45 opacity-100"
-                  : "border-slate-200 bg-primary/10 text-primary shadow-sm hover:bg-primary/15"
+                  ? "border-slate-200 bg-[#0033A0]/8 text-[#0033A0]/45 opacity-100"
+                  : "border-slate-200 bg-[#0033A0]/10 text-[#0033A0] shadow-sm hover:bg-[#0033A0]/15"
               }`}
               onClick={handleExportPdf}
               disabled={areButtonsDisabled || isExportingPdf}
@@ -240,10 +249,12 @@ export function ExportPopover({
               {isExportingPdf ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                   Exporting...
                 </>
               ) : (
                 <>
+                  <FileText className="h-4 w-4" />
                   <FileText className="h-4 w-4" />
                   Export PDF
                 </>
@@ -251,9 +262,10 @@ export function ExportPopover({
             </Button>
             <Button
               className={`h-10 gap-1.5 rounded-lg border px-3 text-[13px] font-semibold transition-all cursor-pointer disabled:cursor-not-allowed ${
+              className={`h-10 gap-1.5 rounded-lg border px-3 text-[13px] font-semibold transition-all cursor-pointer disabled:cursor-not-allowed ${
                 areButtonsDisabled
-                  ? "border-slate-200 bg-accent/15 text-brand-warning-foreground/45 opacity-100"
-                  : "border-slate-200 bg-accent/20 text-brand-warning-foreground shadow-sm hover:bg-accent/28"
+                  ? "border-slate-200 bg-[#FCD116]/15 text-[#8A6A00]/45 opacity-100"
+                  : "border-slate-200 bg-[#FCD116]/20 text-[#8A6A00] shadow-sm hover:bg-[#FCD116]/28"
               }`}
               onClick={handleExportExcel}
               disabled={areButtonsDisabled || isExportingExcel}
@@ -261,10 +273,12 @@ export function ExportPopover({
               {isExportingExcel ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                   Exporting...
                 </>
               ) : (
                 <>
+                  <FileSpreadsheet className="h-4 w-4" />
                   <FileSpreadsheet className="h-4 w-4" />
                   Export Excel
                 </>
