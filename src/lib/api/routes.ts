@@ -49,6 +49,7 @@ export const API_ROUTES = {
   },
   SYSTEM_CONFIG: {
     GET: "/system-config",
-    UPDATE: "/system-config",
+    UPDATE_SESSION_TIMEOUT: "/system-config/session-timeout",
+    UPDATE_THRESHOLDS: "/system-config/thresholds",
   },
 } as const;

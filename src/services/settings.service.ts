@@ -8,15 +8,18 @@ import {
   SettingsUpdateProfile,
   ThresholdSettings,
 } from "@/types/settings";
-import { mockThresholdSettingsData } from "@/data/mockDataSettings";
 
 // Fetch
 export async function fetchSettingsGeneral(): Promise<ThresholdSettings> {
-  // const response = await api.get(API_ROUTES.AUTH.PROFILE);
-  // return response.data.data;
+  const response = await api.get<{
+    data: ThresholdSettings;
+  }>(API_ROUTES.SYSTEM_CONFIG.GET);
 
-  // routes to mock data for now
-  return Promise.resolve(mockThresholdSettingsData);
+  return {
+    likelySuccessfulMin: response.data.data.likelySuccessfulMin,
+    moderateRiskMin: response.data.data.moderateRiskMin,
+    atRiskMin: response.data.data.atRiskMin,
+  };
 }
 
 export async function fetchSettingsProfile(): Promise<SettingsProfile> {
@@ -41,9 +44,44 @@ export async function fetchSettingsSecurity(): Promise<SecurityData> {
   };
 }
 
-// Patch/Update
-// export async function patchSettingsGeneral(): Promise<ThresholdSettings> {
-// }
+export async function patchSettingsGeneral(
+  thresholdSettings: ThresholdSettings
+): Promise<{
+  data: ThresholdSettings;
+  message: string;
+  status: number;
+}> {
+  const response = await api.patch(
+    API_ROUTES.SYSTEM_CONFIG.UPDATE_THRESHOLDS,
+    {
+      likelySuccessfulMin: thresholdSettings.likelySuccessfulMin,
+      moderateRiskMin: thresholdSettings.moderateRiskMin,
+      atRiskMin: thresholdSettings.atRiskMin,
+    },
+    {
+      validateStatus: () => true,
+    }
+  );
+
+  const responseData = response.data ?? {};
+  const payload = responseData.data ?? {};
+
+  return {
+    status: response.status,
+    message:
+      responseData.message ??
+      (response.status === 200
+        ? "Threshold settings updated successfully."
+        : "Failed to update threshold settings."),
+    data: {
+      likelySuccessfulMin:
+        payload.likelySuccessfulMin ?? thresholdSettings.likelySuccessfulMin,
+      moderateRiskMin:
+        payload.moderateRiskMin ?? thresholdSettings.moderateRiskMin,
+      atRiskMin: payload.atRiskMin ?? thresholdSettings.atRiskMin,
+    },
+  };
+}
 
 export async function patchSettingsProfile(
   update: Partial<SettingsUpdateProfile>
@@ -73,10 +111,16 @@ export async function patchSettingsSecurity(
     }
   );
 
+  const responseData = response.data ?? {};
+
   return {
     status: response.status,
-    data: response.data.data,
-    message: response.data.message,
+    data: responseData.data,
+    message:
+      responseData.message ??
+      (response.status === 200
+        ? "Password updated successfully."
+        : "Failed to update password."),
   };
 }
 
@@ -88,7 +132,7 @@ export async function patchSettingsSessionTimeout(
   status: number;
 }> {
   const response = await api.patch(
-    API_ROUTES.SYSTEM_CONFIG.UPDATE,
+    API_ROUTES.SYSTEM_CONFIG.UPDATE_SESSION_TIMEOUT,
     {
       sessionTimeoutMinutes,
     },
@@ -97,9 +141,19 @@ export async function patchSettingsSessionTimeout(
     }
   );
 
+  const responseData = response.data ?? {};
+  const payload = responseData.data ?? {};
+
   return {
     status: response.status,
-    data: response.data.data,
-    message: response.data.message,
+    data: {
+      sessionTimeoutMinutes:
+        payload.sessionTimeoutMinutes ?? sessionTimeoutMinutes,
+    },
+    message:
+      responseData.message ??
+      (response.status === 200
+        ? "Session timeout updated successfully."
+        : "Failed to update session timeout."),
   };
 }

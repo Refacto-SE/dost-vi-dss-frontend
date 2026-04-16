@@ -19,16 +19,16 @@ export const handleRefreshModel = () => {
 
 export const handleSaveThresholds = (thresholdSettings: ThresholdSettings) => {
   if (
-    thresholdSettings.highSuccessMin <= thresholdSettings.moderateSuccessMin
+    thresholdSettings.likelySuccessfulMin <= thresholdSettings.moderateRiskMin
   ) {
     toast.error(
-      "High Success threshold must be greater than Moderate Success threshold"
+      "Likely Successful threshold must be greater than Moderate Risk threshold"
     );
     return;
   }
-  if (thresholdSettings.moderateSuccessMin <= thresholdSettings.atRiskMax) {
+  if (thresholdSettings.moderateRiskMin <= thresholdSettings.atRiskMin) {
     toast.error(
-      "Moderate Success threshold must be greater than At Risk threshold"
+      "Moderate Risk threshold must be greater than At Risk threshold"
     );
     return;
   }

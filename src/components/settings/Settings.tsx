@@ -7,6 +7,7 @@ import { GeneralTab } from "./general-tab";
 import { ProfileTab } from "./profile-tab";
 import { SecurityTab } from "./security-tab";
 import {
+  usePatchSettingsGeneral,
   usePatchSettingsSessionTimeout,
   usePatchSettingsProfile,
   usePatchSettingsSecurity,
@@ -14,7 +15,6 @@ import {
   useSettingsProfile,
   useSettingsSecurity,
 } from "@/hooks/settings";
-import { handleSaveThresholds } from "@/utils/settings";
 import {
   mockThresholdSettings,
   mockUserProfile,
@@ -47,6 +47,8 @@ export function Settings() {
 
   const { mutate: updateProfile, isPending: isUpdatingProfile } =
     usePatchSettingsProfile();
+  const { mutate: updateThresholdSettings, isPending: isUpdatingThresholds } =
+    usePatchSettingsGeneral();
   const { mutateAsync: changePassword, isPending: isChangingPassword } =
     usePatchSettingsSecurity();
   const {
@@ -176,7 +178,8 @@ export function Settings() {
         </TabsList>
         <GeneralTab
           isAdmin={isAdmin}
-          handleSaveThresholds={handleSaveThresholds}
+          handleSaveThresholds={updateThresholdSettings}
+          isSavingThresholds={isUpdatingThresholds}
           thresholdSettings={thresholdSettings}
         />
         <ProfileTab

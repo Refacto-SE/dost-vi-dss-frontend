@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "@/lib/api";
 import { API_ROUTES } from "@/lib/api/routes";
 import {
+  fetchSettingsGeneral,
+  patchSettingsGeneral,
   fetchSettingsSecurity,
   patchSettingsSessionTimeout,
 } from "./settings.service";
@@ -17,6 +19,66 @@ vi.mock("@/lib/api", () => ({
 describe("settings service", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  it("fetches threshold settings from GET /system-config", async () => {
+    vi.mocked(api.get).mockResolvedValueOnce({
+      data: {
+        data: {
+          likelySuccessfulMin: 75,
+          moderateRiskMin: 60,
+          atRiskMin: 45,
+        },
+      },
+    });
+
+    const result = await fetchSettingsGeneral();
+
+    expect(api.get).toHaveBeenCalledWith(API_ROUTES.SYSTEM_CONFIG.GET);
+    expect(result).toEqual({
+      likelySuccessfulMin: 75,
+      moderateRiskMin: 60,
+      atRiskMin: 45,
+    });
+  });
+
+  it("updates threshold settings via PATCH /system-config", async () => {
+    vi.mocked(api.patch).mockResolvedValueOnce({
+      status: 200,
+      data: {
+        message: "Threshold settings updated successfully.",
+        data: {
+          likelySuccessfulMin: 80,
+          moderateRiskMin: 65,
+          atRiskMin: 50,
+        },
+      },
+    });
+
+    const result = await patchSettingsGeneral({
+      likelySuccessfulMin: 80,
+      moderateRiskMin: 65,
+      atRiskMin: 50,
+    });
+
+    expect(api.patch).toHaveBeenCalledWith(
+      API_ROUTES.SYSTEM_CONFIG.UPDATE_THRESHOLDS,
+      {
+        likelySuccessfulMin: 80,
+        moderateRiskMin: 65,
+        atRiskMin: 50,
+      },
+      expect.objectContaining({
+        validateStatus: expect.any(Function),
+      })
+    );
+
+    expect(result.status).toBe(200);
+    expect(result.data).toEqual({
+      likelySuccessfulMin: 80,
+      moderateRiskMin: 65,
+      atRiskMin: 50,
+    });
   });
 
   it("fetches session timeout from GET /system-config", async () => {
@@ -48,7 +110,7 @@ describe("settings service", () => {
     const result = await patchSettingsSessionTimeout(30);
 
     expect(api.patch).toHaveBeenCalledWith(
-      API_ROUTES.SYSTEM_CONFIG.UPDATE,
+      API_ROUTES.SYSTEM_CONFIG.UPDATE_SESSION_TIMEOUT,
       {
         sessionTimeoutMinutes: 30,
       },

@@ -7,64 +7,183 @@ import {
   Separator,
   TabsContent,
 } from "@/components/ui";
-import { TrendingUp, Save } from "lucide-react";
-import { SliderPreview, HighThreshold, ModerateThreshold } from "./sliders";
+import { TrendingUp, Save, Loader2, Edit, X } from "lucide-react";
+import {
+  SliderPreview,
+  HighThreshold,
+  ModerateThreshold,
+  RiskThreshold,
+  NeedsRevisionThreshold,
+} from "./sliders";
 import { ThresholdSettings } from "@/types/settings";
 import { useState } from "react";
+import { toast } from "sonner";
 
 interface GeneralTabProps {
   isAdmin: boolean;
   handleSaveThresholds: (thresholdSettings: ThresholdSettings) => void;
+  isSavingThresholds: boolean;
   thresholdSettings: ThresholdSettings;
+}
+
+function clampThresholds(next: ThresholdSettings): ThresholdSettings {
+  const clampedAtRiskMin = Math.max(30, Math.min(next.atRiskMin, 98));
+  const clampedModerateRiskMin = Math.max(
+    clampedAtRiskMin + 1,
+    Math.min(next.moderateRiskMin, 99)
+  );
+  const clampedLikelySuccessfulMin = Math.max(
+    clampedModerateRiskMin + 1,
+    Math.min(next.likelySuccessfulMin, 100)
+  );
+
+  return {
+    likelySuccessfulMin: clampedLikelySuccessfulMin,
+    moderateRiskMin: clampedModerateRiskMin,
+    atRiskMin: clampedAtRiskMin,
+  };
 }
 
 export function GeneralTab({
   isAdmin,
   handleSaveThresholds,
+  isSavingThresholds,
   thresholdSettings,
 }: GeneralTabProps) {
-  const [thresholds, setThresholds] = useState(thresholdSettings);
+  const [thresholds, setThresholds] = useState(() =>
+    clampThresholds(thresholdSettings)
+  );
+  const [isEditing, setIsEditing] = useState(false);
+  const [isDirty, setIsDirty] = useState(false);
+
+  const effectiveThresholds = isDirty
+    ? thresholds
+    : clampThresholds(thresholdSettings);
+
+  const updateThresholds = (next: ThresholdSettings) => {
+    setThresholds(clampThresholds(next));
+    setIsDirty(true);
+  };
+
+  const handleEditStart = () => {
+    setThresholds(clampThresholds(thresholdSettings));
+    setIsDirty(false);
+    setIsEditing(true);
+  };
+
+  const handleCancelEdit = () => {
+    setThresholds(clampThresholds(thresholdSettings));
+    setIsDirty(false);
+    setIsEditing(false);
+  };
+
+  const handleSave = () => {
+    if (
+      effectiveThresholds.likelySuccessfulMin <=
+      effectiveThresholds.moderateRiskMin
+    ) {
+      toast.error(
+        "Likely Successful threshold must be greater than Moderate Risk threshold"
+      );
+      return;
+    }
+
+    if (thresholds.moderateRiskMin <= thresholds.atRiskMin) {
+      toast.error(
+        "Moderate Risk threshold must be greater than At Risk threshold"
+      );
+      return;
+    }
+
+    handleSaveThresholds(effectiveThresholds);
+    setIsEditing(false);
+    setIsDirty(false);
+  };
+
   return (
     <div id="settings-general-tab">
       {isAdmin && (
-        <TabsContent value="general" className="space-y-6">
-          <Card className="border-[#0033A0]/20 gap-2 shadow-md flex flex-row min-h-100">
-            <div className="w-2/3">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 mt-2 text-[#0033A0]">
-                  <TrendingUp className="w-5 h-5" />
-                  Success Rate Classification
-                </CardTitle>
-                <p className="text-sm text-muted-foreground mb-5">
-                  Configure threshold values to classify project success rates
-                </p>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
+        <TabsContent value="general" className="space-y-4">
+          <Card className="gap-0 border-border shadow-sm">
+            <CardHeader className="pb-3 flex items-center justify-between">
+              <CardTitle className="flex items-center gap-2 text-base text-[#0033A0]">
+                <TrendingUp className="w-4 h-4" />
+                Success Rate Classification
+              </CardTitle>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={handleEditStart}
+                className={`cursor-pointer text-[#0033A0] transition-opacity duration-200 ${
+                  isEditing ? "invisible" : "visible"
+                }`}
+                aria-label="Edit threshold settings"
+              >
+                <Edit className="w-5 h-5" />
+              </Button>
+            </CardHeader>
+            <CardContent className="pt-0">
+              <p className="text-sm text-muted-foreground mb-4">
+                Configure threshold values used to classify project success
+                rates.
+              </p>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div className="lg:col-span-2 space-y-3">
                   <HighThreshold
-                    thresholds={thresholds}
-                    setThresholds={setThresholds}
+                    thresholds={effectiveThresholds}
+                    setThresholds={updateThresholds}
+                    disabled={!isEditing}
                   />
                   <Separator />
                   <ModerateThreshold
-                    thresholds={thresholds}
-                    setThresholds={setThresholds}
+                    thresholds={effectiveThresholds}
+                    setThresholds={updateThresholds}
+                    disabled={!isEditing}
                   />
+                  <Separator />
+                  <RiskThreshold
+                    thresholds={effectiveThresholds}
+                    setThresholds={updateThresholds}
+                    disabled={!isEditing}
+                  />
+                  <Separator />
+                  <NeedsRevisionThreshold thresholds={effectiveThresholds} />
                 </div>
-                <div className="flex justify-center mt-10">
-                  <Button
-                    onClick={() => handleSaveThresholds(thresholdSettings)}
-                    className="bg-[#0033A0] hover:bg-[#0033A0]/90 w-full text-sm px-2 py-1 cursor-pointer"
-                  >
-                    <Save className="w-4 h-4 mr-1" />
-                    Save Threshold Settings
-                  </Button>
+
+                <div className="lg:col-span-1">
+                  <SliderPreview thresholdSettings={effectiveThresholds} />
                 </div>
-              </CardContent>
-            </div>
-            <div className="w-1/3">
-              <SliderPreview thresholdSettings={thresholdSettings} />
-            </div>
+              </div>
+
+              <div
+                className={`mt-5 flex min-h-11 justify-end gap-4 transition-opacity duration-200 ${
+                  isEditing ? "opacity-100" : "pointer-events-none opacity-0"
+                }`}
+                aria-hidden={!isEditing}
+              >
+                <Button
+                  type="button"
+                  onClick={handleCancelEdit}
+                  className="bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                  Cancel
+                </Button>
+                <Button
+                  onClick={handleSave}
+                  disabled={isSavingThresholds || !isDirty}
+                  className="bg-[#0033A0] hover:bg-[#0033A0]/90 min-w-52 cursor-pointer"
+                >
+                  {isSavingThresholds ? (
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  ) : (
+                    <Save className="w-4 h-4 mr-2" />
+                  )}
+                  Save Threshold Settings
+                </Button>
+              </div>
+            </CardContent>
           </Card>
         </TabsContent>
       )}
