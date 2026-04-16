@@ -113,6 +113,10 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     updateUrl({ status: newStatus?.toLowerCase() ?? null, page: 1 });
   };
 
+  const handleClearFilters = () => {
+    updateUrl({ q: null, status: null, page: 1 });
+  };
+
   const handlePageChange = (page: number) => {
     updateUrl({ page });
   };
@@ -162,7 +166,10 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
           onClassificationSelect={handleClassificationSelect}
           onNavigate={onNavigate}
           currentStatus={statusFilter}
+          searchTerm={searchTerm}
           onClearSearch={() => handleSearchChange("")}
+          onClearFilter={() => updateUrl({ status: null, page: 1 })}
+          onClearFilters={handleClearFilters}
         />
 
         <ConfirmationDialog
