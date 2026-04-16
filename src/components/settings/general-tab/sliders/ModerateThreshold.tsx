@@ -16,7 +16,7 @@ export function ModerateThreshold({
         <div className="space-y-1">
           <Label className="text-base font-semibold flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-[#FCD116]"></div>
-            Moderate Success Threshold
+            Moderate Risk Threshold
           </Label>
           <p className="text-sm text-muted-foreground">
             Projects with success rate {thresholds.moderateRiskMin}% –{" "}

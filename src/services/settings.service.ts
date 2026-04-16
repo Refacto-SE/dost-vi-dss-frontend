@@ -63,13 +63,22 @@ export async function patchSettingsGeneral(
     }
   );
 
+  const responseData = response.data ?? {};
+  const payload = responseData.data ?? {};
+
   return {
     status: response.status,
-    message: response.data.message,
+    message:
+      responseData.message ??
+      (response.status === 200
+        ? "Threshold settings updated successfully."
+        : "Failed to update threshold settings."),
     data: {
-      likelySuccessfulMin: response.data.data.likelySuccessfulMin,
-      moderateRiskMin: response.data.data.moderateRiskMin,
-      atRiskMin: response.data.data.atRiskMin,
+      likelySuccessfulMin:
+        payload.likelySuccessfulMin ?? thresholdSettings.likelySuccessfulMin,
+      moderateRiskMin:
+        payload.moderateRiskMin ?? thresholdSettings.moderateRiskMin,
+      atRiskMin: payload.atRiskMin ?? thresholdSettings.atRiskMin,
     },
   };
 }
@@ -102,10 +111,16 @@ export async function patchSettingsSecurity(
     }
   );
 
+  const responseData = response.data ?? {};
+
   return {
     status: response.status,
-    data: response.data.data,
-    message: response.data.message,
+    data: responseData.data,
+    message:
+      responseData.message ??
+      (response.status === 200
+        ? "Password updated successfully."
+        : "Failed to update password."),
   };
 }
 
@@ -126,9 +141,19 @@ export async function patchSettingsSessionTimeout(
     }
   );
 
+  const responseData = response.data ?? {};
+  const payload = responseData.data ?? {};
+
   return {
     status: response.status,
-    data: response.data.data,
-    message: response.data.message,
+    data: {
+      sessionTimeoutMinutes:
+        payload.sessionTimeoutMinutes ?? sessionTimeoutMinutes,
+    },
+    message:
+      responseData.message ??
+      (response.status === 200
+        ? "Session timeout updated successfully."
+        : "Failed to update session timeout."),
   };
 }

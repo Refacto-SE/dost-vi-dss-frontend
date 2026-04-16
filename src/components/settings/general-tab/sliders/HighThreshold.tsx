@@ -16,11 +16,11 @@ export function HighThreshold({
         <div className="space-y-1">
           <Label className="text-base font-semibold flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-green-500"></div>
-            High Success Threshold
+            Likely Successful Threshold
           </Label>
           <p className="text-sm text-muted-foreground">
             Projects with success rate ≥ {thresholds.likelySuccessfulMin}% are
-            considered highly successful
+            likely to succeed
           </p>
         </div>
         <Badge className="bg-green-100 text-green-700 hover:bg-green-100 text-base px-2 py-0.5">

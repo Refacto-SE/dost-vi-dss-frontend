@@ -17,6 +17,7 @@ import {
 } from "./sliders";
 import { ThresholdSettings } from "@/types/settings";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 interface GeneralTabProps {
   isAdmin: boolean;
@@ -32,6 +33,24 @@ export function GeneralTab({
   thresholdSettings,
 }: GeneralTabProps) {
   const [thresholds, setThresholds] = useState(thresholdSettings);
+
+  const handleSave = () => {
+    if (thresholds.likelySuccessfulMin <= thresholds.moderateRiskMin) {
+      toast.error(
+        "Likely Successful threshold must be greater than Moderate Risk threshold"
+      );
+      return;
+    }
+
+    if (thresholds.moderateRiskMin <= thresholds.atRiskMin) {
+      toast.error(
+        "Moderate Risk threshold must be greater than At Risk threshold"
+      );
+      return;
+    }
+
+    handleSaveThresholds(thresholds);
+  };
 
   useEffect(() => {
     setThresholds(thresholdSettings);
@@ -71,7 +90,7 @@ export function GeneralTab({
                 </div>
                 <div className="flex justify-center mt-10">
                   <Button
-                    onClick={() => handleSaveThresholds(thresholds)}
+                    onClick={handleSave}
                     disabled={isSavingThresholds}
                     className="bg-[#0033A0] hover:bg-[#0033A0]/90 w-full text-sm px-2 py-1 cursor-pointer"
                   >

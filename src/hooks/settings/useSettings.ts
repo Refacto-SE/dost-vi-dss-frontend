@@ -73,16 +73,16 @@ export function usePatchSettingsGeneral() {
         return;
       }
 
-      toast.error(result.message || "Failed to update threshold settings.");
-    },
-    onError: (error: AxiosError) => {
-      if (error.response?.status === 403) {
+      if (result.status === 403) {
         toast.error(
           "Access denied. Only admins can update threshold settings."
         );
         return;
       }
 
+      toast.error(result.message || "Failed to update threshold settings.");
+    },
+    onError: () => {
       toast.error("Failed to update threshold settings.");
     },
   });
