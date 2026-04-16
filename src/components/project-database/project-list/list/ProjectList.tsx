@@ -198,21 +198,25 @@ export function ProjectList({
             </div>
 
             {isDatabaseEmpty && (
-              <div className="text-center py-12">
-                <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
-                <p className="text-muted-foreground text-lg font-medium tracking-tight">
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 py-12 text-center">
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
+                  <Database className="h-7 w-7 text-[#0033A0]" />
+                </div>
+                <p className="text-lg font-semibold tracking-tight text-slate-900">
                   No projects in the database yet
                 </p>
-                <p className="text-muted-foreground text-sm mt-2">
+                <p className="mt-2 text-sm text-slate-500">
                   Add your first project to get started.
                 </p>
               </div>
             )}
 
             {isFilteredEmpty && (
-              <div className="text-center py-12">
-                <Database className="w-12 h-12 text-muted-foreground mx-auto mb-4 opacity-50" />
-                <p className="text-lg text-muted-foreground tracking-tight">
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 py-12 text-center">
+                <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
+                  <Database className="h-7 w-7 text-[#0033A0]" />
+                </div>
+                <p className="text-lg font-semibold tracking-tight text-slate-900">
                   {getEmptyStateMessage()}
                 </p>
               </div>

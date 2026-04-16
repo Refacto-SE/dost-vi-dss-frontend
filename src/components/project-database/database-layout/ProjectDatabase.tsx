@@ -119,7 +119,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
 
   return (
     <ProjectDatabaseTourProvider tourEnabled={showProjectDatabaseTour}>
-      <div className="max-w-7xl mx-auto space-y-6 pb-5 pt-5">
+      <div className="max-w-7xl mx-auto space-y-6">
         <div className="text-center">
           <div className="flex items-center justify-center gap-2 mb-2">
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
