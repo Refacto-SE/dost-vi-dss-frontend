@@ -66,9 +66,24 @@ export function usePatchSettingsGeneral() {
   return useMutation({
     mutationFn: (thresholdSettings: ThresholdSettings) =>
       patchSettingsGeneral(thresholdSettings),
+    onMutate: async (nextThresholds) => {
+      await queryClient.cancelQueries({ queryKey: ["settingsGeneral"] });
+
+      const previousThresholds = queryClient.getQueryData<ThresholdSettings>([
+        "settingsGeneral",
+      ]);
+
+      queryClient.setQueryData<ThresholdSettings>(
+        ["settingsGeneral"],
+        nextThresholds
+      );
+
+      return { previousThresholds };
+    },
     onSuccess: (result) => {
       if (result.status === 200) {
         toast.success(result.message);
+        queryClient.setQueryData(["settingsGeneral"], result.data);
         queryClient.invalidateQueries({ queryKey: ["settingsGeneral"] });
         return;
       }
@@ -82,7 +97,13 @@ export function usePatchSettingsGeneral() {
 
       toast.error(result.message || "Failed to update threshold settings.");
     },
-    onError: () => {
+    onError: (_error, _variables, context) => {
+      if (context?.previousThresholds) {
+        queryClient.setQueryData(
+          ["settingsGeneral"],
+          context.previousThresholds
+        );
+      }
       toast.error("Failed to update threshold settings.");
     },
   });

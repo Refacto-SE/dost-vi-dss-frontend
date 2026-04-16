@@ -7,7 +7,7 @@ import {
   Separator,
   TabsContent,
 } from "@/components/ui";
-import { TrendingUp, Save } from "lucide-react";
+import { TrendingUp, Save, Loader2 } from "lucide-react";
 import {
   SliderPreview,
   HighThreshold,
@@ -16,7 +16,7 @@ import {
   NeedsRevisionThreshold,
 } from "./sliders";
 import { ThresholdSettings } from "@/types/settings";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 
 interface GeneralTabProps {
@@ -26,16 +26,52 @@ interface GeneralTabProps {
   thresholdSettings: ThresholdSettings;
 }
 
+function clampThresholds(next: ThresholdSettings): ThresholdSettings {
+  const clampedAtRiskMin = Math.max(30, Math.min(next.atRiskMin, 98));
+  const clampedModerateRiskMin = Math.max(
+    clampedAtRiskMin + 1,
+    Math.min(next.moderateRiskMin, 99)
+  );
+  const clampedLikelySuccessfulMin = Math.max(
+    clampedModerateRiskMin + 1,
+    Math.min(next.likelySuccessfulMin, 100)
+  );
+
+  return {
+    likelySuccessfulMin: clampedLikelySuccessfulMin,
+    moderateRiskMin: clampedModerateRiskMin,
+    atRiskMin: clampedAtRiskMin,
+  };
+}
+
 export function GeneralTab({
   isAdmin,
   handleSaveThresholds,
   isSavingThresholds,
   thresholdSettings,
 }: GeneralTabProps) {
-  const [thresholds, setThresholds] = useState(thresholdSettings);
+  const [thresholds, setThresholds] = useState(() =>
+    clampThresholds(thresholdSettings)
+  );
+  const [isDirty, setIsDirty] = useState(false);
+
+  const effectiveThresholds = useState(() => {
+    if (!isDirty) {
+      return clampThresholds(thresholdSettings);
+    }
+    return thresholds;
+  })[0];
+
+  const updateThresholds = (next: ThresholdSettings) => {
+    setThresholds(clampThresholds(next));
+    setIsDirty(true);
+  };
 
   const handleSave = () => {
-    if (thresholds.likelySuccessfulMin <= thresholds.moderateRiskMin) {
+    if (
+      effectiveThresholds.likelySuccessfulMin <=
+      effectiveThresholds.moderateRiskMin
+    ) {
       toast.error(
         "Likely Successful threshold must be greater than Moderate Risk threshold"
       );
@@ -49,62 +85,65 @@ export function GeneralTab({
       return;
     }
 
-    handleSaveThresholds(thresholds);
+    handleSaveThresholds(effectiveThresholds);
   };
-
-  useEffect(() => {
-    setThresholds(thresholdSettings);
-  }, [thresholdSettings]);
 
   return (
     <div id="settings-general-tab">
       {isAdmin && (
-        <TabsContent value="general" className="space-y-6">
-          <Card className="border-[#0033A0]/20 gap-2 shadow-md flex flex-row min-h-100">
-            <div className="w-2/3">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 mt-2 text-[#0033A0]">
-                  <TrendingUp className="w-5 h-5" />
-                  Success Rate Classification
-                </CardTitle>
-                <p className="text-sm text-muted-foreground mb-5">
-                  Configure threshold values to classify project success rates
-                </p>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
+        <TabsContent value="general" className="space-y-4">
+          <Card className="gap-0 border-border shadow-sm">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-base text-[#0033A0]">
+                <TrendingUp className="w-4 h-4" />
+                Success Rate Classification
+              </CardTitle>
+              <p className="text-sm text-muted-foreground">
+                Configure threshold values used to classify project success
+                rates.
+              </p>
+            </CardHeader>
+            <CardContent className="pt-0">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div className="lg:col-span-2 space-y-3">
                   <HighThreshold
-                    thresholds={thresholds}
-                    setThresholds={setThresholds}
+                    thresholds={effectiveThresholds}
+                    setThresholds={updateThresholds}
                   />
                   <Separator />
                   <ModerateThreshold
-                    thresholds={thresholds}
-                    setThresholds={setThresholds}
+                    thresholds={effectiveThresholds}
+                    setThresholds={updateThresholds}
                   />
                   <Separator />
-                  <RiskThreshold thresholds={thresholds} />
+                  <RiskThreshold
+                    thresholds={effectiveThresholds}
+                    setThresholds={updateThresholds}
+                  />
                   <Separator />
-                  <NeedsRevisionThreshold thresholds={thresholds} />
-                  <Separator />
+                  <NeedsRevisionThreshold thresholds={effectiveThresholds} />
                 </div>
-                <div className="flex justify-center mt-10">
-                  <Button
-                    onClick={handleSave}
-                    disabled={isSavingThresholds}
-                    className="bg-[#0033A0] hover:bg-[#0033A0]/90 w-full text-sm px-2 py-1 cursor-pointer"
-                  >
-                    <Save className="w-4 h-4 mr-1" />
-                    {isSavingThresholds
-                      ? "Saving Threshold Settings..."
-                      : "Save Threshold Settings"}
-                  </Button>
+
+                <div className="lg:col-span-1">
+                  <SliderPreview thresholdSettings={effectiveThresholds} />
                 </div>
-              </CardContent>
-            </div>
-            <div className="w-1/3">
-              <SliderPreview thresholdSettings={thresholds} />
-            </div>
+              </div>
+
+              <div className="mt-5 flex justify-end">
+                <Button
+                  onClick={handleSave}
+                  disabled={isSavingThresholds || !isDirty}
+                  className="bg-[#0033A0] hover:bg-[#0033A0]/90 min-w-52"
+                >
+                  {isSavingThresholds ? (
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  ) : (
+                    <Save className="w-4 h-4 mr-2" />
+                  )}
+                  Save Threshold Settings
+                </Button>
+              </div>
+            </CardContent>
           </Card>
         </TabsContent>
       )}
