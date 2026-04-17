@@ -150,7 +150,7 @@ export function UserList({
             ) : users.length === 0 && !hasSearchTerm ? (
               <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-6 py-10 text-center shadow-sm">
                 <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
-                  <Users className="h-7 w-7 text-[#0033A0]" />
+                  <Users className="h-7 w-7 text-primary" />
                 </div>
                 <p className="text-lg font-semibold tracking-tight text-slate-900">
                   No users yet
@@ -162,7 +162,7 @@ export function UserList({
             ) : users.length === 0 ? (
               <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-6 py-10 text-center shadow-sm">
                 <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
-                  <SearchX className="h-7 w-7 text-[#0033A0]" />
+                  <SearchX className="h-7 w-7 text-primary" />
                 </div>
                 <p className="text-lg font-semibold tracking-tight text-slate-900">
                   No users match your search
@@ -173,7 +173,7 @@ export function UserList({
                 <button
                   type="button"
                   onClick={() => onSearchQueryChange("")}
-                  className="mt-5 inline-flex items-center rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-[#0033A0] shadow-sm transition-colors hover:bg-[#0033A0]/5"
+                  className="mt-5 inline-flex items-center rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-primary shadow-sm transition-colors hover:bg-primary/5"
                 >
                   Clear search
                 </button>

@@ -28,7 +28,7 @@ export function RevisionDropdown({
           htmlFor="revised-label"
           className="text-sm font-medium text-gray-700"
         >
-          Revised Classification <span className="text-[#CE1126]">*</span>
+          Revised Classification <span className="text-destructive">*</span>
         </Label>
         <TooltipProvider>
           <Tooltip>

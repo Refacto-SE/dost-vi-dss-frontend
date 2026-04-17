@@ -23,7 +23,7 @@ export function UploadProjectManual() {
       {/* Required Documents */}
       <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="flex items-center gap-2 border-b bg-slate-50 px-5 py-4">
-          <FileText className="h-4 w-4 text-[#0033A0]" />
+          <FileText className="h-4 w-4 text-primary" />
           <div>
             <h3 className="text-sm font-semibold text-slate-700">
               Required Documents
@@ -97,17 +97,17 @@ export function UploadProjectManual() {
         </h3>
         <p className="mb-4 text-sm leading-relaxed text-slate-500">
           Once both files are selected and valid, click the{" "}
-          <strong className="text-[#0033A0]">Submit for AI Analysis</strong>{" "}
+          <strong className="text-primary">Submit for AI Analysis</strong>{" "}
           button. The system processes the submission in two stages:
         </p>
         <div className="space-y-3">
           <div className="flex items-start gap-3 rounded-lg border border-slate-100 bg-slate-50 p-3">
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-[#0033A0]">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-primary">
               1
             </div>
             <div>
               <p className="flex items-center gap-2 text-sm font-medium text-slate-700">
-                <Loader2 className="h-3.5 w-3.5 text-[#0033A0]" /> Uploading
+                <Loader2 className="h-3.5 w-3.5 text-primary" /> Uploading
                 files&hellip;
               </p>
               <p className="text-xs text-slate-500">
@@ -116,12 +116,12 @@ export function UploadProjectManual() {
             </div>
           </div>
           <div className="flex items-start gap-3 rounded-lg border border-slate-100 bg-slate-50 p-3">
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-[#0033A0]">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-primary">
               2
             </div>
             <div>
               <p className="flex items-center gap-2 text-sm font-medium text-slate-700">
-                <Loader2 className="h-3.5 w-3.5 text-[#0033A0]" /> Evaluating
+                <Loader2 className="h-3.5 w-3.5 text-primary" /> Evaluating
                 project&hellip;
               </p>
               <p className="text-xs text-slate-500">

@@ -69,7 +69,7 @@ export function PredictionAnalysis() {
       {/* AI Analysis Summary */}
       <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         <div className="flex items-center gap-2 border-b bg-slate-50/80 px-5 py-4">
-          <BrainCircuit className="h-4 w-4 text-[#0033A0]" />
+          <BrainCircuit className="h-4 w-4 text-primary" />
           <h3 className="text-sm font-semibold text-slate-700">
             AI Analysis Summary
           </h3>

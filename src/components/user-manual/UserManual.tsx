@@ -95,8 +95,8 @@ export function UserManual() {
               onClick={() => setActiveSectionId(section.id)}
               className={`cursor-pointer rounded-lg px-3 py-2 text-[13px] leading-none font-medium transition-colors sm:text-sm ${
                 displayedSectionId === section.id
-                  ? "bg-[#0033A0] text-white shadow-[0_4px_10px_rgba(0,51,160,0.24)]"
-                  : "text-slate-700 hover:bg-[#FCD116]/35 hover:text-slate-900"
+                  ? "bg-primary text-white shadow-[0_4px_10px_rgba(0,51,160,0.24)]"
+                  : "text-slate-700 hover:bg-accent/35 hover:text-slate-900"
               }`}
             >
               {section.title}

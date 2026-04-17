@@ -146,7 +146,7 @@ export function Dashboard() {
         <Card className="border-slate-200/80 bg-white/90 shadow-sm">
           <CardContent className="flex h-56 flex-col items-center justify-center text-center">
             <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
-              <Database className="h-7 w-7 text-[#0033A0]" />
+              <Database className="h-7 w-7 text-primary" />
             </div>
             <p className="text-lg font-semibold tracking-tight text-slate-900">
               No Project Data Yet

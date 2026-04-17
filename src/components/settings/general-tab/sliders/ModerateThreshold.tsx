@@ -20,7 +20,7 @@ export function ModerateThreshold({
       <div className="flex items-center justify-between">
         <div className="space-y-1">
           <Label className="flex items-center gap-2 text-sm font-semibold text-slate-800">
-            <div className="h-3 w-3 rounded-full bg-[#FCD116]" />
+            <div className="h-3 w-3 rounded-full bg-accent" />
             Moderate Risk Threshold
           </Label>
           <p className="text-xs text-slate-600">

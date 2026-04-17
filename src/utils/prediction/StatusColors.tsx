@@ -1,9 +1,9 @@
 import { CheckCircle, AlertTriangle, XCircle } from "lucide-react";
 
-const successColor = "#10b981";
-const moderateRiskColor = "#FCD116";
-const atRiskColor = "#f97316";
-const needsRevisionColor = "#CE1126";
+const successColor = "var(--status-success)";
+const moderateRiskColor = "var(--status-moderate)";
+const atRiskColor = "var(--status-at-risk)";
+const needsRevisionColor = "var(--status-needs-revision)";
 
 const successVal = 75;
 const moderateRiskVal = 60;

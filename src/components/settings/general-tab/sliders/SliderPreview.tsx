@@ -16,7 +16,7 @@ export function SliderPreview({ thresholdSettings }: SliderPreview) {
     {
       label: "Moderate Risk",
       value: `${thresholdSettings.moderateRiskMin}% - ${thresholdSettings.likelySuccessfulMin - 1}%`,
-      dot: "bg-[#FCD116]",
+      dot: "bg-accent",
       text: "text-foreground",
     },
     {
@@ -28,7 +28,7 @@ export function SliderPreview({ thresholdSettings }: SliderPreview) {
     {
       label: "Needs Revision",
       value: `< ${thresholdSettings.atRiskMin}%`,
-      dot: "bg-[#CE1126]",
+      dot: "bg-destructive",
       text: "text-foreground",
     },
   ];

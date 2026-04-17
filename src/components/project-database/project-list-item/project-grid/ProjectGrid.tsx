@@ -131,7 +131,7 @@ export function ProjectInfoGrid({
             </SelectItem>
             <SelectItem value="TERMINATED">
               <div className="flex items-center gap-2">
-                <XCircle className="w-3 h-3 text-[#CE1126]" />
+                <XCircle className="h-3 w-3 text-destructive" />
                 <span>Terminated</span>
               </div>
             </SelectItem>
