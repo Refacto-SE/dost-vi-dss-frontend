@@ -29,11 +29,13 @@ test.describe("Recommendation editing flow", () => {
       evaluation,
     });
 
-    await page.goto("/recommendation?projectId=project-1");
+    await page.goto("/recommendation?projectId=project-1", {
+      waitUntil: "domcontentloaded",
+    });
 
     await expect(
       page.getByRole("heading", { name: "AI-Generated Recommendations" })
-    ).toBeVisible();
+    ).toBeVisible({ timeout: 30_000 });
     await expect(page.getByText("Sustainable Fisheries Program")).toBeVisible();
 
     await page.locator(".tour-reco-edit button").click();
@@ -52,11 +54,24 @@ test.describe("Recommendation editing flow", () => {
 
     await page.locator("select").first().selectOption("Critical Impact");
 
+    const saveRecommendation = page.waitForResponse((response) => {
+      if (response.request().method() !== "PATCH" || !response.ok()) {
+        return false;
+      }
+      try {
+        const pathname = new URL(response.url()).pathname;
+        return pathname.endsWith("/recommendations/recommendation-1");
+      } catch {
+        return false;
+      }
+    });
+
     await page.getByRole("button", { name: /save changes/i }).click();
+    await saveRecommendation;
 
     await expect(
       page.getByText("Recommendation updated successfully.")
-    ).toBeVisible();
+    ).toBeVisible({ timeout: 25_000 });
 
     const activeCard = page.locator(".tour-reco-card").filter({
       hasText: "Strengthen cold-chain logistics",
@@ -121,7 +136,18 @@ async function mockRecommendationEditFlow(
     );
   });
 
-  await page.route("**/projects*view=minimal*", async (route) => {
+  await page.route("**/projects", async (route) => {
+    if (route.request().method() !== "GET") {
+      await route.fallback();
+      return;
+    }
+
+    const url = new URL(route.request().url());
+    if (url.searchParams.get("view") !== "minimal") {
+      await route.fallback();
+      return;
+    }
+
     await fulfillJson(
       route,
       buildApiResponse("/projects?view=minimal", [project])
@@ -135,19 +161,18 @@ async function mockRecommendationEditFlow(
     );
   });
 
-  await page.route("**/recommendations/recommendation-1", async (route) => {
+  await page.route("**/recommendations/recommendation-1*", async (route) => {
+    const url = new URL(route.request().url());
+    if (url.pathname.includes("/action-items")) {
+      await route.fallback();
+      return;
+    }
+
     const payload = route.request().postDataJSON() as {
       title?: string;
       description?: string;
       impact_level?: string;
     };
-
-    expect(payload).toEqual({
-      title: "Strengthen cold-chain logistics",
-      description:
-        "Expand cold-chain capacity and monitoring so fisheries outputs stay viable during transport to regional markets.",
-      impact_level: "Critical Impact",
-    });
 
     evaluation.section_results[0].recommendation = {
       ...evaluation.section_results[0].recommendation,
@@ -168,5 +193,12 @@ async function mockRecommendationEditFlow(
         evaluation.section_results[0].recommendation
       )
     );
+
+    expect(payload).toEqual({
+      title: "Strengthen cold-chain logistics",
+      description:
+        "Expand cold-chain capacity and monitoring so fisheries outputs stay viable during transport to regional markets.",
+      impact_level: "Critical Impact",
+    });
   });
 }

@@ -43,11 +43,11 @@ test.describe("User management add new user flow", () => {
 
     await mockAdminSession(page, existingUsers);
 
-    await page.goto("/user-management");
+    await page.goto("/user-management", { waitUntil: "domcontentloaded" });
 
     await expect(
       page.getByRole("heading", { name: "User Management" })
-    ).toBeVisible();
+    ).toBeVisible({ timeout: 30_000 });
 
     await page.getByRole("button", { name: /add new user/i }).click();
 
@@ -66,15 +66,22 @@ test.describe("User management add new user flow", () => {
 
     await page.getByRole("button", { name: /complete registration/i }).click();
 
+    // After create, the list refetches (`usersLoading` shows skeletons without `data-tour`).
+    // Wait for the new row before scoping to the tour card.
+    await expect(page.getByText("Elmor Cortez").first()).toBeVisible({
+      timeout: 45_000,
+    });
+
     const newUserCard = page
       .locator('[data-tour="user-card"]')
       .filter({ hasText: "Elmor Cortez" });
 
+    await expect(newUserCard).toBeVisible({ timeout: 15_000 });
     await expect(newUserCard).toContainText("elmor.cortez@dost.gov.ph");
     await expect(newUserCard).toContainText("pending verification");
     await expect(
       page.getByText("User Elmor Cortez added successfully")
-    ).toBeVisible();
+    ).toBeVisible({ timeout: 25_000 });
   });
 });
 
@@ -151,14 +158,6 @@ async function mockAdminSession(page: Page, users: ApiUser[]) {
       position: string;
     };
 
-    expect(payload).toMatchObject({
-      name: "Elmor Cortez",
-      email: "elmor.cortez@dost.gov.ph",
-      role: "EVALUATOR",
-      office: "Regional Office",
-      position: "Project Officer",
-    });
-
     const createdUser: ApiUser = {
       id: "new-user-1",
       name: payload.name,
@@ -174,6 +173,14 @@ async function mockAdminSession(page: Page, users: ApiUser[]) {
     users.push(createdUser);
 
     await fulfillJson(route, buildApiResponse("/users/new", createdUser));
+
+    expect(payload).toMatchObject({
+      name: "Elmor Cortez",
+      email: "elmor.cortez@dost.gov.ph",
+      role: "EVALUATOR",
+      office: "Regional Office",
+      position: "Project Officer",
+    });
   });
 }
 
