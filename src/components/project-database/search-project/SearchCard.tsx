@@ -17,7 +17,7 @@ interface SearchCardProps {
 export function SearchCard({ searchTerm, onSearchChange }: SearchCardProps) {
   return (
     <Card
-      className="bg-linear-to-r from-blue-50 to-red-50 border-blue/20 shadow-md max-w-5xl mx-auto"
+      className="max-w-5xl mx-auto border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm"
       data-tour="project-database-search"
     >
       <CardHeader>
@@ -35,13 +35,13 @@ export function SearchCard({ searchTerm, onSearchChange }: SearchCardProps) {
       </CardHeader>
       <CardContent>
         <div className="flex gap-4 items-center">
-          <div className="relative flex-1 bg-gray-50 rounded-lg shadow-xs">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+          <div className="relative flex-1 rounded-lg bg-slate-50/60 shadow-xs ring-1 ring-slate-200/70">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               placeholder="Search..."
               value={searchTerm}
               onChange={(e) => onSearchChange(e.target.value)}
-              className="pl-10 bg-white"
+              className="bg-white pl-10"
             />
           </div>
         </div>

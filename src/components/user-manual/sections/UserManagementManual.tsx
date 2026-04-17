@@ -10,12 +10,12 @@ import {
 
 export function UserManagementManual() {
   return (
-    <div className="space-y-8 text-gray-800">
+    <div className="space-y-8 text-slate-800">
       <div>
-        <h2 className="text-xl font-semibold text-gray-800 mb-1">
+        <h2 className="mb-1 text-xl font-semibold text-slate-800">
           User Management
         </h2>
-        <p className="text-gray-500 leading-relaxed">
+        <p className="leading-relaxed text-slate-600">
           View all registered users, create new accounts, manage user statuses,
           and resend verification emails to users with expired verification.
           Accessible only to admins.
@@ -24,8 +24,8 @@ export function UserManagementManual() {
 
       {/* Summary Stats */}
       <div>
-        <h3 className="text-base font-semibold text-gray-800 mb-3 flex items-center gap-2">
-          <Users className="w-4 h-4 text-gray-400" />
+        <h3 className="mb-3 flex items-center gap-2 text-base font-semibold text-slate-800">
+          <Users className="h-4 w-4 text-slate-400" />
           Summary Statistics
         </h3>
         <div className="grid gap-4 sm:grid-cols-4">

@@ -2,21 +2,21 @@ import { MessageSquare } from "lucide-react";
 
 export function PredictionFeedback() {
   return (
-    <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
-      <div className="bg-gray-50/80 px-5 py-4 border-b flex items-center gap-2">
-        <MessageSquare className="w-4 h-4 text-gray-400" />
-        <h3 className="font-semibold text-gray-700 text-sm">
+    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="flex items-center gap-2 border-b bg-slate-50/80 px-5 py-4">
+        <MessageSquare className="h-4 w-4 text-slate-400" />
+        <h3 className="text-sm font-semibold text-slate-700">
           Evaluator Feedback
         </h3>
       </div>
-      <div className="p-5 text-sm text-gray-600 space-y-4">
+      <div className="space-y-4 p-5 text-sm text-slate-600">
         <p>
           At the bottom of the page is a{" "}
           <strong>&ldquo;Give Feedback&rdquo;</strong> button that opens the
           Prediction Feedback modal.
         </p>
-        <div className="bg-gray-50 border border-gray-100 rounded-lg p-4 space-y-3 text-xs text-gray-600">
-          <p className="font-semibold text-gray-700 text-sm">
+        <div className="space-y-3 rounded-lg border border-slate-100 bg-slate-50 p-4 text-xs text-slate-600">
+          <p className="text-sm font-semibold text-slate-700">
             Prediction Feedback Modal
           </p>
           <div className="space-y-2">

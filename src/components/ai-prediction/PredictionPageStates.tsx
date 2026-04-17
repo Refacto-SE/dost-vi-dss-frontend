@@ -14,7 +14,7 @@ export function PredictionContentSkeleton() {
     <>
       {/* Prediction Cards Skeleton */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        <Card className="lg:col-span-2 border-primary/20 h-full">
+        <Card className="lg:col-span-2 h-full border-slate-200/80 bg-white/80 shadow-sm backdrop-blur-sm">
           <CardHeader className="pb-2">
             <div className="flex items-center gap-2">
               <Skeleton className="h-8 w-8 rounded-lg" />
@@ -45,7 +45,7 @@ export function PredictionContentSkeleton() {
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-3 border-primary/20 h-full">
+        <Card className="lg:col-span-3 h-full border-slate-200/80 bg-white/80 shadow-sm backdrop-blur-sm">
           <CardHeader>
             <Skeleton className="h-5 w-40" />
             <Skeleton className="h-4 w-72" />
@@ -72,7 +72,7 @@ export function PredictionContentSkeleton() {
       </div>
 
       {/* Contribution Bar Skeleton */}
-      <Card>
+      <Card className="border-slate-200/80 bg-white/80 shadow-sm backdrop-blur-sm">
         <CardHeader>
           <Skeleton className="h-5 w-64" />
           <Skeleton className="h-4 w-96" />
@@ -83,7 +83,7 @@ export function PredictionContentSkeleton() {
       </Card>
 
       {/* Analysis Summary Skeleton */}
-      <Card>
+      <Card className="border-slate-200/80 bg-white/80 shadow-sm backdrop-blur-sm">
         <CardHeader>
           <Skeleton className="h-5 w-48" />
         </CardHeader>
@@ -117,7 +117,7 @@ export function PredictionContentSkeleton() {
  */
 export function PredictionPageSkeleton() {
   return (
-    <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
+    <div className="max-w-5xl mx-auto space-y-6">
       {/* Header Skeleton */}
       <div className="text-center space-y-2">
         <Skeleton className="h-8 w-48 mx-auto" />
@@ -146,7 +146,7 @@ interface PredictionErrorStateProps {
 export function PredictionErrorState({ error }: PredictionErrorStateProps) {
   return (
     <div className="max-w-5xl mx-auto py-8">
-      <Alert className="border-destructive bg-red-50">
+      <Alert className="border-destructive/20 bg-red-50/80 shadow-sm">
         <AlertCircle className="w-4 h-4 text-destructive" />
         <AlertDescription className="text-destructive">
           <strong>Failed to load evaluation data.</strong>
