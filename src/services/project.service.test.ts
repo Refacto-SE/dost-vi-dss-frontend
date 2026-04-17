@@ -96,6 +96,24 @@ describe("project.service", () => {
   });
 
   it("updates project status after validating the project id", async () => {
+    const responseBody = { data: { id: "7", status: "INPROGRESS" } };
+    const parsedProject = { id: "7", status: "INPROGRESS" };
+
+    apiPatchMock.mockResolvedValue({ data: responseBody });
+    unwrapSingleApiResponseMock.mockReturnValue(parsedProject);
+
+    await expect(
+      updateProjectStatus({ projectId: "7", status: "INPROGRESS" })
+    ).resolves.toEqual(parsedProject);
+
+    expect(apiPatchMock).toHaveBeenCalledWith(
+      API_ROUTES.PROJECT.UPDATE_STATUS("7"),
+      { status: "INPROGRESS" }
+    );
+    expect(unwrapSingleApiResponseMock).toHaveBeenCalledWith(responseBody);
+  });
+
+  it("includes repayment_rate in the request body when provided", async () => {
     const responseBody = { data: { id: "7", status: "GRADUATED" } };
     const parsedProject = { id: "7", status: "GRADUATED" };
 
@@ -103,12 +121,16 @@ describe("project.service", () => {
     unwrapSingleApiResponseMock.mockReturnValue(parsedProject);
 
     await expect(
-      updateProjectStatus({ projectId: "7", status: "GRADUATED" })
+      updateProjectStatus({
+        projectId: "7",
+        status: "GRADUATED",
+        repayment_rate: 75,
+      })
     ).resolves.toEqual(parsedProject);
 
     expect(apiPatchMock).toHaveBeenCalledWith(
       API_ROUTES.PROJECT.UPDATE_STATUS("7"),
-      { status: "GRADUATED" }
+      { status: "GRADUATED", repayment_rate: 75 }
     );
     expect(unwrapSingleApiResponseMock).toHaveBeenCalledWith(responseBody);
   });

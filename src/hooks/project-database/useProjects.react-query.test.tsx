@@ -152,12 +152,14 @@ describe("useProjects", () => {
       await result.current.mutateAsync({
         projectId: "3",
         status: "GRADUATED",
+        repayment_rate: 75,
       });
     });
 
     expect(updateProjectStatusMock).toHaveBeenCalledWith({
       projectId: "3",
       status: "GRADUATED",
+      repayment_rate: 75,
     });
     expect(invalidateQueriesSpy).toHaveBeenCalledWith({
       queryKey: projectKeys.lists(),
