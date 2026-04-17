@@ -28,7 +28,7 @@ export function ProjectSelectDropdown({
 
   return (
     <>
-      <label className=" text-gray-600 text-sm font-medium mb-2 block -mt-8">
+      <label className="-mt-8 mb-2 block text-sm font-medium text-slate-600">
         Select Project Proposal to Analyze
       </label>
       <Select
@@ -36,7 +36,7 @@ export function ProjectSelectDropdown({
         onValueChange={(value) => setSelectedProjectId(value)}
         disabled={isLoading}
       >
-        <SelectTrigger className="bg-white w-full shadow-sm border-blue/20 h-auto py-3 [&>span]:w-full [&>span]:min-w-0 [&>span]:overflow-hidden [&>span]:block">
+        <SelectTrigger className="h-auto w-full border-slate-200/90 bg-white py-3 shadow-sm transition-colors duration-200 hover:border-blue-200 [&>span]:block [&>span]:w-full [&>span]:min-w-0 [&>span]:overflow-hidden">
           <SelectValue>
             {selectedProject ? (
               <div className="flex items-center justify-between w-full gap-3 min-w-0">
@@ -61,7 +61,7 @@ export function ProjectSelectDropdown({
                   {selectedProject.overall_confidence !== undefined && (
                     <Badge
                       variant="outline"
-                      className="border-blue-300 bg-blue-50 text-blue-700"
+                      className="border-blue-200 bg-blue-50 text-blue-700"
                     >
                       {Math.round(selectedProject.overall_confidence)}%
                       Confidence
@@ -70,7 +70,7 @@ export function ProjectSelectDropdown({
                   {selectedProject.sector && (
                     <Badge
                       variant="outline"
-                      className="border-purple-300 bg-purple-50 text-purple-700"
+                      className="border-yellow-200 bg-yellow-50 text-yellow-800"
                     >
                       {selectedProject.sector}
                     </Badge>
@@ -86,7 +86,7 @@ export function ProjectSelectDropdown({
             )}
           </SelectValue>
         </SelectTrigger>
-        <SelectContent className="border-blue/20 w-(--radix-select-trigger-width) min-w-max max-w-[95vw]">
+        <SelectContent className="w-(--radix-select-trigger-width) min-w-max max-w-[95vw] border-slate-200/90 bg-white/95 shadow-lg backdrop-blur-sm">
           {projects.length === 0 ? (
             <NoProjectsInDropdown />
           ) : (
@@ -94,7 +94,7 @@ export function ProjectSelectDropdown({
               <SelectItem
                 key={project.id}
                 value={project.id}
-                className="focus:bg-slate-50 focus:text-blue-800 py-3 overflow-hidden"
+                className="overflow-hidden py-3 focus:bg-slate-50 focus:text-blue-800"
               >
                 <div className="flex flex-col xl:flex-row xl:items-center justify-between w-full gap-2 xl:gap-3 min-w-0">
                   <div className="flex flex-col flex-1 min-w-0 overflow-hidden pr-2">
@@ -126,7 +126,7 @@ export function ProjectSelectDropdown({
                     {project.overall_confidence !== undefined && (
                       <Badge
                         variant="outline"
-                        className="border-blue-300 bg-blue-50 text-blue-700 text-xs"
+                        className="border-blue-200 bg-blue-50 text-xs text-blue-700"
                       >
                         {Math.round(project.overall_confidence)}%
                       </Badge>
@@ -134,7 +134,7 @@ export function ProjectSelectDropdown({
                     {project.sector && (
                       <Badge
                         variant="outline"
-                        className="border-purple-300 bg-purple-50 text-purple-700 text-xs"
+                        className="border-yellow-200 bg-yellow-50 text-xs text-yellow-800"
                       >
                         {project.sector}
                       </Badge>

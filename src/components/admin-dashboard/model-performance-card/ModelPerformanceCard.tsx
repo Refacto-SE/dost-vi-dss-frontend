@@ -22,7 +22,7 @@ export function ModelPerformanceCard() {
         <div className="flex items-center justify-between">
           <div>
             <CardTitle className="flex items-center gap-2">
-              <ClockIcon className="w-5 h-5 text-[#0033A0]" />
+              <ClockIcon className="w-5 h-5 text-primary" />
               AI Model Performance
             </CardTitle>
             <CardDescription>

@@ -9,12 +9,12 @@ import {
 
 export function ProjectDatabaseManual() {
   return (
-    <div className="space-y-8 text-gray-800">
+    <div className="space-y-8 text-slate-800">
       <div>
-        <h2 className="text-xl font-semibold text-gray-800 mb-1">
+        <h2 className="mb-1 text-xl font-semibold text-slate-800">
           Projects Database
         </h2>
-        <p className="text-gray-500 leading-relaxed">
+        <p className="leading-relaxed text-slate-600">
           View all evaluated projects, search and filter them, update project
           statuses, view individual results, export project data, and delete
           projects.
@@ -22,12 +22,12 @@ export function ProjectDatabaseManual() {
       </div>
 
       {/* Search Bar */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
-        <div className="bg-gray-50/80 px-5 py-4 border-b flex items-center gap-2">
-          <Search className="w-4 h-4 text-gray-400" />
-          <h3 className="font-semibold text-gray-700 text-sm">Search Bar</h3>
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="flex items-center gap-2 border-b bg-slate-50/80 px-5 py-4">
+          <Search className="h-4 w-4 text-slate-400" />
+          <h3 className="text-sm font-semibold text-slate-700">Search Bar</h3>
         </div>
-        <div className="p-5 text-sm text-gray-600">
+        <div className="p-5 text-sm text-slate-600">
           <p>
             Search by <strong>project title</strong>,{" "}
             <strong>company name</strong>, or <strong>sector</strong> in real
@@ -37,13 +37,13 @@ export function ProjectDatabaseManual() {
       </div>
 
       {/* Status Count Filters */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
-        <div className="bg-gray-50/80 px-5 py-4 border-b">
-          <h3 className="font-semibold text-gray-700 text-sm">
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="border-b bg-slate-50/80 px-5 py-4">
+          <h3 className="text-sm font-semibold text-slate-700">
             Status Count Filters
           </h3>
         </div>
-        <div className="p-5 text-sm text-gray-600 space-y-3">
+        <div className="space-y-3 p-5 text-sm text-slate-600">
           <p>
             Four clickable cards at the top of the list, each showing a count of
             projects in that status:
@@ -76,7 +76,7 @@ export function ProjectDatabaseManual() {
               </div>
             ))}
           </div>
-          <ul className="list-disc list-inside space-y-1 pl-2 text-gray-500 text-xs">
+          <ul className="list-inside list-disc space-y-1 pl-2 text-xs text-slate-500">
             <li>
               Clicking a status card filters the list to only that status.
             </li>
@@ -86,14 +86,14 @@ export function ProjectDatabaseManual() {
       </div>
 
       {/* Export Projects Section */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
-        <div className="bg-gray-50/80 px-5 py-4 border-b flex items-center gap-2">
-          <Download className="w-4 h-4 text-gray-400" />
-          <h3 className="font-semibold text-gray-700 text-sm">
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="flex items-center gap-2 border-b bg-slate-50/80 px-5 py-4">
+          <Download className="h-4 w-4 text-slate-400" />
+          <h3 className="text-sm font-semibold text-slate-700">
             Export Projects
           </h3>
         </div>
-        <div className="p-5 text-sm text-gray-600 space-y-3">
+        <div className="space-y-3 p-5 text-sm text-slate-600">
           <p>
             A date range selector with options: <strong>All</strong>,{" "}
             <strong>3M</strong>, <strong>6M</strong>,<strong> 1Y</strong>,{" "}
@@ -101,14 +101,14 @@ export function ProjectDatabaseManual() {
             match (e.g., &ldquo;10 projects (all dates)&rdquo;).
           </p>
           <div className="flex flex-wrap gap-2 mt-1">
-            <span className="border border-gray-300 rounded px-3 py-1.5 text-xs text-gray-600">
+            <span className="rounded border border-slate-300 px-3 py-1.5 text-xs text-slate-600">
               Export PDF
             </span>
-            <span className="border border-gray-300 rounded px-3 py-1.5 text-xs text-gray-600">
+            <span className="rounded border border-slate-300 px-3 py-1.5 text-xs text-slate-600">
               Export Excel
             </span>
           </div>
-          <ul className="list-disc list-inside space-y-1 pl-2 text-gray-500 text-xs mt-2">
+          <ul className="mt-2 list-inside list-disc space-y-1 pl-2 text-xs text-slate-500">
             <li>
               Exported data includes: title, company, sector, budget, success
               rate, status label, and project status &mdash;{" "}
@@ -131,16 +131,18 @@ export function ProjectDatabaseManual() {
       </div>
 
       {/* Project Cards */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
-        <div className="bg-gray-50/80 px-5 py-4 border-b">
-          <h3 className="font-semibold text-gray-700 text-sm">Project Cards</h3>
-          <p className="text-xs text-gray-400 mt-0.5">
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="border-b bg-slate-50/80 px-5 py-4">
+          <h3 className="text-sm font-semibold text-slate-700">
+            Project Cards
+          </h3>
+          <p className="mt-0.5 text-xs text-slate-400">
             Each evaluated project appears as a card
           </p>
         </div>
-        <div className="p-5 text-sm text-gray-600 space-y-4">
+        <div className="space-y-4 p-5 text-sm text-slate-600">
           <p>Each card displays:</p>
-          <ul className="list-disc list-inside space-y-1.5 pl-2">
+          <ul className="list-inside list-disc space-y-1.5 pl-2">
             <li>Project title and company name</li>
             <li>Sector tag</li>
             <li>Budget</li>
@@ -191,11 +193,11 @@ export function ProjectDatabaseManual() {
       </div>
 
       {/* Project Status Badge */}
-      <div className="border border-gray-200 rounded-xl p-5 bg-white shadow-sm">
-        <h3 className="font-semibold text-gray-800 text-sm mb-3">
+      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h3 className="mb-3 text-sm font-semibold text-slate-800">
           Project Status Badge (Clickable)
         </h3>
-        <p className="text-sm text-gray-600 mb-3">
+        <p className="mb-3 text-sm text-slate-600">
           Clicking the status badge on a card opens a dropdown with these
           options:
         </p>
@@ -204,14 +206,14 @@ export function ProjectDatabaseManual() {
             (status) => (
               <span
                 key={status}
-                className="border border-gray-300 rounded px-3 py-1.5 text-gray-600"
+                className="rounded border border-slate-300 px-3 py-1.5 text-slate-600"
               >
                 {status}
               </span>
             )
           )}
         </div>
-        <p className="text-xs text-gray-500 mt-3">
+        <p className="mt-3 text-xs text-slate-500">
           Selecting a new status updates the database and the card badge
           immediately. The status counts at the top also update.
         </p>
@@ -219,25 +221,25 @@ export function ProjectDatabaseManual() {
 
       {/* Ellipsis Menu + View Details */}
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="border border-gray-200 rounded-xl p-5 bg-white shadow-sm">
-          <h3 className="font-semibold text-gray-800 text-sm mb-2 flex items-center gap-2">
-            <Eye className="w-4 h-4 text-gray-400" />
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-800">
+            <Eye className="h-4 w-4 text-slate-400" />
             View Details
           </h3>
-          <p className="text-sm text-gray-500 leading-relaxed">
+          <p className="text-sm leading-relaxed text-slate-500">
             Navigates to the AI Prediction page showing that project&apos;s
             evaluation results. The project is selected in the shared project
             dropdown.
           </p>
         </div>
-        <div className="border border-gray-200 rounded-xl p-5 bg-white shadow-sm">
-          <h3 className="font-semibold text-gray-800 text-sm mb-2 flex items-center gap-2">
-            <MoreVertical className="w-4 h-4 text-gray-400" />
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-800">
+            <MoreVertical className="h-4 w-4 text-slate-400" />
             Ellipsis Menu (⋮)
           </h3>
-          <ul className="text-sm text-gray-500 space-y-1.5">
+          <ul className="space-y-1.5 text-sm text-slate-500">
             <li className="flex items-center gap-2">
-              <Download className="w-3 h-3 text-gray-400" />{" "}
+              <Download className="h-3 w-3 text-slate-400" />{" "}
               <strong>Export</strong> &mdash; exports that single project as a
               full PDF (includes summary, success rate, factors, AI analysis,
               and all recommendations).

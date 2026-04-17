@@ -126,7 +126,7 @@ export function UserListControls({
             placeholder="Search users by name or email..."
             value={searchQuery}
             onChange={(e) => onSearchQueryChange(e.target.value)}
-            className="h-9 pl-10"
+            className="h-9 border-slate-200/90 bg-white pl-10 shadow-xs"
           />
         </div>
         <UserListFilterDropdown
