@@ -60,9 +60,12 @@ test.describe("Project database status update flow", () => {
     await page.getByRole("option", { name: /graduated/i }).click();
 
     await expect(
-      page.getByRole("heading", { name: "Confirm Classification Change" })
+      page.getByRole("heading", { name: /mark as graduated/i })
     ).toBeVisible();
     await expect(page.getByText('"Solar Dryer Expansion"')).toBeVisible();
+
+    const repaymentRate = "75";
+    await page.getByLabel(/repayment rate/i).fill(repaymentRate);
 
     await page.getByRole("button", { name: "Confirm" }).click();
 
@@ -154,9 +157,12 @@ async function mockProjectStatusUpdateFlow(page: Page, projects: ApiProject[]) {
   await page.route("**/projects/1/status", async (route) => {
     expect(route.request().method()).toBe("PATCH");
 
-    const payload = route.request().postDataJSON() as { status: ProjectStatus };
+    const payload = route.request().postDataJSON() as {
+      status: ProjectStatus;
+      repayment_rate: number;
+    };
 
-    expect(payload).toEqual({ status: "GRADUATED" });
+    expect(payload).toEqual({ status: "GRADUATED", repayment_rate: 75 });
 
     projects[0] = {
       ...projects[0],

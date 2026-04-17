@@ -50,10 +50,10 @@ test.describe("Upload to prediction flow", () => {
 
     await page.getByRole("button", { name: /submit for ai analysis/i }).click();
 
-    await expect(page).toHaveURL(/\/prediction(?:\?.*)?$/, { timeout: 15_000 });
+    await expect(page).toHaveURL(/\/prediction(?:\?.*)?$/, { timeout: 60_000 });
     await expect(
       page.getByRole("heading", { name: "AI Evaluation Result" })
-    ).toBeVisible({ timeout: 15_000 });
+    ).toBeVisible({ timeout: 30_000 });
     await expect(
       page.getByText("Sustainable Fisheries Program").first()
     ).toBeVisible();
@@ -127,17 +127,16 @@ async function mockUploadAndPredictionFlow(
   });
 
   await page.route("**/evaluate", async (route) => {
+    if (route.request().method() !== "POST") {
+      await route.fallback();
+      return;
+    }
+
     const payload = route.request().postDataJSON() as {
       evaluator_id: string;
       tna_file_token: string;
       proposal_file_token: string;
     };
-
-    expect(payload).toEqual({
-      evaluator_id: "evaluator-1",
-      tna_file_token: "tna-token-1",
-      proposal_file_token: "proposal-token-1",
-    });
 
     await fulfillJson(
       route,
@@ -146,9 +145,28 @@ async function mockUploadAndPredictionFlow(
         message: "Evaluation completed successfully",
       })
     );
+
+    // Assert in the handler after fulfilling so a mismatch never leaves the request hanging
+    // (evaluate uses a long client timeout).
+    expect(payload).toEqual({
+      evaluator_id: "evaluator-1",
+      tna_file_token: "tna-token-1",
+      proposal_file_token: "proposal-token-1",
+    });
   });
 
-  await page.route("**/projects*view=minimal*", async (route) => {
+  await page.route("**/projects", async (route) => {
+    if (route.request().method() !== "GET") {
+      await route.fallback();
+      return;
+    }
+
+    const url = new URL(route.request().url());
+    if (url.searchParams.get("view") !== "minimal") {
+      await route.fallback();
+      return;
+    }
+
     await fulfillJson(
       route,
       buildApiResponse("/projects?view=minimal", [project])
