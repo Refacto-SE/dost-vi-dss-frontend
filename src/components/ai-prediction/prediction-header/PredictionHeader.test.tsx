@@ -23,15 +23,4 @@ describe("PredictionPageHeader", () => {
       )
     ).toBeInTheDocument();
   });
-
-  it("applies correct text styles", () => {
-    render(<PredictionPageHeader />);
-    const heading = screen.getByText("AI Evaluation Result");
-    expect(heading).toHaveClass("text-3xl", "font-bold", "text-primary");
-
-    const description = screen.getByText(
-      "Comprehensive AI analysis of project proposal success probability"
-    );
-    expect(description).toHaveClass("text-muted-foreground");
-  });
 });

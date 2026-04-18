@@ -148,7 +148,6 @@ export function Settings() {
       >
         <TabsList
           className={`grid w-full ${isAdmin ? "grid-cols-3" : "grid-cols-2"} border border-slate-200/80 bg-white/80 p-1 shadow-sm backdrop-blur-sm`}
-          className={`grid w-full ${isAdmin ? "grid-cols-3" : "grid-cols-2"} border border-slate-200/80 bg-white/80 p-1 shadow-sm backdrop-blur-sm`}
         >
           {isAdmin && (
             <TabsTrigger

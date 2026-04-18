@@ -6,9 +6,9 @@ import { ProductTourProps } from "@/types/product-tour";
 
 let lastProductTourProps: ProductTourProps | undefined;
 
-vi.mock("@/components/product-tour/ProductTour", () => ({
+vi.mock("@/components/product-tour", () => ({
   ProductTour: (props: ProductTourProps) => {
-    lastProductTourProps = props; // capture props here
+    lastProductTourProps = props;
     return <div data-testid="product-tour" />;
   },
 }));
@@ -30,6 +30,7 @@ describe("SettingsTour", () => {
         onStepChange={vi.fn()}
         storageKey={SETTINGS_TOUR_STORAGE_KEY}
         setActiveTab={setActiveTab}
+        isAdmin={true} // 👈 ensure admin mode
       />
     );
 

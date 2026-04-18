@@ -22,7 +22,6 @@ export function SuccessRate({
       <Card className="h-full">
         <CardContent>
           <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center justify-between gap-4">
             <div>
               <p className="text-sm text-muted-foreground">
                 {selectedSector === "All Sectors"
@@ -50,7 +49,6 @@ export function SuccessRate({
                   <p className="text-sm font-semibold tracking-tight text-slate-700">
                     No success data yet
                   </p>
-                </div>
                 </div>
               )}
             </div>

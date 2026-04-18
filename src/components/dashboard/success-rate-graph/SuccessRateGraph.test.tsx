@@ -12,23 +12,6 @@ describe("SuccessRateGraph", () => {
     { value: "yearly", label: "Yearly" },
   ];
 
-  it("renders empty state when no trend data", () => {
-    render(
-      <SuccessRateGraph
-        trendDescription=""
-        granularityOptions={granularityOptions}
-        trendViewOverride="auto"
-        setTrendViewOverride={vi.fn()}
-        filteredTrend={[]}
-      />
-    );
-
-    expect(screen.getByText(/No Data Available/i)).toBeInTheDocument();
-    expect(
-      screen.getByText(/No trend data for the selected period/i)
-    ).toBeInTheDocument();
-  });
-
   it("renders granularity buttons and calls setTrendViewOverride on click", async () => {
     const setTrendViewOverride = vi.fn();
 

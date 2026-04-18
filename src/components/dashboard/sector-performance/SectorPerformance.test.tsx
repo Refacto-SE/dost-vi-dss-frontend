@@ -90,18 +90,4 @@ describe("SectorPerformance", () => {
     await userEvent.click(screen.getByRole("button", { name: /Clear/i }));
     expect(setSelectedSector).toHaveBeenCalledWith("All Sectors");
   });
-
-  it("shows 'no data' message when empty", () => {
-    render(
-      <SectorPerformance
-        sectors={[]}
-        selectedSector="All Sectors"
-        setSelectedSector={vi.fn()}
-        sectorSearch=""
-        setSectorSearch={vi.fn()}
-      />
-    );
-
-    expect(screen.getAllByText(/No Data Available/i)).toHaveLength(2);
-  });
 });

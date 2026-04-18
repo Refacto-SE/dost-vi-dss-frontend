@@ -11,7 +11,6 @@ import { useProjectSelection } from "@/stores";
 import { DashboardData, StatusBadgeVariant } from "@/types/dashboard";
 import { ClipboardList } from "lucide-react";
 import { getStatusBadgeClass } from "@/utils/prediction";
-import { getStatusBadgeClass } from "@/utils/prediction";
 
 interface RecentEvalProps {
   evaluationList: DashboardData[];

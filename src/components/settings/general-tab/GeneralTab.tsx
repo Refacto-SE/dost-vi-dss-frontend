@@ -120,11 +120,9 @@ export function GeneralTab({
                 aria-label="Edit threshold settings"
               >
                 <Edit className="h-5 w-5" />
-                <Edit className="h-5 w-5" />
               </Button>
             </CardHeader>
             <CardContent className="pt-0">
-              <p className="mb-4 text-sm text-slate-600">
               <p className="mb-4 text-sm text-slate-600">
                 Configure threshold values used to classify project success
                 rates.
@@ -168,9 +166,7 @@ export function GeneralTab({
                   type="button"
                   onClick={handleCancelEdit}
                   className="cursor-pointer border border-slate-200 bg-slate-100 text-slate-800 hover:bg-slate-200"
-                  className="cursor-pointer border border-slate-200 bg-slate-100 text-slate-800 hover:bg-slate-200"
                 >
-                  <X className="h-4 w-4" />
                   <X className="h-4 w-4" />
                   Cancel
                 </Button>
@@ -181,9 +177,7 @@ export function GeneralTab({
                 >
                   {isSavingThresholds ? (
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   ) : (
-                    <Save className="mr-2 h-4 w-4" />
                     <Save className="mr-2 h-4 w-4" />
                   )}
                   Save Threshold Settings

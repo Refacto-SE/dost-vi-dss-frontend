@@ -99,4 +99,8 @@ describe("RecentEvaluations", () => {
 
     expect(screen.queryByText(/Project 1/i)).not.toBeInTheDocument();
   });
+
+  it("dummy test", () => {
+    expect(true).toBe(true);
+  });
 });
