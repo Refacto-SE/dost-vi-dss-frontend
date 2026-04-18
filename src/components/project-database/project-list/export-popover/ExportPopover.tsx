@@ -132,7 +132,6 @@ export function ExportPopover({
           data-tour="project-database-export"
         >
           <Download className="h-4 w-4" />
-          <Download className="h-4 w-4" />
           Export
           {selectedRange !== "all" && (
             <span className="absolute top-0 right-0 -mt-1 -mr-1 flex h-3 w-3">
@@ -145,7 +144,6 @@ export function ExportPopover({
       <PopoverContent
         data-project-db-tour="export-popover-panel"
         className="relative w-[340px] rounded-2xl border border-slate-200/80 bg-white/95 p-0 shadow-xl backdrop-blur-sm"
-        className="relative w-[340px] rounded-2xl border border-slate-200/80 bg-white/95 p-0 shadow-xl backdrop-blur-sm"
         align="end"
         side="bottom"
         sideOffset={4}
@@ -153,16 +151,13 @@ export function ExportPopover({
       >
         <div className="flex items-center justify-between p-4 pb-2">
           <h4 className="text-[16px] font-semibold tracking-tight text-slate-900">
-          <h4 className="text-[16px] font-semibold tracking-tight text-slate-900">
             Export Projects
           </h4>
           <button
             type="button"
             onClick={() => setIsOpen(false)}
             className="cursor-pointer rounded-full p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
-            className="cursor-pointer rounded-full p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
           >
-            <X className="h-4 w-4" />
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -176,7 +171,6 @@ export function ExportPopover({
           </div>
 
           <div className="flex flex-wrap gap-2">
-          <div className="flex flex-wrap gap-2">
             {rangeOptions.map((option) => {
               const isSelected = selectedRange === option.value;
               return (
@@ -184,14 +178,12 @@ export function ExportPopover({
                   key={option.value}
                   onClick={() => setSelectedRange(option.value)}
                   className={`flex items-center justify-center gap-1 rounded-lg border px-3.5 py-2 text-[13px] font-medium transition-all cursor-pointer
-                  className={`flex items-center justify-center gap-1 rounded-lg border px-3.5 py-2 text-[13px] font-medium transition-all cursor-pointer
                     ${
                       isSelected
                         ? "border-[#0033A0] bg-[#0033A0] text-white shadow-sm"
                         : "border-slate-200 bg-white text-slate-600 hover:border-[#0033A0]/20 hover:bg-[#0033A0]/5 hover:text-[#0033A0]"
                     }`}
                 >
-                  {isSelected && <Check className="h-3 w-3 stroke-3" />}
                   {isSelected && <Check className="h-3 w-3 stroke-3" />}
                   {option.label}
                 </button>
@@ -238,7 +230,6 @@ export function ExportPopover({
           <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             <Button
               className={`h-10 gap-1.5 rounded-lg border px-3 text-[13px] font-semibold transition-all cursor-pointer disabled:cursor-not-allowed ${
-              className={`h-10 gap-1.5 rounded-lg border px-3 text-[13px] font-semibold transition-all cursor-pointer disabled:cursor-not-allowed ${
                 areButtonsDisabled
                   ? "border-slate-200 bg-[#0033A0]/8 text-[#0033A0]/45 opacity-100"
                   : "border-slate-200 bg-[#0033A0]/10 text-[#0033A0] shadow-sm hover:bg-[#0033A0]/15"
@@ -249,19 +240,16 @@ export function ExportPopover({
               {isExportingPdf ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  <Loader2 className="h-4 w-4 animate-spin" />
                   Exporting...
                 </>
               ) : (
                 <>
-                  <FileText className="h-4 w-4" />
                   <FileText className="h-4 w-4" />
                   Export PDF
                 </>
               )}
             </Button>
             <Button
-              className={`h-10 gap-1.5 rounded-lg border px-3 text-[13px] font-semibold transition-all cursor-pointer disabled:cursor-not-allowed ${
               className={`h-10 gap-1.5 rounded-lg border px-3 text-[13px] font-semibold transition-all cursor-pointer disabled:cursor-not-allowed ${
                 areButtonsDisabled
                   ? "border-slate-200 bg-[#FCD116]/15 text-[#8A6A00]/45 opacity-100"
@@ -273,12 +261,10 @@ export function ExportPopover({
               {isExportingExcel ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  <Loader2 className="h-4 w-4 animate-spin" />
                   Exporting...
                 </>
               ) : (
                 <>
-                  <FileSpreadsheet className="h-4 w-4" />
                   <FileSpreadsheet className="h-4 w-4" />
                   Export Excel
                 </>

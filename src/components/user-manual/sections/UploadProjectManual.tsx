@@ -9,13 +9,10 @@ import {
 export function UploadProjectManual() {
   return (
     <div className="space-y-8 text-slate-800">
-    <div className="space-y-8 text-slate-800">
       <div>
-        <h2 className="mb-1 text-xl font-semibold text-slate-800">
         <h2 className="mb-1 text-xl font-semibold text-slate-800">
           Upload Proposal
         </h2>
-        <p className="leading-relaxed text-slate-600">
         <p className="leading-relaxed text-slate-600">
           This page allows you to upload the two required documents for a new
           project evaluation. Both files must be present and valid before
@@ -29,32 +26,24 @@ export function UploadProjectManual() {
           <FileText className="h-4 w-4 text-[#0033A0]" />
           <div>
             <h3 className="text-sm font-semibold text-slate-700">
-            <h3 className="text-sm font-semibold text-slate-700">
               Required Documents
             </h3>
-            <p className="mt-0.5 text-xs text-slate-400">
             <p className="mt-0.5 text-xs text-slate-400">
               Upload both files to start AI evaluation
             </p>
           </div>
         </div>
         <div className="space-y-5 p-5 text-sm text-slate-600">
-        <div className="space-y-5 p-5 text-sm text-slate-600">
           {/* File 1 */}
           <div>
             <p className="mb-2 font-medium text-slate-800">
-            <p className="mb-2 font-medium text-slate-800">
               1. Project Proposal{" "}
-              <span className="font-normal text-slate-400">(PDF / DOCX)</span>
               <span className="font-normal text-slate-400">(PDF / DOCX)</span>
             </p>
             <div className="flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-slate-200 bg-slate-50 py-6 text-slate-400">
               <UploadCloud className="h-8 w-8" />
-            <div className="flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-slate-200 bg-slate-50 py-6 text-slate-400">
-              <UploadCloud className="h-8 w-8" />
               <span className="text-sm">Choose File</span>
             </div>
-            <p className="mt-2 text-slate-500">
             <p className="mt-2 text-slate-500">
               The official SETUP project proposal document. This is parsed by
               the AI engine to extract project details, financial data, and
@@ -64,18 +53,13 @@ export function UploadProjectManual() {
           {/* File 2 */}
           <div>
             <p className="mb-2 font-medium text-slate-800">
-            <p className="mb-2 font-medium text-slate-800">
               2. TNA Report{" "}
-              <span className="font-normal text-slate-400">(PDF / DOCX)</span>
               <span className="font-normal text-slate-400">(PDF / DOCX)</span>
             </p>
             <div className="flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-slate-200 bg-slate-50 py-6 text-slate-400">
               <UploadCloud className="h-8 w-8" />
-            <div className="flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-slate-200 bg-slate-50 py-6 text-slate-400">
-              <UploadCloud className="h-8 w-8" />
               <span className="text-sm">Choose File</span>
             </div>
-            <p className="mt-2 text-slate-500">
             <p className="mt-2 text-slate-500">
               The Technology Needs Assessment (TNA) report. This supplements the
               proposal and helps the AI evaluate market and technical
@@ -109,11 +93,8 @@ export function UploadProjectManual() {
       {/* Submission Flow */}
       <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <h3 className="mb-3 text-sm font-semibold text-slate-800">
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h3 className="mb-3 text-sm font-semibold text-slate-800">
           Submission Flow
         </h3>
-        <p className="mb-4 text-sm leading-relaxed text-slate-500">
         <p className="mb-4 text-sm leading-relaxed text-slate-500">
           Once both files are selected and valid, click the{" "}
           <strong className="text-[#0033A0]">Submit for AI Analysis</strong>{" "}
@@ -130,7 +111,6 @@ export function UploadProjectManual() {
                 files&hellip;
               </p>
               <p className="text-xs text-slate-500">
-              <p className="text-xs text-slate-500">
                 Files are sent to the backend.
               </p>
             </div>
@@ -145,13 +125,11 @@ export function UploadProjectManual() {
                 project&hellip;
               </p>
               <p className="text-xs text-slate-500">
-              <p className="text-xs text-slate-500">
                 The backend sends the files to the ML service for evaluation.
               </p>
             </div>
           </div>
         </div>
-        <p className="mt-4 text-sm text-slate-500">
         <p className="mt-4 text-sm text-slate-500">
           When evaluation is complete you are{" "}
           <strong>automatically navigated to the AI Prediction page</strong>{" "}

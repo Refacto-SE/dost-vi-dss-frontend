@@ -84,10 +84,8 @@ export function ProjectList({
   if (isLoading) {
     return (
       <Card className="max-w-5xl mx-auto border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
-      <Card className="max-w-5xl mx-auto border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle className="text-lg font-semibold tracking-tight text-primary">
             <CardTitle className="text-lg font-semibold tracking-tight text-primary">
               Project Proposals
             </CardTitle>
@@ -120,10 +118,8 @@ export function ProjectList({
 
   return (
     <Card className="max-w-5xl mx-auto border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
-    <Card className="max-w-5xl mx-auto border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle className="text-lg font-semibold tracking-tight text-primary">
           <CardTitle className="text-lg font-semibold tracking-tight text-primary">
             Project Proposals
           </CardTitle>

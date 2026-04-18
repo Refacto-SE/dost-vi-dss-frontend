@@ -5,7 +5,6 @@ import { useAuth } from "@/contexts/auth.context";
 import { MANUAL_SECTIONS } from "./constants";
 import { AuthLoadingScreen } from "@/components/auth/AuthLoadingScreen";
 import { BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
-import { BookOpen, ChevronLeft, ChevronRight } from "lucide-react";
 import { DashboardManual } from "./sections/DashboardManual";
 import { UploadProjectManual } from "./sections/UploadProjectManual";
 import { ProjectDatabaseManual } from "./sections/ProjectDatabaseManual";
@@ -23,18 +22,12 @@ export function UserManual() {
 
   const visibleSections = MANUAL_SECTIONS.filter((section) =>
     user ? section.allowedRoles.includes(user.role) : false
-    user ? section.allowedRoles.includes(user.role) : false
   );
 
   const isCurrentVisible = visibleSections.some(
     (sec) => sec.id === activeSectionId
   );
-  const displayedSectionId = isCurrentVisible
-    ? activeSectionId
-    : (visibleSections[0]?.id ?? "");
 
-  if (!ready || !user) {
-    return <AuthLoadingScreen />;
   const displayedSectionId = isCurrentVisible
     ? activeSectionId
     : (visibleSections[0]?.id ?? "");
@@ -45,7 +38,6 @@ export function UserManual() {
 
   const currentIndex = visibleSections.findIndex(
     (sec) => sec.id === displayedSectionId
-    (sec) => sec.id === displayedSectionId
   );
   const prevSection =
     currentIndex > 0 ? visibleSections[currentIndex - 1] : null;
@@ -55,7 +47,6 @@ export function UserManual() {
       : null;
 
   const renderActiveSection = () => {
-    switch (displayedSectionId) {
     switch (displayedSectionId) {
       case "getting-started":
         return <GettingStartedManual />;
@@ -123,21 +114,15 @@ export function UserManual() {
 
       <div className="flex flex-1 flex-col items-center">
         <div className="w-full max-w-5xl rounded-2xl border border-slate-200/80 bg-white/90 p-6 shadow-sm backdrop-blur-sm">
-      <div className="flex flex-1 flex-col items-center">
-        <div className="w-full max-w-5xl rounded-2xl border border-slate-200/80 bg-white/90 p-6 shadow-sm backdrop-blur-sm">
           {renderActiveSection()}
         </div>
 
-        <div className="mt-8 flex w-full max-w-5xl items-center justify-between border-t border-slate-200 pt-6">
         <div className="mt-8 flex w-full max-w-5xl items-center justify-between border-t border-slate-200 pt-6">
           {prevSection ? (
             <button
               onClick={() => setActiveSectionId(prevSection.id)}
               className="group flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-slate-50"
-              className="group flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-slate-50"
             >
-              <ChevronLeft className="h-4 w-4 text-slate-500" />
-              <span className="font-medium">{prevSection.title}</span>
               <ChevronLeft className="h-4 w-4 text-slate-500" />
               <span className="font-medium">{prevSection.title}</span>
             </button>
@@ -148,10 +133,6 @@ export function UserManual() {
           {nextSection ? (
             <button
               onClick={() => setActiveSectionId(nextSection.id)}
-              className="group flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-slate-50"
-            >
-              <span className="font-medium">{nextSection.title}</span>
-              <ChevronRight className="h-4 w-4 text-slate-500" />
               className="group flex cursor-pointer items-center gap-2 rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-600 transition-colors hover:bg-slate-50"
             >
               <span className="font-medium">{nextSection.title}</span>
