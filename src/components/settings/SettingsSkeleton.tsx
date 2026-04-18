@@ -12,18 +12,6 @@ import {
   TabsContent,
   Separator,
 } from "../ui";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardContent,
-  Skeleton,
-  Tabs,
-  TabsList,
-  TabsTrigger,
-  TabsContent,
-  Separator,
-} from "../ui";
 import { SettingsHeader } from "./settings-header";
 
 export function SettingsSkeleton() {
@@ -40,7 +28,6 @@ export function SettingsSkeleton() {
         className="space-y-6"
       >
         <TabsList
-          className={`grid w-full ${isAdmin ? "grid-cols-3" : "grid-cols-2"} border border-slate-200/80 bg-white/80 p-1 shadow-sm backdrop-blur-sm`}
           className={`grid w-full ${isAdmin ? "grid-cols-3" : "grid-cols-2"} border border-slate-200/80 bg-white/80 p-1 shadow-sm backdrop-blur-sm`}
         >
           {isAdmin && (
@@ -132,8 +119,6 @@ export function SettingsSkeleton() {
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 <div className="space-y-5">
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <div className="space-y-5">
                   <div className="space-y-2">
                     <Skeleton className="h-5 w-32 rounded" />
                     <Skeleton className="h-10 w-full rounded" />
@@ -146,7 +131,6 @@ export function SettingsSkeleton() {
                     <Skeleton className="h-10 w-full rounded" />
                   </div>
                 </div>
-                <div className="space-y-5">
                 <div className="space-y-5">
                   <div className="space-y-2">
                     <Skeleton className="h-5 w-28 rounded" />
@@ -174,7 +158,6 @@ export function SettingsSkeleton() {
 
         {/* Security */}
         <TabsContent value="security" className="space-y-6">
-          <Card className="min-h-100 border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
           <Card className="min-h-100 border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
             <div className="flex justify-between gap-6">
               <div className="w-1/2">
