@@ -63,13 +63,16 @@ export function UserListSortDropdown({
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"
-          className="h-9 cursor-pointer gap-2"
+          className="h-10 min-h-10 w-full max-w-full min-w-0 cursor-pointer justify-between gap-2 sm:h-9 sm:min-h-9 sm:w-auto sm:justify-center"
           data-tour="sort-users"
+          title={selectedSortLabel}
         >
-          <ArrowUpDown className="h-4 w-4" />
-          <span className="text-muted-foreground">Sort:</span>
-          <span>{selectedSortLabel}</span>
-          <ChevronDown className="h-4 w-4 text-muted-foreground" />
+          <ArrowUpDown className="h-4 w-4 shrink-0" />
+          <span className="shrink-0 text-muted-foreground">Sort:</span>
+          <span className="min-w-0 flex-1 truncate text-left sm:flex-initial">
+            {selectedSortLabel}
+          </span>
+          <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className={cn("w-56", sortContentZ)}>

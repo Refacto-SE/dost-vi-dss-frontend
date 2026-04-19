@@ -49,15 +49,15 @@ export function UserStatsCards({
   ] as const;
 
   return (
-    <Card className="overflow-hidden">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x">
+    <Card className="min-w-0 overflow-hidden border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
+      <div className="grid min-w-0 grid-cols-1 divide-y sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:grid-cols-4">
         {stats.map((stat) => {
           const Icon = stat.icon;
 
           return (
             <div
               key={stat.key}
-              className="flex items-center gap-3 px-2 py-1 lg:px-5 lg:py-2"
+              className="flex min-w-0 items-center gap-3 px-2 py-1 lg:px-5 lg:py-2"
             >
               <div
                 className={[

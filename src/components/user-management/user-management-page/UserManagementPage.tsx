@@ -43,13 +43,13 @@ export function UserManagement() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
-      <div className="flex items-center justify-between mt-7">
-        <div>
-          <h1 className="text-3xl font-bold text-primary">User Management</h1>
-          <p className="text-muted-foreground">
-            Manage system users and permissions
-          </p>
+    <div className="mx-auto w-full min-w-0 max-w-5xl space-y-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-3xl font-semibold tracking-tight text-primary">
+            User Management
+          </h1>
+          <p className="text-slate-600">Manage system users and permissions</p>
         </div>
         <AddUserDialog
           open={isAddUserOpen}
