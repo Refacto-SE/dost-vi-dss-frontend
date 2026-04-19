@@ -17,7 +17,7 @@ import { AssessmentButtons, AssessmentReasons } from "./assessment-card-items";
 import { useState } from "react";
 import { CollapsibleAssessmentHeader } from "./CollapsibleAssessmentHeader";
 import { toast } from "sonner";
-import { ContributingFactor, ProjectProposal } from "@/types/prediction";
+import { ContributingFactor } from "@/types/prediction";
 import { useAuth } from "@/contexts/auth.context";
 import { useSubmitEvaluationFeedback } from "@/hooks/prediction-feedback";
 import {
@@ -36,14 +36,12 @@ import { type FeedbackStateInfo } from "@/types/evaluation";
 
 interface AssessmentCardProps {
   projectId: string;
-  proposal: ProjectProposal;
   contributingFactors: ContributingFactor[];
   feedbackState?: FeedbackStateInfo | null;
 }
 
 export function AssessmentCard({
   projectId,
-  proposal: _proposal,
   contributingFactors,
   feedbackState,
 }: AssessmentCardProps) {

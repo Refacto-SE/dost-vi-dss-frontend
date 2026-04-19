@@ -132,7 +132,6 @@ export function PredictionPage() {
               <AnalysisSummary aiAnalysis={aiAnalysis} />
               <EvaluatorFeedbackCard
                 projectId={selectedProject.id}
-                proposal={selectedProject}
                 contributingFactors={contributingFactors}
                 feedbackState={evaluationResponse?.data.feedback_state}
               />
