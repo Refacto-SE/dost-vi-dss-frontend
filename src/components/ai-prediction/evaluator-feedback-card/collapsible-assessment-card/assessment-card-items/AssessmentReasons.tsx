@@ -18,23 +18,6 @@ export function AssessmentReasons({
   disabled = false,
   onLabelChange,
 }: AssessmentReasonsProps) {
-  const initialScores: Record<string, "low" | "medium" | "high"> =
-    Object.fromEntries(
-      contributingFactors.map((cf) => [
-        cf.factor,
-        cf.success_label
-          ? (cf.success_label.toLowerCase() as "low" | "medium" | "high")
-          : "medium",
-      ])
-    );
-
-  const [scores, setScores] =
-    useState<Record<string, "low" | "medium" | "high">>(initialScores);
-
-  const handleChange = (factor: string, level: "low" | "medium" | "high") => {
-    setScores((prev) => ({ ...prev, [factor]: level }));
-  };
-
   return (
     <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-white">
       {FEEDBACK_ASPECTS.map((aspect, idx) => (
