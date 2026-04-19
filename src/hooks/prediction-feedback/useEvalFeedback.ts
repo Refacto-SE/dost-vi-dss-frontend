@@ -1,16 +1,19 @@
-// import { useQuery } from "@tanstack/react-query";
-// import { fetchEvaluation} from "@/services/prediction_feedback.service";
-// import { ContributingFactor } from "@/types/prediction";
+"use client";
 
-// PATCH
-// export function usePatchFeedbackResults() {
-//   const queryClient = useQueryClient();
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { submitEvaluationFeedback } from "@/services/evaluation.service";
+import type { EvaluationFeedbackRequest } from "@/types/evaluation";
 
-//   return useMutation({
-//     mutationFn: patchEvalFeedback,
-//     onSuccess: () => {
-//       queryClient.invalidateQueries({ queryKey: ["settingsProfile"] });
-//       queryClient.invalidateQueries({ queryKey: userKeys.lists() });
-//     },
-//   });
-// }
+export function useSubmitEvaluationFeedback(projectId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (payload: EvaluationFeedbackRequest) =>
+      submitEvaluationFeedback(projectId, payload),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: ["evaluation", projectId],
+      });
+    },
+  });
+}

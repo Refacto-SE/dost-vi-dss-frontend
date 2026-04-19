@@ -13,6 +13,9 @@ export const API_ROUTES = {
     EVALUATE: "/evaluate",
     GET_EVALUATION: (projectId: string) => `/evaluation/${projectId}`,
   },
+  FEEDBACK: {
+    SUBMIT: (projectId: string) => `/evaluation/${projectId}/feedback`,
+  },
   RECOMMENDATION: {
     UPDATE: (id: string) => `/recommendations/${id}`,
     REPLACE_ACTION_ITEMS: (id: string) => `/recommendations/${id}/action-items`,

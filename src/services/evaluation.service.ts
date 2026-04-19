@@ -6,6 +6,8 @@ import {
   EvaluateResponse,
   ProjectsListResponse,
   EvaluationDetailsResponse,
+  EvaluationFeedbackRequest,
+  EvaluationFeedbackResponse,
   UpdateRecommendationRequest,
   UpdateRecommendationResponse,
   ReplaceRecommendationActionItemsRequest,
@@ -80,6 +82,24 @@ export async function fetchEvaluationDetails(
 ): Promise<EvaluationDetailsResponse> {
   const response = await api.get<EvaluationDetailsResponse>(
     API_ROUTES.EVALUATION.GET_EVALUATION(projectId)
+  );
+
+  return response.data;
+}
+
+/**
+ * Submit evaluator feedback for a project evaluation
+ * @param projectId - Project ID
+ * @param payload - Feedback payload with evaluation ID and aspect labels
+ * @returns Success message and project ID
+ */
+export async function submitEvaluationFeedback(
+  projectId: string,
+  payload: EvaluationFeedbackRequest
+): Promise<EvaluationFeedbackResponse> {
+  const response = await api.post<EvaluationFeedbackResponse>(
+    API_ROUTES.FEEDBACK.SUBMIT(projectId),
+    payload
   );
 
   return response.data;
