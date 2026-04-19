@@ -42,13 +42,13 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
 
   return (
     <ProjectDatabaseTourProvider tourEnabled={showProjectDatabaseTour}>
-      <div className="mx-auto max-w-7xl space-y-6">
+      <div className="mx-auto min-w-0 max-w-7xl space-y-6 px-3 sm:px-4 lg:px-6">
         <div className="text-center">
-          <div className="mb-2 flex items-center justify-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
+          <div className="mb-2 flex flex-wrap items-center justify-center gap-2">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
               <Database className="h-5 w-5 text-primary" />
             </div>
-            <h1 className="text-3xl font-semibold tracking-tight text-primary">
+            <h1 className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
               Projects Database
             </h1>
           </div>
