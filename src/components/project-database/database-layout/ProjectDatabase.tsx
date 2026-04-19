@@ -1,6 +1,5 @@
 "use client";
 
-import { Database } from "lucide-react";
 import type { SimpleDatabasePageProps } from "@/types/project-database/project.type";
 import { SearchCard } from "@/components/project-database/search-project";
 import { SummaryCards } from "@/components/project-database/summary-cards";
@@ -8,6 +7,7 @@ import { ProjectList } from "@/components/project-database/project-list/list";
 import { useSimpleDatabasePage } from "@/hooks/project-database/useSimpleDatabasePage";
 import { ProjectDatabaseTourProvider } from "@/components/project-database/project-database-tour";
 import { RepaymentRateStatusDialog } from "@/components/project-database/repayment-rate-status-dialog";
+import { ProjectDatabaseHeader } from "@/components/project-database/database-layout/ProjectDatabaseHeader";
 
 export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const {
@@ -43,19 +43,7 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   return (
     <ProjectDatabaseTourProvider tourEnabled={showProjectDatabaseTour}>
       <div className="max-w-7xl mx-auto space-y-6">
-        <div className="text-center">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
-              <Database className="h-5 w-5 text-primary" />
-            </div>
-            <h1 className="text-3xl font-semibold tracking-tight text-primary">
-              Projects Database
-            </h1>
-          </div>
-          <p className="text-slate-600">
-            View and manage all project proposals with their evaluation status
-          </p>
-        </div>
+        <ProjectDatabaseHeader />
 
         <SearchCard
           searchTerm={searchTerm}
