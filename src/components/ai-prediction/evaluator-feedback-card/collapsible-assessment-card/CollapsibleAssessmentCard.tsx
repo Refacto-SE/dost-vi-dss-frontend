@@ -1,118 +1,283 @@
-import { Button, CardContent, Label } from "@/components/ui";
+import {
+  Alert,
+  AlertDescription,
+  CardContent,
+  Label,
+  Card,
+} from "@/components/ui";
 import { Collapsible, CollapsibleContent } from "@radix-ui/react-collapsible";
-import { Info, ThumbsUp, ThumbsDown } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle,
+  Info,
+  ThumbsDown,
+  ThumbsUp,
+} from "lucide-react";
 import { AssessmentButtons, AssessmentReasons } from "./assessment-card-items";
 import { useState } from "react";
 import { CollapsibleAssessmentHeader } from "./CollapsibleAssessmentHeader";
 import { toast } from "sonner";
 import { ContributingFactor, ProjectProposal } from "@/types/prediction";
+import { useAuth } from "@/contexts/auth.context";
+import { useSubmitEvaluationFeedback } from "@/hooks/prediction-feedback";
+import {
+  buildAlreadySubmittedFeedbackState,
+  buildEvaluationFeedbackPayload,
+  createSelectedLabelsFromFactors,
+  FeedbackStatus,
+  getFeedbackStatusFromState,
+  getFeedbackSubmitErrorMessage,
+  isFeedbackFormComplete,
+  type SelectedFeedbackLabels,
+} from "../evaluatorFeedback.helpers";
+import { getErrorStatusCode } from "@/lib/errors";
+import { type SuccessLabel } from "@/utils/classification";
+import { type FeedbackStateInfo } from "@/types/evaluation";
 
 interface AssessmentCardProps {
+  projectId: string;
   proposal: ProjectProposal;
   contributingFactors: ContributingFactor[];
+  feedbackState?: FeedbackStateInfo | null;
 }
 
 export function AssessmentCard({
-  proposal,
+  projectId,
+  proposal: _proposal,
   contributingFactors,
+  feedbackState,
 }: AssessmentCardProps) {
+  const { user } = useAuth();
   const [feedbackOpen, setFeedbackOpen] = useState(false);
-  const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
-  const [feedbackChoice, setFeedbackChoice] = useState<
+  const [localFeedbackStatus, setLocalFeedbackStatus] =
+    useState<FeedbackStatus>("idle");
+  const [localFeedbackState, setLocalFeedbackState] =
+    useState<FeedbackStateInfo | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [feedbackIntent, setFeedbackIntent] = useState<
     "agree" | "disagree" | null
   >(null);
+  const [selectedLabels, setSelectedLabels] = useState<SelectedFeedbackLabels>(
+    () => createSelectedLabelsFromFactors(contributingFactors)
+  );
 
-  const handleAgree = () => {
-    setFeedbackChoice("agree");
-    toast.success(
-      "Feedback recorded! Thank you for confirming the AI prediction."
-    );
-    setFeedbackSubmitted(true);
-    setTimeout(() => {
+  const submitFeedbackMutation = useSubmitEvaluationFeedback(projectId);
+  const canSubmitFeedback =
+    user?.role === "ADMIN" || user?.role === "EVALUATOR";
+
+  const effectiveFeedbackState = localFeedbackState ?? feedbackState;
+  const effectiveServerStatus = getFeedbackStatusFromState(
+    effectiveFeedbackState
+  );
+
+  const feedbackStatus: FeedbackStatus =
+    effectiveServerStatus !== "idle"
+      ? effectiveServerStatus
+      : localFeedbackStatus;
+
+  if (!canSubmitFeedback) {
+    return null;
+  }
+
+  const isLocked = feedbackStatus !== "idle";
+  const showDetailedForm = feedbackIntent === "disagree";
+  const isSubmitDisabled =
+    submitFeedbackMutation.isPending ||
+    isLocked ||
+    (showDetailedForm && !isFeedbackFormComplete(selectedLabels));
+
+  const handleLabelChange = (
+    field: keyof SelectedFeedbackLabels,
+    label: SuccessLabel
+  ) => {
+    setSubmitError(null);
+    setSelectedLabels((current) => ({
+      ...current,
+      [field]: label,
+    }));
+  };
+
+  const handleFeedbackIntent = async (intent: "agree" | "disagree") => {
+    setSubmitError(null);
+    setFeedbackIntent(intent);
+
+    if (intent === "agree") {
+      await handleFeedbackSubmit();
+    }
+  };
+
+  const handleFeedbackSubmit = async () => {
+    setSubmitError(null);
+
+    if (isLocked) {
+      return;
+    }
+
+    if (
+      feedbackIntent === "disagree" &&
+      !isFeedbackFormComplete(selectedLabels)
+    ) {
+      setSubmitError(
+        "Please select a label for all six factors before submitting."
+      );
+      return;
+    }
+
+    try {
+      const payload = buildEvaluationFeedbackPayload(selectedLabels);
+      const response = await submitFeedbackMutation.mutateAsync(payload);
+
+      const nextFeedbackState = response.data.feedback_state;
+      if (!nextFeedbackState) {
+        throw new Error("Feedback state is missing from the server response.");
+      }
+      const nextStatus = getFeedbackStatusFromState(nextFeedbackState);
+
+      setLocalFeedbackState(nextFeedbackState);
+      setLocalFeedbackStatus(nextStatus === "idle" ? "submitted" : nextStatus);
       setFeedbackOpen(false);
-      setFeedbackChoice(null);
-    }, 1000);
+      setFeedbackIntent(null);
+      toast.success(response.data.message);
+    } catch (error) {
+      const statusCode = getErrorStatusCode(error);
+      const message = getFeedbackSubmitErrorMessage(error);
+
+      toast.error(message);
+
+      if (statusCode === 409) {
+        setLocalFeedbackState(buildAlreadySubmittedFeedbackState());
+        setLocalFeedbackStatus("already-submitted");
+        setFeedbackOpen(false);
+        setFeedbackIntent(null);
+        return;
+      }
+
+      setSubmitError(message);
+      if (feedbackIntent === "agree") {
+        setFeedbackIntent(null);
+      }
+    }
   };
 
-  const handleFeedbackSubmit = () => {
-    toast.success("Correction submitted! Thank you for improving AI accuracy.");
-    setFeedbackSubmitted(true);
-    setFeedbackOpen(false);
+  const submittedAt = effectiveFeedbackState?.submitted_at;
+  const submittedDateLabel = submittedAt
+    ? new Date(submittedAt).toLocaleString()
+    : null;
 
-    setTimeout(() => {
-      setFeedbackChoice(null);
-    }, 500);
-  };
+  if (feedbackStatus !== "idle") {
+    return (
+      <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm">
+        <CheckCircle className="h-3.5 w-3.5 text-emerald-500" />
+        <span>
+          Feedback submitted
+          {submittedDateLabel ? ` on ${submittedDateLabel}` : ""}
+        </span>
+      </div>
+    );
+  }
 
   return (
-    <div>
+    <Card className="gap-4 border-slate-200/80 bg-white py-0 shadow-sm">
       <Collapsible open={feedbackOpen} onOpenChange={setFeedbackOpen}>
         <CollapsibleAssessmentHeader
-          feedbackSubmitted={feedbackSubmitted}
+          feedbackStatus={feedbackStatus}
           feedbackOpen={feedbackOpen}
         />
         <CollapsibleContent>
-          <CardContent className="space-y-5 pt-0 border-t">
-            <div className="p-3 bg-blue-50 rounded-md border border-blue-100 flex items-start gap-2 mt-4">
-              <Info className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-              <p className="text-sm text-gray-600">
-                Your feedback helps the AI learn and improve future predictions.
-                Your input is valuable for continuous system improvement.
-              </p>
-            </div>
+          <CardContent className="space-y-6 border-t border-slate-200/80 px-5 py-6">
+            {!feedbackIntent && (
+              <div className="flex flex-col gap-3 rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 animate-in fade-in duration-300 md:flex-row md:items-center md:justify-between md:gap-4">
+                <div className="flex items-start gap-2 text-slate-600 md:flex-1">
+                  <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                  <div className="space-y-1">
+                    <p className="text-sm font-medium text-slate-700">
+                      Quick feedback
+                    </p>
+                    <p className="text-sm leading-6 text-slate-600">
+                      Tell us if this prediction looks right.
+                    </p>
+                  </div>
+                </div>
 
-            {!feedbackChoice && (
-              <div className="space-y-3">
-                <Label className="text-base font-medium text-gray-900">
-                  Do you agree with the AI&apos;s prediction?
-                </Label>
-                <div className="grid grid-cols-2 gap-3">
-                  <Button
-                    onClick={handleAgree}
-                    className="bg-primary hover:bg-primary/90 h-auto py-3 justify-start"
-                  >
-                    <ThumbsUp className="w-4 h-4 mr-2 shrink-0" />
-                    <div className="text-left">
-                      <div className="font-medium">Agree</div>
-                      <div className="text-xs opacity-90">
-                        Prediction is accurate
+                <div className="w-full md:w-auto md:shrink-0">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:min-w-84">
+                    <button
+                      type="button"
+                      className="flex flex-col items-center justify-center gap-0.5 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800 transition-colors hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50"
+                      onClick={() => void handleFeedbackIntent("agree")}
+                      disabled={submitFeedbackMutation.isPending}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <ThumbsUp className="h-3.5 w-3.5" />
+                        <span>Helpful</span>
                       </div>
-                    </div>
-                  </Button>
-                  <Button
-                    onClick={() => setFeedbackChoice("disagree")}
-                    variant="outline"
-                    className="border-destructive text-destructive hover:bg-destructive/5 h-auto py-3 justify-start"
-                  >
-                    <ThumbsDown className="w-4 h-4 mr-2 shrink-0" />
-                    <div className="text-left">
-                      <div className="font-medium">Disagree / Correct</div>
-                      <div className="text-xs opacity-90">
-                        Submit correction
+                      <span className="text-xs font-normal text-emerald-700/80">
+                        Looks right
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      className="flex flex-col items-center justify-center gap-0.5 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+                      onClick={() => handleFeedbackIntent("disagree")}
+                      disabled={submitFeedbackMutation.isPending}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <ThumbsDown className="h-3.5 w-3.5" />
+                        <span>Not helpful</span>
                       </div>
-                    </div>
-                  </Button>
+                      <span className="text-xs font-normal text-slate-500">
+                        Needs review
+                      </span>
+                    </button>
+                  </div>
                 </div>
               </div>
             )}
 
-            {feedbackChoice === "disagree" && (
-              <div className="space-y-5 border-t pt-5">
-                <div className="space-y-4">
-                  <AssessmentReasons
-                    proposal={proposal}
-                    contributingFactors={contributingFactors}
+            {submitError && !feedbackIntent && (
+              <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertDescription>{submitError}</AlertDescription>
+              </Alert>
+            )}
+
+            {showDetailedForm && (
+              <div className="space-y-5 rounded-xl border border-slate-200/80 bg-white/80 p-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
+                <div className="space-y-1.5">
+                  <Label className="text-base font-medium text-foreground">
+                    Tell us what changed
+                  </Label>
+                  <p className="text-sm text-slate-500">
+                    Only update the factors that need a different label.
+                  </p>
+                </div>
+
+                {submitError && (
+                  <Alert variant="destructive">
+                    <AlertCircle className="h-4 w-4" />
+                    <AlertDescription>{submitError}</AlertDescription>
+                  </Alert>
+                )}
+
+                <AssessmentReasons
+                  selectedLabels={selectedLabels}
+                  onLabelChange={handleLabelChange}
+                  disabled={isLocked}
+                />
+
+                <div className="flex justify-end pt-2">
+                  <AssessmentButtons
+                    setFeedbackIntent={setFeedbackIntent}
+                    handleFeedbackSubmit={handleFeedbackSubmit}
+                    isSubmitting={submitFeedbackMutation.isPending}
+                    isSubmitDisabled={isSubmitDisabled}
                   />
                 </div>
-                <AssessmentButtons
-                  setFeedbackChoice={setFeedbackChoice}
-                  handleFeedbackSubmit={handleFeedbackSubmit}
-                />
               </div>
             )}
           </CardContent>
         </CollapsibleContent>
       </Collapsible>
-    </div>
+    </Card>
   );
 }

@@ -5,59 +5,61 @@ import {
   Button,
 } from "@/components/ui";
 import { CollapsibleTrigger } from "@radix-ui/react-collapsible";
-import { Brain, Badge, CheckCircle, ChevronUp } from "lucide-react";
+import { Brain, CheckCircle, ChevronUp } from "lucide-react";
+import type { FeedbackStatus } from "../evaluatorFeedback.helpers";
 
 interface CollapsibleHeaderProps {
-  feedbackSubmitted: boolean;
+  feedbackStatus: FeedbackStatus;
   feedbackOpen: boolean;
 }
 
 export function CollapsibleAssessmentHeader({
   feedbackOpen,
-  feedbackSubmitted,
+  feedbackStatus,
 }: CollapsibleHeaderProps) {
+  const isComplete = feedbackStatus !== "idle";
+  const statusLabel = isComplete ? "Feedback submitted" : null;
+
   return (
-    <div className="w-full md:w-1/2 pb-4">
-      <CardHeader>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2 mb-1 flex-wrap">
-              <Brain className="w-5 h-5 text-primary" />
-              <CardTitle className="text-primary">Evaluator Feedback</CardTitle>
-              {feedbackSubmitted && (
-                <Badge className="bg-green-100 text-green-700 hover:bg-green-100 border-green-200">
-                  <CheckCircle className="w-3 h-3 mr-1" />
-                  Feedback Recorded
-                </Badge>
-              )}
+    <CardHeader className="flex flex-row items-center justify-between px-5 py-4">
+      <div>
+        <div className="flex items-center gap-2 mb-1">
+          <Brain className="h-5 w-5 text-primary" />
+          <CardTitle className="text-base text-primary">
+            Evaluator Feedback
+          </CardTitle>
+          {statusLabel ? (
+            <div className="inline-flex items-center rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+              <CheckCircle className="mr-1 h-3 w-3" />
+              {statusLabel}
             </div>
-            <CardDescription className="text-sm">
-              Help improve AI accuracy by confirming or correcting this
-              prediction
-            </CardDescription>
-          </div>
-          <CollapsibleTrigger asChild>
-            <Button
-              variant="outline"
-              size="default"
-              disabled={feedbackSubmitted}
-              className="border-primary cursor-pointer text-primary hover:bg-primary/5"
-            >
-              {feedbackOpen ? (
-                <>
-                  <ChevronUp className="w-4 h-4 mr-2" />
-                  Close
-                </>
-              ) : (
-                <>
-                  <Brain className="w-4 h-4 mr-2" />
-                  Correct or Give Feedback
-                </>
-              )}
-            </Button>
-          </CollapsibleTrigger>
+          ) : null}
         </div>
-      </CardHeader>
-    </div>
+        <CardDescription className="text-sm text-slate-500">
+          Help improve AI accuracy by sharing your view on this prediction
+        </CardDescription>
+      </div>
+
+      <CollapsibleTrigger asChild>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={isComplete}
+          className="border-primary/20 text-primary hover:bg-primary/5 data-[state=open]:bg-primary/5"
+        >
+          {feedbackOpen ? (
+            <>
+              <ChevronUp className="mr-2 h-4 w-4" />
+              Close
+            </>
+          ) : (
+            <>
+              <Brain className="mr-2 h-4 w-4" />
+              Give Feedback
+            </>
+          )}
+        </Button>
+      </CollapsibleTrigger>
+    </CardHeader>
   );
 }

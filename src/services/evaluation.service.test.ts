@@ -3,12 +3,14 @@ import { api } from "@/lib/api/client";
 import { API_ROUTES } from "@/lib/api/routes";
 import {
   replaceRecommendationActionItems,
+  submitEvaluationFeedback,
   updateProjectSummary,
   updateRecommendation,
   evaluateProject,
   uploadFiles,
 } from "./evaluation.service";
 import {
+  EvaluationFeedbackResponse,
   ReplaceRecommendationActionItemsResponse,
   UpdateProjectSummaryResponse,
   UpdateRecommendationResponse,
@@ -233,6 +235,46 @@ describe("recommendation edit services", () => {
 
     expect(api.patch).toHaveBeenCalledWith(
       API_ROUTES.PROJECT.UPDATE_SUMMARY(projectId),
+      payload
+    );
+    expect(result).toEqual(mockResponse);
+  });
+
+  it("submits evaluator feedback via POST /evaluation/:projectId/feedback", async () => {
+    const projectId = "550e8400-e29b-41d4-a716-446655440000";
+    const payload = {
+      marketing_label: "High" as const,
+      technological_label: "Medium" as const,
+      financial_label: "High" as const,
+      management_label: "High" as const,
+      socio_economic_label: "Low" as const,
+      environmental_label: "Medium" as const,
+    };
+
+    const mockResponse: EvaluationFeedbackResponse = {
+      success: true,
+      statusCode: 201,
+      message: "Evaluation feedback submitted successfully",
+      timestamp: "2024-02-03T10:00:00.000Z",
+      path: `/api/v1/evaluation/${projectId}/feedback`,
+      correlationId: "550e8400-e29b-41d4-a716-446655440999",
+      data: {
+        message: "Evaluation feedback submitted successfully",
+        project_id: projectId,
+        feedback_state: {
+          submitted: true,
+          submitted_at: "2024-02-03T10:00:00.000Z",
+          can_submit: false,
+        },
+      },
+    };
+
+    vi.mocked(api.post).mockResolvedValueOnce({ data: mockResponse });
+
+    const result = await submitEvaluationFeedback(projectId, payload);
+
+    expect(api.post).toHaveBeenCalledWith(
+      API_ROUTES.FEEDBACK.SUBMIT(projectId),
       payload
     );
     expect(result).toEqual(mockResponse);

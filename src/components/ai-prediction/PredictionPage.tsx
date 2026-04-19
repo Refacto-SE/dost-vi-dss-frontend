@@ -21,7 +21,7 @@ import { ProjectSelector } from "@/components/project-selector";
 import { PredictionCard } from "./prediction-card";
 import { ContributionBar } from "./contribution-bar";
 import { AnalysisSummary } from "./project-analysis-summary";
-import { EvalFeedback } from "./evaluator-feedback-card";
+import { EvaluatorFeedbackCard } from "./evaluator-feedback-card";
 import { ButtonsGroup } from "./buttons-group";
 import { EvaluationErrorCard } from "@/components/evaluation/EvaluationErrorCard";
 import { PredictionTour } from "./prediction-tour";
@@ -130,9 +130,11 @@ export function PredictionPage() {
               <PredictionCard selectedProject={selectedProject} />
               <ContributionBar contributingFactors={contributingFactors} />
               <AnalysisSummary aiAnalysis={aiAnalysis} />
-              <EvalFeedback
+              <EvaluatorFeedbackCard
+                projectId={selectedProject.id}
                 proposal={selectedProject}
                 contributingFactors={contributingFactors}
+                feedbackState={evaluationResponse?.data.feedback_state}
               />
               <ButtonsGroup selectedProject={selectedProject} />
             </>
