@@ -60,8 +60,8 @@ export function ProjectListItemComponent({
 
   return (
     <div className="rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm transition-all duration-200 hover:shadow-md hover:border-slate-300">
-      <div className="flex items-start justify-between gap-4 mb-3">
-        <div className="flex-1 min-w-0">
+      <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-3 lg:gap-4 mb-3">
+        <div className="flex-1 min-w-0 w-full">
           {/* Header Section */}
           <div>
             <h3
@@ -70,14 +70,14 @@ export function ProjectListItemComponent({
             >
               {project.project_title}
             </h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-muted-foreground line-clamp-1">
               {project.proponent_name ?? ""}
             </p>
           </div>
         </div>
 
         {/* Until lg: stacked actions (full-width button). lg+: badge, View Details, menu in one row. */}
-        <div className="grid w-full max-w-full grid-cols-[1fr_auto] gap-x-2 gap-y-2 lg:flex lg:w-auto lg:shrink-0 lg:items-center lg:gap-2">
+        <div className="grid w-full grid-cols-[1fr_auto] gap-x-2 gap-y-2 lg:flex lg:w-auto lg:shrink-0 lg:items-center lg:gap-2">
           <span className="col-start-1 row-start-1 justify-self-start self-center lg:order-1">
             <StatusBadge status={""} successRate={successRate} />
           </span>
@@ -92,7 +92,7 @@ export function ProjectListItemComponent({
           <Button
             size="sm"
             onClick={handleViewDetails}
-            className="cursor-pointer bg-primary text-white hover:bg-primary/90"
+            className="col-span-2 lg:col-span-1 w-full lg:w-auto cursor-pointer bg-primary text-white hover:bg-primary/90"
           >
             <Eye className="mr-2 h-4 w-4 shrink-0" />
             View Details
