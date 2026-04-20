@@ -97,7 +97,7 @@ export function TopFactorsBarGraph({
               </p>
             </div>
           ) : (
-            <div className="h-[300px] flex flex-col gap-2">
+            <div className="h-[300px] overflow-y-auto flex flex-col gap-2">
               <div className="space-y-1.5">
                 {factorsList.map((factor) => (
                   <div

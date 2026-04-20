@@ -18,11 +18,11 @@ export function SuccessRate({
   successfulProjects,
 }: SuccessRateProps) {
   return (
-    <div id="dash-success-rate">
+    <div id="dash-success-rate" className="w-full md:w-1/2">
       <Card>
         <CardContent>
           <div className="flex items-center justify-between gap-4">
-            <div>
+            <div className="flex flex-col gap-2">
               <p className="text-sm text-muted-foreground">
                 {selectedSector === "All Sectors"
                   ? "Overall Success Rate"
@@ -34,7 +34,7 @@ export function SuccessRate({
                   <p className="text-2xl font-bold text-primary">
                     {avgSuccessRate.toFixed(2)}%
                   </p>
-                  <p className="text-xs flex items-center gap-1 whitespace-nowrap">
+                  <p className="text-xs flex flex-wrap items-center gap-1 whitespace-normal">
                     {successfulProjects} out of {totalProjects}{" "}
                     {totalProjects <= 1 ? "project" : "projects"}{" "}
                     {successfulProjects <= 1 ? "is" : "are"}{" "}
