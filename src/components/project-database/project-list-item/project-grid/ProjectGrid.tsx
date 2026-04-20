@@ -49,7 +49,7 @@ export function ProjectInfoGrid({
   const selectId = useId();
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-5">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
       {/* Sector */}
       <div className="flex min-w-0 items-center gap-2">
         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-purple-100">
@@ -104,7 +104,7 @@ export function ProjectInfoGrid({
 
       {/* Project Status */}
       <div
-        className="sm:col-span-2 md:col-span-1"
+        className="sm:col-span-2 lg:col-span-1"
         {...(dataTourAnchor
           ? { "data-tour": "project-database-row-status" }
           : {})}
@@ -117,7 +117,7 @@ export function ProjectInfoGrid({
         >
           <SelectTrigger
             id={selectId}
-            className="h-10 min-h-10 w-full touch-manipulation cursor-pointer border-0 bg-sky-50 text-xs md:h-8 md:min-h-8"
+            className="h-10 min-h-10 w-full touch-manipulation cursor-pointer border-0 bg-sky-50 text-xs lg:h-8 lg:min-h-8"
           >
             <SelectValue />
           </SelectTrigger>

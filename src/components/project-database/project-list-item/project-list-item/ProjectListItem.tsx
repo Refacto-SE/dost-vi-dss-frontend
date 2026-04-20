@@ -60,10 +60,10 @@ export function ProjectListItemComponent({
 
   return (
     <div className="min-w-0 max-w-full rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md">
-      <div className="mb-3 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-x-4">
+      <div className="mb-3 flex min-w-0 flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-x-4">
         <div className="min-w-0 flex-1">
           <h3
-            className="mb-0.5 min-w-0 line-clamp-2 text-lg font-semibold leading-snug"
+            className="mb-0.5 min-w-0 line-clamp-2 text-lg font-semibold leading-snug lg:line-clamp-none"
             title={project.project_title}
           >
             {project.project_title}
@@ -73,12 +73,12 @@ export function ProjectListItemComponent({
           </p>
         </div>
 
-        {/* Mobile: badge + menu row, full-width View Details; sm+: single row like desktop */}
-        <div className="grid w-full max-w-full grid-cols-[1fr_auto] gap-x-2 gap-y-2 sm:flex sm:w-auto sm:shrink-0 sm:items-center sm:gap-2">
-          <span className="col-start-1 row-start-1 justify-self-start self-center sm:order-1">
+        {/* Until lg: stacked actions (full-width button). lg+: badge, View Details, menu in one row. */}
+        <div className="grid w-full max-w-full grid-cols-[1fr_auto] gap-x-2 gap-y-2 lg:flex lg:w-auto lg:shrink-0 lg:items-center lg:gap-2">
+          <span className="col-start-1 row-start-1 justify-self-start self-center lg:order-1">
             <StatusBadge status={""} successRate={successRate} />
           </span>
-          <div className="col-start-2 row-start-1 justify-self-end self-center sm:order-3 sm:justify-self-auto">
+          <div className="col-start-2 row-start-1 justify-self-end self-center lg:order-3 lg:justify-self-auto">
             <ProjectActionMenu
               onExport={() => exportProjectPdf(project?.id)}
               onDelete={() => setIsDeleteDialogOpen(true)}
@@ -89,7 +89,7 @@ export function ProjectListItemComponent({
           <Button
             size="sm"
             onClick={handleViewDetails}
-            className="col-span-2 row-start-2 w-full min-w-0 cursor-pointer touch-manipulation bg-primary text-white hover:bg-primary/90 sm:order-2 sm:col-span-1 sm:row-start-1 sm:w-auto sm:min-h-0 min-h-10"
+            className="col-span-2 row-start-2 min-h-10 w-full min-w-0 cursor-pointer touch-manipulation bg-primary text-white hover:bg-primary/90 lg:order-2 lg:col-span-1 lg:row-start-1 lg:w-auto lg:min-h-0"
             aria-label="View project details"
           >
             <Eye className="mr-2 h-4 w-4 shrink-0" />
