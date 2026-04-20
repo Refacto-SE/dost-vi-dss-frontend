@@ -40,15 +40,15 @@ export function UploadStatusAlerts({
       {/* Progress Indicator - Improved UX */}
       {isProcessing && (
         <div
-          className={`rounded-lg border border-blue-200 bg-blue-50/65 shadow-sm animate-in fade-in-50 duration-300 ${isEvaluating ? "space-y-3 p-4" : "space-y-4 p-5"}`}
+          className={`min-w-0 rounded-lg border border-blue-200 bg-blue-50/65 shadow-sm animate-in fade-in-50 duration-300 ${isEvaluating ? "space-y-3 p-4" : "space-y-4 p-5"}`}
         >
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-start gap-3">
             {uploadStepInfo.step === "uploading" ? (
-              <Upload className="w-5 h-5 text-blue-600" />
+              <Upload className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
             ) : (
-              <Brain className="w-5 h-5 text-blue-600" />
+              <Brain className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
             )}
-            <span className="font-semibold text-blue-900 leading-tight">
+            <span className="min-w-0 flex-1 font-semibold leading-snug wrap-break-word text-blue-900">
               {uploadStepInfo.message}
             </span>
           </div>
@@ -75,9 +75,9 @@ export function UploadStatusAlerts({
                   <FileText className="w-4 h-4" />
                   Uploading your files...
                 </p>
-                <ul className="text-xs text-blue-700 ml-6 space-y-0.5">
-                  {fileNames.proposal && <li>• {fileNames.proposal}</li>}
-                  {fileNames.tna && <li>• {fileNames.tna}</li>}
+                <ul className="ml-4 list-inside list-disc space-y-1 text-xs leading-snug wrap-break-word text-blue-700 sm:ml-6">
+                  {fileNames.proposal && <li>{fileNames.proposal}</li>}
+                  {fileNames.tna && <li>{fileNames.tna}</li>}
                 </ul>
               </div>
             )}
@@ -103,12 +103,14 @@ export function UploadStatusAlerts({
 
       {/* Success Message - Enhanced */}
       {uploadStepInfo.step === "success" && (
-        <Alert className="border-green-300 bg-green-50/80 shadow-sm animate-in fade-in-50 zoom-in-95 duration-300">
-          <CheckCircle2 className="w-5 h-5 text-green-600" />
-          <AlertDescription className="text-green-900 font-medium">
-            <div className="flex items-center justify-between">
-              <span>{uploadStepInfo.message}</span>
-              <Sparkles className="w-4 h-4 text-green-600 animate-pulse" />
+        <Alert className="min-w-0 border-green-300 bg-green-50/80 shadow-sm animate-in fade-in-50 zoom-in-95 duration-300">
+          <CheckCircle2 className="h-5 w-5 shrink-0 text-green-600" />
+          <AlertDescription className="min-w-0 font-medium text-green-900">
+            <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+              <span className="min-w-0 flex-1 leading-snug wrap-break-word">
+                {uploadStepInfo.message}
+              </span>
+              <Sparkles className="h-4 w-4 shrink-0 text-green-600 animate-pulse" />
             </div>
           </AlertDescription>
         </Alert>
@@ -116,10 +118,12 @@ export function UploadStatusAlerts({
 
       {/* Error Message - More Actionable */}
       {error && !isProcessing && uploadStepInfo.step !== "success" && (
-        <Alert className="border-red-300 bg-red-50/80 shadow-sm animate-in fade-in-50 duration-300">
-          <AlertCircle className="w-5 h-5 text-red-600" />
-          <AlertDescription className="space-y-2">
-            <p className="text-red-900 font-medium">{error}</p>
+        <Alert className="min-w-0 border-red-300 bg-red-50/80 shadow-sm animate-in fade-in-50 duration-300">
+          <AlertCircle className="h-5 w-5 shrink-0 text-red-600" />
+          <AlertDescription className="min-w-0 space-y-2">
+            <p className="font-medium leading-snug wrap-break-word text-red-900">
+              {error}
+            </p>
             {isTimeoutError ? (
               <p className="text-xs text-red-700">
                 This usually happens when a file is hard to parse. Try
@@ -137,9 +141,9 @@ export function UploadStatusAlerts({
 
       {/* Info Alert */}
       {!isProcessing && uploadStepInfo.step !== "success" && (
-        <Alert className="border-accent/40 bg-accent/10">
-          <FileText className="w-4 h-4 text-accent" />
-          <AlertDescription className="text-sm">
+        <Alert className="min-w-0 border-accent/40 bg-accent/10">
+          <FileText className="h-4 w-4 shrink-0 text-accent" />
+          <AlertDescription className="min-w-0 text-sm leading-snug wrap-break-word">
             Supported formats: PDF, DOCX • Max size: 35MB per file
           </AlertDescription>
         </Alert>
