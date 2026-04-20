@@ -49,35 +49,37 @@ export function ProjectInfoGrid({
   const selectId = useId();
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mt-5">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
       {/* Sector */}
-      <div className="flex items-center gap-2">
-        <div className="h-8 px-3 bg-purple-100 rounded-full flex items-center justify-center shrink-0">
-          <Leaf className="w-4 h-4 text-purple-600" />
+      <div className="flex min-w-0 items-center gap-2">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-purple-100">
+          <Leaf className="h-4 w-4 text-purple-600" />
         </div>
-        <div>
+        <div className="min-w-0">
           <p className="text-xs text-muted-foreground">Sector</p>
-          <p className="text-sm font-medium">{sector}</p>
+          <p className="wrap-break-word text-sm font-medium">{sector}</p>
         </div>
       </div>
 
       {/* Budget */}
-      <div className="flex items-center gap-2">
-        <div className="h-8 px-3 bg-orange-100 rounded-full flex items-center justify-center shrink-0">
-          <Wallet className="w-4 h-4 text-orange-600" />
+      <div className="flex min-w-0 items-center gap-2">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange-100">
+          <Wallet className="h-4 w-4 text-orange-600" />
         </div>
-        <div>
+        <div className="min-w-0">
           <p className="text-xs text-muted-foreground">Budget</p>
-          <p className="text-sm font-medium">{formatBudget(budget)}</p>
+          <p className="wrap-break-word text-sm font-medium tabular-nums">
+            {formatBudget(budget)}
+          </p>
         </div>
       </div>
 
       {/* Success Rate */}
-      <div className="flex items-center gap-2">
-        <div className="h-8 w-8 bg-green-100 rounded-full flex items-center justify-center shrink-0">
-          <Gauge className="w-4 h-4 text-green-600" />
+      <div className="flex min-w-0 items-center gap-2">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-100">
+          <Gauge className="h-4 w-4 text-green-600" />
         </div>
-        <div>
+        <div className="min-w-0">
           <p className="text-xs text-muted-foreground">Success Rate</p>
           <p
             className={`text-sm font-bold ${getSuccessRateColor(successRate)}`}
@@ -88,23 +90,26 @@ export function ProjectInfoGrid({
       </div>
 
       {/* Last Updated */}
-      <div className="flex items-center gap-2">
-        <div className="h-8 w-8 bg-blue-100 rounded-full flex items-center justify-center shrink-0">
-          <Calendar className="w-4 h-4 text-blue-600" />
+      <div className="flex min-w-0 items-center gap-2">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100">
+          <Calendar className="h-4 w-4 text-blue-600" />
         </div>
-        <div>
+        <div className="min-w-0">
           <p className="text-xs text-muted-foreground">Last Updated</p>
-          <p className="text-sm font-medium">{formatDate(lastUpdated)}</p>
+          <p className="wrap-break-word text-sm font-medium">
+            {formatDate(lastUpdated)}
+          </p>
         </div>
       </div>
 
       {/* Project Status */}
       <div
+        className="sm:col-span-2 lg:col-span-1"
         {...(dataTourAnchor
           ? { "data-tour": "project-database-row-status" }
           : {})}
       >
-        <p className="text-xs text-muted-foreground mb-1">Project Status</p>
+        <p className="mb-1 text-xs text-muted-foreground">Project Status</p>
         <Select
           value={status ?? "INPROGRESS"}
           onValueChange={(value) => onStatusChange(value as ProjectStatus)}
@@ -112,7 +117,7 @@ export function ProjectInfoGrid({
         >
           <SelectTrigger
             id={selectId}
-            className="h-5 text-xs border-0 bg-sky-50 cursor-pointer"
+            className="h-10 min-h-10 w-full touch-manipulation cursor-pointer border-0 bg-sky-50 text-xs lg:h-8 lg:min-h-8"
           >
             <SelectValue />
           </SelectTrigger>
