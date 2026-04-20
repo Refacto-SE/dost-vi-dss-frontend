@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 export function SummaryCardsSkeleton() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
+    <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {[
         {
           bg: "bg-primary/20",
@@ -23,7 +23,13 @@ export function SummaryCardsSkeleton() {
           icon: "bg-destructive/40",
         },
       ].map((config, i) => (
-        <Card key={i} className={cn("border-0 shadow-md h-20", config.bg)}>
+        <Card
+          key={i}
+          className={cn(
+            "h-20 border border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm",
+            config.bg
+          )}
+        >
           <CardContent className="p-3 h-full">
             <div className="flex items-center justify-between h-full">
               <div>

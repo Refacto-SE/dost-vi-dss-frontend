@@ -24,19 +24,19 @@ function ActionItem({
 }: ActionItemProps) {
   if (isEditing) {
     return (
-      <div className="space-y-1">
-        <div className="flex items-start gap-2">
+      <div className="space-y-1 min-w-0">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
           <Input
             value={actionItem.description}
             onChange={(e) => onChange?.(index, e.target.value)}
             maxLength={MAX_ACTION_ITEM_LENGTH}
-            className="flex-1 text-sm"
+            className="min-w-0 w-full flex-1 text-sm touch-manipulation min-h-11 sm:min-h-9"
             placeholder="Action item..."
           />
           <Button
             size="sm"
             variant="ghost"
-            className="h-9 w-9 p-0 text-red-600 hover:text-red-700 hover:bg-red-50"
+            className="h-11 w-11 shrink-0 self-end p-0 text-red-600 hover:text-red-700 hover:bg-red-50 touch-manipulation sm:h-9 sm:w-9 sm:self-auto"
             onClick={() => onRemove?.(index)}
           >
             <X className="w-4 h-4" />
@@ -122,14 +122,14 @@ export function ActionItemsSection({
   };
 
   return (
-    <div className={`border-t pt-4 ${recommendation.borderColor}`}>
-      <div className="flex items-center justify-between gap-2 mb-3">
-        <h4 className="font-medium flex items-center gap-2">
-          <Target className="w-4 h-4" />
+    <div className={`border-t pt-4 min-w-0 ${recommendation.borderColor}`}>
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-2 mb-3 min-w-0">
+        <h4 className="font-medium flex flex-wrap items-center gap-2 min-w-0">
+          <Target className="w-4 h-4 shrink-0" />
           Detailed Action Items
         </h4>
         {isEditing && (
-          <span className="text-[11px] text-muted-foreground">
+          <span className="text-[11px] text-muted-foreground shrink-0">
             At least one item is required
           </span>
         )}
@@ -154,7 +154,7 @@ export function ActionItemsSection({
           <Button
             size="sm"
             variant="outline"
-            className="w-full mt-2"
+            className="w-full mt-2 min-h-11 touch-manipulation sm:min-h-9"
             onClick={handleAddDetail}
           >
             + Add Action Item

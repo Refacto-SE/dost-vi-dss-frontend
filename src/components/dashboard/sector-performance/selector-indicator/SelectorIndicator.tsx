@@ -47,7 +47,7 @@ export function SelectorIndicator({
                 className={
                   activeSectorInfo.trend > 0
                     ? " · text-green-600"
-                    : " · text-[#CE1126]"
+                    : " · text-destructive"
                 }
               >
                 {" "}

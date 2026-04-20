@@ -1,4 +1,5 @@
 import type { ApiPaginationMeta, ApiResponse } from "@/types/api";
+import type { ProjectStatus } from "@/types/project-database";
 
 // Type guard: Check if response is wrapped with data property
 export function isWrappedResponse<T>(body: unknown): body is { data: T } {
@@ -108,8 +109,8 @@ export function unwrapPaginatedApiResponse<T>(
 
 export const getSuccessRateColor = (rate: number): string => {
   if (rate >= 70) return "text-green-600";
-  if (rate >= 40) return "text-[#FCD116]";
-  return "text-[#CE1126]";
+  if (rate >= 40) return "text-accent";
+  return "text-destructive";
 };
 
 // formats budget (number or string) as PHP currency with 2 decimal places
@@ -138,4 +139,35 @@ export function formatDate(value?: string): string {
     month: "short",
     day: "2-digit",
   });
+}
+
+export const STATUSES_REQUIRING_REPAYMENT_RATE: ProjectStatus[] = [
+  "GRADUATED",
+  "TERMINATED",
+  "WITHDRAWN",
+];
+
+export function formatStatusLabel(status: ProjectStatus): string {
+  switch (status) {
+    case "GRADUATED":
+      return "Graduated";
+    case "TERMINATED":
+      return "Terminated";
+    case "WITHDRAWN":
+      return "Withdrawn";
+    case "INPROGRESS":
+      return "In Progress";
+  }
+  const exhaustiveCheck: never = status;
+  return exhaustiveCheck;
+}
+
+export function isValidRepaymentRateInput(value: string): boolean {
+  const numericValue = Number(value);
+  return (
+    value.trim() !== "" &&
+    Number.isFinite(numericValue) &&
+    numericValue >= 0 &&
+    numericValue <= 100
+  );
 }

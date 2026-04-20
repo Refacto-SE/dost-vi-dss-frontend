@@ -26,7 +26,7 @@ export function RecommendationsList({
   } = useRecommendationsEdit({ recommendations, onEditSave });
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 min-w-0">
       {localRecommendations.map((recommendation) => {
         const isEditing = editingRecommendation === recommendation.id;
         const isExpanded = expandedCard === recommendation.id;

@@ -120,13 +120,16 @@ export function UserListControls({
   return (
     <>
       <div className="flex flex-wrap items-center gap-3 pt-3">
-        <div className="relative min-w-[260px] flex-1" data-tour="search-bar">
+        <div
+          className="relative w-full min-w-0 flex-1 basis-full sm:basis-auto sm:min-w-[260px]"
+          data-tour="search-bar"
+        >
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Search users by name or email..."
             value={searchQuery}
             onChange={(e) => onSearchQueryChange(e.target.value)}
-            className="h-9 pl-10"
+            className="h-9 border-slate-200/90 bg-white pl-10 shadow-xs"
           />
         </div>
         <UserListFilterDropdown
@@ -159,7 +162,7 @@ export function UserListControls({
           sortSubZ={sortSubZ}
         />
       </div>
-      <p className="pt-1 text-sm text-muted-foreground">
+      <p className="wrap-break-word pt-1 text-sm text-muted-foreground">
         Showing results for{" "}
         <span className="font-semibold text-foreground">
           {selectedRoleLabel}

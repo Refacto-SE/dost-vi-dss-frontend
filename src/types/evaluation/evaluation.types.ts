@@ -1,4 +1,5 @@
 import { ApiResponse } from "@/types/api";
+import type { SuccessLabel } from "@/utils/classification";
 
 // ==================== File Upload Types ====================
 
@@ -144,8 +145,15 @@ export interface AISummaryInfo {
   generated_at: string;
 }
 
+export interface FeedbackStateInfo {
+  submitted: boolean;
+  submitted_at: string | null;
+  can_submit: boolean;
+}
+
 export interface EvaluationDetails {
   project_id: string;
+  feedback_state: FeedbackStateInfo;
   project_title: string;
   budget?: number;
   sector?: string;
@@ -159,6 +167,25 @@ export interface EvaluationDetails {
 }
 
 export type EvaluationDetailsResponse = ApiResponse<EvaluationDetails>;
+
+// ==================== Evaluation Feedback Types ====================
+
+export interface EvaluationFeedbackRequest {
+  marketing_label: SuccessLabel;
+  technological_label: SuccessLabel;
+  financial_label: SuccessLabel;
+  management_label: SuccessLabel;
+  socio_economic_label: SuccessLabel;
+  environmental_label: SuccessLabel;
+}
+
+export interface EvaluationFeedbackData {
+  message: string;
+  project_id: string;
+  feedback_state: FeedbackStateInfo;
+}
+
+export type EvaluationFeedbackResponse = ApiResponse<EvaluationFeedbackData>;
 
 // ==================== Project Summary Update Types ====================
 

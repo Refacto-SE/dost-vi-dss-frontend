@@ -40,7 +40,7 @@ export function SuccessRateGraph({
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
               <CardTitle className="flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-[#0033A0]" />
+                <TrendingUp className="h-5 w-5 text-primary" />
                 Success Rate Trend
               </CardTitle>
               <CardDescription>
@@ -49,7 +49,7 @@ export function SuccessRateGraph({
             </div>
             <div
               id="dash-success-trend-filter"
-              className="flex items-center gap-1 bg-gray-100 rounded-lg p-0.5"
+              className="flex flex-wrap items-center gap-1 rounded-lg bg-gray-100 p-0.5"
             >
               {granularityOptions.map((opt) => (
                 <button
@@ -61,7 +61,7 @@ export function SuccessRateGraph({
                   }
                   className={`px-2.5 py-1 cursor-pointer rounded-md text-xs transition-all ${
                     trendViewOverride === opt.value
-                      ? "bg-white text-[#0033A0] shadow-sm font-medium"
+                      ? "bg-white text-primary shadow-sm font-medium"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -81,10 +81,16 @@ export function SuccessRateGraph({
 
         <CardContent>
           {filteredTrend.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-[250px] text-muted-foreground">
-              <LineChartIcon className="w-16 h-16 mb-2 text-[#0033A0]" />
-              <p className="text-xl font-bold">No Data Available</p>
-              <p className="text-sm">No trend data for the selected period</p>
+            <div className="flex h-[250px] flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/70 text-slate-600">
+              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
+                <LineChartIcon className="h-7 w-7 text-primary" />
+              </div>
+              <p className="text-lg font-semibold tracking-tight text-slate-900">
+                No Trend Data
+              </p>
+              <p className="text-sm text-slate-500">
+                No success-rate trend for the selected period.
+              </p>
             </div>
           ) : (
             <ResponsiveContainer width="100%" height={250}>
@@ -117,10 +123,10 @@ export function SuccessRateGraph({
                 <Line
                   type="monotone"
                   dataKey="rate"
-                  stroke="#0033A0"
+                  stroke="var(--primary)"
                   strokeWidth={filteredTrend.length > 24 ? 2 : 3}
                   dot={{
-                    fill: "#0033A0",
+                    fill: "var(--primary)",
                     strokeWidth: 2,
                     r: filteredTrend.length > 18 ? 2 : 4,
                   }}

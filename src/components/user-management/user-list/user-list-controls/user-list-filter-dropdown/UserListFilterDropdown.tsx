@@ -18,7 +18,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const SELECTED_ITEM_CLASS =
-  "bg-blue-50 text-blue-700 font-medium focus:bg-blue-50 focus:text-blue-700";
+  "bg-accent/80 text-slate-900 font-medium focus:bg-accent/80 focus:text-slate-900";
 
 interface UserListFilterDropdownProps {
   filterMenuOpen: boolean;
@@ -63,7 +63,7 @@ export function UserListFilterDropdown({
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"
-          className="h-9 cursor-pointer gap-2"
+          className="h-10 min-h-10 w-full cursor-pointer gap-2 sm:h-9 sm:min-h-9 sm:w-auto"
           data-tour="filter-users"
         >
           <Funnel className="h-4 w-4" />
@@ -71,7 +71,11 @@ export function UserListFilterDropdown({
           <ChevronDown className="h-4 w-4 text-muted-foreground" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className={cn("w-56", filterContentZ)}>
+      <DropdownMenuContent
+        align="start"
+        sideOffset={8}
+        className={cn("w-56 overflow-visible", filterContentZ)}
+      >
         <DropdownMenuSub
           open={filterRoleOpen}
           onOpenChange={onFilterRoleOpenChange}
@@ -79,7 +83,10 @@ export function UserListFilterDropdown({
           <DropdownMenuSubTrigger className="cursor-pointer">
             Role
           </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent className={filterSubZ}>
+          <DropdownMenuSubContent
+            sideOffset={8}
+            className={cn("overflow-visible", filterSubZ)}
+          >
             <DropdownMenuItem
               className={cn(
                 "cursor-pointer",
@@ -116,7 +123,10 @@ export function UserListFilterDropdown({
           <DropdownMenuSubTrigger className="cursor-pointer">
             Status
           </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent className={filterSubZ}>
+          <DropdownMenuSubContent
+            sideOffset={8}
+            className={cn("overflow-visible", filterSubZ)}
+          >
             <DropdownMenuItem
               className={cn(
                 "cursor-pointer",

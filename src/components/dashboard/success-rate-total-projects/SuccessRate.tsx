@@ -18,11 +18,11 @@ export function SuccessRate({
   successfulProjects,
 }: SuccessRateProps) {
   return (
-    <div id="dash-success-rate">
-      <Card>
+    <div id="dash-success-rate" className="h-full w-full">
+      <Card className="h-full">
         <CardContent>
-          <div className="flex items-center justify-between">
-            <div>
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col gap-1.5 py-0.5">
               <p className="text-sm text-muted-foreground">
                 {selectedSector === "All Sectors"
                   ? "Overall Success Rate"
@@ -31,10 +31,10 @@ export function SuccessRate({
 
               {avgSuccessRate !== null && totalProjects > 0 ? (
                 <>
-                  <p className="text-2xl font-bold text-[#0033A0]">
+                  <p className="text-2xl font-bold text-primary">
                     {avgSuccessRate.toFixed(2)}%
                   </p>
-                  <p className="text-xs flex items-center gap-1 whitespace-nowrap">
+                  <p className="text-xs flex flex-wrap items-center gap-1 whitespace-normal">
                     {successfulProjects} out of {totalProjects}{" "}
                     {totalProjects <= 1 ? "project" : "projects"}{" "}
                     {successfulProjects <= 1 ? "is" : "are"}{" "}
@@ -44,16 +44,17 @@ export function SuccessRate({
                   </p>
                 </>
               ) : (
-                <>
-                  <p className="text-xl font-bold text-[#0033A0]">
-                    No Data Available
+                <div className="inline-flex mt-2 items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-2">
+                  <CheckCircle className="h-4 w-4 text-primary" />
+                  <p className="text-sm font-semibold tracking-tight text-slate-700">
+                    No success data yet
                   </p>
-                </>
+                </div>
               )}
             </div>
 
-            <div className="w-12 h-12 bg-[#0033A0]/10 rounded-lg flex items-center justify-center">
-              <CheckCircle className="w-6 h-6 text-[#0033A0]" />
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 ring-1 ring-primary/10">
+              <CheckCircle className="h-7 w-7 text-primary" />
             </div>
           </div>
         </CardContent>

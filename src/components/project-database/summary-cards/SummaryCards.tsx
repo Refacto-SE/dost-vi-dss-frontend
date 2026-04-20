@@ -25,15 +25,15 @@ export function SummaryCards({
 
   return (
     <div
-      className="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-5xl mx-auto"
+      className="mx-auto grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
       data-tour="project-database-summary"
     >
       <Card
         className={cn(
-          "border-0 shadow-md transition-all duration-200 cursor-pointer h-20",
+          "h-20 cursor-pointer border border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm transition-all duration-200",
           selectedStatus === "INPROGRESS"
-            ? "ring-2 ring-primary bg-primary/20 scale-105"
-            : "bg-primary/10 hover:bg-primary/15"
+            ? "ring-2 ring-primary/30"
+            : "hover:border-blue-200"
         )}
         onClick={() => onStatusSelect("INPROGRESS")}
       >
@@ -47,9 +47,9 @@ export function SummaryCards({
                   ongoingCount
                 )}
               </div>
-              <div className="text-xs text-gray-600 mt-0.5">Ongoing</div>
+              <div className="text-xs text-slate-600 mt-0.5">Ongoing</div>
             </div>
-            <div className="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-primary/12 ring-1 ring-primary/15">
               <Clock className="w-5 h-5 text-primary" />
             </div>
           </div>
@@ -58,10 +58,10 @@ export function SummaryCards({
 
       <Card
         className={cn(
-          "border-0 shadow-md transition-all duration-200 cursor-pointer h-20",
+          "h-20 cursor-pointer border border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm transition-all duration-200",
           selectedStatus === "GRADUATED"
-            ? "ring-2 ring-emerald-600 bg-emerald-100 scale-105"
-            : "bg-emerald-50 hover:bg-emerald-100/50"
+            ? "ring-2 ring-emerald-500/35"
+            : "hover:border-emerald-200"
         )}
         onClick={() => onStatusSelect("GRADUATED")}
       >
@@ -75,9 +75,9 @@ export function SummaryCards({
                   graduatedCount
                 )}
               </div>
-              <div className="text-xs text-gray-600 mt-0.5">Graduated</div>
+              <div className="text-xs text-slate-600 mt-0.5">Graduated</div>
             </div>
-            <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-emerald-100 ring-1 ring-emerald-200">
               <Award className="w-5 h-5 text-emerald-600" />
             </div>
           </div>
@@ -87,10 +87,10 @@ export function SummaryCards({
       {/* Terminated Card */}
       <Card
         className={cn(
-          "border-0 shadow-md transition-all duration-200 cursor-pointer h-20",
+          "h-20 cursor-pointer border border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm transition-all duration-200",
           selectedStatus === "TERMINATED"
-            ? "ring-2 ring-amber-500 bg-amber-100 scale-105"
-            : "bg-amber-50 hover:bg-amber-100/50"
+            ? "ring-2 ring-amber-400/40"
+            : "hover:border-amber-200"
         )}
         onClick={() => onStatusSelect("TERMINATED")}
       >
@@ -104,9 +104,9 @@ export function SummaryCards({
                   terminatedCount
                 )}
               </div>
-              <div className="text-xs text-gray-600 mt-0.5">Terminated</div>
+              <div className="text-xs text-slate-600 mt-0.5">Terminated</div>
             </div>
-            <div className="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-amber-100 ring-1 ring-amber-200">
               <XCircle className="w-5 h-5 text-amber-500" />
             </div>
           </div>
@@ -115,10 +115,10 @@ export function SummaryCards({
 
       <Card
         className={cn(
-          "border-0 shadow-md transition-all duration-200 cursor-pointer h-20",
+          "h-20 cursor-pointer border border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm transition-all duration-200",
           selectedStatus === "WITHDRAWN"
-            ? "ring-2 ring-destructive bg-destructive/20 scale-105"
-            : "bg-destructive/10 hover:bg-destructive/15"
+            ? "ring-2 ring-destructive/35"
+            : "hover:border-red-200"
         )}
         onClick={() => onStatusSelect("WITHDRAWN")}
       >
@@ -132,9 +132,9 @@ export function SummaryCards({
                   withdrawnCount
                 )}
               </div>
-              <div className="text-xs text-gray-600 mt-0.5">Withdrawn</div>
+              <div className="text-xs text-slate-600 mt-0.5">Withdrawn</div>
             </div>
-            <div className="w-10 h-10 bg-destructive/20 rounded-full flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 bg-destructive/12 ring-1 ring-destructive/20">
               <LogOut className="w-5 h-5 text-destructive" />
             </div>
           </div>

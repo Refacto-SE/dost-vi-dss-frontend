@@ -30,44 +30,50 @@ export function FileUploadField({
   const shownFile = displayFile ?? file;
 
   return (
-    <div className="space-y-3">
-      <Label className="text-base">{label}</Label>
+    <div className="min-w-0 space-y-3">
+      <Label className="text-base leading-snug">{label}</Label>
       <label
         htmlFor={id}
-        className={`block border-2 border-dashed rounded-lg p-6 transition-all duration-200 ${
+        className={`block min-w-0 touch-manipulation rounded-lg border-2 border-dashed p-4 transition-all duration-200 sm:p-6 ${
           error
-            ? "border-red-400 bg-red-50/30"
-            : "border-primary/30 hover:border-primary hover:bg-primary/5"
+            ? "border-red-400 bg-red-50/20"
+            : "border-primary/25 bg-white hover:border-primary/60 hover:bg-primary/3"
         } ${disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer"}`}
       >
-        <div className="flex flex-col items-center gap-3">
+        <div className="flex min-h-[44px] flex-col items-center justify-center gap-3">
           <div
-            className={`w-12 h-12 rounded-full flex items-center justify-center ${
-              error ? "bg-red-100" : "bg-primary/10"
+            className={`w-12 h-12 rounded-full flex items-center justify-center ring-1 ${
+              error
+                ? "bg-red-100 ring-red-300"
+                : "bg-primary/10 ring-primary/20"
             }`}
           >
             <Upload
-              className={`w-6 h-6 ${error ? "text-red-500" : "text-primary"}`}
+              className={`h-6 w-6 ${error ? "text-red-500" : "text-primary"}`}
             />
           </div>
           <span
-            className={`block px-4 py-2 text-center ${error ? "text-red-600" : "text-primary"}`}
+            className={`block max-w-full px-2 py-1 text-center text-sm font-medium leading-snug wrap-break-word sm:text-base ${
+              error ? "text-red-600" : "text-primary"
+            }`}
           >
             {shownFile ? shownFile.name : "Choose File"}
           </span>
         </div>
         {shownFile && (
           <div
-            className={`mt-4 flex items-center gap-2 p-3 rounded-lg ${
-              error ? "text-red-600 bg-red-50" : "text-green-600 bg-green-50"
+            className={`mt-4 flex min-w-0 items-start gap-2 rounded-lg p-3 ${
+              error ? "bg-red-50 text-red-600" : "bg-green-50 text-green-600"
             }`}
           >
             {error ? (
-              <AlertCircle className="w-5 h-5 shrink-0" />
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
             ) : (
-              <CheckCircle className="w-5 h-5 shrink-0" />
+              <CheckCircle className="mt-0.5 h-5 w-5 shrink-0" />
             )}
-            <span className="text-sm font-medium flex-1">{shownFile.name}</span>
+            <span className="min-w-0 flex-1 text-sm font-medium leading-snug wrap-break-word">
+              {shownFile.name}
+            </span>
           </div>
         )}
         <input
@@ -88,7 +94,7 @@ export function FileUploadField({
               onFileChange(selected);
             }
           }}
-          className="hidden"
+          className="sr-only"
           id={id}
           disabled={disabled}
         />

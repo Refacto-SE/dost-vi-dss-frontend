@@ -28,7 +28,7 @@ export function ProjectSelectDropdown({
 
   return (
     <>
-      <label className=" text-gray-600 text-sm font-medium mb-2 block -mt-8">
+      <label className="-mt-8 mb-2 block text-sm font-medium text-slate-600">
         Select Project Proposal to Analyze
       </label>
       <Select
@@ -36,41 +36,41 @@ export function ProjectSelectDropdown({
         onValueChange={(value) => setSelectedProjectId(value)}
         disabled={isLoading}
       >
-        <SelectTrigger className="bg-white w-full shadow-sm border-blue/20 h-auto py-3 [&>span]:w-full [&>span]:min-w-0 [&>span]:overflow-hidden [&>span]:block">
+        <SelectTrigger className="h-auto! min-h-11 w-full border-slate-200/90 bg-white py-2 px-3 shadow-sm transition-colors duration-200 hover:border-blue-200 md:min-h-[52px] md:py-3 [&>span]:flex [&>span]:w-full [&>span]:min-w-0 [&>span]:flex-col [&>span]:justify-center">
           <SelectValue>
             {selectedProject ? (
-              <div className="flex items-center justify-between w-full gap-3 min-w-0">
+              <div className="flex w-full min-w-0 flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-3">
                 <span
-                  className="font-medium flex-1 text-left truncate min-w-0"
+                  className="line-clamp-2 min-w-0 flex-1 text-left text-xs font-medium md:line-clamp-1 md:truncate md:text-sm"
                   title={selectedProject.project_title}
                 >
                   {selectedProject.project_title}
                 </span>
-                <div className="flex items-center gap-2 flex-wrap shrink-0">
+                <div className="flex w-full min-w-0 shrink-0 flex-wrap items-center gap-1 md:w-auto md:justify-end md:gap-2">
                   {selectedProject.overall_success_rate !== undefined && (
                     <Badge
                       variant="outline"
-                      className={getSuccessRateColor(
+                      className={`whitespace-nowrap text-[9px] leading-tight md:text-xs ${getSuccessRateColor(
                         selectedProject.overall_success_rate
-                      )}
+                      )}`}
                     >
                       {Math.round(selectedProject.overall_success_rate)}%
-                      Success
+                      <span className="hidden md:inline ml-0.5">Success</span>
                     </Badge>
                   )}
                   {selectedProject.overall_confidence !== undefined && (
                     <Badge
                       variant="outline"
-                      className="border-blue-300 bg-blue-50 text-blue-700"
+                      className="whitespace-nowrap border-blue-200 bg-blue-50 text-blue-700 text-[9px] md:text-xs"
                     >
                       {Math.round(selectedProject.overall_confidence)}%
-                      Confidence
+                      <span className="hidden md:inline ml-0.5">Conf</span>
                     </Badge>
                   )}
                   {selectedProject.sector && (
                     <Badge
                       variant="outline"
-                      className="border-purple-300 bg-purple-50 text-purple-700"
+                      className="whitespace-nowrap border-yellow-200 bg-yellow-50 text-yellow-800 text-[9px] md:text-xs"
                     >
                       {selectedProject.sector}
                     </Badge>
@@ -86,7 +86,7 @@ export function ProjectSelectDropdown({
             )}
           </SelectValue>
         </SelectTrigger>
-        <SelectContent className="border-blue/20 w-(--radix-select-trigger-width) min-w-max max-w-[95vw]">
+        <SelectContent className="w-[calc(var(--radix-select-trigger-width)-0.5rem)] max-w-[95vw] border-slate-200/90 bg-white/95 shadow-lg backdrop-blur-sm">
           {projects.length === 0 ? (
             <NoProjectsInDropdown />
           ) : (
@@ -94,31 +94,31 @@ export function ProjectSelectDropdown({
               <SelectItem
                 key={project.id}
                 value={project.id}
-                className="focus:bg-slate-50 focus:text-blue-800 py-3 overflow-hidden"
+                className="overflow-hidden py-2 px-2 md:py-3 focus:bg-slate-50 focus:text-blue-800"
               >
-                <div className="flex flex-col xl:flex-row xl:items-center justify-between w-full gap-2 xl:gap-3 min-w-0">
-                  <div className="flex flex-col flex-1 min-w-0 overflow-hidden pr-2">
+                <div className="flex w-full min-w-0 flex-col gap-1 md:gap-2">
+                  <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
                     <span
-                      className="font-medium truncate w-full text-left"
+                      className="w-full text-pretty text-left text-xs font-medium leading-tight md:text-sm md:leading-snug"
                       title={project.project_title}
                     >
                       {project.project_title}
                     </span>
                     <span
-                      className="text-xs text-muted-foreground mt-1 truncate w-full text-left"
-                      title={project.proponent_name}
+                      className="mt-0.5 w-full text-left text-[10px] leading-tight text-muted-foreground md:mt-1 md:text-[11px] md:leading-snug"
+                      title={`${project.proponent_name} • ${new Date(project.created_at).toLocaleDateString()}`}
                     >
                       {project.proponent_name} •{" "}
                       {new Date(project.created_at).toLocaleDateString()}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 flex-wrap xl:justify-end shrink-0">
+                  <div className="flex w-full min-w-0 shrink-0 flex-wrap items-center gap-0.5 md:gap-1">
                     {project.overall_success_rate !== undefined && (
                       <Badge
                         variant="outline"
-                        className={getSuccessRateColor(
+                        className={`whitespace-nowrap text-[8px] leading-tight md:text-[10px] ${getSuccessRateColor(
                           project.overall_success_rate
-                        )}
+                        )}`}
                       >
                         {Math.round(project.overall_success_rate)}%
                       </Badge>
@@ -126,7 +126,7 @@ export function ProjectSelectDropdown({
                     {project.overall_confidence !== undefined && (
                       <Badge
                         variant="outline"
-                        className="border-blue-300 bg-blue-50 text-blue-700 text-xs"
+                        className="whitespace-nowrap border-blue-200 bg-blue-50 text-blue-700 text-[8px] md:text-[10px]"
                       >
                         {Math.round(project.overall_confidence)}%
                       </Badge>
@@ -134,7 +134,7 @@ export function ProjectSelectDropdown({
                     {project.sector && (
                       <Badge
                         variant="outline"
-                        className="border-purple-300 bg-purple-50 text-purple-700 text-xs"
+                        className="whitespace-nowrap border-yellow-200 bg-yellow-50 text-yellow-800 text-[8px] md:text-[10px]"
                       >
                         {project.sector}
                       </Badge>

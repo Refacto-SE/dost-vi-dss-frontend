@@ -26,9 +26,9 @@ export function SessionMgmt({
   isSaving,
 }: SessionMgmtProps) {
   return (
-    <div className="w-1/2">
+    <div className="w-full md:w-1/2">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-[#0033A0]  mt-2 mb-5">
+        <CardTitle className="mt-2 mb-5 flex items-center gap-2 text-primary">
           <Shield className="w-5 h-5" />
           Session Management
         </CardTitle>

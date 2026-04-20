@@ -9,10 +9,10 @@ import {
 
 export function SettingsManual() {
   return (
-    <div className="space-y-8 text-gray-800">
+    <div className="space-y-8 text-slate-800">
       <div>
-        <h2 className="text-xl font-semibold text-gray-800 mb-1">Settings</h2>
-        <p className="text-gray-500 leading-relaxed">
+        <h2 className="mb-1 text-xl font-semibold text-slate-800">Settings</h2>
+        <p className="leading-relaxed text-slate-600">
           Manage system thresholds, your profile, and account security. The page
           has three tabs:
           <strong> General</strong> (admin only), <strong>Profile</strong>, and{" "}
@@ -43,17 +43,17 @@ export function SettingsManual() {
           </p>
 
           <div className="space-y-5">
-            {/* High threshold */}
+            {/* Likely Successful threshold */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="font-medium text-gray-800 flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-green-500 inline-block" />
-                    High Success Threshold
+                    Likely Successful Threshold
                   </p>
                   <p className="text-xs text-gray-400">
-                    Projects at or above this value are classified as High
-                    Success
+                    Projects at or above this value are classified as Likely
+                    Successful
                   </p>
                 </div>
                 <span className="text-sm font-bold text-gray-700 bg-gray-100 px-3 py-1 rounded">
@@ -69,17 +69,17 @@ export function SettingsManual() {
               </div>
             </div>
 
-            {/* Moderate threshold */}
+            {/* Moderate Risk threshold */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <div>
                   <p className="font-medium text-gray-800 flex items-center gap-1.5">
                     <span className="w-2.5 h-2.5 rounded-full bg-yellow-400 inline-block" />
-                    Moderate Success Threshold
+                    Moderate Risk Threshold
                   </p>
                   <p className="text-xs text-gray-400">
-                    Projects at or above this but below High are Moderate
-                    Success
+                    Projects at or above this but below Likely Successful are
+                    Moderate Risk
                   </p>
                 </div>
                 <span className="text-sm font-bold text-gray-700 bg-gray-100 px-3 py-1 rounded">
@@ -98,7 +98,7 @@ export function SettingsManual() {
 
           <p className="text-xs text-gray-500">
             <strong>At Risk</strong> is automatically calculated as below the
-            Moderate threshold.
+            Moderate Risk threshold.
           </p>
 
           {/* Classification Ranges preview */}
@@ -110,13 +110,13 @@ export function SettingsManual() {
               <div className="border border-green-200 bg-green-50 rounded-lg px-4 py-2 flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-green-500" />
                 <span className="font-medium text-green-800 text-sm">
-                  High Success &mdash; 80%&ndash;100%
+                  Likely Successful &mdash; 80%&ndash;100%
                 </span>
               </div>
               <div className="border border-yellow-200 bg-yellow-50 rounded-lg px-4 py-2 flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
                 <span className="font-medium text-yellow-800 text-sm">
-                  Moderate Success &mdash; 60%&ndash;79%
+                  Moderate Risk &mdash; 60%&ndash;79%
                 </span>
               </div>
               <div className="border border-red-200 bg-red-50 rounded-lg px-4 py-2 flex items-center gap-2">

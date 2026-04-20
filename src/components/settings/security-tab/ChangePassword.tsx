@@ -127,9 +127,9 @@ export function ChangePassword({
   };
 
   return (
-    <div className="w-1/2">
+    <div className="w-full md:w-1/2">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-[#0033A0] mt-2 mb-5">
+        <CardTitle className="mt-2 mb-5 flex items-center gap-2 text-primary">
           <Lock className="w-5 h-5" />
           Change Password
         </CardTitle>
@@ -203,7 +203,7 @@ export function ChangePassword({
           <Button
             type="submit"
             disabled={isPending}
-            className="w-full bg-[#0033A0] hover:bg-[#0033A0]/90 cursor-pointer"
+            className="w-full cursor-pointer bg-primary hover:bg-primary/90"
           >
             <Lock className="w-4 h-4 mr-2" />
             {isPending ? "Changing..." : "Change Password"}

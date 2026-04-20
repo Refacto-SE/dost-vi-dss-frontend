@@ -1,40 +1,56 @@
-import { Badge, Label } from "@/components/ui";
+import { Badge, Label, Slider } from "@/components/ui";
 import { ThresholdSettings } from "@/types/settings";
-import { AlertCircle } from "lucide-react";
 
 interface RiskThresholdProps {
   thresholds: ThresholdSettings;
+  setThresholds: (settings: ThresholdSettings) => void;
+  disabled?: boolean;
 }
 
-export function RiskThreshold({ thresholds }: RiskThresholdProps) {
+export function RiskThreshold({
+  thresholds,
+  setThresholds,
+  disabled = false,
+}: RiskThresholdProps) {
+  const minValue = 30;
+  const maxValue = Math.max(minValue, thresholds.moderateRiskMin - 1);
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-2">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <Label className="text-base font-semibold flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-[#CE1126]"></div>
+          <Label className="flex items-center gap-2 text-sm font-semibold text-slate-800">
+            <div className="h-3 w-3 rounded-full bg-orange-500" />
             At Risk Threshold
           </Label>
-          <p className="text-sm text-muted-foreground">
-            Projects with success rate &lt; {thresholds.moderateSuccessMin}% are
-            considered at risk
+          <p className="text-xs text-slate-600">
+            Projects with success rate {thresholds.atRiskMin}% –{" "}
+            {thresholds.moderateRiskMin - 1}% are at risk
           </p>
         </div>
-        <Badge className="bg-[#CE1126]/10 text-[#CE1126] hover:bg-[#CE1126]/10 text-lg px-4 py-1">
-          &lt; {thresholds.moderateSuccessMin}%
+        <Badge className="border-orange-200 bg-orange-100 px-2 py-0.5 text-sm text-orange-800 hover:bg-orange-100">
+          {thresholds.atRiskMin}%
         </Badge>
       </div>
-      <div className="p-4 bg-[#CE1126]/5 rounded-lg border border-[#CE1126]/20">
-        <div className="flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-[#CE1126] flex-shrink-0 mt-0.5" />
-          <div className="text-sm text-[#CE1126]">
-            <p className="font-medium">Automatic Classification</p>
-            <p className="mt-1">
-              This threshold is automatically set to values below the Moderate
-              Success threshold.
-            </p>
-          </div>
-        </div>
+
+      <Slider
+        value={[thresholds.atRiskMin]}
+        onValueChange={(value) =>
+          setThresholds({
+            ...thresholds,
+            atRiskMin: value[0],
+          })
+        }
+        min={minValue}
+        max={maxValue}
+        step={1}
+        disabled={disabled}
+        className={`w-full ${disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+      />
+
+      <div className="flex justify-between text-[11px] text-slate-500">
+        <span>{minValue}%</span>
+        <span>{maxValue}%</span>
       </div>
     </div>
   );

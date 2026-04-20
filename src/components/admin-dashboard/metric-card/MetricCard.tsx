@@ -6,21 +6,25 @@ import { cn } from "@/lib/utils";
 interface MetricCardProps {
   title: string;
   icon: LucideIcon;
-  value: string | number;
-  change: string | number;
-  changeText: string;
+  value?: string | number;
+  subtitle?: string;
   iconColor?: string;
   bgColor?: string;
+  valueColor?: string;
+  statusIndicator?: "healthy" | "degraded" | "unreachable";
+  isLoading?: boolean;
 }
 
 export function MetricCard({
   title,
   icon: Icon,
   value,
-  change,
-  changeText,
+  subtitle,
   iconColor = "text-[#0033A0]",
   bgColor = "bg-blue-50",
+  valueColor,
+  statusIndicator,
+  isLoading,
 }: MetricCardProps) {
   return (
     <Card>
@@ -38,12 +42,33 @@ export function MetricCard({
         </div>
       </CardHeader>
       <CardContent>
-        <div className=" text-2xl font-bold">{value}</div>
-        {/* Only render change badge if change is not empty */}
-        {change && (
-          <p className="text-xs text-muted-foreground mt-1">
-            <span className="text-green-600">+{change}</span> {changeText}
-          </p>
+        {isLoading ? (
+          <div className="space-y-2 mt-1">
+            <div className="h-8 w-24 bg-muted rounded animate-pulse" />
+            <div className="h-4 w-32 bg-muted rounded animate-pulse mt-2" />
+          </div>
+        ) : (
+          <>
+            <div className="flex items-center space-x-2">
+              {statusIndicator && (
+                <span
+                  className={cn(
+                    "h-3 w-3 rounded-full inline-block",
+                    statusIndicator === "healthy" && "bg-green-500",
+                    statusIndicator === "degraded" && "bg-amber-500",
+                    statusIndicator === "unreachable" && "bg-red-500"
+                  )}
+                  title={statusIndicator}
+                />
+              )}
+              <div className={cn("text-2xl font-bold", valueColor)}>
+                {value}
+              </div>
+            </div>
+            {subtitle && (
+              <p className="text-xs text-muted-foreground mt-1">{subtitle}</p>
+            )}
+          </>
         )}
       </CardContent>
     </Card>

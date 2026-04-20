@@ -83,10 +83,10 @@ export function UserListItem({
       />
       <div
         {...(!isLoading ? { "data-tour": "user-card" as const } : {})}
-        className={`flex items-center justify-between p-4 border rounded-lg transition-colors ${
+        className={`flex items-center justify-between rounded-lg border border-slate-200/80 bg-white/75 p-4 transition-all duration-200 ${
           isLoading
             ? ""
-            : "cursor-pointer hover:bg-slate-100 hover:shadow-md hover:shadow-slate-200/60"
+            : "cursor-pointer hover:bg-slate-50 hover:shadow-md hover:shadow-slate-200/60"
         }`}
         onClick={() => {
           if (!isLoading) {
@@ -105,31 +105,33 @@ export function UserListItem({
       >
         {isLoading ? (
           <>
-            <div className="flex items-center gap-4 flex-1">
+            <div className="flex min-w-0 flex-1 items-center gap-4">
               <Skeleton className="w-10 h-10 rounded-full" />
-              <div className="flex-1 space-y-2">
+              <div className="min-w-0 flex-1 space-y-2">
                 <Skeleton className="h-4 w-32" />
                 <Skeleton className="h-3 w-48" />
               </div>
             </div>
-            <div className="flex items-center gap-2 ml-4">
+            <div className="flex shrink-0 items-center gap-2">
               <Skeleton className="h-9 w-9 rounded" />
             </div>
           </>
         ) : (
           <>
-            <div className="flex items-center gap-4 flex-1">
+            <div className="flex min-w-0 flex-1 items-start gap-4 sm:items-center">
               <div
-                className={`w-10 h-10 rounded-full ${user.role === "admin" ? "bg-red-600" : "bg-blue-700"} text-white flex items-center justify-center`}
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${user.role === "admin" ? "bg-red-600" : "bg-blue-700"} text-white`}
               >
                 {user.name
                   .split(" ")
                   .map((n) => n[0])
                   .join("")}
               </div>
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <p className="font-medium">{user.name}</p>
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="min-w-0 wrap-break-word font-medium">
+                    {user.name}
+                  </p>
                   {user.role === "admin" && (
                     <Badge
                       variant="secondary"
@@ -179,20 +181,28 @@ export function UserListItem({
                     </Badge>
                   )}
                 </div>
-                <div className="flex items-center gap-2 mt-1">
-                  <p className="text-sm text-muted-foreground flex items-center gap-1">
-                    <Mail className="w-3 h-3" />
-                    {user.email}
+                <div className="mt-1.5 flex flex-col gap-2 leading-normal sm:mt-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2 sm:gap-y-1">
+                  <p
+                    className="flex min-w-0 items-start gap-1.5 wrap-break-word text-sm leading-snug text-muted-foreground"
+                    title={user.email}
+                  >
+                    <Mail className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />
+                    <span className="min-w-0">{user.email}</span>
                   </p>
-                  <span className="text-muted-foreground">•</span>
-                  <p className="text-sm text-muted-foreground">
+                  <span
+                    className="hidden shrink-0 text-muted-foreground sm:inline"
+                    aria-hidden
+                  >
+                    •
+                  </span>
+                  <p className="text-sm leading-snug text-muted-foreground">
                     {user.evaluations}{" "}
                     {user.evaluations === 1 ? "evaluation" : "evaluations"}
                   </p>
                 </div>
               </div>
             </div>
-            <div className="flex items-center gap-2 ml-4 shrink-0">
+            <div className="flex shrink-0 items-center gap-2 self-start sm:self-auto">
               {!isCurrentUser && (
                 <DropdownMenu
                   open={userActionsMenuOpen}
@@ -203,7 +213,7 @@ export function UserListItem({
                       ref={userActionsTriggerRef}
                       variant="ghost"
                       size="icon"
-                      className="cursor-pointer"
+                      className="cursor-pointer hover:bg-slate-100"
                       disabled={isLoading}
                       onClick={(event) => event.stopPropagation()}
                       onKeyDown={(event) => event.stopPropagation()}
@@ -255,7 +265,7 @@ export function UserListItem({
                         e.stopPropagation();
                         setConfirmDeleteOpen(true);
                       }}
-                      className="cursor-pointer text-red-600 focus:text-red-700 flex items-center gap-2"
+                      className="flex cursor-pointer items-center gap-2 text-red-600 focus:bg-accent/80 focus:text-red-700"
                       disabled={isLoading}
                     >
                       <Trash2 className="w-4 h-4" /> Delete

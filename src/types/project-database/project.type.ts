@@ -12,7 +12,7 @@ export interface SimpleDatabasePageProps {
 
 export type StatusCounts = Record<ProjectStatus, number>;
 
-export interface ConfirmDialogState {
+export interface StatusUpdateDialogState {
   open: boolean;
   projectId: string;
   projectTitle: string;
@@ -36,6 +36,7 @@ export interface ProjectListItem {
   created_at?: string;
   last_updated?: string;
   overall_success_rate?: number;
+  repayment_rate?: number;
   budget?: number;
   duration_months?: number;
   sector?: string;
@@ -55,10 +56,18 @@ export interface GetProjectsResponse {
   meta?: ApiPaginationMeta;
 }
 
-export interface UpdateProjectStatusParams {
-  projectId: string;
-  status: ProjectStatus;
-}
+type TerminalProjectStatus = Exclude<ProjectStatus, "INPROGRESS">;
+
+export type UpdateProjectStatusParams =
+  | {
+      projectId: string;
+      status: "INPROGRESS";
+    }
+  | {
+      projectId: string;
+      status: TerminalProjectStatus;
+      repayment_rate: number;
+    };
 
 export interface CreateProjectParams {
   title: string;

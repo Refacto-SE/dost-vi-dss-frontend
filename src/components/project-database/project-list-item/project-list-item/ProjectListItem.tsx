@@ -59,9 +59,9 @@ export function ProjectListItemComponent({
   };
 
   return (
-    <div className="border rounded-xl p-4 hover:shadow-md transition-shadow">
-      <div className="flex items-start justify-between gap-4 mb-3">
-        <div className="flex-1 min-w-0">
+    <div className="rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm transition-all duration-200 hover:shadow-md hover:border-slate-300">
+      <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-3 lg:gap-4 mb-3">
+        <div className="flex-1 min-w-0 w-full">
           {/* Header Section */}
           <div>
             <h3
@@ -70,33 +70,36 @@ export function ProjectListItemComponent({
             >
               {project.project_title}
             </h3>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-muted-foreground line-clamp-1">
               {project.proponent_name ?? ""}
             </p>
           </div>
         </div>
 
-        {/* Action Buttons Section */}
-        <div className="flex gap-2 items-center">
-          <StatusBadge status={""} successRate={successRate} />
+        {/* Until lg: stacked actions (full-width button). lg+: badge, View Details, menu in one row. */}
+        <div className="grid w-full grid-cols-[1fr_auto] gap-x-2 gap-y-2 lg:flex lg:w-auto lg:shrink-0 lg:items-center lg:gap-2">
+          <span className="col-start-1 row-start-1 justify-self-start self-center lg:order-1">
+            <StatusBadge status={""} successRate={successRate} />
+          </span>
+          <div className="col-start-2 row-start-1 justify-self-end self-center lg:order-3 lg:justify-self-auto">
+            <ProjectActionMenu
+              onExport={() => exportProjectPdf(project?.id)}
+              onDelete={() => setIsDeleteDialogOpen(true)}
+              isExporting={isExporting}
+              dataTourAnchor={isTourRowAnchor}
+            />
+          </div>
           <Button
             size="sm"
             onClick={handleViewDetails}
-            className="bg-primary text-white hover:bg-blue-300 cursor-pointer"
+            className="col-span-2 lg:col-span-1 w-full lg:w-auto cursor-pointer bg-primary text-white hover:bg-primary/90"
           >
-            <Eye className="w-4 h-4 mr-2" />
+            <Eye className="mr-2 h-4 w-4 shrink-0" />
             View Details
           </Button>
-          <ProjectActionMenu
-            onExport={() => exportProjectPdf(project?.id)}
-            onDelete={() => setIsDeleteDialogOpen(true)}
-            isExporting={isExporting}
-            dataTourAnchor={isTourRowAnchor}
-          />
         </div>
       </div>
 
-      {/* Info Grid Section */}
       <ProjectInfoGrid
         sector={project.sector ?? ""}
         budget={project.budget ?? 0}

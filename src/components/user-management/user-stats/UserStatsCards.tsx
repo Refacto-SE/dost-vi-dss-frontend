@@ -49,7 +49,7 @@ export function UserStatsCards({
   ] as const;
 
   return (
-    <Card className="overflow-hidden">
+    <Card className="overflow-hidden border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x">
         {stats.map((stat) => {
           const Icon = stat.icon;
@@ -57,7 +57,7 @@ export function UserStatsCards({
           return (
             <div
               key={stat.key}
-              className="flex items-center gap-3 px-2 py-1 lg:px-5 lg:py-2"
+              className="flex min-w-0 items-center gap-3 px-2 py-1 lg:px-5 lg:py-2"
             >
               <div
                 className={[
@@ -75,7 +75,7 @@ export function UserStatsCards({
                 </div>
                 <div className="mt-0.5 text-xl font-semibold leading-none text-foreground">
                   {isLoading ? (
-                    <Skeleton className="h-4 w-8" />
+                    <Skeleton className="h-6 w-6 rounded-sm" />
                   ) : (
                     stat.value.toLocaleString()
                   )}

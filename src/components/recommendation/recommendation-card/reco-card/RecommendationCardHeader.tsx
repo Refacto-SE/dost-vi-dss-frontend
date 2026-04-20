@@ -9,10 +9,10 @@ import {
 import { TooltipButton } from "@/components/recommendation/recommendation-card/tooltip/TooltipButton";
 
 const impactColors: ImpactColors = {
-  "Critical Impact": "bg-red-100 text-red-800 border-red-300",
-  "High Impact": "bg-orange-100 text-orange-800 border-orange-300",
-  "Medium Impact": "bg-yellow-100 text-yellow-800 border-yellow-300",
-  "Low Impact": "bg-green-100 text-green-800 border-green-300",
+  "Critical Impact": "bg-red-50 text-red-800 border-red-200",
+  "High Impact": "bg-orange-50 text-orange-800 border-orange-200",
+  "Medium Impact": "bg-yellow-50 text-yellow-800 border-yellow-200",
+  "Low Impact": "bg-green-50 text-green-800 border-green-200",
 };
 
 interface RecommendationHeaderProps {
@@ -32,16 +32,19 @@ export function RecommendationCardHeader({
   const Icon = recommendation.icon;
 
   return (
-    <div className="flex items-start justify-between gap-3">
-      <div className="flex items-start gap-3 flex-1">
+    <div className="flex w-full min-w-0 max-w-full flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+      <div className="flex min-w-0 w-full flex-1 items-start gap-3">
         <div
-          className={`w-10 h-10 ${recommendation.bgColor} rounded-lg flex items-center justify-center shrink-0`}
+          className={`h-10 w-10 ${recommendation.bgColor} flex shrink-0 items-center justify-center rounded-lg ring-1 ring-slate-200/70`}
         >
           <Icon className={`w-5 h-5 ${recommendation.color}`} />
         </div>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
-            <Badge variant="outline" className="text-xs">
+        <div className="min-w-0 w-0 flex-1 basis-0">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
+            <Badge
+              variant="outline"
+              className="text-xs max-w-full wrap-break-word"
+            >
               {displayData.category}
             </Badge>
             <Badge
@@ -65,10 +68,10 @@ export function RecommendationCardHeader({
             </CardDescription>
           ) : (
             <>
-              <CardTitle className="text-lg wrap-break-word line-clamp-2">
+              <CardTitle className="text-lg wrap-break-word line-clamp-2 tracking-tight">
                 {displayData.title}
               </CardTitle>
-              <CardDescription className="mt-1 wrap-break-word">
+              <CardDescription className="mt-1 min-w-0 w-full wrap-break-word leading-relaxed hyphens-none">
                 {displayData.description}
               </CardDescription>
             </>
@@ -76,11 +79,11 @@ export function RecommendationCardHeader({
         </div>
       </div>
       {!isEditing && (
-        <div className="tour-reco-edit flex items-center gap-2 shrink-0 ml-2">
+        <div className="tour-reco-edit flex w-full shrink-0 items-center justify-end gap-2 sm:w-auto sm:justify-start sm:self-start sm:ml-2">
           <TooltipButton
             tooltip="Edit this recommendation"
             onClick={onEditClick}
-            className="h-8 w-8 p-0 cursor-pointer"
+            className="h-11 w-11 min-h-11 min-w-11 p-0 cursor-pointer touch-manipulation sm:h-8 sm:w-8 sm:min-h-0 sm:min-w-0"
           >
             <Edit className="w-4 h-4 text-primary" />
           </TooltipButton>

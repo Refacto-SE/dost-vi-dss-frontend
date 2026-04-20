@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/select";
 import { SignupData } from "@/types/auth/auth.types";
 import { toTitleCase, validateEmail } from "@/utils/user-management";
+import { cn } from "@/lib/utils";
 
 interface StepProps {
   newUser: SignupData;
@@ -32,9 +33,9 @@ export function Step1PersonalInfo({ newUser, setNewUser }: StepProps) {
   };
 
   return (
-    <div className="space-y-4">
-      <div className="space-y-2">
-        <Label htmlFor="firstName">
+    <div className="space-y-2.5 sm:space-y-4">
+      <div className="space-y-1 sm:space-y-2">
+        <Label htmlFor="firstName" className="text-xs sm:text-sm">
           First Name <span className="text-red-500">*</span>
         </Label>
         <Input
@@ -45,10 +46,11 @@ export function Step1PersonalInfo({ newUser, setNewUser }: StepProps) {
           onChange={(e) =>
             setNewUser({ ...newUser, firstName: toTitleCase(e.target.value) })
           }
+          className="min-h-9 sm:h-9"
         />
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="lastName">
+      <div className="space-y-1 sm:space-y-2">
+        <Label htmlFor="lastName" className="text-xs sm:text-sm">
           Last Name <span className="text-red-500">*</span>
         </Label>
         <Input
@@ -59,10 +61,11 @@ export function Step1PersonalInfo({ newUser, setNewUser }: StepProps) {
           onChange={(e) =>
             setNewUser({ ...newUser, lastName: toTitleCase(e.target.value) })
           }
+          className="min-h-9 sm:h-9"
         />
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="email">
+      <div className="space-y-1 sm:space-y-2">
+        <Label htmlFor="email" className="text-xs sm:text-sm">
           Email Address <span className="text-red-500">*</span>
         </Label>
         <Input
@@ -72,9 +75,11 @@ export function Step1PersonalInfo({ newUser, setNewUser }: StepProps) {
           maxLength={100}
           value={newUser.email || ""}
           onChange={(e) => handleEmailChange(e.target.value)}
-          className={emailError ? "border-red-500" : ""}
+          className={cn("min-h-9 sm:h-9", emailError && "border-red-500")}
         />
-        {emailError && <p className="text-xs text-red-500">{emailError}</p>}
+        {emailError && (
+          <p className="wrap-break-word text-xs text-red-500">{emailError}</p>
+        )}
       </div>
     </div>
   );
@@ -82,9 +87,9 @@ export function Step1PersonalInfo({ newUser, setNewUser }: StepProps) {
 
 export function Step2OfficeRole({ newUser, setNewUser }: StepProps) {
   return (
-    <div className="space-y-4">
-      <div className="space-y-2">
-        <Label htmlFor="office">
+    <div className="space-y-2.5 sm:space-y-4">
+      <div className="space-y-1 sm:space-y-2">
+        <Label htmlFor="office" className="text-xs sm:text-sm">
           Office / Department <span className="text-red-500">*</span>
         </Label>
         <Input
@@ -93,10 +98,11 @@ export function Step2OfficeRole({ newUser, setNewUser }: StepProps) {
           maxLength={100}
           value={newUser.office || ""}
           onChange={(e) => setNewUser({ ...newUser, office: e.target.value })}
+          className="min-h-9 sm:h-9"
         />
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="position">
+      <div className="space-y-1 sm:space-y-2">
+        <Label htmlFor="position" className="text-xs sm:text-sm">
           Position <span className="text-red-500">*</span>
         </Label>
         <Input
@@ -105,10 +111,11 @@ export function Step2OfficeRole({ newUser, setNewUser }: StepProps) {
           maxLength={50}
           value={newUser.position || ""}
           onChange={(e) => setNewUser({ ...newUser, position: e.target.value })}
+          className="min-h-9 sm:h-9"
         />
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="role">
+      <div className="space-y-1 sm:space-y-2">
+        <Label htmlFor="role" className="text-xs sm:text-sm">
           User Role <span className="text-red-500">*</span>
         </Label>
         <Select
@@ -120,7 +127,10 @@ export function Step2OfficeRole({ newUser, setNewUser }: StepProps) {
             })
           }
         >
-          <SelectTrigger id="role" className="w-full">
+          <SelectTrigger
+            id="role"
+            className="h-9 min-h-9 w-full sm:h-9 sm:min-h-9"
+          >
             <SelectValue placeholder="Select a role" />
           </SelectTrigger>
           <SelectContent>

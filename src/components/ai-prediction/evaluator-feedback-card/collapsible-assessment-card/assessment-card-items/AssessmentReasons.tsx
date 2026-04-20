@@ -1,102 +1,86 @@
+import { Button } from "@/components/ui";
 import {
-  TooltipProvider,
-  TooltipTrigger,
-  TooltipContent,
-  Tooltip,
-} from "@radix-ui/react-tooltip";
-import { HelpCircle } from "lucide-react";
-import { Label, Badge } from "@/components/ui";
-import { AssessmentCheckbox } from "./AssessmentCheckbox";
+  FEEDBACK_ASPECTS,
+  type SelectedFeedbackLabels,
+} from "@/components/ai-prediction/evaluator-feedback-card/evaluatorFeedback.helpers";
 
 interface AssessmentReasonsProps {
-  assessmentReasons: string[];
-  handleReasonToggle: (reason: string) => void;
-  otherReason: string;
+  selectedLabels: SelectedFeedbackLabels;
+  disabled?: boolean;
+  onLabelChange: (
+    field: keyof SelectedFeedbackLabels,
+    label: "Low" | "Medium" | "High"
+  ) => void;
 }
 
 export function AssessmentReasons({
-  assessmentReasons,
-  handleReasonToggle,
-  otherReason,
+  selectedLabels,
+  disabled = false,
+  onLabelChange,
 }: AssessmentReasonsProps) {
   return (
-    <div className="space-y-3">
-      <div className="flex items-center gap-1.5">
-        <Label className="text-sm font-medium text-gray-700">
-          Reasons for My Assessment <span className="text-[#CE1126]">*</span>
-        </Label>
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <HelpCircle className="w-3.5 h-3.5 text-gray-400 hover:text-gray-600 cursor-help" />
-            </TooltipTrigger>
-            <TooltipContent className="max-w-xs">
-              <p className="text-sm">
-                Check all factors that influenced your assessment. This helps
-                the AI understand your evaluation criteria and improve future
-                predictions.
-              </p>
-            </TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-      </div>
-      <p className="text-xs text-gray-500">
-        Select all that apply (at least one required)
-      </p>
-
-      <div className="space-y-3 p-4 bg-gray-50 rounded-md border border-gray-200">
-        <AssessmentCheckbox
-          title={"Financial Aspect"}
-          options={[
-            { id: "fa1", label: "option 1" },
-            { id: "fa2", label: "option 2" },
-            { id: "fa3", label: "option 3" },
-            { id: "fa4", label: "option 4" },
-          ]}
-          assessmentReasons={assessmentReasons}
-          handleReasonToggle={handleReasonToggle}
-        />
-
-        <AssessmentCheckbox
-          title={"Project Management"}
-          options={[
-            { id: "pm1", label: "option 1" },
-            { id: "pm2", label: "option 2" },
-            { id: "pm3", label: "option 3" },
-            { id: "pm4", label: "option 4" },
-          ]}
-          assessmentReasons={assessmentReasons}
-          handleReasonToggle={handleReasonToggle}
-        />
-
-        <AssessmentCheckbox
-          title={"Technical Aspect"}
-          options={[
-            { id: "ta1", label: "option 1" },
-            { id: "ta2", label: "option 2" },
-            { id: "ta3", label: "option 3" },
-            { id: "ta4", label: "option 4" },
-          ]}
-          assessmentReasons={assessmentReasons}
-          handleReasonToggle={handleReasonToggle}
-        />
-      </div>
-
-      {assessmentReasons.length > 0 && (
-        <div className="flex flex-wrap gap-2 mt-2">
-          <span className="text-xs text-gray-600">Selected:</span>
-          {assessmentReasons.map((reason) => (
-            <Badge key={reason} variant="secondary" className="text-xs">
-              {reason === "others"
-                ? otherReason || "Others"
-                : reason
-                    .split("-")
-                    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-                    .join(" ")}
-            </Badge>
-          ))}
+    <div className="overflow-hidden rounded-lg border border-slate-200/80 bg-white">
+      {FEEDBACK_ASPECTS.map((aspect, idx) => (
+        <div
+          key={aspect.field}
+          className={`grid grid-cols-[1fr_repeat(3,minmax(0,2.5rem))] sm:grid-cols-[minmax(11rem,1fr)_repeat(3,minmax(0,5rem))] items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-2 transition-colors duration-100 hover:bg-slate-50/80 ${
+            idx !== FEEDBACK_ASPECTS.length - 1
+              ? "border-b border-slate-100"
+              : ""
+          }`}
+        >
+          <div className="pr-1.5 sm:pr-2">
+            <div className="text-[13px] sm:text-sm font-medium leading-tight sm:leading-5 text-slate-700">
+              {aspect.label}
+            </div>
+          </div>
+          <Button
+            type="button"
+            disabled={disabled}
+            size="sm"
+            variant="outline"
+            className={`h-7 sm:h-8 px-0 sm:px-3 text-xs sm:text-sm cursor-pointer transition-all duration-150 ${
+              selectedLabels[aspect.field] === "Low"
+                ? "border-red-200 bg-red-100 text-red-800 hover:bg-red-200 shadow-sm"
+                : "border-slate-200 bg-white text-slate-500 hover:border-red-200 hover:bg-red-50/60 hover:text-red-700"
+            }`}
+            onClick={() => onLabelChange(aspect.field, "Low")}
+          >
+            <span className="sm:hidden">L</span>
+            <span className="hidden sm:inline">Low</span>
+          </Button>
+          <Button
+            type="button"
+            disabled={disabled}
+            size="sm"
+            variant="outline"
+            className={`h-7 sm:h-8 px-0 sm:px-3 text-xs sm:text-sm cursor-pointer transition-all duration-150 ${
+              selectedLabels[aspect.field] === "Medium"
+                ? "border-amber-200 bg-amber-100 text-amber-800 hover:bg-amber-200 shadow-sm"
+                : "border-slate-200 bg-white text-slate-500 hover:border-amber-200 hover:bg-amber-50/60 hover:text-amber-700"
+            }`}
+            onClick={() => onLabelChange(aspect.field, "Medium")}
+          >
+            <span className="sm:hidden">M</span>
+            <span className="hidden sm:inline">Medium</span>
+          </Button>
+          <Button
+            type="button"
+            disabled={disabled}
+            size="sm"
+            variant="outline"
+            className={`h-7 sm:h-8 px-0 sm:px-3 text-xs sm:text-sm cursor-pointer transition-all duration-150 ${
+              selectedLabels[aspect.field] === "High"
+                ? "border-green-200 bg-green-100 text-green-800 hover:bg-green-200 shadow-sm"
+                : "border-slate-200 bg-white text-slate-500 hover:border-green-200 hover:bg-green-50/60 hover:text-green-700"
+            }`}
+            onClick={() => onLabelChange(aspect.field, "High")}
+          >
+            <span className="sm:hidden">H</span>
+            <span className="hidden sm:inline">High</span>
+          </Button>
         </div>
-      )}
+      ))}
     </div>
   );
 }

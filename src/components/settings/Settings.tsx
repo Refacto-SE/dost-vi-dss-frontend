@@ -7,6 +7,7 @@ import { GeneralTab } from "./general-tab";
 import { ProfileTab } from "./profile-tab";
 import { SecurityTab } from "./security-tab";
 import {
+  usePatchSettingsGeneral,
   usePatchSettingsSessionTimeout,
   usePatchSettingsProfile,
   usePatchSettingsSecurity,
@@ -14,7 +15,6 @@ import {
   useSettingsProfile,
   useSettingsSecurity,
 } from "@/hooks/settings";
-import { handleSaveThresholds } from "@/utils/settings";
 import {
   mockThresholdSettings,
   mockUserProfile,
@@ -47,6 +47,8 @@ export function Settings() {
 
   const { mutate: updateProfile, isPending: isUpdatingProfile } =
     usePatchSettingsProfile();
+  const { mutate: updateThresholdSettings, isPending: isUpdatingThresholds } =
+    usePatchSettingsGeneral();
   const { mutateAsync: changePassword, isPending: isChangingPassword } =
     usePatchSettingsSecurity();
   const {
@@ -128,7 +130,7 @@ export function Settings() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
+    <div className="max-w-5xl mx-auto space-y-6">
       {showSettingsTour && (
         <SettingsTour
           onComplete={() => markPageTourDone("settings")}
@@ -145,13 +147,13 @@ export function Settings() {
         className="space-y-6"
       >
         <TabsList
-          className={`grid w-full ${isAdmin ? "grid-cols-3" : "grid-cols-2"} bg-linear-to-r from-[#0033A0]/5 to-[#FCD116]/5 p-1`}
+          className={`grid w-full ${isAdmin ? "grid-cols-3" : "grid-cols-2"} border border-slate-200/80 bg-white/80 p-1 shadow-sm backdrop-blur-sm`}
         >
           {isAdmin && (
             <TabsTrigger
               id="general-tab-trigger"
               value="general"
-              className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white cursor-pointer"
+              className="flex items-center gap-2 cursor-pointer data-[state=active]:bg-primary data-[state=active]:text-white"
             >
               <SlidersIcon className="w-4 h-4" />
               General
@@ -160,7 +162,7 @@ export function Settings() {
           <TabsTrigger
             id="profile-tab-trigger"
             value="profile"
-            className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white cursor-pointer"
+            className="flex items-center gap-2 cursor-pointer data-[state=active]:bg-primary data-[state=active]:text-white"
           >
             <User className="w-4 h-4" />
             Profile
@@ -168,7 +170,7 @@ export function Settings() {
           <TabsTrigger
             id="security-tab-trigger"
             value="security"
-            className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white cursor-pointer"
+            className="flex items-center gap-2 cursor-pointer data-[state=active]:bg-primary data-[state=active]:text-white"
           >
             <Shield className="w-4 h-4" />
             Security
@@ -176,7 +178,8 @@ export function Settings() {
         </TabsList>
         <GeneralTab
           isAdmin={isAdmin}
-          handleSaveThresholds={handleSaveThresholds}
+          handleSaveThresholds={updateThresholdSettings}
+          isSavingThresholds={isUpdatingThresholds}
           thresholdSettings={thresholdSettings}
         />
         <ProfileTab

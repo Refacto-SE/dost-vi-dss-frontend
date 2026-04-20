@@ -3,68 +3,60 @@ import { Button } from "@/components/ui/button";
 import {
   FolderOpen,
   Upload,
-  Sparkles,
   Brain,
-  MessageSquare,
+  Lightbulb,
+  ClipboardList,
+  FileUp,
 } from "lucide-react";
 import Link from "next/link";
 
 export function NoProjectsEmptyState() {
   return (
-    <Card className="border-0 shadow-none bg-linear-to-br from-blue-50 to-red-50">
-      <CardContent className="flex flex-col items-center justify-center py-20 px-6">
-        {/* Hero Icon with Badge - PH Flag Colors */}
-        <div className="relative mb-6">
-          <div className="w-20 h-20 bg-linear-to-br from-blue-600 to-blue-700 rounded-2xl flex items-center justify-center shadow-lg">
-            <FolderOpen className="w-10 h-10 text-white" />
-          </div>
-          <div className="absolute -top-2 -right-2 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center shadow-md">
-            <Sparkles className="w-5 h-5 text-yellow-900" />
-          </div>
+    <Card className="relative overflow-hidden border border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
+      <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-blue-200/70 to-transparent" />
+      <CardContent className="flex flex-col items-center justify-center px-6 py-16">
+        <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 shadow-sm">
+          <FolderOpen className="h-9 w-9 text-primary" />
         </div>
 
-        {/* Heading & Description */}
-        <h3 className="text-2xl font-bold text-gray-900 mb-3">
-          No Evaluated Projects Yet
+        <h3 className="mb-3 text-2xl font-semibold tracking-tight text-slate-900">
+          No evaluated projects yet
         </h3>
-        <p className="text-gray-600 text-center max-w-md mb-2">
-          Get started by uploading your project proposal and TNA report.
-        </p>
-        <p className="text-sm text-gray-500 text-center max-w-md mb-6">
-          Our AI will analyze feasibility, generate success predictions, and
-          provide actionable recommendations.
+        <p className="max-w-xl text-center text-slate-600">
+          Upload a proposal and TNA report to unlock AI evaluation, success
+          predictions, and recommendations.
         </p>
 
-        {/* Primary CTA */}
-        <Link href="/upload-project">
+        <Link href="/upload-project" className="mt-6">
           <Button
             size="lg"
-            className="gap-2 shadow-md hover:shadow-lg transition-shadow cursor-pointer"
+            className="cursor-pointer gap-2 rounded-lg bg-primary shadow-sm transition-colors hover:bg-primary/90"
           >
-            <Upload className="w-4 h-4" />
-            Upload Your First Project
+            <FileUp className="h-4 w-4" />
+            Upload Project
           </Button>
         </Link>
 
-        {/* Feature Icons - PH Flag Colors */}
-        <div className="mt-8 grid grid-cols-3 gap-6 max-w-xl">
-          <div className="text-center">
-            <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-2">
-              <Brain className="w-6 h-6 text-blue-600" />
+        <div className="mt-8 grid w-full max-w-2xl grid-cols-3 gap-3">
+          <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-4 text-center">
+            <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
+              <Brain className="h-5 w-5 text-primary" />
             </div>
-            <p className="text-xs font-medium text-gray-700">AI Analysis</p>
+            <p className="text-xs font-medium text-slate-700">AI analysis</p>
           </div>
-          <div className="text-center">
-            <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mx-auto mb-2">
-              <Sparkles className="w-6 h-6 text-red-600" />
+          <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-4 text-center">
+            <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-amber-50 ring-1 ring-amber-100">
+              <Lightbulb className="h-5 w-5 text-amber-600" />
             </div>
-            <p className="text-xs font-medium text-gray-700">Predictions</p>
+            <p className="text-xs font-medium text-slate-700">Predictions</p>
           </div>
-          <div className="text-center">
-            <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mx-auto mb-2">
-              <MessageSquare className="w-6 h-6 text-yellow-700" />
+          <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-4 text-center">
+            <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 ring-1 ring-emerald-100">
+              <ClipboardList className="h-5 w-5 text-emerald-600" />
             </div>
-            <p className="text-xs font-medium text-gray-700">Recommendations</p>
+            <p className="text-xs font-medium text-slate-700">
+              Recommendations
+            </p>
           </div>
         </div>
       </CardContent>
@@ -95,22 +87,19 @@ export function NoProjectsInDropdown() {
 
 export function NoProjectSelectedState() {
   return (
-    <Card className="border-0 shadow-none bg-linear-to-br from-slate-50 to-gray-100/50">
-      <CardContent className="flex flex-col items-center justify-center py-20 px-6">
-        {/* Icon */}
-        <div className="relative mb-6">
-          <div className="w-20 h-20 bg-linear-to-br from-gray-400 to-gray-500 rounded-2xl flex items-center justify-center shadow-lg">
-            <FolderOpen className="w-10 h-10 text-white" />
-          </div>
+    <Card className="relative overflow-hidden border border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
+      <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-slate-200 to-transparent" />
+      <CardContent className="flex flex-col items-center justify-center px-6 py-16 text-center">
+        <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border border-slate-200 bg-slate-50 shadow-sm">
+          <FolderOpen className="h-9 w-9 text-slate-600" />
         </div>
 
-        {/* Heading & Description */}
-        <h3 className="text-2xl font-bold text-gray-900 mb-3">
-          Select a Project to View Details
+        <h3 className="mb-3 text-2xl font-semibold tracking-tight text-slate-900">
+          Select a project to view details
         </h3>
-        <p className="text-gray-600 text-center max-w-md mb-6">
-          Choose a project from the dropdown above to view AI predictions,
-          analysis, and recommendations.
+        <p className="max-w-md text-slate-600">
+          Pick a project above to see its AI evaluation, summary, and
+          recommendations.
         </p>
       </CardContent>
     </Card>
