@@ -17,11 +17,11 @@ export function TotalProjects({
   overallTotal,
 }: TotalProjectProps) {
   return (
-    <div id="dash-total-proj">
-      <Card>
+    <div id="dash-total-proj" className="h-full w-full">
+      <Card className="h-full">
         <CardContent>
           <div className="flex items-center justify-between gap-4">
-            <div>
+            <div className="flex flex-col gap-1.5 py-0.5">
               <p className="text-sm text-muted-foreground">
                 {selectedSector === "All Sectors"
                   ? "Total Projects"

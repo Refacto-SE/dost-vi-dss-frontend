@@ -122,7 +122,11 @@ interface SectionIconConfig {
 export function getSectionIconAndColor(sectionName: string): SectionIconConfig {
   const lowerName = sectionName.toLowerCase();
 
-  if (lowerName.includes("financial") || lowerName.includes("budget")) {
+  if (
+    lowerName.includes("financial") ||
+    lowerName.includes("finance") ||
+    lowerName.includes("budget")
+  ) {
     return {
       icon: DollarSign,
       color: "text-green-600",

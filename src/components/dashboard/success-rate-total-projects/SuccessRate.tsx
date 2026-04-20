@@ -18,11 +18,11 @@ export function SuccessRate({
   successfulProjects,
 }: SuccessRateProps) {
   return (
-    <div id="dash-success-rate" className="w-full md:w-1/2">
-      <Card>
+    <div id="dash-success-rate" className="h-full w-full">
+      <Card className="h-full">
         <CardContent>
           <div className="flex items-center justify-between gap-4">
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5 py-0.5">
               <p className="text-sm text-muted-foreground">
                 {selectedSector === "All Sectors"
                   ? "Overall Success Rate"
