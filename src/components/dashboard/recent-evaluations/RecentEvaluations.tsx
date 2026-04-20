@@ -10,6 +10,7 @@ import {
 import { useProjectSelection } from "@/stores";
 import { DashboardData, StatusBadgeVariant } from "@/types/dashboard";
 import { ClipboardList } from "lucide-react";
+import { getStatusBadgeClass } from "@/utils/prediction";
 
 interface RecentEvalProps {
   evaluationList: DashboardData[];
@@ -49,33 +50,10 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
     variant: StatusBadgeVariant;
     className: string;
   } {
-    switch (status) {
-      case "Likely Successful":
-        return {
-          variant: "default",
-          className: "bg-green-200 text-green-900 hover:bg-green-200",
-        };
-      case "At Risk":
-        return {
-          variant: "destructive",
-          className: "bg-orange-200 text-orange-900 hover:bg-orange-200",
-        };
-      case "Moderate Risk":
-        return {
-          variant: "secondary",
-          className: "bg-yellow-200 text-yellow-900 hover:bg-yellow-200",
-        };
-      case "Needs Revision":
-        return {
-          variant: "outline",
-          className: "bg-red-200 text-red-900 hover:bg-red-200",
-        };
-      default:
-        return {
-          variant: "secondary",
-          className: "bg-gray-200 text-gray-900 hover:bg-gray-200",
-        };
-    }
+    return {
+      variant: "outline",
+      className: getStatusBadgeClass(status),
+    };
   }
 
   return (
@@ -87,9 +65,16 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
         </CardHeader>
         <CardContent>
           {evaluationList.length === 0 ? (
-            <div className="flex h-[300px] flex-col items-center justify-center text-muted-foreground">
-              <ClipboardList className="mb-2 h-15 w-15 text-[#0033A0]" />
-              <p className="text-xl font-bold">No Evaluations Available</p>
+            <div className="flex h-[300px] flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/70 text-slate-600">
+              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
+                <ClipboardList className="h-7 w-7 text-primary" />
+              </div>
+              <p className="text-lg font-semibold tracking-tight text-slate-900">
+                No Evaluations Available
+              </p>
+              <p className="mt-1 text-sm text-slate-500">
+                Recent project evaluations will appear here.
+              </p>
             </div>
           ) : (
             <div className="h-[300px] space-y-4 overflow-y-auto">

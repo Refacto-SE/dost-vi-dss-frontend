@@ -10,12 +10,12 @@ import { PredictionFeedback } from "./components/prediction/PredictionFeedback";
 
 export function PredictionManual() {
   return (
-    <div className="space-y-8 text-gray-800">
+    <div className="space-y-8 text-slate-800">
       <div>
-        <h2 className="text-xl font-semibold text-gray-800 mb-1">
+        <h2 className="mb-1 text-xl font-semibold text-slate-800">
           AI Prediction
         </h2>
-        <p className="text-gray-500 leading-relaxed">
+        <p className="leading-relaxed text-slate-600">
           Displays the complete AI evaluation result for a selected project
           &mdash; including the overall success rate, section classifications,
           AI analysis summary, and options to give feedback, export, or navigate
@@ -24,14 +24,14 @@ export function PredictionManual() {
       </div>
 
       {/* Project Selector */}
-      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
-        <div className="bg-gray-50/80 px-5 py-4 border-b flex items-center gap-2">
-          <FileText className="w-4 h-4 text-gray-400" />
-          <h3 className="font-semibold text-gray-700 text-sm">
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="flex items-center gap-2 border-b bg-slate-50/80 px-5 py-4">
+          <FileText className="h-4 w-4 text-slate-400" />
+          <h3 className="text-sm font-semibold text-slate-700">
             Project Selector Dropdown
           </h3>
         </div>
-        <div className="p-5 text-sm text-gray-600 space-y-2">
+        <div className="space-y-2 p-5 text-sm text-slate-600">
           <p>
             Shows the <strong>5 most recently evaluated projects</strong>. Each
             entry displays the project title, success rate badge, confidence
@@ -47,14 +47,14 @@ export function PredictionManual() {
 
       {/* Two-column: Summary + Prediction Results */}
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
-          <div className="bg-gray-50 px-5 py-3 border-b flex items-center justify-between">
-            <h3 className="font-semibold text-gray-700 text-sm">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="flex items-center justify-between border-b bg-slate-50 px-5 py-3">
+            <h3 className="text-sm font-semibold text-slate-700">
               Project Summary
             </h3>
-            <Pencil className="w-3.5 h-3.5 text-gray-400" />
+            <Pencil className="h-3.5 w-3.5 text-slate-400" />
           </div>
-          <div className="p-5 text-sm text-gray-600 space-y-3">
+          <div className="space-y-3 p-5 text-sm text-slate-600">
             <p>Displays metadata extracted from the uploaded proposal:</p>
             <ul className="space-y-1.5">
               {[
@@ -65,12 +65,12 @@ export function PredictionManual() {
                 "Analysis Date",
               ].map((field) => (
                 <li key={field} className="flex items-center gap-2">
-                  <div className="w-1.5 h-1.5 rounded-full bg-gray-300 shrink-0" />
+                  <div className="h-1.5 w-1.5 shrink-0 rounded-full bg-slate-300" />
                   <span>{field}</span>
                 </li>
               ))}
             </ul>
-            <p className="text-gray-500 text-xs mt-2">
+            <p className="mt-2 text-xs text-slate-500">
               All fields <strong>except Analysis Date</strong> are editable by
               clicking directly on the field. Edits save to the database but do{" "}
               <strong>not</strong> trigger a re-evaluation. Purpose: correct
@@ -79,13 +79,13 @@ export function PredictionManual() {
           </div>
         </div>
 
-        <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
-          <div className="bg-gray-50 px-5 py-3 border-b">
-            <h3 className="font-semibold text-gray-700 text-sm">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="border-b bg-slate-50 px-5 py-3">
+            <h3 className="text-sm font-semibold text-slate-700">
               Prediction Results
             </h3>
           </div>
-          <div className="p-5 text-sm text-gray-600 space-y-3">
+          <div className="space-y-3 p-5 text-sm text-slate-600">
             <p>
               A circular gauge showing the overall{" "}
               <strong>Predicted Success Rate</strong> percentage. Below the
@@ -105,7 +105,7 @@ export function PredictionManual() {
                 Needs Revision
               </span>
             </div>
-            <p className="text-xs text-gray-500 mt-2">
+            <p className="mt-2 text-xs text-slate-500">
               The classification depends on the threshold values configured by
               admins in Settings. Below the gauge, a{" "}
               <strong>Model Confidence</strong> progress bar shows how confident
@@ -120,8 +120,8 @@ export function PredictionManual() {
       <PredictionFeedback />
 
       {/* Bottom Actions */}
-      <div className="border border-gray-200 rounded-xl p-5 bg-white shadow-sm">
-        <h3 className="font-semibold text-gray-800 text-sm mb-3">
+      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h3 className="mb-3 text-sm font-semibold text-slate-800">
           Bottom Action Buttons
         </h3>
         <div className="flex flex-wrap gap-2 text-xs">

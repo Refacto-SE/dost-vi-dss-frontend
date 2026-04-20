@@ -27,7 +27,7 @@ export default function Sidebar() {
   return (
     <ShadcnSidebar
       collapsible="icon"
-      className={`border-r border-border transition-[width] duration-300 ease-in-out ${
+      className={`border-r border-border/80 bg-white/90 shadow-[1px_0_0_rgba(15,23,42,0.04)] backdrop-blur-sm transition-[width] duration-300 ease-in-out ${
         expanded ? "w-64 min-w-64" : "w-16 min-w-16"
       }`}
       data-state={state}

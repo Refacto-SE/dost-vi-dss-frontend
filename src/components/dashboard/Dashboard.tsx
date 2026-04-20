@@ -10,8 +10,14 @@ import {
 } from "@/types/dashboard";
 import { useProjects } from "@/hooks/dashboard/useDashboard";
 import { DashboardSkeleton } from "./DashboardSkeleton";
-import { AlertCircle, RefreshCcw } from "lucide-react";
-import { Alert, AlertDescription, Button } from "@/components/ui";
+import { AlertCircle, RefreshCcw, Database } from "lucide-react";
+import {
+  Alert,
+  AlertDescription,
+  Button,
+  Card,
+  CardContent,
+} from "@/components/ui";
 import { useMemo, useState } from "react";
 import { FilterBar } from "./filter-bar";
 import { SectorPerformance } from "./sector-performance/SectorPerformance";
@@ -105,7 +111,7 @@ export function Dashboard() {
 
   if (isError) {
     return (
-      <div className="max-w-5xl mx-auto mt-5">
+      <div className="max-w-5xl mx-auto">
         <Alert className="border-destructive/40 bg-destructive/5">
           <AlertCircle className="h-4 w-4 text-destructive" />
           <AlertDescription className="space-y-3">
@@ -136,18 +142,26 @@ export function Dashboard() {
 
   if (!data) {
     return (
-      <div className="max-w-5xl mx-auto mt-5">
-        <Alert>
-          <AlertDescription className="text-sm text-muted-foreground">
-            No project data available yet.
-          </AlertDescription>
-        </Alert>
+      <div className="max-w-5xl mx-auto">
+        <Card className="border-slate-200/80 bg-white/90 shadow-sm">
+          <CardContent className="flex h-56 flex-col items-center justify-center text-center">
+            <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
+              <Database className="h-7 w-7 text-primary" />
+            </div>
+            <p className="text-lg font-semibold tracking-tight text-slate-900">
+              No Project Data Yet
+            </p>
+            <p className="mt-1 text-sm text-slate-500">
+              Upload and evaluate projects to populate your dashboard insights.
+            </p>
+          </CardContent>
+        </Card>
       </div>
     );
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 mt-5">
+    <div className="mx-auto max-w-5xl space-y-6">
       {showDashboardTour && data && data.length > 0 && (
         <DashboardTour onComplete={() => markPageTourDone("dashboard")} />
       )}

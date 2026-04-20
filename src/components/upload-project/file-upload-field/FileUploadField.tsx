@@ -36,14 +36,16 @@ export function FileUploadField({
         htmlFor={id}
         className={`block border-2 border-dashed rounded-lg p-6 transition-all duration-200 ${
           error
-            ? "border-red-400 bg-red-50/30"
-            : "border-primary/30 hover:border-primary hover:bg-primary/5"
+            ? "border-red-400 bg-red-50/20"
+            : "border-primary/25 bg-white hover:border-primary/60 hover:bg-primary/3"
         } ${disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer"}`}
       >
         <div className="flex flex-col items-center gap-3">
           <div
-            className={`w-12 h-12 rounded-full flex items-center justify-center ${
-              error ? "bg-red-100" : "bg-primary/10"
+            className={`w-12 h-12 rounded-full flex items-center justify-center ring-1 ${
+              error
+                ? "bg-red-100 ring-red-300"
+                : "bg-primary/10 ring-primary/20"
             }`}
           >
             <Upload
