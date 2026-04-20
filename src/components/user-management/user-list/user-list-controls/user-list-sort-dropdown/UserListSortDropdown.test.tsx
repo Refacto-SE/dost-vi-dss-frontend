@@ -127,7 +127,7 @@ describe("UserListSortDropdown", () => {
     render(<UserListSortDropdown {...defaultProps} />);
 
     expect(screen.getByRole("button", { name: "Oldest" })).toHaveClass(
-      "bg-blue-50"
+      "bg-accent/80"
     );
   });
 

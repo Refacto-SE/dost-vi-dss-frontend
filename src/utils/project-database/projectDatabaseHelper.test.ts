@@ -120,8 +120,8 @@ describe("projectDatabaseHelper", () => {
 
   it("maps success rate values to the correct color class", () => {
     expect(getSuccessRateColor(80)).toBe("text-green-600");
-    expect(getSuccessRateColor(50)).toBe("text-[#FCD116]");
-    expect(getSuccessRateColor(20)).toBe("text-[#CE1126]");
+    expect(getSuccessRateColor(50)).toBe("text-accent");
+    expect(getSuccessRateColor(20)).toBe("text-destructive");
   });
 
   it("formats budget values safely", () => {

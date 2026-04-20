@@ -10,6 +10,7 @@ const generatePaginationItemsMock = vi.fn();
 
 vi.mock("lucide-react", () => ({
   Users: () => <span data-testid="users-icon" />,
+  SearchX: () => <span data-testid="search-x-icon" />,
 }));
 
 vi.mock("@/components/ui/card", () => ({
@@ -211,7 +212,7 @@ describe("UserList", () => {
   it("renders the empty state when there are no users", () => {
     render(<UserList {...defaultProps} users={[]} />);
 
-    expect(screen.getByText("No user found.")).toBeInTheDocument();
+    expect(screen.getByText("No users match your search")).toBeInTheDocument();
     expect(screen.queryByTestId("user-list-item")).not.toBeInTheDocument();
   });
 

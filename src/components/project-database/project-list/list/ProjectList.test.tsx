@@ -11,6 +11,7 @@ const useProjectExportMock = vi.fn();
 
 vi.mock("lucide-react", () => ({
   Database: () => <span data-testid="database-icon" />,
+  SearchX: () => <span data-testid="search-x-icon" />,
 }));
 
 vi.mock("@/components/ui/card", () => ({
@@ -127,6 +128,7 @@ describe("ProjectList", () => {
     onClassificationSelect: vi.fn(),
     onNavigate: vi.fn(),
     currentStatus: null,
+    searchTerm: "",
   };
 
   beforeEach(() => {

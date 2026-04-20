@@ -122,11 +122,11 @@ describe("UserListFilterDropdown", () => {
     render(<UserListFilterDropdown {...defaultProps} />);
 
     expect(screen.getByRole("button", { name: "Admin" })).toHaveClass(
-      "bg-blue-50"
+      "bg-accent/80"
     );
     expect(
       screen.getByRole("button", { name: "Pending verification" })
-    ).toHaveClass("bg-blue-50");
+    ).toHaveClass("bg-accent/80");
   });
 
   it("resets submenus when the main filter menu closes", () => {

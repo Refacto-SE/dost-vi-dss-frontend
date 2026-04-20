@@ -83,7 +83,7 @@ describe("SummaryCards", () => {
     expect(screen.getAllByTestId("skeleton")).toHaveLength(4);
     expect(screen.getByRole("button", { name: /graduated/i })).toHaveClass(
       "ring-2",
-      "ring-emerald-600"
+      "ring-emerald-500/35"
     );
   });
 

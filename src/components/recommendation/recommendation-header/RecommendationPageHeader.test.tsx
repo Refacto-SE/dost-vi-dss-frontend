@@ -25,9 +25,9 @@ describe("RecommendationPageHeader", () => {
     ).toBeInTheDocument();
     expect(screen.getByTestId("lightbulb-icon")).toBeInTheDocument();
     expect(screen.getByTestId("lightbulb-icon")).toHaveClass(
-      "w-8",
-      "h-8",
-      "text-accent"
+      "h-5",
+      "w-5",
+      "text-yellow-700"
     );
   });
 });
