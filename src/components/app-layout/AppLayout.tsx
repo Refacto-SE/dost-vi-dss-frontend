@@ -1,46 +1,64 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type CSSProperties } from "react";
 import Header from "@/components/ui/header";
 import { Sidebar } from "@/components/app-sidebar";
 import { SidebarProvider, useSidebar } from "@/components/ui/sidebar";
+import { cn } from "@/lib/utils";
 
 const SIDEBAR_WIDTH_EXPANDED = "16rem";
 const SIDEBAR_WIDTH_COLLAPSED = "4rem";
+
+/** Matches `SIDEBAR_MOBILE_MEDIA` in ui/sidebar — reserve no rail width below 768px. */
+const MOBILE_FULL_WIDTH = "max-md:!left-0 max-md:!w-full max-md:max-w-none";
 
 function LayoutContent({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { state } = useSidebar();
+  const { state, isMobile } = useSidebar();
 
-  const sidebarWidth =
-    state === "expanded" ? SIDEBAR_WIDTH_EXPANDED : SIDEBAR_WIDTH_COLLAPSED;
+  const sidebarWidth = isMobile
+    ? "0px"
+    : state === "expanded"
+      ? SIDEBAR_WIDTH_EXPANDED
+      : SIDEBAR_WIDTH_COLLAPSED;
 
   useEffect(() => {
     const root = document.querySelector(
       '[class*="sidebar-wrapper"]'
     ) as HTMLElement;
-    if (root) {
-      root.style.setProperty(
-        "--sidebar-width",
-        state === "expanded" ? "16rem" : "4rem"
-      );
+    if (!root) return;
+    if (isMobile) {
+      root.style.setProperty("--sidebar-width", SIDEBAR_WIDTH_EXPANDED);
       root.style.setProperty("--sidebar-width-icon", "4rem");
+      return;
     }
-  }, [state]);
+    root.style.setProperty(
+      "--sidebar-width",
+      state === "expanded" ? "16rem" : "4rem"
+    );
+    root.style.setProperty("--sidebar-width-icon", "4rem");
+  }, [state, isMobile]);
+
+  const dockedStyle: CSSProperties | undefined = isMobile
+    ? { left: 0, width: "100%" }
+    : {
+        left: sidebarWidth,
+        width: `calc(100% - ${sidebarWidth})`,
+      };
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-background ">
+    <div className="premium-page flex h-screen w-full min-w-0 max-w-full flex-col overflow-x-hidden overflow-y-hidden bg-background">
       <Sidebar />
-      {/* Fixed Header */}
+      {/* Fixed Header — avoid `right-0` + explicit width (over-constraint can leave a horizontal gap in some engines) */}
       <div
-        className="flex fixed top-0 z-50 bg-white h-[69px] right-0 border-b border-border transition-[left,width] duration-300 ease-in-out"
-        style={{
-          left: sidebarWidth,
-          width: `calc(100% - ${sidebarWidth})`,
-        }}
+        className={cn(
+          "fixed top-0 z-50 flex h-[69px] border-b border-slate-200/70 bg-white/72 shadow-[0_10px_28px_rgba(2,6,23,0.05)] backdrop-blur-xl supports-[backdrop-filter]:bg-white/68 transition-[left,width] duration-300 ease-in-out",
+          MOBILE_FULL_WIDTH
+        )}
+        style={dockedStyle}
       >
         <div className="flex-1 flex items-center min-w-0 h-full overflow-visible">
           <Header />
@@ -48,10 +66,11 @@ function LayoutContent({
       </div>
       {/* Main Content */}
       <main
-        className="flex-1 overflow-y-auto overflow-x-hidden pt-[72px] px-6 pb-6 min-h-screen relative z-10 transition-[margin-left] duration-300 ease-in-out"
-        style={{
-          marginLeft: sidebarWidth,
-        }}
+        className={cn(
+          "fixed top-[69px] bottom-0 z-10 min-h-0 overflow-x-hidden overflow-y-auto px-6 pt-6 pb-6 transition-[left,width] duration-300 ease-in-out",
+          MOBILE_FULL_WIDTH
+        )}
+        style={dockedStyle}
       >
         <div className="min-h-full">{children}</div>
       </main>

@@ -27,9 +27,23 @@ import {
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
 const SIDEBAR_WIDTH = "16rem";
-const SIDEBAR_WIDTH_MOBILE = "18rem";
 const SIDEBAR_WIDTH_ICON = "3rem";
 const SIDEBAR_KEYBOARD_SHORTCUT = "b";
+const SIDEBAR_MOBILE_MEDIA = "(max-width: 767px)";
+
+function subscribeMobileSidebar(callback: () => void) {
+  const mql = window.matchMedia(SIDEBAR_MOBILE_MEDIA);
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+}
+
+function getMobileSidebarSnapshot() {
+  return window.matchMedia(SIDEBAR_MOBILE_MEDIA).matches;
+}
+
+function getMobileSidebarServerSnapshot() {
+  return false;
+}
 
 type SidebarContextProps = {
   state: "expanded" | "collapsed";
@@ -72,8 +86,18 @@ const SidebarProvider = React.forwardRef<
     },
     ref
   ) => {
-    const isMobile = false;
+    const isMobile = React.useSyncExternalStore(
+      subscribeMobileSidebar,
+      getMobileSidebarSnapshot,
+      getMobileSidebarServerSnapshot
+    );
     const [openMobile, setOpenMobile] = React.useState(false);
+
+    React.useEffect(() => {
+      if (!isMobile) {
+        setOpenMobile(false);
+      }
+    }, [isMobile]);
 
     // This is the internal state of the sidebar.
     // We use openProp and setOpenProp for control from outside the component.
@@ -203,12 +227,11 @@ const Sidebar = React.forwardRef<
           <SheetContent
             data-sidebar="sidebar"
             data-mobile="true"
-            className="w-[--sidebar-width] bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
-            style={
-              {
-                "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
-              } as React.CSSProperties
-            }
+            overlayClassName="z-[100] bg-black/80"
+            className={cn(
+              "z-[101] w-[80vw] max-w-[80vw] border-r border-border/80 bg-white/95 p-0 text-sidebar-foreground shadow-xl backdrop-blur-sm sm:max-w-[80vw]",
+              className
+            )}
             side={side}
           >
             <SheetHeader className="sr-only">
