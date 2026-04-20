@@ -35,12 +35,12 @@ export function SectorPerformance({
 
   return (
     <div id="dash-sector-table">
-      <Card className="border-primary/20 shadow-md">
+      <Card className="border-[#0033A0]/20 shadow-md">
         <CardHeader className="pb-3">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
               <CardTitle className="flex items-center gap-2 text-base">
-                <List className="h-5 w-5 text-primary" />
+                <List className="w-5 h-5 text-[#0033A0]" />
                 Sector Performance
               </CardTitle>
               <CardDescription>
@@ -55,7 +55,7 @@ export function SectorPerformance({
                   variant="outline"
                   size="sm"
                   onClick={() => setSelectedSector("All Sectors")}
-                  className="h-7 text-xs border-primary/30 text-primary"
+                  className="text-xs h-7 border-[#0033A0]/30 text-[#0033A0]"
                 >
                   <X className="w-3 h-3 mr-1" />
                   Clear
@@ -83,14 +83,10 @@ export function SectorPerformance({
           </div>
           <div id="dash-sector-list" className="max-h-[400px] overflow-y-auto">
             {sortedSectors.length === 0 ? (
-              <div className="flex h-[200px] flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/70 text-slate-600">
-                <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
-                  <List className="h-6 w-6 text-primary" />
-                </div>
-                <p className="text-base font-semibold tracking-tight text-slate-900">
-                  No Sector Data
-                </p>
-                <p className="text-sm text-slate-500">
+              <div className="flex flex-col items-center justify-center h-[200px] text-muted-foreground">
+                <List className="w-12 h-12 mb-2 text-[#0033A0]" />
+                <p className="text-lg font-bold">No Data Available</p>
+                <p className="text-sm">
                   No sector performance data for the selected period
                 </p>
               </div>
@@ -111,14 +107,14 @@ export function SectorPerformance({
                       }
                       className={`grid grid-cols-[32px_1fr_72px_64px_56px] sm:grid-cols-[32px_1fr_80px_80px_64px] gap-x-2 px-3 py-2.5 cursor-pointer transition-all border-b border-gray-50 group ${
                         isSelected
-                          ? "bg-primary/5 border-l-2 border-l-primary"
+                          ? "bg-[#0033A0]/5 border-l-2 border-l-[#0033A0]"
                           : "hover:bg-gray-50/80"
                       }`}
                     >
                       <span
                         className={`text-xs tabular-nums ${
                           rank <= 3
-                            ? "font-bold text-primary"
+                            ? "font-bold text-[#0033A0]"
                             : "text-muted-foreground"
                         }`}
                       >
@@ -129,8 +125,8 @@ export function SectorPerformance({
                         <p
                           className={`text-xs truncate ${
                             isSelected
-                              ? "font-semibold text-primary"
-                              : "font-medium group-hover:text-primary"
+                              ? "font-semibold text-[#0033A0]"
+                              : "font-medium group-hover:text-[#0033A0]"
                           }`}
                           title={sector.sector}
                         >
@@ -166,7 +162,7 @@ export function SectorPerformance({
                         {sector.trend > 0 ? (
                           <ChevronUp className="w-3 h-3 text-green-600" />
                         ) : sector.trend < 0 ? (
-                          <ChevronDown className="h-3 w-3 text-destructive" />
+                          <ChevronDown className="w-3 h-3 text-[#CE1126]" />
                         ) : (
                           <Minus className="w-3 h-3 text-muted-foreground" />
                         )}
@@ -175,7 +171,7 @@ export function SectorPerformance({
                             sector.trend > 0
                               ? "text-green-600"
                               : sector.trend < 0
-                                ? "text-destructive"
+                                ? "text-[#CE1126]"
                                 : "text-muted-foreground"
                           }`}
                         >

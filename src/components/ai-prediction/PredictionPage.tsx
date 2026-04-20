@@ -63,24 +63,24 @@ export function PredictionPage() {
   }, [evaluationResponse]);
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
       <PredictionPageHeader />
 
       {/* Loading State - page-level skeleton */}
       {isLoadingProjects && (
         <div className="animate-in fade-in-50 duration-300">
-          <div className="flex h-24 items-center justify-center rounded-lg border border-slate-200/80 bg-white/80 shadow-sm backdrop-blur-sm">
-            <div className="flex items-center gap-2 text-slate-600">
+          <div className="h-24 bg-linear-to-r from-blue-50 to-red-50 rounded-lg border border-blue-200/20 flex items-center justify-center">
+            <div className="flex items-center gap-2 text-gray-600">
               <div
-                className="h-2 w-2 rounded-full bg-blue-600 animate-bounce"
+                className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"
                 style={{ animationDelay: "0ms" }}
               />
               <div
-                className="h-2 w-2 rounded-full bg-blue-600 animate-bounce"
+                className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"
                 style={{ animationDelay: "150ms" }}
               />
               <div
-                className="h-2 w-2 rounded-full bg-blue-600 animate-bounce"
+                className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"
                 style={{ animationDelay: "300ms" }}
               />
             </div>

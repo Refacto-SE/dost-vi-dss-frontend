@@ -44,9 +44,7 @@ export function ConfirmationDialog({
               e.preventDefault();
               onConfirm();
             }}
-            className={cn(
-              "cursor-pointer bg-primary text-white hover:bg-primary/90"
-            )}
+            className={cn("bg-primary text-white hover:bg-blue-300")}
             disabled={isLoading}
           >
             {isLoading ? "Saving..." : "Confirm"}

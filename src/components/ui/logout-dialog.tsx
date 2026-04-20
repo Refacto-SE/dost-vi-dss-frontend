@@ -37,7 +37,7 @@ export function LogoutDialog({
           <AlertDialogAction
             onClick={onConfirm}
             disabled={isLoggingOut}
-            className="cursor-pointer bg-red-600 hover:bg-red-700"
+            className="bg-red-600 hover:bg-red-700"
           >
             {isLoggingOut ? "Logging out..." : "Log out"}
           </AlertDialogAction>

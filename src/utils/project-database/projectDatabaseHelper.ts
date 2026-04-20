@@ -109,8 +109,8 @@ export function unwrapPaginatedApiResponse<T>(
 
 export const getSuccessRateColor = (rate: number): string => {
   if (rate >= 70) return "text-green-600";
-  if (rate >= 40) return "text-accent";
-  return "text-destructive";
+  if (rate >= 40) return "text-[#FCD116]";
+  return "text-[#CE1126]";
 };
 
 // formats budget (number or string) as PHP currency with 2 decimal places

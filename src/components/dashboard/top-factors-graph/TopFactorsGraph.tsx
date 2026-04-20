@@ -32,7 +32,7 @@ export function TopFactorsBarGraph({
     const mediumEnd = factor.high_pct + factor.medium_pct;
 
     return {
-      background: `conic-gradient(var(--chart-factor-high) 0% ${highEnd}%, var(--chart-factor-medium) ${highEnd}% ${mediumEnd}%, var(--chart-factor-low) ${mediumEnd}% 100%)`,
+      background: `conic-gradient(#22c55e 0% ${highEnd}%, #f59e0b ${highEnd}% ${mediumEnd}%, #ef4444 ${mediumEnd}% 100%)`,
     };
   };
 
@@ -41,7 +41,7 @@ export function TopFactorsBarGraph({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <BarChartHorizontal className="h-5 w-5 text-primary" />
+            <BarChartHorizontal className="w-5 h-5 text-[#0033A0]" />
             Top Success Factors
             <TooltipProvider>
               <Tooltip>
@@ -85,16 +85,9 @@ export function TopFactorsBarGraph({
 
         <CardContent>
           {factorsList.length === 0 ? (
-            <div className="flex h-[300px] flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/70 text-slate-600">
-              <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
-                <BarChartHorizontal className="h-7 w-7 text-primary" />
-              </div>
-              <p className="text-lg font-semibold tracking-tight text-slate-900">
-                No Factors Available
-              </p>
-              <p className="mt-1 text-sm text-slate-500">
-                Factor insights will appear once evaluations are available.
-              </p>
+            <div className="flex flex-col items-center justify-center h-[300px] text-muted-foreground">
+              <BarChartHorizontal className="w-15 h-15 mb-2 text-[#0033A0]" />
+              <p className="text-xl font-bold">No Factors Available</p>
             </div>
           ) : (
             <div className="h-[300px] flex flex-col gap-2">

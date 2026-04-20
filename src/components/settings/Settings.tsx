@@ -130,7 +130,7 @@ export function Settings() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
       {showSettingsTour && (
         <SettingsTour
           onComplete={() => markPageTourDone("settings")}
@@ -147,13 +147,13 @@ export function Settings() {
         className="space-y-6"
       >
         <TabsList
-          className={`grid w-full ${isAdmin ? "grid-cols-3" : "grid-cols-2"} border border-slate-200/80 bg-white/80 p-1 shadow-sm backdrop-blur-sm`}
+          className={`grid w-full ${isAdmin ? "grid-cols-3" : "grid-cols-2"} bg-linear-to-r from-[#0033A0]/5 to-[#FCD116]/5 p-1`}
         >
           {isAdmin && (
             <TabsTrigger
               id="general-tab-trigger"
               value="general"
-              className="flex items-center gap-2 cursor-pointer data-[state=active]:bg-primary data-[state=active]:text-white"
+              className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white cursor-pointer"
             >
               <SlidersIcon className="w-4 h-4" />
               General
@@ -162,7 +162,7 @@ export function Settings() {
           <TabsTrigger
             id="profile-tab-trigger"
             value="profile"
-            className="flex items-center gap-2 cursor-pointer data-[state=active]:bg-primary data-[state=active]:text-white"
+            className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white cursor-pointer"
           >
             <User className="w-4 h-4" />
             Profile
@@ -170,7 +170,7 @@ export function Settings() {
           <TabsTrigger
             id="security-tab-trigger"
             value="security"
-            className="flex items-center gap-2 cursor-pointer data-[state=active]:bg-primary data-[state=active]:text-white"
+            className="flex items-center gap-2 data-[state=active]:bg-[#0033A0] data-[state=active]:text-white cursor-pointer"
           >
             <Shield className="w-4 h-4" />
             Security

@@ -2,12 +2,12 @@ import { LayoutDashboard, Users, Activity, Lightbulb } from "lucide-react";
 
 export function AdminDashboardManual() {
   return (
-    <div className="space-y-8 text-slate-800">
+    <div className="space-y-8 text-gray-800">
       <div>
-        <h2 className="mb-1 text-xl font-semibold text-slate-800">
+        <h2 className="text-xl font-semibold text-gray-800 mb-1">
           Admin Dashboard
         </h2>
-        <p className="leading-relaxed text-slate-600">
+        <p className="text-gray-500 leading-relaxed">
           A system-wide overview of user counts, model accuracy, and AI model
           performance metrics. Accessible only to users with the{" "}
           <span className="font-mono text-xs bg-gray-100 border border-gray-200 rounded px-1 py-0.5">
@@ -20,8 +20,8 @@ export function AdminDashboardManual() {
 
       {/* Stats Cards */}
       <div>
-        <h3 className="mb-3 flex items-center gap-2 text-base font-semibold text-slate-800">
-          <Activity className="h-4 w-4 text-slate-400" />
+        <h3 className="text-base font-semibold text-gray-800 mb-3 flex items-center gap-2">
+          <Activity className="w-4 h-4 text-gray-400" />
           Summary Statistics
         </h3>
         <div className="grid gap-4 sm:grid-cols-2">

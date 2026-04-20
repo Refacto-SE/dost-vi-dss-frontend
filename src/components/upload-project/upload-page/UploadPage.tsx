@@ -35,13 +35,13 @@ export function UploadPage() {
   useUploadNavigationGuard(uploadStepInfo.step);
 
   return (
-    <div className="mx-auto max-w-5xl space-y-3">
+    <div className="max-w-5xl mx-auto space-y-6 pb-5 pt-5">
       {showUploadTour && (
         <UploadPageTour onComplete={() => markPageTourDone("upload")} />
       )}
       <UploadPageHeader />
 
-      <div className="mx-auto w-full max-w-2xl px-4 pb-0">
+      <div className="w-full max-w-2xl mx-auto px-4">
         <form onSubmit={handleSubmit}>
           <UploadDocumentsCard
             files={files}

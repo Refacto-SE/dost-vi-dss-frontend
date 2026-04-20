@@ -19,7 +19,7 @@ export function MetricCard({
   value,
   change,
   changeText,
-  iconColor = "text-primary",
+  iconColor = "text-[#0033A0]",
   bgColor = "bg-blue-50",
 }: MetricCardProps) {
   return (

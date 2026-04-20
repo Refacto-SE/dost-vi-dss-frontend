@@ -21,7 +21,7 @@ export function SuccessRate({
     <div id="dash-success-rate">
       <Card>
         <CardContent>
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-muted-foreground">
                 {selectedSector === "All Sectors"
@@ -31,7 +31,7 @@ export function SuccessRate({
 
               {avgSuccessRate !== null && totalProjects > 0 ? (
                 <>
-                  <p className="text-2xl font-bold text-primary">
+                  <p className="text-2xl font-bold text-[#0033A0]">
                     {avgSuccessRate.toFixed(2)}%
                   </p>
                   <p className="text-xs flex items-center gap-1 whitespace-nowrap">
@@ -44,17 +44,16 @@ export function SuccessRate({
                   </p>
                 </>
               ) : (
-                <div className="inline-flex mt-2 items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-2">
-                  <CheckCircle className="h-4 w-4 text-primary" />
-                  <p className="text-sm font-semibold tracking-tight text-slate-700">
-                    No success data yet
+                <>
+                  <p className="text-xl font-bold text-[#0033A0]">
+                    No Data Available
                   </p>
-                </div>
+                </>
               )}
             </div>
 
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 ring-1 ring-primary/10">
-              <CheckCircle className="h-7 w-7 text-primary" />
+            <div className="w-12 h-12 bg-[#0033A0]/10 rounded-lg flex items-center justify-center">
+              <CheckCircle className="w-6 h-6 text-[#0033A0]" />
             </div>
           </div>
         </CardContent>

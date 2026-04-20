@@ -10,8 +10,8 @@ export function HalfYearBtn({ activeRange, handleQuickDateRange }: BtnProps) {
         onClick={() => handleQuickDateRange("6months")}
         className={
           activeRange === "6months"
-            ? "bg-primary text-white cursor-pointer text-xs h-8"
-            : "border-primary/30 text-primary cursor-pointer hover:bg-primary/10 text-xs h-8"
+            ? "bg-[#0033A0] text-white cursor-pointer text-xs h-8"
+            : "border-[#0033A0]/30 text-[#0033A0] cursor-pointer hover:bg-[#0033A0]/10 text-xs h-8"
         }
       >
         6 Months

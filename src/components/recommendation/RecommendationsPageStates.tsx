@@ -14,10 +14,7 @@ export function RecommendationsContentSkeleton() {
       {/* Recommendations List Skeleton */}
       <div className="space-y-4">
         {[1, 2, 3].map((i) => (
-          <Card
-            key={i}
-            className="border-slate-200/80 bg-white/80 shadow-sm backdrop-blur-sm"
-          >
+          <Card key={i}>
             <CardHeader>
               <div className="flex items-center gap-3">
                 <Skeleton className="h-10 w-10 rounded-full" />
@@ -37,7 +34,7 @@ export function RecommendationsContentSkeleton() {
       </div>
 
       {/* AI Summary Skeleton */}
-      <Card className="border-slate-200/80 bg-white/80 shadow-sm backdrop-blur-sm">
+      <Card>
         <CardHeader>
           <Skeleton className="h-5 w-48" />
         </CardHeader>
@@ -64,7 +61,7 @@ export function RecommendationsPageSkeleton() {
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       {/* Header */}
-      <div className="text-center space-y-2">
+      <div className="text-center mt-7 space-y-2">
         <div className="flex items-center justify-center gap-2 mb-2">
           <Lightbulb className="w-8 h-8 text-accent" />
           <Skeleton className="h-9 w-96" />
@@ -95,7 +92,7 @@ export function RecommendationsErrorState({
 }: RecommendationsErrorStateProps) {
   return (
     <div className="max-w-5xl mx-auto py-8">
-      <Alert className="border-destructive/20 bg-red-50/80 shadow-sm">
+      <Alert className="border-destructive bg-red-50">
         <AlertCircle className="w-4 h-4 text-destructive" />
         <AlertDescription className="text-destructive">
           <strong>Failed to load recommendations.</strong>

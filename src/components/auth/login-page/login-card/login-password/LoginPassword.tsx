@@ -47,7 +47,7 @@ export default function LoginPassword({
           type="button"
           variant="ghost"
           size="sm"
-          className="absolute right-0 top-0 h-11 cursor-pointer px-3 hover:bg-transparent"
+          className="absolute right-0 top-0 h-11 px-3 hover:bg-transparent"
           onClick={() => setShowPassword(!showPassword)}
           aria-label={showPassword ? "Hide password" : "Show password"}
         >

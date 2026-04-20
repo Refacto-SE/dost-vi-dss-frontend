@@ -71,16 +71,16 @@ export function FilterBar({
 
   return (
     <div>
-      <Card className="border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
+      <Card className="border-[#0033A0]/20 shadow-sm">
         <CardContent>
           <div className="flex flex-col gap-3">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 ring-1 ring-primary/15">
-                  <Calendar className="h-4 w-4 text-primary" />
+                <div className="w-9 h-9 bg-[#0033A0]/10 rounded-lg flex items-center justify-center">
+                  <Calendar className="w-4 h-4 text-[#0033A0]" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold tracking-tight text-primary">
+                  <h3 className="font-semibold text-sm text-[#0033A0]">
                     Dashboard Period
                   </h3>
                   <p className="text-xs text-muted-foreground">
@@ -123,8 +123,8 @@ export function FilterBar({
                       size="sm"
                       className={
                         activeRange === "custom"
-                          ? "bg-primary text-white cursor-pointer text-xs h-8"
-                          : "border-primary text-primary cursor-pointer hover:bg-primary/10 text-xs h-8"
+                          ? "bg-[#0033A0] text-white cursor-pointer text-xs h-8"
+                          : "border-[#0033A0] text-[#0033A0] cursor-pointer hover:bg-[#0033A0]/10 text-xs h-8"
                       }
                     >
                       <Calendar className="w-3 h-3 mr-1" />
@@ -135,7 +135,7 @@ export function FilterBar({
                     <div className="p-3 space-y-3">
                       <div className="flex gap-4">
                         <div>
-                          <p className="mb-1 text-xs font-medium text-primary">
+                          <p className="text-xs font-medium mb-1 text-[#0033A0]">
                             Start Date
                           </p>
                           <CalendarComponent
@@ -149,7 +149,7 @@ export function FilterBar({
                           />
                         </div>
                         <div>
-                          <p className="mb-1 text-xs font-medium text-primary">
+                          <p className="text-xs font-medium mb-1 text-[#0033A0]">
                             End Date
                           </p>
                           <CalendarComponent
@@ -196,7 +196,7 @@ export function FilterBar({
                             tempDateRange.from > tempDateRange.to
                           }
                           size="sm"
-                          className="cursor-pointer bg-primary text-xs h-8 px-6 hover:bg-primary/90"
+                          className="bg-[#0033A0] cursor-pointer hover:bg-[#0033A0]/90 text-xs h-8 px-6"
                         >
                           Apply
                         </Button>

@@ -8,10 +8,10 @@ export function AuthLoadingScreen({
   message = "Loading...",
 }: AuthLoadingScreenProps) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="rounded-xl border border-slate-200/80 bg-white/90 px-8 py-7 text-center shadow-sm backdrop-blur-sm">
-        <div className="inline-block h-8 w-8 animate-spin rounded-full border-b-2 border-primary" />
-        <p className="mt-4 text-slate-600">{message}</p>
+    <div className="flex items-center justify-center min-h-screen bg-background">
+      <div className="text-center">
+        <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+        <p className="mt-4 text-gray-600">{message}</p>
       </div>
     </div>
   );

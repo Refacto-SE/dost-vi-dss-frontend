@@ -135,11 +135,9 @@ export default function LoginCard() {
     : null;
 
   return (
-    <Card className="border border-white/60 bg-white/95 shadow-xl backdrop-blur-sm">
+    <Card className="shadow-2xl border-0">
       <CardHeader className="space-y-1">
-        <CardTitle className="text-2xl text-center tracking-tight">
-          Welcome Back
-        </CardTitle>
+        <CardTitle className="text-2xl text-center">Welcome Back</CardTitle>
         <CardDescription className="text-center">
           Log in to access the evaluation dashboard
         </CardDescription>
@@ -171,7 +169,7 @@ export default function LoginCard() {
 
           <Button
             type="submit"
-            className="h-11 w-full cursor-pointer bg-primary shadow-sm transition-all duration-200 hover:bg-primary/90 hover:shadow-md"
+            className="w-full h-11 bg-primary hover:bg-primary/90"
             disabled={isPending}
           >
             {isPending ? (
@@ -206,7 +204,7 @@ export default function LoginCard() {
             <Button
               type="button"
               variant="link"
-              className="h-auto p-0 font-normal text-primary"
+              className="text-primary p-0 h-auto font-normal"
               disabled={isPending}
             >
               Forgot password?

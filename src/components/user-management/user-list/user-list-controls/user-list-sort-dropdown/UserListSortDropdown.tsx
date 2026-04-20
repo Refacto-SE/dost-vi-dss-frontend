@@ -15,7 +15,7 @@ import { UserSortOption } from "@/types/user-management/user.type";
 import { cn } from "@/lib/utils";
 
 const SELECTED_ITEM_CLASS =
-  "bg-accent/80 text-slate-900 font-medium focus:bg-accent/80 focus:text-slate-900";
+  "bg-blue-50 text-blue-700 font-medium focus:bg-blue-50 focus:text-blue-700";
 
 interface UserListSortDropdownProps {
   sortMenuOpen: boolean;
@@ -72,11 +72,7 @@ export function UserListSortDropdown({
           <ChevronDown className="h-4 w-4 text-muted-foreground" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="start"
-        sideOffset={8}
-        className={cn("w-56 overflow-visible", sortContentZ)}
-      >
+      <DropdownMenuContent align="start" className={cn("w-56", sortContentZ)}>
         <DropdownMenuSub
           open={sortNameOpen}
           onOpenChange={onSortNameOpenChange}
@@ -84,10 +80,7 @@ export function UserListSortDropdown({
           <DropdownMenuSubTrigger className="cursor-pointer">
             Name
           </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent
-            sideOffset={8}
-            className={cn("overflow-visible", sortSubZ)}
-          >
+          <DropdownMenuSubContent className={sortSubZ}>
             <DropdownMenuItem
               className={cn(
                 "cursor-pointer",
@@ -115,10 +108,7 @@ export function UserListSortDropdown({
           <DropdownMenuSubTrigger className="cursor-pointer">
             Date Created
           </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent
-            sideOffset={8}
-            className={cn("overflow-visible", sortSubZ)}
-          >
+          <DropdownMenuSubContent className={sortSubZ}>
             <DropdownMenuItem
               className={cn(
                 "cursor-pointer",
@@ -146,10 +136,7 @@ export function UserListSortDropdown({
           <DropdownMenuSubTrigger className="cursor-pointer">
             Evaluations
           </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent
-            sideOffset={8}
-            className={cn("overflow-visible", sortSubZ)}
-          >
+          <DropdownMenuSubContent className={sortSubZ}>
             <DropdownMenuItem
               className={cn(
                 "cursor-pointer",

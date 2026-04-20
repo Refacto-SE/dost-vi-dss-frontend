@@ -163,27 +163,21 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
     updateUrl({ status: newStatus?.toLowerCase() ?? null, page: 1 });
   };
 
-  const handleClearFilters = () => {
-    updateUrl({ q: null, status: null, page: 1 });
-  };
-
   const handlePageChange = (page: number) => {
     updateUrl({ page });
   };
 
   return (
     <ProjectDatabaseTourProvider tourEnabled={showProjectDatabaseTour}>
-      <div className="max-w-7xl mx-auto space-y-6">
+      <div className="max-w-7xl mx-auto space-y-6 pb-5 pt-5">
         <div className="text-center">
           <div className="flex items-center justify-center gap-2 mb-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
-              <Database className="h-5 w-5 text-primary" />
-            </div>
-            <h1 className="text-3xl font-semibold tracking-tight text-primary">
+            <Database className="w-8 h-8 text-primary" />
+            <h1 className="text-3xl font-bold text-primary">
               Projects Database
             </h1>
           </div>
-          <p className="text-slate-600">
+          <p className="text-muted-foreground">
             View and manage all project proposals with their evaluation status
           </p>
         </div>
@@ -216,10 +210,6 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
           onClassificationSelect={handleClassificationSelect}
           onNavigate={onNavigate}
           currentStatus={statusFilter}
-          searchTerm={searchTerm}
-          onClearSearch={() => handleSearchChange("")}
-          onClearFilter={() => updateUrl({ status: null, page: 1 })}
-          onClearFilters={handleClearFilters}
         />
 
         <AlertDialog

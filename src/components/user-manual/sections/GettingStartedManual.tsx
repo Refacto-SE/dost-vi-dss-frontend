@@ -8,12 +8,12 @@ import {
 
 export function GettingStartedManual() {
   return (
-    <div className="space-y-8 text-slate-800">
+    <div className="space-y-8 text-gray-800">
       <div>
-        <h2 className="mb-1 text-xl font-semibold text-slate-800">
+        <h2 className="text-xl font-semibold text-gray-800 mb-1">
           Getting Started
         </h2>
-        <p className="leading-relaxed text-slate-600">
+        <p className="text-gray-500 leading-relaxed">
           Welcome to the DOST VI Decision Support System (DSS). This section
           covers the basics of logging in, setting up your password, using the
           in-app tutorials, and understanding key system behaviors.

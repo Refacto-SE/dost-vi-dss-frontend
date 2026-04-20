@@ -16,9 +16,9 @@ import {
 
 export function DashboardSkeleton() {
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6 mt-5">
       <div>
-        <Card className="border-primary/20 shadow-sm">
+        <Card className="border-[#0033A0]/20 shadow-sm">
           <CardContent>
             <div className="flex flex-col gap-3">
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -51,8 +51,8 @@ export function DashboardSkeleton() {
                 <Skeleton className="h-8 w-20 mt-1" />
                 <Skeleton className="h-4 w-40 mt-2" />
               </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
-                <CheckCircle className="h-6 w-6 text-primary" />
+              <div className="w-12 h-12 bg-[#0033A0]/10 rounded-lg flex items-center justify-center">
+                <CheckCircle className="w-6 h-6 text-[#0033A0]" />
               </div>
             </div>
           </CardContent>
@@ -65,20 +65,20 @@ export function DashboardSkeleton() {
                 <Skeleton className="h-8 w-24 mt-1" />
                 <Skeleton className="h-4 w-36 mt-2" />
               </div>
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-accent/20">
-                <Building2 className="h-6 w-6 text-accent" />
+              <div className="w-12 h-12 bg-[#FCD116]/20 rounded-lg flex items-center justify-center">
+                <Building2 className="w-6 h-6 text-[#FCD116]" />
               </div>
             </div>
           </CardContent>
         </Card>
       </div>
       <div>
-        <Card className="border-primary/20 shadow-md">
+        <Card className="border-[#0033A0]/20 shadow-md">
           <CardHeader className="pb-3">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
                 <CardTitle className="flex items-center gap-2 text-base">
-                  <List className="h-5 w-5 text-primary" />
+                  <List className="w-5 h-5 text-[#0033A0]" />
                   Sector Performance
                 </CardTitle>
                 <CardDescription>
@@ -122,7 +122,7 @@ export function DashboardSkeleton() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-primary" />
+              <TrendingUp className="w-5 h-5 text-[#0033A0]" />
               Success Rate Trend
             </CardTitle>
             <CardDescription>Loading success trend data...</CardDescription>
@@ -136,7 +136,7 @@ export function DashboardSkeleton() {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <BarChart3 className="h-5 w-5 text-primary" />
+              <BarChart3 className="w-5 h-5 text-[#0033A0]" />
               Top Success Factors
             </CardTitle>
             <CardDescription>Loading success factors data...</CardDescription>

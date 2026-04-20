@@ -59,7 +59,7 @@ export function ProjectListItemComponent({
   };
 
   return (
-    <div className="rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm transition-all duration-200 hover:shadow-md hover:border-slate-300">
+    <div className="border rounded-xl p-4 hover:shadow-md transition-shadow">
       <div className="flex items-start justify-between gap-4 mb-3">
         <div className="flex-1 min-w-0">
           {/* Header Section */}
@@ -82,7 +82,7 @@ export function ProjectListItemComponent({
           <Button
             size="sm"
             onClick={handleViewDetails}
-            className="cursor-pointer bg-primary text-white hover:bg-primary/90"
+            className="bg-primary text-white hover:bg-blue-300 cursor-pointer"
           >
             <Eye className="w-4 h-4 mr-2" />
             View Details

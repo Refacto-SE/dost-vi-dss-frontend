@@ -23,7 +23,7 @@ export function AssessmentReasons({
     <div className="space-y-3">
       <div className="flex items-center gap-1.5">
         <Label className="text-sm font-medium text-gray-700">
-          Reasons for My Assessment <span className="text-destructive">*</span>
+          Reasons for My Assessment <span className="text-[#CE1126]">*</span>
         </Label>
         <TooltipProvider>
           <Tooltip>

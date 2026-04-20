@@ -14,24 +14,24 @@ export default function Header() {
   const { state, toggleSidebar } = useSidebar();
 
   return (
-    <header className="flex w-full min-w-0 items-center justify-between border-b-0 bg-transparent px-4 py-2">
+    <header className="w-full flex items-center px-4 py-2 bg-white min-w-0 justify-between">
       <div className="flex items-center gap-3 min-w-0 flex-1 overflow-hidden">
         <button
-          className="shrink-0 cursor-pointer rounded-full p-2 transition-colors duration-200 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-blue-500"
+          className="p-2 rounded-full hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer shrink-0"
           aria-label={
             state === "expanded" ? "Collapse sidebar" : "Expand sidebar"
           }
           onClick={toggleSidebar}
         >
           <PanelsLeftBottom
-            className={`h-6 w-6 text-blue-700 transition-transform duration-200 ${state === "collapsed" ? "rotate-0" : "rotate-180"}`}
+            className={`h-6 w-6 text-blue-700 transition-transform ${state === "collapsed" ? "rotate-0" : "rotate-180"}`}
           />
         </button>
         <div className="flex flex-col gap-0 min-w-0 overflow-hidden">
-          <span className="truncate text-xl font-semibold tracking-tight text-slate-800">
+          <span className="text-xl font-semibold text-gray-800 truncate">
             DOST VI Decision Support System
           </span>
-          <span className="mt-1 truncate text-xs text-slate-500">
+          <span className="mt-1 text-xs text-gray-500 truncate">
             SETUP Program Evaluation Platform
           </span>
         </div>
@@ -43,7 +43,7 @@ export default function Header() {
             <TooltipTrigger asChild>
               <Link
                 href="/user-manual"
-                className="cursor-pointer rounded-full p-2 text-slate-500 transition-colors duration-200 hover:bg-slate-100 hover:text-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500"
+                className="p-2 rounded-full hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer text-gray-500 hover:text-blue-700 transition-colors"
                 aria-label="User Manual"
               >
                 <CircleHelp className="h-6 w-6" />

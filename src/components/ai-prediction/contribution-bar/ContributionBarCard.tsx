@@ -16,7 +16,7 @@ interface ContributionBarProps {
 export function ContributionBar({ contributingFactors }: ContributionBarProps) {
   return (
     <div>
-      <Card className="border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
+      <Card className="border-primary/20">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-primary">
             <BarChart3 className="w-5 h-5" />
@@ -32,7 +32,7 @@ export function ContributionBar({ contributingFactors }: ContributionBarProps) {
               {contributingFactors.map((factor) => (
                 <div
                   key={factor.factor}
-                  className="flex items-center justify-between gap-3 border-b border-slate-200/70 pb-2 last:border-b-0 last:pb-0"
+                  className="flex items-center justify-between gap-3 border-b pb-2 last:border-b-0 last:pb-0"
                 >
                   <p className="text-sm font-medium text-foreground">
                     {factor.factor}
@@ -49,7 +49,7 @@ export function ContributionBar({ contributingFactors }: ContributionBarProps) {
               ))}
             </div>
 
-            <div className="space-y-1 rounded-md border border-slate-200/70 bg-slate-50/80 p-3 text-sm">
+            <div className="rounded-md border bg-muted/20 p-3 text-sm space-y-1">
               <p className="font-semibold text-foreground">
                 Classification Legend
               </p>

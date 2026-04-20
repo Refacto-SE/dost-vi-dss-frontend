@@ -18,7 +18,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const SELECTED_ITEM_CLASS =
-  "bg-accent/80 text-slate-900 font-medium focus:bg-accent/80 focus:text-slate-900";
+  "bg-blue-50 text-blue-700 font-medium focus:bg-blue-50 focus:text-blue-700";
 
 interface UserListFilterDropdownProps {
   filterMenuOpen: boolean;
@@ -71,11 +71,7 @@ export function UserListFilterDropdown({
           <ChevronDown className="h-4 w-4 text-muted-foreground" />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent
-        align="start"
-        sideOffset={8}
-        className={cn("w-56 overflow-visible", filterContentZ)}
-      >
+      <DropdownMenuContent align="start" className={cn("w-56", filterContentZ)}>
         <DropdownMenuSub
           open={filterRoleOpen}
           onOpenChange={onFilterRoleOpenChange}
@@ -83,10 +79,7 @@ export function UserListFilterDropdown({
           <DropdownMenuSubTrigger className="cursor-pointer">
             Role
           </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent
-            sideOffset={8}
-            className={cn("overflow-visible", filterSubZ)}
-          >
+          <DropdownMenuSubContent className={filterSubZ}>
             <DropdownMenuItem
               className={cn(
                 "cursor-pointer",
@@ -123,10 +116,7 @@ export function UserListFilterDropdown({
           <DropdownMenuSubTrigger className="cursor-pointer">
             Status
           </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent
-            sideOffset={8}
-            className={cn("overflow-visible", filterSubZ)}
-          >
+          <DropdownMenuSubContent className={filterSubZ}>
             <DropdownMenuItem
               className={cn(
                 "cursor-pointer",

@@ -24,10 +24,8 @@ export function SidebarHeader({ expanded }: SidebarHeaderProps) {
           expanded ? "opacity-100 max-w-[200px]" : "opacity-0 max-w-0"
         }`}
       >
-        <div className="font-semibold tracking-tight text-slate-800">
-          DOST VI
-        </div>
-        <div className="text-xs text-slate-500">Decision Support System</div>
+        <div className="font-semibold text-gray-800">DOST VI</div>
+        <div className="text-xs text-gray-500">Decision Support System</div>
       </div>
     </div>
   );

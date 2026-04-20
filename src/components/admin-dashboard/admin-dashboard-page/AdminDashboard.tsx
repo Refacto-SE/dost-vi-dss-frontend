@@ -5,13 +5,13 @@ import { ModelPerformanceCard } from "@/components/admin-dashboard/model-perform
 
 export function AdminDashboard() {
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
+    <div className="max-w-5xl mx-auto space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-primary">
+        <h1 className="mt-7 text-3xl font-bold text-primary">
           Admin Dashboard
         </h1>
-        <p className="text-slate-600">
+        <p className="text-muted-foreground">
           System-wide overview and management controls
         </p>
       </div>

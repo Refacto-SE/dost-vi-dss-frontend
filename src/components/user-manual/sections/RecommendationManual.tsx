@@ -11,12 +11,12 @@ const SECTION_FACTORS = [
 
 export function RecommendationManual() {
   return (
-    <div className="space-y-8 text-slate-800">
+    <div className="space-y-8 text-gray-800">
       <div>
-        <h2 className="mb-1 text-xl font-semibold text-slate-800">
+        <h2 className="text-xl font-semibold text-gray-800 mb-1">
           Recommendations
         </h2>
-        <p className="leading-relaxed text-slate-600">
+        <p className="text-gray-500 leading-relaxed">
           Displays AI-generated recommendations per section for the selected
           project. Evaluators can edit recommendations directly, and the AI
           summary is shown automatically when available. There is{" "}
@@ -26,11 +26,11 @@ export function RecommendationManual() {
       </div>
 
       {/* Project context bar */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h3 className="mb-2 text-sm font-semibold text-slate-800">
+      <div className="border border-gray-200 rounded-xl p-5 bg-white shadow-sm">
+        <h3 className="font-semibold text-gray-800 text-sm mb-2">
           Project Selector Dropdown
         </h3>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-gray-600">
           Same behavior as on the AI Prediction page &mdash; shared state. The
           project selected in the dropdown here is always the same as on the AI
           Prediction page. Switching the project on either page updates both.
@@ -38,16 +38,16 @@ export function RecommendationManual() {
       </div>
 
       {/* Recommendation Cards */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        <div className="border-b bg-slate-50/80 px-5 py-4">
-          <h3 className="text-sm font-semibold text-slate-700">
+      <div className="border border-gray-200 rounded-xl overflow-hidden shadow-sm bg-white">
+        <div className="bg-gray-50/80 px-5 py-4 border-b">
+          <h3 className="font-semibold text-gray-700 text-sm">
             Recommendation Cards
           </h3>
-          <p className="mt-0.5 text-xs text-slate-400">
+          <p className="text-xs text-gray-400 mt-0.5">
             One card per section factor
           </p>
         </div>
-        <div className="space-y-4 p-5 text-sm text-slate-600">
+        <div className="p-5 text-sm text-gray-600 space-y-4">
           <p>Each card shows:</p>
           <ul className="list-disc list-inside space-y-1 pl-2">
             <li>
@@ -67,28 +67,28 @@ export function RecommendationManual() {
             {SECTION_FACTORS.map((factor) => (
               <div
                 key={factor}
-                className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3"
+                className="border border-gray-200 rounded-lg px-4 py-3 bg-white flex items-center justify-between gap-3"
               >
                 <div className="flex-1 min-w-0">
-                  <div className="mb-1 flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-medium text-slate-500">
+                  <div className="flex items-center gap-2 flex-wrap mb-1">
+                    <span className="text-xs font-medium text-gray-500">
                       {factor}
                     </span>
                     <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">
                       High Impact
                     </span>
                   </div>
-                  <p className="truncate text-xs text-slate-500">
+                  <p className="text-xs text-gray-500 truncate">
                     Recommendation description&hellip;
                   </p>
                 </div>
-                <Pencil className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                <Pencil className="w-3.5 h-3.5 text-gray-400 shrink-0" />
               </div>
             ))}
           </div>
 
-          <div className="mt-4 space-y-2 rounded-lg border border-slate-100 bg-slate-50 p-4 text-xs text-slate-600">
-            <p className="text-sm font-semibold text-slate-700">
+          <div className="bg-gray-50 border border-gray-100 rounded-lg p-4 mt-4 text-xs text-gray-600 space-y-2">
+            <p className="font-semibold text-gray-700 text-sm">
               Expanding &amp; Editing Cards
             </p>
             <ul className="list-disc list-inside space-y-1 pl-2">
@@ -114,7 +114,7 @@ export function RecommendationManual() {
                 .
               </li>
             </ul>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-gray-500">
               Cards with no issues show &ldquo;No recommendation&rdquo; with a
               Low Impact badge.
             </p>
@@ -123,12 +123,12 @@ export function RecommendationManual() {
       </div>
 
       {/* AI Insights */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-800">
-          <BrainCircuit className="h-4 w-4 text-primary" />
+      <div className="border border-gray-200 rounded-xl p-5 bg-white shadow-sm">
+        <h3 className="font-semibold text-gray-800 text-sm mb-2 flex items-center gap-2">
+          <BrainCircuit className="w-4 h-4 text-blue-500" />
           AI Insights Section
         </h3>
-        <p className="text-sm leading-relaxed text-slate-600">
+        <p className="text-sm text-gray-600 leading-relaxed">
           A generated executive summary of all recommendations for the project.
           It appears automatically below the recommendation cards when AI
           summary content exists.
@@ -136,8 +136,8 @@ export function RecommendationManual() {
       </div>
 
       {/* Bottom Actions */}
-      <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h3 className="mb-3 text-sm font-semibold text-slate-800">
+      <div className="border border-gray-200 rounded-xl p-5 bg-white shadow-sm">
+        <h3 className="font-semibold text-gray-800 text-sm mb-3">
           Bottom Action Buttons
         </h3>
         <div className="flex flex-wrap gap-2 text-xs mb-4">
