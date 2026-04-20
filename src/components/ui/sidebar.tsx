@@ -227,7 +227,7 @@ const Sidebar = React.forwardRef<
           <SheetContent
             data-sidebar="sidebar"
             data-mobile="true"
-            overlayClassName="z-[100] bg-black/70"
+            overlayClassName="z-[100] bg-black/80"
             className={cn(
               "z-[101] w-[80vw] max-w-[80vw] border-r border-border/80 bg-white/95 p-0 text-sidebar-foreground shadow-xl backdrop-blur-sm sm:max-w-[80vw]",
               className
