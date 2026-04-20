@@ -177,7 +177,13 @@ export function UserManagementTour({ onComplete }: UserManagementTourProps) {
     const stepDef = USER_MANAGEMENT_TOUR_STEPS.find((s) => s.id === stepId);
     if (stepDef) {
       const target = document.querySelector<HTMLElement>(stepDef.target);
-      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      target?.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+        block: "center",
+      });
     }
 
     // Open the matching filter / sort dropdown so users can see it highlighted.
