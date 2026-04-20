@@ -18,16 +18,16 @@ export function HighThreshold({
     <div className="space-y-2">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <Label className="text-sm font-semibold flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-green-500"></div>
+          <Label className="flex items-center gap-2 text-sm font-semibold text-slate-800">
+            <div className="h-3 w-3 rounded-full bg-green-500" />
             Likely Successful Threshold
           </Label>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs text-slate-600">
             Projects with success rate ≥ {thresholds.likelySuccessfulMin}% are
             likely to succeed
           </p>
         </div>
-        <Badge className="bg-green-500/10 text-green-700 hover:bg-green-500/10 text-sm px-2 py-0.5">
+        <Badge className="border-green-200 bg-green-100 px-2 py-0.5 text-sm text-green-800 hover:bg-green-100">
           {thresholds.likelySuccessfulMin}%
         </Badge>
       </div>
@@ -47,7 +47,7 @@ export function HighThreshold({
         className={`w-full ${disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
       />
 
-      <div className="flex justify-between text-[11px] text-muted-foreground">
+      <div className="flex justify-between text-[11px] text-slate-500">
         <span>{minValue}%</span>
         <span>100%</span>
       </div>

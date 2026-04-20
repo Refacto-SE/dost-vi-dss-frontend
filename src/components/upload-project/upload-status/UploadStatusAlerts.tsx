@@ -40,7 +40,7 @@ export function UploadStatusAlerts({
       {/* Progress Indicator - Improved UX */}
       {isProcessing && (
         <div
-          className={`min-w-0 rounded-lg border border-blue-200 bg-blue-50/65 shadow-sm animate-in fade-in-50 duration-300 ${isEvaluating ? "space-y-3 p-4" : "space-y-4 p-5"}`}
+          className={`rounded-lg border border-blue-200 bg-blue-50/65 shadow-sm animate-in fade-in-50 duration-300 ${isEvaluating ? "space-y-3 p-4" : "space-y-4 p-5"}`}
         >
           <div className="flex min-w-0 items-start gap-3">
             {uploadStepInfo.step === "uploading" ? (
@@ -103,14 +103,12 @@ export function UploadStatusAlerts({
 
       {/* Success Message - Enhanced */}
       {uploadStepInfo.step === "success" && (
-        <Alert className="min-w-0 border-green-300 bg-green-50/80 shadow-sm animate-in fade-in-50 zoom-in-95 duration-300">
-          <CheckCircle2 className="h-5 w-5 shrink-0 text-green-600" />
-          <AlertDescription className="min-w-0 font-medium text-green-900">
-            <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-              <span className="min-w-0 flex-1 leading-snug wrap-break-word">
-                {uploadStepInfo.message}
-              </span>
-              <Sparkles className="h-4 w-4 shrink-0 text-green-600 animate-pulse" />
+        <Alert className="border-green-300 bg-green-50/80 shadow-sm animate-in fade-in-50 zoom-in-95 duration-300">
+          <CheckCircle2 className="w-5 h-5 text-green-600" />
+          <AlertDescription className="text-green-900 font-medium">
+            <div className="flex items-center justify-between">
+              <span>{uploadStepInfo.message}</span>
+              <Sparkles className="w-4 h-4 text-green-600 animate-pulse" />
             </div>
           </AlertDescription>
         </Alert>
@@ -118,12 +116,10 @@ export function UploadStatusAlerts({
 
       {/* Error Message - More Actionable */}
       {error && !isProcessing && uploadStepInfo.step !== "success" && (
-        <Alert className="min-w-0 border-red-300 bg-red-50/80 shadow-sm animate-in fade-in-50 duration-300">
-          <AlertCircle className="h-5 w-5 shrink-0 text-red-600" />
-          <AlertDescription className="min-w-0 space-y-2">
-            <p className="font-medium leading-snug wrap-break-word text-red-900">
-              {error}
-            </p>
+        <Alert className="border-red-300 bg-red-50/80 shadow-sm animate-in fade-in-50 duration-300">
+          <AlertCircle className="w-5 h-5 text-red-600" />
+          <AlertDescription className="space-y-2">
+            <p className="text-red-900 font-medium">{error}</p>
             {isTimeoutError ? (
               <p className="text-xs text-red-700">
                 This usually happens when a file is hard to parse. Try

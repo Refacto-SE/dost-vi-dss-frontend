@@ -83,10 +83,10 @@ export function UserListItem({
       />
       <div
         {...(!isLoading ? { "data-tour": "user-card" as const } : {})}
-        className={`flex items-start gap-3 justify-between rounded-lg border border-slate-200/80 bg-white/75 p-4 transition-all duration-200 sm:items-center ${
+        className={`flex items-center justify-between rounded-lg border border-slate-200/80 bg-white/75 p-4 transition-all duration-200 ${
           isLoading
             ? ""
-            : "cursor-pointer hover:bg-slate-100 hover:shadow-md hover:shadow-slate-200/60"
+            : "cursor-pointer hover:bg-slate-50 hover:shadow-md hover:shadow-slate-200/60"
         }`}
         onClick={() => {
           if (!isLoading) {
@@ -213,7 +213,7 @@ export function UserListItem({
                       ref={userActionsTriggerRef}
                       variant="ghost"
                       size="icon"
-                      className="h-11 min-h-11 min-w-11 w-11 cursor-pointer hover:bg-slate-100 sm:h-9 sm:min-h-9 sm:min-w-9 sm:w-9"
+                      className="cursor-pointer hover:bg-slate-100"
                       disabled={isLoading}
                       onClick={(event) => event.stopPropagation()}
                       onKeyDown={(event) => event.stopPropagation()}
@@ -265,7 +265,7 @@ export function UserListItem({
                         e.stopPropagation();
                         setConfirmDeleteOpen(true);
                       }}
-                      className="cursor-pointer text-red-600 focus:text-red-700 flex items-center gap-2"
+                      className="flex cursor-pointer items-center gap-2 text-red-600 focus:bg-accent/80 focus:text-red-700"
                       disabled={isLoading}
                     >
                       <Trash2 className="w-4 h-4" /> Delete

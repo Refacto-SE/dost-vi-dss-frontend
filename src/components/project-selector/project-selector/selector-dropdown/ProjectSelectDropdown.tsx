@@ -29,11 +29,8 @@ export function ProjectSelectDropdown({
   const selectedProject = projects.find((p) => p.id === selectedProjectId);
 
   return (
-    <div className="@container relative isolate w-full space-y-2">
-      <label
-        htmlFor={selectId}
-        className="relative z-1 mb-0 block text-xs font-medium leading-snug text-slate-600 sm:text-sm"
-      >
+    <>
+      <label className="-mt-8 mb-2 block text-sm font-medium text-slate-600">
         Select Project Proposal to Analyze
       </label>
       <Select
@@ -41,10 +38,7 @@ export function ProjectSelectDropdown({
         onValueChange={(value) => setSelectedProjectId(value)}
         disabled={isLoading}
       >
-        <SelectTrigger
-          id={selectId}
-          className="relative z-0 h-auto w-full min-w-0 overflow-hidden rounded-md border-slate-200/90 bg-white py-2.5 shadow-sm transition-colors duration-200 hover:border-blue-200 sm:py-3 [&>span]:block [&>span]:w-full [&>span]:min-w-0 [&>span]:overflow-hidden *:data-[slot=select-value]:items-start *:data-[slot=select-value]:gap-2 *:data-[slot=select-value]:line-clamp-none sm:*:data-[slot=select-value]:items-center sm:*:data-[slot=select-value]:line-clamp-1"
-        >
+        <SelectTrigger className="h-auto w-full border-slate-200/90 bg-white py-3 shadow-sm transition-colors duration-200 hover:border-blue-200 [&>span]:block [&>span]:w-full [&>span]:min-w-0 [&>span]:overflow-hidden">
           <SelectValue>
             {selectedProject ? (
               <div className="flex w-full min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
@@ -69,7 +63,7 @@ export function ProjectSelectDropdown({
                   {selectedProject.overall_confidence !== undefined && (
                     <Badge
                       variant="outline"
-                      className="border-blue-200 bg-blue-50 text-[10px] leading-tight text-blue-700 sm:text-xs"
+                      className="border-blue-200 bg-blue-50 text-blue-700"
                     >
                       {Math.round(selectedProject.overall_confidence)}%
                       Confidence
@@ -78,7 +72,7 @@ export function ProjectSelectDropdown({
                   {selectedProject.sector && (
                     <Badge
                       variant="outline"
-                      className="max-w-full border-yellow-200 bg-yellow-50 text-[10px] leading-tight text-yellow-800 sm:max-w-48 sm:text-xs sm:truncate"
+                      className="border-yellow-200 bg-yellow-50 text-yellow-800"
                     >
                       {selectedProject.sector}
                     </Badge>
@@ -94,14 +88,7 @@ export function ProjectSelectDropdown({
             )}
           </SelectValue>
         </SelectTrigger>
-        <SelectContent
-          position="popper"
-          side="bottom"
-          sideOffset={6}
-          align="start"
-          collisionPadding={16}
-          className="z-100 @container max-w-[calc(100vw-1.5rem)] border-slate-200/90 bg-white/95 shadow-lg backdrop-blur-sm min-w-(--radix-select-trigger-width) w-[max(var(--radix-select-trigger-width),min(36rem,calc(100vw-2rem)))]"
-        >
+        <SelectContent className="w-(--radix-select-trigger-width) min-w-max max-w-[95vw] border-slate-200/90 bg-white/95 shadow-lg backdrop-blur-sm">
           {projects.length === 0 ? (
             <NoProjectsInDropdown />
           ) : (
@@ -109,7 +96,7 @@ export function ProjectSelectDropdown({
               <SelectItem
                 key={project.id}
                 value={project.id}
-                className="items-start overflow-hidden py-2.5 focus:bg-slate-50 focus:text-blue-800 sm:items-center sm:py-3"
+                className="overflow-hidden py-3 focus:bg-slate-50 focus:text-blue-800"
               >
                 <div className="flex w-full min-w-0 flex-col gap-2 @min-[28rem]:flex-row @min-[28rem]:items-start @min-[28rem]:justify-between @min-[28rem]:gap-3">
                   <div className="flex min-w-0 flex-1 flex-col overflow-hidden pr-0 @min-[28rem]:pr-2">
@@ -141,7 +128,7 @@ export function ProjectSelectDropdown({
                     {project.overall_confidence !== undefined && (
                       <Badge
                         variant="outline"
-                        className="border-blue-200 bg-blue-50 text-[10px] leading-tight text-blue-700 sm:text-xs"
+                        className="border-blue-200 bg-blue-50 text-xs text-blue-700"
                       >
                         {Math.round(project.overall_confidence)}%
                       </Badge>
@@ -149,7 +136,7 @@ export function ProjectSelectDropdown({
                     {project.sector && (
                       <Badge
                         variant="outline"
-                        className="max-w-full border-yellow-200 bg-yellow-50 text-[10px] leading-tight text-yellow-800 sm:max-w-40 sm:text-xs sm:truncate"
+                        className="border-yellow-200 bg-yellow-50 text-xs text-yellow-800"
                       >
                         {project.sector}
                       </Badge>

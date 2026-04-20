@@ -9,10 +9,10 @@ import {
 
 export function SettingsManual() {
   return (
-    <div className="space-y-8 text-gray-800">
+    <div className="space-y-8 text-slate-800">
       <div>
-        <h2 className="text-xl font-semibold text-gray-800 mb-1">Settings</h2>
-        <p className="text-gray-500 leading-relaxed">
+        <h2 className="mb-1 text-xl font-semibold text-slate-800">Settings</h2>
+        <p className="leading-relaxed text-slate-600">
           Manage system thresholds, your profile, and account security. The page
           has three tabs:
           <strong> General</strong> (admin only), <strong>Profile</strong>, and{" "}

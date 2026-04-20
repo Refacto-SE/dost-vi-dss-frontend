@@ -38,11 +38,11 @@ export function FileUploadField({
           error
             ? "border-red-400 bg-red-50/20"
             : "border-primary/25 bg-white hover:border-primary/60 hover:bg-primary/3"
-        } ${disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+        } ${disabled ? "opacity-60 cursor-not-allowed" : "cursor-pointer"}`}
       >
         <div className="flex min-h-[44px] flex-col items-center justify-center gap-3">
           <div
-            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ring-1 ${
+            className={`w-12 h-12 rounded-full flex items-center justify-center ring-1 ${
               error
                 ? "bg-red-100 ring-red-300"
                 : "bg-primary/10 ring-primary/20"

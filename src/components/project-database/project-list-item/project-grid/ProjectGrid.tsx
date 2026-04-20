@@ -49,7 +49,7 @@ export function ProjectInfoGrid({
   const selectId = useId();
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
       {/* Sector */}
       <div className="flex min-w-0 items-center gap-2">
         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-purple-100">
@@ -136,7 +136,7 @@ export function ProjectInfoGrid({
             </SelectItem>
             <SelectItem value="TERMINATED">
               <div className="flex items-center gap-2">
-                <XCircle className="w-3 h-3 text-[#CE1126]" />
+                <XCircle className="h-3 w-3 text-destructive" />
                 <span>Terminated</span>
               </div>
             </SelectItem>
