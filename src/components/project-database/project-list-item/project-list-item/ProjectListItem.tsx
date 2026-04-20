@@ -76,27 +76,30 @@ export function ProjectListItemComponent({
           </div>
         </div>
 
-        {/* Action Buttons Section */}
-        <div className="flex gap-2 items-center">
-          <StatusBadge status={""} successRate={successRate} />
+        {/* Until lg: stacked actions (full-width button). lg+: badge, View Details, menu in one row. */}
+        <div className="grid w-full max-w-full grid-cols-[1fr_auto] gap-x-2 gap-y-2 lg:flex lg:w-auto lg:shrink-0 lg:items-center lg:gap-2">
+          <span className="col-start-1 row-start-1 justify-self-start self-center lg:order-1">
+            <StatusBadge status={""} successRate={successRate} />
+          </span>
+          <div className="col-start-2 row-start-1 justify-self-end self-center lg:order-3 lg:justify-self-auto">
+            <ProjectActionMenu
+              onExport={() => exportProjectPdf(project?.id)}
+              onDelete={() => setIsDeleteDialogOpen(true)}
+              isExporting={isExporting}
+              dataTourAnchor={isTourRowAnchor}
+            />
+          </div>
           <Button
             size="sm"
             onClick={handleViewDetails}
             className="cursor-pointer bg-primary text-white hover:bg-primary/90"
           >
-            <Eye className="w-4 h-4 mr-2" />
+            <Eye className="mr-2 h-4 w-4 shrink-0" />
             View Details
           </Button>
-          <ProjectActionMenu
-            onExport={() => exportProjectPdf(project?.id)}
-            onDelete={() => setIsDeleteDialogOpen(true)}
-            isExporting={isExporting}
-            dataTourAnchor={isTourRowAnchor}
-          />
         </div>
       </div>
 
-      {/* Info Grid Section */}
       <ProjectInfoGrid
         sector={project.sector ?? ""}
         budget={project.budget ?? 0}

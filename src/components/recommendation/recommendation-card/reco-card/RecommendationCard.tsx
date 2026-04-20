@@ -61,7 +61,7 @@ export function RecommendationCard({
       } ${isEditing ? "ring-2 ring-accent" : "cursor-pointer"}`}
       onClick={() => !isEditing && !isSaving && onToggleExpand()}
     >
-      <CardHeader className="pb-2">
+      <CardHeader className="min-w-0 max-w-full pb-2">
         <RecommendationCardHeader
           recommendation={recommendation}
           isEditing={isEditing}
@@ -115,11 +115,11 @@ export function RecommendationCard({
           {isEditing && (
             <>
               <Separator className="my-5" />
-              <div className="flex items-center justify-end gap-2">
+              <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end">
                 <Button
                   size="sm"
                   variant="outline"
-                  className="h-8 min-w-24 px-3 cursor-pointer"
+                  className="h-11 min-h-11 w-full min-w-0 px-3 cursor-pointer touch-manipulation sm:h-8 sm:min-h-0 sm:min-w-24 sm:w-auto"
                   onClick={(e) => {
                     e.stopPropagation();
                     onCancelEdit();
@@ -132,7 +132,7 @@ export function RecommendationCard({
                 <Button
                   size="sm"
                   variant="default"
-                  className="h-8 min-w-28 px-3 cursor-pointer"
+                  className="h-11 min-h-11 w-full min-w-0 px-3 cursor-pointer touch-manipulation sm:h-8 sm:min-h-0 sm:min-w-28 sm:w-auto"
                   onClick={async (e) => {
                     e.stopPropagation();
                     if (isSaving) return;

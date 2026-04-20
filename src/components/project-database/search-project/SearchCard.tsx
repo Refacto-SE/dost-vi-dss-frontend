@@ -20,11 +20,11 @@ export function SearchCard({ searchTerm, onSearchChange }: SearchCardProps) {
       className="max-w-5xl mx-auto border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm"
       data-tour="project-database-search"
     >
-      <CardHeader>
+      <CardHeader className="space-y-1 px-4 sm:px-6">
         <div className="flex items-center justify-between">
-          <div>
+          <div className="min-w-0">
             <CardTitle className="flex items-center gap-2 text-primary">
-              <Search className="w-5 h-5" />
+              <Search className="h-5 w-5 shrink-0" />
               Search Projects
             </CardTitle>
             <CardDescription className="mt-1.5">

@@ -21,7 +21,7 @@ export function ProjectSelector({
 }: ProjectSelectorProps) {
   if (variant === "plain") {
     return (
-      <div className="tour-project-selector">
+      <div className="tour-project-selector w-full min-w-0 max-w-full">
         <ProjectSelectDropdown
           projects={projects}
           isLoadingProjects={isLoadingProjects}
@@ -35,7 +35,7 @@ export function ProjectSelector({
       id="prediction-proj-selector"
       className="tour-project-selector animate-in fade-in-50 border border-slate-200/80 bg-white/85 shadow-sm backdrop-blur-sm duration-300"
     >
-      <CardContent className="p-6">
+      <CardContent className="p-4 sm:p-5 md:p-6">
         <ProjectSelectDropdown
           projects={projects}
           isLoadingProjects={isLoadingProjects}

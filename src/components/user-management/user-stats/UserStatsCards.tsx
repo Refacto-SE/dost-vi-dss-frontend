@@ -57,7 +57,7 @@ export function UserStatsCards({
           return (
             <div
               key={stat.key}
-              className="flex items-center gap-3 px-2 py-1 lg:px-5 lg:py-2"
+              className="flex min-w-0 items-center gap-3 px-2 py-1 lg:px-5 lg:py-2"
             >
               <div
                 className={[

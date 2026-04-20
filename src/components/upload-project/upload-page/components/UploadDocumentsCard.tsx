@@ -54,12 +54,12 @@ export function UploadDocumentsCard({
           <FileText className="w-5 h-5" />
           Required Documents
         </CardTitle>
-        <CardDescription>
+        <CardDescription className="min-w-0 text-pretty wrap-break-word">
           Upload both files to start AI evaluation and recommendations
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="space-y-6">
+      <CardContent className="min-w-0 space-y-6">
         {shouldShowUploadFields && (
           <>
             <FileUploadField
@@ -93,18 +93,18 @@ export function UploadDocumentsCard({
             </p>
 
             {files.proposal && (
-              <div className="flex items-center gap-2 text-sm text-blue-900">
-                <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" />
-                <span className="truncate" title={files.proposal.name}>
+              <div className="flex min-w-0 items-start gap-2 text-sm text-blue-900">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-600" />
+                <span className="min-w-0 flex-1 leading-snug wrap-break-word">
                   {files.proposal.name}
                 </span>
               </div>
             )}
 
             {files.tna && (
-              <div className="flex items-center gap-2 text-sm text-blue-900">
-                <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" />
-                <span className="truncate" title={files.tna.name}>
+              <div className="flex min-w-0 items-start gap-2 text-sm text-blue-900">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-600" />
+                <span className="min-w-0 flex-1 leading-snug wrap-break-word">
                   {files.tna.name}
                 </span>
               </div>

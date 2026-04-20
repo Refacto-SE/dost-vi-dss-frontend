@@ -42,13 +42,13 @@ export function UploadStatusAlerts({
         <div
           className={`rounded-lg border border-blue-200 bg-blue-50/65 shadow-sm animate-in fade-in-50 duration-300 ${isEvaluating ? "space-y-3 p-4" : "space-y-4 p-5"}`}
         >
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-start gap-3">
             {uploadStepInfo.step === "uploading" ? (
-              <Upload className="w-5 h-5 text-blue-600" />
+              <Upload className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
             ) : (
-              <Brain className="w-5 h-5 text-blue-600" />
+              <Brain className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
             )}
-            <span className="font-semibold text-blue-900 leading-tight">
+            <span className="min-w-0 flex-1 font-semibold leading-snug wrap-break-word text-blue-900">
               {uploadStepInfo.message}
             </span>
           </div>
@@ -75,9 +75,9 @@ export function UploadStatusAlerts({
                   <FileText className="w-4 h-4" />
                   Uploading your files...
                 </p>
-                <ul className="text-xs text-blue-700 ml-6 space-y-0.5">
-                  {fileNames.proposal && <li>• {fileNames.proposal}</li>}
-                  {fileNames.tna && <li>• {fileNames.tna}</li>}
+                <ul className="ml-4 list-inside list-disc space-y-1 text-xs leading-snug wrap-break-word text-blue-700 sm:ml-6">
+                  {fileNames.proposal && <li>{fileNames.proposal}</li>}
+                  {fileNames.tna && <li>{fileNames.tna}</li>}
                 </ul>
               </div>
             )}
@@ -137,9 +137,9 @@ export function UploadStatusAlerts({
 
       {/* Info Alert */}
       {!isProcessing && uploadStepInfo.step !== "success" && (
-        <Alert className="border-accent/40 bg-accent/10">
-          <FileText className="w-4 h-4 text-accent" />
-          <AlertDescription className="text-sm">
+        <Alert className="min-w-0 border-accent/40 bg-accent/10">
+          <FileText className="h-4 w-4 shrink-0 text-accent" />
+          <AlertDescription className="min-w-0 text-sm leading-snug wrap-break-word">
             Supported formats: PDF, DOCX • Max size: 35MB per file
           </AlertDescription>
         </Alert>

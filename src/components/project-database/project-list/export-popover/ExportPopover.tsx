@@ -147,6 +147,7 @@ export function ExportPopover({
         align="end"
         side="bottom"
         sideOffset={4}
+        collisionPadding={12}
       >
         <div className="flex items-center justify-between p-4 pb-2">
           <h4 className="text-[16px] font-semibold tracking-tight text-slate-900">
@@ -214,7 +215,7 @@ export function ExportPopover({
                 <span className="text-base font-semibold leading-none text-primary">
                   {displayCount}
                 </span>
-                <span className="text-[13px] text-slate-600">
+                <span className="min-w-0 text-xs leading-snug text-slate-600 sm:text-[13px] sm:leading-normal">
                   projects{" "}
                   <span className="text-slate-500">({getRangeText()})</span>
                 </span>
@@ -226,7 +227,7 @@ export function ExportPopover({
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-2 mt-3">
+          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
             <Button
               className={`h-10 gap-1.5 rounded-lg border px-3 text-[13px] font-semibold transition-all cursor-pointer disabled:cursor-not-allowed ${
                 areButtonsDisabled

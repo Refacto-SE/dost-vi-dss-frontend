@@ -196,7 +196,7 @@ export function UserList({
           {pageCount > 1 && onPageChange && (
             <div className="flex justify-center pt-4">
               <Pagination>
-                <PaginationContent>
+                <PaginationContent className="flex-wrap justify-center gap-y-2">
                   <PaginationItem>
                     <PaginationPrevious
                       href="#"

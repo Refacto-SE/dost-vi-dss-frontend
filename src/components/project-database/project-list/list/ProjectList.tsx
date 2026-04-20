@@ -91,7 +91,7 @@ export function ProjectList({
             </CardTitle>
           </div>
         </CardHeader>
-        <CardContent>
+        <CardContent className="px-4 pb-6 sm:px-6">
           <ProjectListSkeleton />
         </CardContent>
       </Card>
@@ -123,24 +123,26 @@ export function ProjectList({
           <CardTitle className="text-lg font-semibold tracking-tight text-primary">
             Project Proposals
           </CardTitle>
-          <div className="flex items-center gap-4">
-            <CardDescription className="text-right">
+          <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 md:shrink-0">
+            <CardDescription className="text-left sm:text-right">
               {itemCount} on this page • {totalAllProjects} total
             </CardDescription>
-            <ExportPopover
-              totalProjects={totalAllProjects}
-              onExportPdf={exportToPdf}
-              onExportExcel={exportToExcel}
-              isExportingPdf={isExportingPdf}
-              isExportingExcel={isExportingExcel}
-              onDateRangeChange={fetchExportCount}
-              filteredCount={filteredCount}
-              isFetchingCount={isFetchingCount}
-            />
+            <div className="flex w-full sm:w-auto sm:justify-end">
+              <ExportPopover
+                totalProjects={totalAllProjects}
+                onExportPdf={exportToPdf}
+                onExportExcel={exportToExcel}
+                isExportingPdf={isExportingPdf}
+                isExportingExcel={isExportingExcel}
+                onDateRangeChange={fetchExportCount}
+                filteredCount={filteredCount}
+                isFetchingCount={isFetchingCount}
+              />
+            </div>
           </div>
         </div>
       </CardHeader>
-      <CardContent>
+      <CardContent className="px-4 pb-6 sm:px-6">
         {isFetching ? (
           <ProjectListSkeleton />
         ) : (

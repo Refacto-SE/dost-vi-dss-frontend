@@ -1,5 +1,9 @@
 import Link from "next/link";
-import { SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar";
+import {
+  SidebarMenuItem,
+  SidebarMenuButton,
+  useSidebar,
+} from "@/components/ui/sidebar";
 import { useUpload } from "@/contexts/upload.context";
 import { toast } from "sonner";
 
@@ -19,11 +23,16 @@ export function SidebarItem({
   collapsed,
 }: SidebarItemProps) {
   const { isUploading } = useUpload();
+  const { isMobile, setOpenMobile } = useSidebar();
 
   const handleClick = (e: React.MouseEvent) => {
     if (isUploading) {
       e.preventDefault();
       toast.warning("Please wait for upload/evaluation to complete");
+      return;
+    }
+    if (isMobile) {
+      setOpenMobile(false);
     }
   };
 

@@ -49,7 +49,7 @@ export function SuccessRateGraph({
             </div>
             <div
               id="dash-success-trend-filter"
-              className="flex items-center gap-1 rounded-lg bg-gray-100 p-0.5"
+              className="flex flex-wrap items-center gap-1 rounded-lg bg-gray-100 p-0.5"
             >
               {granularityOptions.map((opt) => (
                 <button
