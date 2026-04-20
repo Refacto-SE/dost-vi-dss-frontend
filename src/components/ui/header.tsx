@@ -1,6 +1,6 @@
 "use client";
 
-import { PanelsLeftBottom, CircleHelp } from "lucide-react";
+import { Menu, PanelsLeftBottom, CircleHelp } from "lucide-react";
 import { useSidebar } from "@/components/ui/sidebar";
 import Link from "next/link";
 import {
@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/tooltip";
 
 export default function Header() {
-  const { state, toggleSidebar } = useSidebar();
+  const { state, toggleSidebar, isMobile } = useSidebar();
 
   return (
     <header className="flex w-full min-w-0 items-center justify-between border-b-0 bg-transparent px-4 py-2">
@@ -19,13 +19,21 @@ export default function Header() {
         <button
           className="shrink-0 cursor-pointer rounded-full p-2 transition-colors duration-200 hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-blue-500"
           aria-label={
-            state === "expanded" ? "Collapse sidebar" : "Expand sidebar"
+            isMobile
+              ? "Open navigation menu"
+              : state === "expanded"
+                ? "Collapse sidebar"
+                : "Expand sidebar"
           }
           onClick={toggleSidebar}
         >
-          <PanelsLeftBottom
-            className={`h-6 w-6 text-blue-700 transition-transform duration-200 ${state === "collapsed" ? "rotate-0" : "rotate-180"}`}
-          />
+          {isMobile ? (
+            <Menu className="h-6 w-6 text-blue-700" />
+          ) : (
+            <PanelsLeftBottom
+              className={`h-6 w-6 text-blue-700 transition-transform duration-200 ${state === "collapsed" ? "rotate-0" : "rotate-180"}`}
+            />
+          )}
         </button>
         <div className="flex flex-col gap-0 min-w-0 overflow-hidden">
           <span className="truncate text-xl font-semibold tracking-tight text-slate-800">
