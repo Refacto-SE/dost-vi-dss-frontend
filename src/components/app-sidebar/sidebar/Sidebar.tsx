@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import {
   Sidebar as ShadcnSidebar,
   SidebarContent,
@@ -17,10 +19,33 @@ import {
 } from "@/components/app-sidebar/config/sidebar.config";
 import { useAuth } from "@/contexts/auth.context";
 
+const TABLET_RANGE_MEDIA = "(min-width: 768px) and (max-width: 1023px)";
+
 export default function Sidebar() {
-  const { state } = useSidebar();
+  const { state, setOpen, isMobile, setOpenMobile } = useSidebar();
+  const pathname = usePathname();
+  const tabletDefaultAppliedRef = useRef(false);
   const { user } = useAuth();
-  const expanded = state === "expanded";
+  const expanded = isMobile || state === "expanded";
+
+  useLayoutEffect(() => {
+    if (typeof window === "undefined" || tabletDefaultAppliedRef.current) {
+      return;
+    }
+    tabletDefaultAppliedRef.current = true;
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      return;
+    }
+    if (window.matchMedia(TABLET_RANGE_MEDIA).matches) {
+      setOpen(false);
+    }
+  }, [setOpen]);
+
+  useEffect(() => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+  }, [pathname, isMobile, setOpenMobile]);
 
   const showAdministration = user?.role === "ADMIN";
 

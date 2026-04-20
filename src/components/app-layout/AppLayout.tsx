@@ -13,10 +13,13 @@ function LayoutContent({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { state } = useSidebar();
+  const { state, isMobile } = useSidebar();
 
-  const sidebarWidth =
-    state === "expanded" ? SIDEBAR_WIDTH_EXPANDED : SIDEBAR_WIDTH_COLLAPSED;
+  const sidebarWidth = isMobile
+    ? "0"
+    : state === "expanded"
+      ? SIDEBAR_WIDTH_EXPANDED
+      : SIDEBAR_WIDTH_COLLAPSED;
 
   useEffect(() => {
     const root = document.querySelector(
@@ -32,11 +35,11 @@ function LayoutContent({
   }, [state]);
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-background ">
+    <div className="premium-page flex h-screen w-full min-w-0 max-w-full flex-col overflow-x-hidden overflow-y-hidden bg-background">
       <Sidebar />
-      {/* Fixed Header */}
+      {/* Fixed Header — avoid `right-0` + explicit width (over-constraint can leave a horizontal gap in some engines) */}
       <div
-        className="flex fixed top-0 z-50 bg-white h-[69px] right-0 border-b border-border transition-[left,width] duration-300 ease-in-out"
+        className="fixed top-0 z-50 flex h-[69px] border-b border-slate-200/70 bg-white/72 shadow-[0_10px_28px_rgba(2,6,23,0.05)] backdrop-blur-xl supports-[backdrop-filter]:bg-white/68 transition-[left,width] duration-300 ease-in-out"
         style={{
           left: sidebarWidth,
           width: `calc(100% - ${sidebarWidth})`,
@@ -48,7 +51,7 @@ function LayoutContent({
       </div>
       {/* Main Content */}
       <main
-        className="flex-1 overflow-y-auto overflow-x-hidden pt-[72px] px-6 pb-6 min-h-screen relative z-10 transition-[margin-left] duration-300 ease-in-out"
+        className="fixed top-[69px] bottom-0 z-10 min-h-0 overflow-x-hidden overflow-y-auto px-6 pt-6 pb-6 transition-[left,width] duration-300 ease-in-out"
         style={{
           marginLeft: sidebarWidth,
         }}
