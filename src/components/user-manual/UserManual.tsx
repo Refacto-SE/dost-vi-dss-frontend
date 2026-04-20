@@ -88,12 +88,12 @@ export function UserManual() {
 
       <div className="sticky -top-3 z-30 mb-6 rounded-2xl border border-slate-200/80 bg-white/70 p-2 shadow-[0_8px_24px_rgba(2,6,23,0.08)] backdrop-blur-md supports-backdrop-filter:bg-white/65">
         <div className="pointer-events-none absolute inset-x-0 -bottom-3 h-3 rounded-b-2xl bg-linear-to-b from-slate-200/25 to-transparent" />
-        <nav className="flex flex-wrap gap-2">
+        <nav className="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto sm:overflow-x-visible pb-1 sm:pb-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           {visibleSections.map((section) => (
             <button
               key={section.id}
               onClick={() => setActiveSectionId(section.id)}
-              className={`cursor-pointer rounded-lg px-3 py-2 text-[13px] leading-none font-medium transition-colors sm:text-sm ${
+              className={`shrink-0 whitespace-nowrap cursor-pointer rounded-lg px-3 py-2 text-[13px] leading-none font-medium transition-colors sm:text-sm ${
                 displayedSectionId === section.id
                   ? "bg-primary text-white shadow-[0_4px_10px_rgba(0,51,160,0.24)]"
                   : "text-slate-700 hover:bg-accent/35 hover:text-slate-900"

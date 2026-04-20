@@ -8,10 +8,14 @@ export const API_ROUTES = {
   },
   ANALYTICS: {
     DASHBOARD: "/analytics/dashboard",
+    ADMIN_DASHBOARD: "/analytics/admin-dashboard",
   },
   EVALUATION: {
     EVALUATE: "/evaluate",
     GET_EVALUATION: (projectId: string) => `/evaluation/${projectId}`,
+  },
+  FEEDBACK: {
+    SUBMIT: (projectId: string) => `/evaluation/${projectId}/feedback`,
   },
   RECOMMENDATION: {
     UPDATE: (id: string) => `/recommendations/${id}`,

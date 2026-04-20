@@ -129,7 +129,7 @@ describe("evaluation adapters", () => {
       id: "rec-1",
       recommendationId: "rec-1",
       title: "Improve budgeting",
-      category: "Financial Planning",
+      category: "Finance",
       priority: "high",
       impact: "Critical Impact",
       color: "text-green-600",

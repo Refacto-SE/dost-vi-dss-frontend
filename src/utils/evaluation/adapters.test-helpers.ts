@@ -49,6 +49,11 @@ export function createEvaluation(
 ): EvaluationDetails {
   return {
     project_id: "project-1",
+    feedback_state: {
+      can_submit: true,
+      submitted: false,
+      submitted_at: "2026-04-10T12:00:00.000Z",
+    },
     project_title: "Solar Drying Facility",
     budget: 1250000,
     sector: "Agriculture",

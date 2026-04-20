@@ -122,7 +122,11 @@ interface SectionIconConfig {
 export function getSectionIconAndColor(sectionName: string): SectionIconConfig {
   const lowerName = sectionName.toLowerCase();
 
-  if (lowerName.includes("financial") || lowerName.includes("budget")) {
+  if (
+    lowerName.includes("financial") ||
+    lowerName.includes("finance") ||
+    lowerName.includes("budget")
+  ) {
     return {
       icon: DollarSign,
       color: "text-green-600",
@@ -190,8 +194,10 @@ export function adaptEvaluationToRecommendations(
       return title !== "no recommendation" && title !== "none";
     })
     .map((sectionResult, index) => {
-      const iconConfig = getSectionIconAndColor(sectionResult.section_name);
       const rec = sectionResult.recommendation;
+      const iconConfig = getSectionIconAndColor(
+        rec.category || sectionResult.section_name
+      );
       const backendRecommendationId = rec.id?.trim() || null;
       const sectionSlug = sectionResult.section_name
         .toLowerCase()
@@ -223,7 +229,7 @@ export function adaptEvaluationToRecommendations(
         id: uiRecommendationId,
         recommendationId: backendRecommendationId,
         title: rec.title,
-        category: sectionResult.section_name,
+        category: rec.category || sectionResult.section_name,
         priority:
           normalizedImpact === "High Impact" ||
           normalizedImpact === "Critical Impact"

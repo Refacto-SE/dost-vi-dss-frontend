@@ -61,6 +61,11 @@ describe("useUpdateProjectSummary", () => {
       correlationId: "corr-id",
       data: {
         project_id: "proj-1",
+        feedback_state: {
+          submitted: false,
+          submitted_at: null,
+          can_submit: true,
+        },
         project_title: "Old title",
         budget: 500,
         sector: "Old sector",
