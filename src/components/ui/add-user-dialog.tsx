@@ -67,14 +67,14 @@ export function AddUserDialog({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         <Button
-          className="cursor-pointer bg-primary hover:bg-primary/90"
+          className="min-h-10 w-full cursor-pointer bg-primary hover:bg-primary/90 sm:min-h-9 sm:w-auto"
           data-tour="add-user-button"
         >
-          <UserPlus className="w-4 h-4 mr-2" /> Add New User
+          <UserPlus className="mr-2 h-4 w-4" /> Add New User
         </Button>
       </DialogTrigger>
       <DialogContent
-        className="sm:max-w-[500px]"
+        className="w-[calc(100%-2rem)] max-w-[calc(100%-2rem)] gap-2 p-3 max-h-[min(82dvh,calc(100vh-2.5rem))] overflow-y-auto sm:max-h-[90dvh] sm:w-full sm:max-w-[500px] sm:gap-4 sm:p-6"
         onEscapeKeyDown={(event) => {
           if (isSubmitting) event.preventDefault();
         }}
@@ -82,8 +82,8 @@ export function AddUserDialog({
           if (isSubmitting) event.preventDefault();
         }}
       >
-        <DialogHeader className="pr-12">
-          <div className="flex items-center justify-between mb-2">
+        <DialogHeader className="space-y-0.5 pr-9 sm:space-y-1.5 sm:pr-12">
+          <div className="mb-0.5 flex items-center justify-between sm:mb-2">
             <span className="text-xs font-semibold uppercase tracking-wider text-primary">
               Step {step} of {totalSteps}
             </span>
@@ -99,17 +99,17 @@ export function AddUserDialog({
               ))}
             </div>
           </div>
-          <DialogTitle>
+          <DialogTitle className="text-[0.9375rem] font-semibold leading-snug sm:text-lg">
             {step === 1 && "Personal Information"}
             {step === 2 && "Office & Role"}
           </DialogTitle>
-          <DialogDescription>
+          <DialogDescription className="text-[11px] leading-tight sm:text-sm sm:leading-normal">
             {step === 1 && "Start by identifying the new user"}
             {step === 2 && "Specify their workspace and permissions"}
           </DialogDescription>
         </DialogHeader>
 
-        <div className="py-6 min-h-[280px]">
+        <div className="min-h-0 py-2 sm:min-h-[260px] sm:py-6">
           {step === 1 && (
             <Step1PersonalInfo newUser={newUser} setNewUser={setNewUser} />
           )}
@@ -118,17 +118,17 @@ export function AddUserDialog({
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-3 pt-2">
+        <div className="flex flex-col gap-1.5 pb-[max(0.25rem,env(safe-area-inset-bottom))] pt-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pb-0 sm:pt-2">
           {step > 1 ? (
             <Button
               type="button"
               variant="outline"
               onClick={prevStep}
               disabled={isSubmitting}
-              className="cursor-pointer px-4"
+              className="min-h-9 w-full cursor-pointer px-4 sm:min-h-9 sm:w-auto"
               size="sm"
             >
-              <ChevronLeft className="w-4 h-4 mr-1" /> Back
+              <ChevronLeft className="mr-1 h-4 w-4" /> Back
             </Button>
           ) : (
             <Button
@@ -136,7 +136,7 @@ export function AddUserDialog({
               variant="outline"
               onClick={() => onOpenChange(false)}
               disabled={isSubmitting}
-              className="cursor-pointer border-muted-foreground/20 px-4"
+              className="min-h-9 w-full cursor-pointer border-muted-foreground/20 px-4 sm:min-h-9 sm:w-auto"
             >
               Cancel
             </Button>
@@ -147,24 +147,24 @@ export function AddUserDialog({
               type="button"
               onClick={nextStep}
               disabled={!isStepValid()}
-              className="ml-auto cursor-pointer bg-primary px-6 hover:bg-primary/90"
+              className="min-h-9 w-full cursor-pointer bg-primary px-6 hover:bg-primary/90 sm:ml-auto sm:min-h-9 sm:w-auto"
             >
-              Next Step <ChevronRight className="w-4 h-4 ml-2" />
+              Next Step <ChevronRight className="ml-2 h-4 w-4" />
             </Button>
           ) : (
             <Button
               onClick={onAddUser}
               disabled={!isStepValid() || isSubmitting}
-              className="ml-auto cursor-pointer bg-primary px-6 shadow-md hover:bg-primary/90"
+              className="min-h-9 w-full cursor-pointer bg-primary px-6 shadow-md hover:bg-primary/90 sm:ml-auto sm:min-h-9 sm:w-auto"
             >
               {isSubmitting ? (
                 <>
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                   Completing...
                 </>
               ) : (
                 <>
-                  <UserPlus className="w-4 h-4 mr-2" /> Complete Registration
+                  <UserPlus className="mr-2 h-4 w-4" /> Complete Registration
                 </>
               )}
             </Button>
