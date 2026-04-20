@@ -30,15 +30,40 @@ export function AdminDashboard() {
 
   if (isLoading) {
     return (
-      <div className="max-w-5xl mx-auto space-y-6 animate-pulse mt-5">
+      <div className="max-w-5xl mx-auto space-y-6 mt-5">
         <div>
-          <div className="h-8 bg-muted rounded w-48 mb-2"></div>
-          <div className="h-4 bg-muted rounded w-64"></div>
+          <div className="h-9 bg-muted rounded w-64 mb-2 animate-pulse"></div>
+          <div className="h-5 bg-muted rounded w-96 animate-pulse"></div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-32 bg-muted rounded-xl"></div>
-          ))}
+          <MetricCard
+            title="Model Accuracy"
+            icon={Brain}
+            isLoading
+            iconColor="text-blue-500"
+            bgColor="bg-blue-50"
+          />
+          <MetricCard
+            title="System Health"
+            icon={Activity}
+            isLoading
+            iconColor="text-[#0033A0]"
+            bgColor="bg-blue-100"
+          />
+          <MetricCard
+            title="Pending Retraining"
+            icon={Clock}
+            isLoading
+            iconColor="text-amber-500"
+            bgColor="bg-amber-50"
+          />
+          <MetricCard
+            title="Last Retrained"
+            icon={RefreshCcw}
+            isLoading
+            iconColor="text-green-500"
+            bgColor="bg-green-50"
+          />
         </div>
       </div>
     );
