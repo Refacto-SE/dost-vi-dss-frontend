@@ -12,6 +12,7 @@ import {
   Info,
   ThumbsDown,
   ThumbsUp,
+  Loader2,
 } from "lucide-react";
 import { AssessmentButtons, AssessmentReasons } from "./assessment-card-items";
 import { useState } from "react";
@@ -77,7 +78,8 @@ export function AssessmentCard({
     return null;
   }
 
-  const isLocked = feedbackStatus !== "idle";
+  const isLocked =
+    feedbackStatus !== "idle" || submitFeedbackMutation.isPending;
   const showDetailedForm = feedbackIntent === "disagree";
   const isSubmitDisabled =
     submitFeedbackMutation.isPending ||
@@ -183,8 +185,8 @@ export function AssessmentCard({
         />
         <CollapsibleContent>
           <CardContent className="space-y-6 border-t border-slate-200/80 px-5 py-6">
-            {!feedbackIntent && (
-              <div className="flex flex-col gap-3 rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 animate-in fade-in duration-300 md:flex-row md:items-center md:justify-between md:gap-4">
+            {(!feedbackIntent || feedbackIntent === "agree") && (
+              <div className="flex flex-col gap-2.5 rounded-lg border border-slate-200/80 bg-slate-50/50 px-4 py-3 animate-in fade-in duration-300 md:flex-row md:items-center md:justify-between md:gap-4">
                 <div className="flex items-start gap-2 text-slate-600 md:flex-1">
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
                   <div className="space-y-1">
@@ -198,24 +200,34 @@ export function AssessmentCard({
                 </div>
 
                 <div className="w-full md:w-auto md:shrink-0">
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:min-w-84">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:min-w-72">
                     <button
                       type="button"
-                      className="flex flex-col items-center justify-center gap-0.5 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800 transition-colors hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="flex cursor-pointer flex-col items-center justify-center gap-0.5 rounded-md border border-emerald-200/80 bg-emerald-50/70 px-3 py-1.5 text-sm font-medium text-emerald-800 transition-all duration-150 hover:border-emerald-300 hover:bg-emerald-100/80 disabled:cursor-not-allowed disabled:opacity-50"
                       onClick={() => void handleFeedbackIntent("agree")}
                       disabled={submitFeedbackMutation.isPending}
                     >
                       <div className="flex items-center gap-1.5">
-                        <ThumbsUp className="h-3.5 w-3.5" />
-                        <span>Helpful</span>
+                        {submitFeedbackMutation.isPending &&
+                        feedbackIntent === "agree" ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <ThumbsUp className="h-3.5 w-3.5" />
+                        )}
+                        <span>
+                          {submitFeedbackMutation.isPending &&
+                          feedbackIntent === "agree"
+                            ? "Submitting..."
+                            : "Helpful"}
+                        </span>
                       </div>
-                      <span className="text-xs font-normal text-emerald-700/80">
+                      <span className="text-xs font-normal text-emerald-700/70">
                         Looks right
                       </span>
                     </button>
                     <button
                       type="button"
-                      className="flex flex-col items-center justify-center gap-0.5 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="flex cursor-pointer flex-col items-center justify-center gap-0.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-600 transition-all duration-150 hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
                       onClick={() => handleFeedbackIntent("disagree")}
                       disabled={submitFeedbackMutation.isPending}
                     >
@@ -223,7 +235,7 @@ export function AssessmentCard({
                         <ThumbsDown className="h-3.5 w-3.5" />
                         <span>Not helpful</span>
                       </div>
-                      <span className="text-xs font-normal text-slate-500">
+                      <span className="text-xs font-normal text-slate-400">
                         Needs review
                       </span>
                     </button>
@@ -232,7 +244,7 @@ export function AssessmentCard({
               </div>
             )}
 
-            {submitError && !feedbackIntent && (
+            {submitError && (!feedbackIntent || feedbackIntent === "agree") && (
               <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
                 <AlertDescription>{submitError}</AlertDescription>

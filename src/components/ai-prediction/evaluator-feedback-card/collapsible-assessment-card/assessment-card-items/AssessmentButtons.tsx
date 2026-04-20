@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui";
-import { Send } from "lucide-react";
+import { Send, Loader2 } from "lucide-react";
 
 interface AssessmentButtonProps {
   handleFeedbackSubmit: () => void;
@@ -21,7 +21,7 @@ export function AssessmentButtons({
         variant="outline"
         size="sm"
         disabled={isSubmitting}
-        className="sm:min-w-24"
+        className="sm:min-w-24 cursor-pointer"
       >
         Cancel
       </Button>
@@ -29,9 +29,13 @@ export function AssessmentButtons({
         onClick={handleFeedbackSubmit}
         disabled={isSubmitDisabled}
         size="sm"
-        className="min-w-40 bg-primary hover:bg-primary/90"
+        className="min-w-40 bg-primary hover:bg-primary/90 cursor-pointer"
       >
-        <Send className="w-4 h-4 mr-2" />
+        {isSubmitting ? (
+          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+        ) : (
+          <Send className="w-4 h-4 mr-2" />
+        )}
         {isSubmitting ? "Submitting..." : "Submit Feedback"}
       </Button>
     </div>

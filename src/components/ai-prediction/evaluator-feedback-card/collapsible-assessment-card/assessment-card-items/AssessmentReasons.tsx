@@ -23,7 +23,7 @@ export function AssessmentReasons({
       {FEEDBACK_ASPECTS.map((aspect, idx) => (
         <div
           key={aspect.field}
-          className={`grid grid-cols-[minmax(11rem,1fr)_repeat(3,minmax(0,5rem))] items-center gap-2 px-4 py-2.5 ${
+          className={`grid grid-cols-[minmax(11rem,1fr)_repeat(3,minmax(0,5rem))] items-center gap-2 px-4 py-2 transition-colors duration-100 hover:bg-slate-50/80 ${
             idx !== FEEDBACK_ASPECTS.length - 1
               ? "border-b border-slate-100"
               : ""
@@ -38,13 +38,11 @@ export function AssessmentReasons({
             type="button"
             disabled={disabled}
             size="sm"
-            variant={
-              selectedLabels[aspect.field] === "Low" ? "default" : "outline"
-            }
-            className={`h-10 transition-all ${
+            variant="outline"
+            className={`h-8 cursor-pointer transition-all duration-150 ${
               selectedLabels[aspect.field] === "Low"
-                ? "bg-[#CE1126] hover:bg-[#CE1126]/90 text-white border-[#CE1126]"
-                : "border-slate-300 text-slate-700 hover:border-[#CE1126] hover:bg-[#CE1126]/5"
+                ? "border-red-200 bg-red-100 text-red-800 hover:bg-red-200 shadow-sm"
+                : "border-slate-200 bg-white text-slate-500 hover:border-red-200 hover:bg-red-50/60 hover:text-red-700"
             }`}
             onClick={() => onLabelChange(aspect.field, "Low")}
           >
@@ -54,13 +52,11 @@ export function AssessmentReasons({
             type="button"
             disabled={disabled}
             size="sm"
-            variant={
-              selectedLabels[aspect.field] === "Medium" ? "default" : "outline"
-            }
-            className={`h-10 transition-all ${
+            variant="outline"
+            className={`h-8 cursor-pointer transition-all duration-150 ${
               selectedLabels[aspect.field] === "Medium"
-                ? "bg-[#FCD116] hover:bg-[#FCD116]/90 text-gray-900 border-[#FCD116]"
-                : "border-slate-300 text-slate-700 hover:border-[#FCD116] hover:bg-[#FCD116]/10"
+                ? "border-amber-200 bg-amber-100 text-amber-800 hover:bg-amber-200 shadow-sm"
+                : "border-slate-200 bg-white text-slate-500 hover:border-amber-200 hover:bg-amber-50/60 hover:text-amber-700"
             }`}
             onClick={() => onLabelChange(aspect.field, "Medium")}
           >
@@ -70,13 +66,11 @@ export function AssessmentReasons({
             type="button"
             disabled={disabled}
             size="sm"
-            variant={
-              selectedLabels[aspect.field] === "High" ? "default" : "outline"
-            }
-            className={`h-10 transition-all ${
+            variant="outline"
+            className={`h-8 cursor-pointer transition-all duration-150 ${
               selectedLabels[aspect.field] === "High"
-                ? "bg-green-600 hover:bg-green-700 text-white border-green-600"
-                : "border-slate-300 text-slate-700 hover:border-green-600 hover:bg-green-50"
+                ? "border-green-200 bg-green-100 text-green-800 hover:bg-green-200 shadow-sm"
+                : "border-slate-200 bg-white text-slate-500 hover:border-green-200 hover:bg-green-50/60 hover:text-green-700"
             }`}
             onClick={() => onLabelChange(aspect.field, "High")}
           >
