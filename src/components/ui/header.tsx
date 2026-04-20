@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, PanelsLeftBottom, CircleHelp } from "lucide-react";
+import { PanelsLeftBottom, CircleHelp } from "lucide-react";
 import { useSidebar } from "@/components/ui/sidebar";
 import Link from "next/link";
 import {
