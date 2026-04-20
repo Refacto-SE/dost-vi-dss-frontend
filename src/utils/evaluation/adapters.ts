@@ -190,8 +190,10 @@ export function adaptEvaluationToRecommendations(
       return title !== "no recommendation" && title !== "none";
     })
     .map((sectionResult, index) => {
-      const iconConfig = getSectionIconAndColor(sectionResult.section_name);
       const rec = sectionResult.recommendation;
+      const iconConfig = getSectionIconAndColor(
+        rec.category || sectionResult.section_name
+      );
       const backendRecommendationId = rec.id?.trim() || null;
       const sectionSlug = sectionResult.section_name
         .toLowerCase()
@@ -223,7 +225,7 @@ export function adaptEvaluationToRecommendations(
         id: uiRecommendationId,
         recommendationId: backendRecommendationId,
         title: rec.title,
-        category: sectionResult.section_name,
+        category: rec.category || sectionResult.section_name,
         priority:
           normalizedImpact === "High Impact" ||
           normalizedImpact === "Critical Impact"
