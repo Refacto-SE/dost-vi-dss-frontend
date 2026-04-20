@@ -52,7 +52,7 @@ export function ProjectInfoGrid({
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-5">
       {/* Sector */}
       <div className="flex min-w-0 items-center gap-2">
-        <div className="flex h-8 shrink-0 items-center justify-center rounded-full bg-purple-100 px-3">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-purple-100">
           <Leaf className="h-4 w-4 text-purple-600" />
         </div>
         <div className="min-w-0">
@@ -63,7 +63,7 @@ export function ProjectInfoGrid({
 
       {/* Budget */}
       <div className="flex min-w-0 items-center gap-2">
-        <div className="flex h-8 shrink-0 items-center justify-center rounded-full bg-orange-100 px-3">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange-100">
           <Wallet className="h-4 w-4 text-orange-600" />
         </div>
         <div className="min-w-0">

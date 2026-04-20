@@ -21,7 +21,7 @@ export function ItemSkeleton() {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-5 md:gap-4">
         <div className="flex items-center gap-2">
-          <Skeleton className="h-8 w-14 shrink-0 rounded-full" />
+          <Skeleton className="h-8 w-8 shrink-0 rounded-full" />
           <div className="min-w-0 flex-1 space-y-1">
             <Skeleton className="h-3 w-14" />
             <Skeleton className="h-4 w-20" />
@@ -29,7 +29,7 @@ export function ItemSkeleton() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Skeleton className="h-8 w-14 shrink-0 rounded-full" />
+          <Skeleton className="h-8 w-8 shrink-0 rounded-full" />
           <div className="min-w-0 flex-1 space-y-1">
             <Skeleton className="h-3 w-14" />
             <Skeleton className="h-4 w-20" />
