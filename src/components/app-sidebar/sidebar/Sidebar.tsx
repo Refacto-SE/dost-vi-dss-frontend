@@ -62,7 +62,7 @@ export default function Sidebar() {
 
         <div
           className={`transition-all duration-300 overflow-hidden ${
-            expanded ? "opacity-100 max-h-2 -mt-3" : "opacity-0 max-h-0"
+            expanded ? "opacity-100 max-h-2" : "opacity-0 max-h-0"
           }`}
         >
           <SidebarSeparator />

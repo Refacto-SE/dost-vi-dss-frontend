@@ -30,10 +30,10 @@ export function AdminDashboard() {
 
   if (isLoading) {
     return (
-      <div className="max-w-5xl mx-auto space-y-6 mt-5">
+      <div className="max-w-5xl mx-auto space-y-6 mt-5 px-4 sm:px-6 lg:px-8">
         <div>
-          <div className="h-9 bg-muted rounded w-64 mb-2 animate-pulse"></div>
-          <div className="h-5 bg-muted rounded w-96 animate-pulse"></div>
+          <div className="h-9 bg-muted rounded w-64 max-w-[80%] mb-2 animate-pulse"></div>
+          <div className="h-5 bg-muted rounded w-96 max-w-full animate-pulse"></div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <MetricCard
@@ -71,7 +71,7 @@ export function AdminDashboard() {
 
   if (isError) {
     return (
-      <div className="max-w-5xl mx-auto space-y-6 mt-5">
+      <div className="max-w-5xl mx-auto space-y-6 mt-5 px-4 sm:px-6 lg:px-8">
         <Alert variant="destructive">
           <AlertTitle>Error</AlertTitle>
           <AlertDescription>
@@ -90,7 +90,7 @@ export function AdminDashboard() {
   if (!data) return null;
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 mt-5">
+    <div className="max-w-5xl mx-auto space-y-6 mt-5 px-4 sm:px-6 lg:px-8">
       {/* Header */}
       <div>
         <h1 className="text-3xl font-bold text-primary">Admin Dashboard</h1>
