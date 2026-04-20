@@ -8,6 +8,7 @@ export const API_ROUTES = {
   },
   ANALYTICS: {
     DASHBOARD: "/analytics/dashboard",
+    ADMIN_DASHBOARD: "/analytics/admin-dashboard",
   },
   EVALUATION: {
     EVALUATE: "/evaluate",
