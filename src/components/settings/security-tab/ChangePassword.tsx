@@ -127,7 +127,7 @@ export function ChangePassword({
   };
 
   return (
-    <div className="w-1/2">
+    <div className="w-full md:w-1/2">
       <CardHeader>
         <CardTitle className="mt-2 mb-5 flex items-center gap-2 text-primary">
           <Lock className="w-5 h-5" />

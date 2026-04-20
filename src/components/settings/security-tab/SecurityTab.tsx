@@ -55,7 +55,7 @@ export function SecurityTab({
     <div id="settings-security-tab">
       <TabsContent value="security" className="space-y-6">
         <Card className="min-h-100 border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
-          <div className="flex justify-between gap-6">
+          <div className="flex flex-col gap-6 md:flex-row md:justify-between">
             <ChangePassword
               passwordData={password}
               setPasswordData={setPassword}

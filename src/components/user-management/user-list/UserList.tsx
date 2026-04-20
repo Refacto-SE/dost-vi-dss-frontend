@@ -90,10 +90,10 @@ export function UserList({
   const hasSearchTerm = searchQuery.trim().length > 0;
 
   return (
-    <Card className="min-w-0 border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
+    <Card className="border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
       <CardHeader>
-        <div className="flex min-w-0 items-center justify-between">
-          <div className="min-w-0">
+        <div className="flex items-center justify-between">
+          <div>
             <CardTitle className="flex items-center gap-2 text-lg tracking-tight">
               <Users className="w-5 h-5 text-primary" /> All Users
             </CardTitle>

@@ -59,18 +59,21 @@ export function ProjectListItemComponent({
   };
 
   return (
-    <div className="min-w-0 max-w-full rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm transition-all duration-200 hover:border-slate-300 hover:shadow-md">
-      <div className="mb-3 flex min-w-0 flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-x-4">
-        <div className="min-w-0 flex-1">
-          <h3
-            className="mb-0.5 min-w-0 line-clamp-2 text-lg font-semibold leading-snug lg:line-clamp-none"
-            title={project.project_title}
-          >
-            {project.project_title}
-          </h3>
-          <p className="text-sm text-muted-foreground wrap-break-word">
-            {project.proponent_name ?? ""}
-          </p>
+    <div className="rounded-xl border border-slate-200/80 bg-white/75 p-4 shadow-sm transition-all duration-200 hover:shadow-md hover:border-slate-300">
+      <div className="flex items-start justify-between gap-4 mb-3">
+        <div className="flex-1 min-w-0">
+          {/* Header Section */}
+          <div>
+            <h3
+              className="font-semibold text-lg line-clamp-2 leading-snug mb-0.5 min-w-0"
+              title={project.project_title}
+            >
+              {project.project_title}
+            </h3>
+            <p className="text-sm text-muted-foreground">
+              {project.proponent_name ?? ""}
+            </p>
+          </div>
         </div>
 
         {/* Until lg: stacked actions (full-width button). lg+: badge, View Details, menu in one row. */}
@@ -89,8 +92,7 @@ export function ProjectListItemComponent({
           <Button
             size="sm"
             onClick={handleViewDetails}
-            className="col-span-2 row-start-2 min-h-10 w-full min-w-0 cursor-pointer touch-manipulation bg-primary text-white hover:bg-primary/90 lg:order-2 lg:col-span-1 lg:row-start-1 lg:w-auto lg:min-h-0"
-            aria-label="View project details"
+            className="cursor-pointer bg-primary text-white hover:bg-primary/90"
           >
             <Eye className="mr-2 h-4 w-4 shrink-0" />
             View Details

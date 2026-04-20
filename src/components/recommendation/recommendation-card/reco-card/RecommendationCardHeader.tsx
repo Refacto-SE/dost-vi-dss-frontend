@@ -68,7 +68,7 @@ export function RecommendationCardHeader({
             </CardDescription>
           ) : (
             <>
-              <CardTitle className="text-lg line-clamp-2 tracking-tight leading-snug wrap-break-word min-w-0 w-full hyphens-none sm:leading-snug">
+              <CardTitle className="text-lg wrap-break-word line-clamp-2 tracking-tight">
                 {displayData.title}
               </CardTitle>
               <CardDescription className="mt-1 min-w-0 w-full wrap-break-word leading-relaxed hyphens-none">

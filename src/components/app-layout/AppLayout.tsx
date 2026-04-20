@@ -50,15 +50,15 @@ function LayoutContent({
       };
 
   return (
-    <div className="premium-page flex h-screen w-full min-w-0 max-w-full flex-col overflow-x-hidden overflow-y-hidden bg-background">
+    <div className="premium-page flex h-screen w-screen flex-col overflow-hidden bg-background">
       <Sidebar />
       {/* Fixed Header — avoid `right-0` + explicit width (over-constraint can leave a horizontal gap in some engines) */}
       <div
-        className={cn(
-          "fixed top-0 z-50 flex h-[69px] border-b border-slate-200/70 bg-white/72 shadow-[0_10px_28px_rgba(2,6,23,0.05)] backdrop-blur-xl supports-[backdrop-filter]:bg-white/68 transition-[left,width] duration-300 ease-in-out",
-          MOBILE_FULL_WIDTH
-        )}
-        style={dockedStyle}
+        className="fixed top-0 right-0 z-50 flex h-[69px] border-b border-slate-200/70 bg-white/72 shadow-[0_10px_28px_rgba(2,6,23,0.05)] backdrop-blur-xl supports-[backdrop-filter]:bg-white/68 transition-[left,width] duration-300 ease-in-out"
+        style={{
+          left: sidebarWidth,
+          width: `calc(100% - ${sidebarWidth})`,
+        }}
       >
         <div className="flex-1 flex items-center min-w-0 h-full overflow-visible">
           <Header />
@@ -66,11 +66,11 @@ function LayoutContent({
       </div>
       {/* Main Content */}
       <main
-        className={cn(
-          "fixed top-[69px] bottom-0 z-10 min-h-0 overflow-x-hidden overflow-y-auto px-6 pt-6 pb-6 transition-[left,width] duration-300 ease-in-out",
-          MOBILE_FULL_WIDTH
-        )}
-        style={dockedStyle}
+        className="fixed top-[69px] bottom-0 right-0 z-10 min-h-0 overflow-x-hidden overflow-y-auto px-6 pt-6 pb-6 transition-[left,width] duration-300 ease-in-out"
+        style={{
+          left: sidebarWidth,
+          width: `calc(100% - ${sidebarWidth})`,
+        }}
       >
         <div className="min-h-full">{children}</div>
       </main>

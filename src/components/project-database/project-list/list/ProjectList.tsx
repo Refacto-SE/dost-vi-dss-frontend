@@ -83,10 +83,10 @@ export function ProjectList({
 
   if (isLoading) {
     return (
-      <Card className="mx-auto w-full min-w-0 max-w-5xl border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
-        <CardHeader className="px-4 sm:px-6">
-          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
-            <CardTitle className="min-w-0 text-lg font-semibold tracking-tight text-primary">
+      <Card className="max-w-5xl mx-auto border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <CardTitle className="text-lg font-semibold tracking-tight text-primary">
               Project Proposals
             </CardTitle>
           </div>
@@ -117,10 +117,10 @@ export function ProjectList({
   };
 
   return (
-    <Card className="mx-auto w-full min-w-0 max-w-5xl border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
-      <CardHeader className="px-4 sm:px-6">
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
-          <CardTitle className="min-w-0 text-lg font-semibold tracking-tight text-primary">
+    <Card className="max-w-5xl mx-auto border-slate-200/80 bg-white/90 shadow-sm backdrop-blur-sm">
+      <CardHeader>
+        <div className="flex items-center justify-between">
+          <CardTitle className="text-lg font-semibold tracking-tight text-primary">
             Project Proposals
           </CardTitle>
           <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4 md:shrink-0">

@@ -11,44 +11,100 @@ import { RepaymentRateStatusDialog } from "@/components/project-database/repayme
 
 export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const {
-    searchTerm,
-    statusFilter,
-    normalizedSearchTerm,
-    currentPage,
-    statusUpdateDialog,
-    repaymentRateInput,
-    isRepaymentRateValid,
-    modalError,
-    projectsFromApi,
-    paginationMeta,
-    isLoading,
-    isFetching,
-    updateStatus,
-    statusCounts,
-    isCountsLoading,
-    isCountsFetching,
-    totalAllProjects,
-    showProjectDatabaseTour,
-    handleSearchChange,
-    handleClassificationSelect,
-    closeStatusUpdateDialog,
-    confirmClassificationChange,
-    handleStatusSelect,
-    handleClearFilters,
-    handlePageChange,
-    updateUrl,
-    handleRepaymentInputChange,
-  } = useSimpleDatabasePage();
+    counts: statusCounts,
+    isLoading: isCountsLoading,
+    isFetching: isCountsFetching,
+    isSuccess: isStatusCountsSuccess,
+  } = useProjectStatusCounts();
+
+  const totalAllProjects = useMemo(() => {
+    return Object.values(statusCounts).reduce((sum, count) => sum + count, 0);
+  }, [statusCounts]);
+
+  const showProjectDatabaseTour = isStatusCountsSuccess && totalAllProjects > 0;
+
+  const handleSearchChange = (value: string) => {
+    const limitedValue = value.slice(0, 100);
+    updateUrl({ q: limitedValue, page: 1 });
+  };
+
+  const handleClassificationSelect = (
+    projectId: string,
+    projectTitle: string,
+    newClassification: ProjectStatus
+  ) => {
+    if (STATUSES_REQUIRING_REPAYMENT_RATE.includes(newClassification)) {
+      setRepaymentRateInput("");
+      setModalError(null);
+      setStatusUpdateDialog({
+        open: true,
+        projectId,
+        projectTitle,
+        newStatus: newClassification,
+      });
+      return;
+    }
+    setStatusUpdateDialog(null);
+    setRepaymentRateInput("");
+    setModalError(null);
+    void updateStatus
+      .mutateAsync({
+        projectId,
+        status: newClassification as "INPROGRESS",
+      })
+      .catch((error) => {
+        const fallbackMessage =
+          "Failed to update project status. Please try again.";
+        toast.error(error instanceof Error ? error.message : fallbackMessage);
+      });
+  };
+
+  const closeStatusUpdateDialog = () => {
+    setStatusUpdateDialog(null);
+    setRepaymentRateInput("");
+    setModalError(null);
+  };
+
+  const confirmClassificationChange = async () => {
+    if (!statusUpdateDialog || !isRepaymentRateValid) return;
+
+    setModalError(null);
+    try {
+      await updateStatus.mutateAsync({
+        projectId: statusUpdateDialog.projectId,
+        status: statusUpdateDialog.newStatus,
+        repayment_rate: repaymentRateValue,
+      });
+      closeStatusUpdateDialog();
+    } catch (error) {
+      const fallbackMessage =
+        "Failed to update project status. Please check the repayment rate and try again.";
+      setModalError(error instanceof Error ? error.message : fallbackMessage);
+    }
+  };
+
+  const handleStatusSelect = (status: ProjectStatus) => {
+    const newStatus = statusFilter === status ? null : status;
+    updateUrl({ status: newStatus?.toLowerCase() ?? null, page: 1 });
+  };
+
+  const handleClearFilters = () => {
+    updateUrl({ q: null, status: null, page: 1 });
+  };
+
+  const handlePageChange = (page: number) => {
+    updateUrl({ page });
+  };
 
   return (
     <ProjectDatabaseTourProvider tourEnabled={showProjectDatabaseTour}>
-      <div className="mx-auto min-w-0 max-w-7xl space-y-6 px-3 sm:px-4 lg:px-6">
+      <div className="max-w-7xl mx-auto space-y-6">
         <div className="text-center">
-          <div className="mb-2 flex flex-wrap items-center justify-center gap-2">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
               <Database className="h-5 w-5 text-primary" />
             </div>
-            <h1 className="text-2xl font-semibold tracking-tight text-primary sm:text-3xl">
+            <h1 className="text-3xl font-semibold tracking-tight text-primary">
               Projects Database
             </h1>
           </div>

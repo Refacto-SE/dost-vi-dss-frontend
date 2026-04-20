@@ -17,11 +17,11 @@ export function CollapsibleAssessmentHeader({
   feedbackSubmitted,
 }: CollapsibleHeaderProps) {
   return (
-    <div className="pb-4">
+    <div className="w-full md:w-1/2 pb-4">
       <CardHeader>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <div className="flex items-center gap-2 mb-1">
+            <div className="flex items-center gap-2 mb-1 flex-wrap">
               <Brain className="w-5 h-5 text-primary" />
               <CardTitle className="text-primary">
                 Evaluator Feedback & Corrections

@@ -27,13 +27,9 @@ export default function Header() {
           }
           onClick={toggleSidebar}
         >
-          {isMobile ? (
-            <Menu className="h-6 w-6 text-blue-700" />
-          ) : (
-            <PanelsLeftBottom
-              className={`h-6 w-6 text-blue-700 transition-transform duration-200 ${state === "collapsed" ? "rotate-0" : "rotate-180"}`}
-            />
-          )}
+          <PanelsLeftBottom
+            className={`h-6 w-6 text-blue-700 transition-transform duration-200 ${state === "collapsed" ? "rotate-0" : "rotate-180"}`}
+          />
         </button>
         <div className="flex flex-col gap-0 min-w-0 overflow-hidden">
           <span className="truncate text-xl font-semibold tracking-tight text-slate-800">
