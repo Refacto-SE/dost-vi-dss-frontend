@@ -21,7 +21,7 @@ export function NeedsRevisionThreshold({
             revision
           </p>
         </div>
-        <Badge className="border-rose-200 bg-rose-100 px-2 py-0.5 text-sm text-rose-800 hover:bg-rose-100">
+        <Badge className="whitespace-nowrap border-rose-200 bg-rose-100 px-2 py-0.5 text-sm text-rose-800 hover:bg-rose-100">
           &lt; {thresholds.atRiskMin}%
         </Badge>
       </div>

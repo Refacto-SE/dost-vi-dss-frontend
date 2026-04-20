@@ -15,13 +15,13 @@ export function AssessmentButtons({
   isSubmitDisabled,
 }: AssessmentButtonProps) {
   return (
-    <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
+    <div className="flex flex-row gap-2 sm:justify-end mt-2 sm:mt-0 w-full">
       <Button
         onClick={() => setFeedbackIntent(null)}
         variant="outline"
         size="sm"
         disabled={isSubmitting}
-        className="sm:min-w-24 cursor-pointer"
+        className="flex-1 sm:flex-none sm:min-w-24 cursor-pointer"
       >
         Cancel
       </Button>
@@ -29,12 +29,12 @@ export function AssessmentButtons({
         onClick={handleFeedbackSubmit}
         disabled={isSubmitDisabled}
         size="sm"
-        className="min-w-40 bg-primary hover:bg-primary/90 cursor-pointer"
+        className="flex-2 sm:flex-none sm:min-w-40 bg-primary hover:bg-primary/90 cursor-pointer whitespace-nowrap"
       >
         {isSubmitting ? (
-          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+          <Loader2 className="w-4 h-4 mr-1.5 sm:mr-2 animate-spin shrink-0" />
         ) : (
-          <Send className="w-4 h-4 mr-2" />
+          <Send className="w-4 h-4 mr-1.5 sm:mr-2 shrink-0" />
         )}
         {isSubmitting ? "Submitting..." : "Submit Feedback"}
       </Button>

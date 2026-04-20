@@ -36,7 +36,7 @@ export function ProjectSelectDropdown({
         onValueChange={(value) => setSelectedProjectId(value)}
         disabled={isLoading}
       >
-        <SelectTrigger className="h-auto w-full border-slate-200/90 bg-white py-2 px-3 shadow-sm transition-colors duration-200 hover:border-blue-200 md:py-3 [&>span]:block [&>span]:w-full [&>span]:min-w-0 [&>span]:overflow-hidden">
+        <SelectTrigger className="h-auto! min-h-11 w-full border-slate-200/90 bg-white py-2 px-3 shadow-sm transition-colors duration-200 hover:border-blue-200 md:min-h-[52px] md:py-3 [&>span]:flex [&>span]:w-full [&>span]:min-w-0 [&>span]:flex-col [&>span]:justify-center">
           <SelectValue>
             {selectedProject ? (
               <div className="flex w-full min-w-0 flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-3">

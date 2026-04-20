@@ -23,14 +23,14 @@ export function AssessmentReasons({
       {FEEDBACK_ASPECTS.map((aspect, idx) => (
         <div
           key={aspect.field}
-          className={`grid grid-cols-[minmax(11rem,1fr)_repeat(3,minmax(0,5rem))] items-center gap-2 px-4 py-2 transition-colors duration-100 hover:bg-slate-50/80 ${
+          className={`grid grid-cols-[1fr_repeat(3,minmax(0,2.5rem))] sm:grid-cols-[minmax(11rem,1fr)_repeat(3,minmax(0,5rem))] items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 sm:py-2 transition-colors duration-100 hover:bg-slate-50/80 ${
             idx !== FEEDBACK_ASPECTS.length - 1
               ? "border-b border-slate-100"
               : ""
           }`}
         >
-          <div className="pr-1.5">
-            <div className="text-sm font-medium leading-5 text-slate-700">
+          <div className="pr-1.5 sm:pr-2">
+            <div className="text-[13px] sm:text-sm font-medium leading-tight sm:leading-5 text-slate-700">
               {aspect.label}
             </div>
           </div>
@@ -39,42 +39,45 @@ export function AssessmentReasons({
             disabled={disabled}
             size="sm"
             variant="outline"
-            className={`h-8 cursor-pointer transition-all duration-150 ${
+            className={`h-7 sm:h-8 px-0 sm:px-3 text-xs sm:text-sm cursor-pointer transition-all duration-150 ${
               selectedLabels[aspect.field] === "Low"
                 ? "border-red-200 bg-red-100 text-red-800 hover:bg-red-200 shadow-sm"
                 : "border-slate-200 bg-white text-slate-500 hover:border-red-200 hover:bg-red-50/60 hover:text-red-700"
             }`}
             onClick={() => onLabelChange(aspect.field, "Low")}
           >
-            Low
+            <span className="sm:hidden">L</span>
+            <span className="hidden sm:inline">Low</span>
           </Button>
           <Button
             type="button"
             disabled={disabled}
             size="sm"
             variant="outline"
-            className={`h-8 cursor-pointer transition-all duration-150 ${
+            className={`h-7 sm:h-8 px-0 sm:px-3 text-xs sm:text-sm cursor-pointer transition-all duration-150 ${
               selectedLabels[aspect.field] === "Medium"
                 ? "border-amber-200 bg-amber-100 text-amber-800 hover:bg-amber-200 shadow-sm"
                 : "border-slate-200 bg-white text-slate-500 hover:border-amber-200 hover:bg-amber-50/60 hover:text-amber-700"
             }`}
             onClick={() => onLabelChange(aspect.field, "Medium")}
           >
-            Medium
+            <span className="sm:hidden">M</span>
+            <span className="hidden sm:inline">Medium</span>
           </Button>
           <Button
             type="button"
             disabled={disabled}
             size="sm"
             variant="outline"
-            className={`h-8 cursor-pointer transition-all duration-150 ${
+            className={`h-7 sm:h-8 px-0 sm:px-3 text-xs sm:text-sm cursor-pointer transition-all duration-150 ${
               selectedLabels[aspect.field] === "High"
                 ? "border-green-200 bg-green-100 text-green-800 hover:bg-green-200 shadow-sm"
                 : "border-slate-200 bg-white text-slate-500 hover:border-green-200 hover:bg-green-50/60 hover:text-green-700"
             }`}
             onClick={() => onLabelChange(aspect.field, "High")}
           >
-            High
+            <span className="sm:hidden">H</span>
+            <span className="hidden sm:inline">High</span>
           </Button>
         </div>
       ))}
