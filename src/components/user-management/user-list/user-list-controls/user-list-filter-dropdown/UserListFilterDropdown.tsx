@@ -63,7 +63,7 @@ export function UserListFilterDropdown({
       <DropdownMenuTrigger asChild>
         <Button
           variant="outline"
-          className="h-9 cursor-pointer gap-2"
+          className="h-10 min-h-10 w-full cursor-pointer gap-2 sm:h-9 sm:min-h-9 sm:w-auto"
           data-tour="filter-users"
         >
           <Funnel className="h-4 w-4" />
