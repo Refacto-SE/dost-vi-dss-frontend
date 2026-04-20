@@ -16,7 +16,7 @@ export function UploadSubmitButton({
     <Button
       type="submit"
       data-tour="upload-submit"
-      className="w-full h-12 bg-primary hover:bg-primary/90 text-white cursor-pointer shadow-lg hover:shadow-xl transition-all"
+      className="h-12 min-h-12 w-full cursor-pointer touch-manipulation whitespace-normal bg-primary px-4 text-white shadow-sm transition-all duration-200 hover:bg-primary/90 hover:shadow-md sm:whitespace-nowrap"
       size="lg"
       disabled={isProcessing || uploadStep === "success" || hasFileErrors}
     >
