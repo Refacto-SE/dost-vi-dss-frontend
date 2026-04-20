@@ -66,7 +66,7 @@ export function ProjectActionMenu({
         <Button
           size="icon"
           variant="ghost"
-          className="h-8 w-8 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer"
+          className="h-10 w-10 shrink-0 touch-manipulation cursor-pointer rounded-lg bg-slate-100 hover:bg-slate-200 lg:h-8 lg:w-8"
           aria-label="Project actions menu"
           {...(dataTourAnchor
             ? { "data-tour": "project-database-row-actions" }
