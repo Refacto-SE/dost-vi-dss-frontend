@@ -15,17 +15,17 @@ export function RecommendationActions({
   const { exportProjectPdf, isExporting } = useIndividualProjectExport();
 
   return (
-    <div className="flex justify-center mb-6">
-      <div className="tour-actions flex gap-3">
+    <div className="flex justify-center mb-6 min-w-0 px-1">
+      <div className="tour-actions flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:w-auto sm:flex-row sm:justify-center">
         <Button
           variant="outline"
           onClick={onNavigateToPrediction}
-          className="border-primary cursor-pointer text-primary hover:bg-primary/10"
+          className="min-h-11 w-full touch-manipulation border-primary cursor-pointer text-primary hover:bg-primary/10 sm:min-h-10 sm:w-auto"
         >
           Back to Predictions
         </Button>
         <Button
-          className="bg-primary cursor-pointer hover:bg-primary/90"
+          className="min-h-11 w-full touch-manipulation bg-primary cursor-pointer hover:bg-primary/90 sm:min-h-10 sm:w-auto"
           title={
             isExporting ? "Export in progress..." : "Export full result as PDF"
           }

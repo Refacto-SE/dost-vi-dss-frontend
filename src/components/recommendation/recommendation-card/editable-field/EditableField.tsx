@@ -47,13 +47,13 @@ export function EditableField({
           onChange={(e) => onChange(e.target.value)}
           rows={rows}
           maxLength={maxLength}
-          className={`text-sm min-w-0 max-w-full bg-background/90 border-border/80 focus-visible:ring-1 focus-visible:ring-primary/40 ${inputClassName}`}
+          className={`text-sm min-w-0 max-w-full resize-y bg-background/90 border-border/80 focus-visible:ring-1 focus-visible:ring-primary/40 touch-manipulation ${inputClassName}`}
         />
       ) : type === "select" && options ? (
         <select
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full h-9 text-sm border border-border/80 bg-background/90 px-3 rounded-md focus:outline-none focus:ring-1 focus:ring-primary/40"
+          className="w-full min-h-11 h-11 sm:h-9 sm:min-h-0 text-sm border border-border/80 bg-background/90 px-3 rounded-md focus:outline-none focus:ring-1 focus:ring-primary/40 touch-manipulation"
         >
           {normalizedOptions.map((opt) => (
             <option key={opt.value} value={opt.value}>
@@ -66,7 +66,7 @@ export function EditableField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           maxLength={maxLength}
-          className={`h-9 min-w-0 max-w-full text-sm bg-background/90 border-border/80 focus-visible:ring-1 focus-visible:ring-primary/40 ${inputClassName}`}
+          className={`min-h-11 h-11 sm:h-9 sm:min-h-0 min-w-0 max-w-full text-sm bg-background/90 border-border/80 focus-visible:ring-1 focus-visible:ring-primary/40 touch-manipulation ${inputClassName}`}
         />
       )}
       {shouldShowCounter && (
