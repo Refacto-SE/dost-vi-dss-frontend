@@ -38,9 +38,25 @@ describe("UserManagementTour", () => {
       callback(0);
       return 1;
     });
+
+    Object.defineProperty(window, "matchMedia", {
+      writable: true,
+      value: vi.fn().mockImplementation((query) => ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      })),
+    });
+
+    window.HTMLElement.prototype.scrollIntoView = vi.fn();
   });
 
-  it("renders the product tour after the first target is ready", async () => {
+  function setupDOM() {
     const target = document.createElement("button");
     target.setAttribute("data-tour", "add-user-button");
     target.getBoundingClientRect = () =>
@@ -49,6 +65,23 @@ describe("UserManagementTour", () => {
         height: 20,
       }) as DOMRect;
     document.body.appendChild(target);
+
+    const card = document.createElement("div");
+    card.setAttribute("data-tour", "user-card");
+    card.textContent = "Normal User";
+    const actionBtn = document.createElement("button");
+    actionBtn.setAttribute("data-tour", "user-actions");
+    card.appendChild(actionBtn);
+    document.body.appendChild(card);
+
+    return () => {
+      target.remove();
+      card.remove();
+    };
+  }
+
+  it("renders the product tour after the first target is ready", async () => {
+    const cleanup = setupDOM();
 
     render(<UserManagementTour onComplete={vi.fn()} />);
 
@@ -70,19 +103,11 @@ describe("UserManagementTour", () => {
       })
     );
 
-    target.remove();
+    cleanup();
   });
 
   it("dispatches the right events when the current step changes", async () => {
-    const target = document.createElement("button");
-    target.setAttribute("data-tour", "add-user-button");
-    target.getBoundingClientRect = () =>
-      ({
-        width: 20,
-        height: 20,
-      }) as DOMRect;
-    document.body.appendChild(target);
-
+    const cleanup = setupDOM();
     const dispatchSpy = vi.spyOn(window, "dispatchEvent");
 
     render(<UserManagementTour onComplete={vi.fn()} />);
@@ -145,18 +170,11 @@ describe("UserManagementTour", () => {
       })
     );
 
-    target.remove();
+    cleanup();
   });
 
   it("resets tour state and calls onComplete when the tour finishes", async () => {
-    const target = document.createElement("button");
-    target.setAttribute("data-tour", "add-user-button");
-    target.getBoundingClientRect = () =>
-      ({
-        width: 20,
-        height: 20,
-      }) as DOMRect;
-    document.body.appendChild(target);
+    const cleanup = setupDOM();
 
     const onComplete = vi.fn();
     const dispatchSpy = vi.spyOn(window, "dispatchEvent");
@@ -195,19 +213,11 @@ describe("UserManagementTour", () => {
     );
     expect(onComplete).toHaveBeenCalled();
 
-    target.remove();
+    cleanup();
   });
 
   it("closes synced tour UI when the component unmounts", async () => {
-    const target = document.createElement("button");
-    target.setAttribute("data-tour", "add-user-button");
-    target.getBoundingClientRect = () =>
-      ({
-        width: 20,
-        height: 20,
-      }) as DOMRect;
-    document.body.appendChild(target);
-
+    const cleanup = setupDOM();
     const dispatchSpy = vi.spyOn(window, "dispatchEvent");
 
     const { unmount } = render(<UserManagementTour onComplete={vi.fn()} />);
@@ -231,6 +241,6 @@ describe("UserManagementTour", () => {
       })
     );
 
-    target.remove();
+    cleanup();
   });
 });

@@ -11,90 +11,34 @@ import { RepaymentRateStatusDialog } from "@/components/project-database/repayme
 
 export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const {
-    counts: statusCounts,
-    isLoading: isCountsLoading,
-    isFetching: isCountsFetching,
-    isSuccess: isStatusCountsSuccess,
-  } = useProjectStatusCounts();
-
-  const totalAllProjects = useMemo(() => {
-    return Object.values(statusCounts).reduce((sum, count) => sum + count, 0);
-  }, [statusCounts]);
-
-  const showProjectDatabaseTour = isStatusCountsSuccess && totalAllProjects > 0;
-
-  const handleSearchChange = (value: string) => {
-    const limitedValue = value.slice(0, 100);
-    updateUrl({ q: limitedValue, page: 1 });
-  };
-
-  const handleClassificationSelect = (
-    projectId: string,
-    projectTitle: string,
-    newClassification: ProjectStatus
-  ) => {
-    if (STATUSES_REQUIRING_REPAYMENT_RATE.includes(newClassification)) {
-      setRepaymentRateInput("");
-      setModalError(null);
-      setStatusUpdateDialog({
-        open: true,
-        projectId,
-        projectTitle,
-        newStatus: newClassification,
-      });
-      return;
-    }
-    setStatusUpdateDialog(null);
-    setRepaymentRateInput("");
-    setModalError(null);
-    void updateStatus
-      .mutateAsync({
-        projectId,
-        status: newClassification as "INPROGRESS",
-      })
-      .catch((error) => {
-        const fallbackMessage =
-          "Failed to update project status. Please try again.";
-        toast.error(error instanceof Error ? error.message : fallbackMessage);
-      });
-  };
-
-  const closeStatusUpdateDialog = () => {
-    setStatusUpdateDialog(null);
-    setRepaymentRateInput("");
-    setModalError(null);
-  };
-
-  const confirmClassificationChange = async () => {
-    if (!statusUpdateDialog || !isRepaymentRateValid) return;
-
-    setModalError(null);
-    try {
-      await updateStatus.mutateAsync({
-        projectId: statusUpdateDialog.projectId,
-        status: statusUpdateDialog.newStatus,
-        repayment_rate: repaymentRateValue,
-      });
-      closeStatusUpdateDialog();
-    } catch (error) {
-      const fallbackMessage =
-        "Failed to update project status. Please check the repayment rate and try again.";
-      setModalError(error instanceof Error ? error.message : fallbackMessage);
-    }
-  };
-
-  const handleStatusSelect = (status: ProjectStatus) => {
-    const newStatus = statusFilter === status ? null : status;
-    updateUrl({ status: newStatus?.toLowerCase() ?? null, page: 1 });
-  };
-
-  const handleClearFilters = () => {
-    updateUrl({ q: null, status: null, page: 1 });
-  };
-
-  const handlePageChange = (page: number) => {
-    updateUrl({ page });
-  };
+    searchTerm,
+    statusFilter,
+    normalizedSearchTerm,
+    currentPage,
+    statusUpdateDialog,
+    repaymentRateInput,
+    isRepaymentRateValid,
+    modalError,
+    projectsFromApi,
+    paginationMeta,
+    isLoading,
+    isFetching,
+    updateStatus,
+    statusCounts,
+    isCountsLoading,
+    isCountsFetching,
+    totalAllProjects,
+    showProjectDatabaseTour,
+    handleSearchChange,
+    handleClassificationSelect,
+    closeStatusUpdateDialog,
+    confirmClassificationChange,
+    handleStatusSelect,
+    handleClearFilters,
+    handlePageChange,
+    updateUrl,
+    handleRepaymentInputChange,
+  } = useSimpleDatabasePage();
 
   return (
     <ProjectDatabaseTourProvider tourEnabled={showProjectDatabaseTour}>

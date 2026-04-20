@@ -50,7 +50,7 @@ vi.mock("@/utils/project-database/queryParamHelper", () => ({
   buildListParams: (...args: unknown[]) => buildListParamsMock(...args),
 }));
 
-vi.mock("@/hooks/project-database", () => ({
+vi.mock("@/hooks/project-database/useProjects", () => ({
   useProjects: (...args: unknown[]) => useProjectsMock(...args),
   useUpdateProjectStatus: () => useUpdateProjectStatusMock(),
   useProjectStatusCounts: () => useProjectStatusCountsMock(),

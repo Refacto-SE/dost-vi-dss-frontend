@@ -27,12 +27,14 @@ describe("ItemSkeleton", () => {
       "aria-busy",
       "true"
     );
-    expect(screen.getAllByTestId("skeleton")).toHaveLength(18);
+    expect(screen.getAllByTestId("skeleton")).toHaveLength(19);
   });
 
   it("includes the main action button placeholder", () => {
     render(<ItemSkeleton />);
 
-    expect(skeletonMock).toHaveBeenCalledWith("h-9 w-28 rounded-md");
+    expect(skeletonMock).toHaveBeenCalledWith(
+      "col-span-2 row-start-2 h-9 w-full rounded-md lg:order-2 lg:col-span-1 lg:row-start-1 lg:w-28"
+    );
   });
 });
