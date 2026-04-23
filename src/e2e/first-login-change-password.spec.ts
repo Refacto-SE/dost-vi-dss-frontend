@@ -1,12 +1,12 @@
-import { test, Page } from "@playwright/test";
+import { test, expect, Page } from "@playwright/test";
 
 const FIRST_LOGIN_USER = {
   email: "first.login@dost.gov.ph",
-  password: "TemporaryPass123",
+  password: "TemporaryPass123!",
 };
 
 async function mockLoginSession(page: Page) {
-  await page.route("**/auth/force-change-password", async (route) => {
+  await page.route("**/users/change-password", async (route) => {
     const payload = route.request().postDataJSON() as {
       currentPassword: string;
       newPassword: string;
@@ -50,49 +50,44 @@ async function mockLoginSession(page: Page) {
   });
 }
 
-test.describe("Change Password form only", () => {
-  test.beforeEach(async ({ page }) => {
-    await mockLoginSession(page);
-    await page.goto("/change-password", { waitUntil: "domcontentloaded" });
-  });
+test("Change Password flow (success + failures)", async ({ page }) => {
+  await mockLoginSession(page);
 
-  test("successful password change", async ({ page }) => {
-    await page.locator("#current-password").fill(FIRST_LOGIN_USER.password);
-    await page.locator("#new-password").fill("ValidPass123!");
-    await page.locator("#confirm-new-password").fill("ValidPass123!");
+  //Password too short
+  await page.goto("/change-password");
+  await page.locator("#current-password").fill(FIRST_LOGIN_USER.password);
+  await page.locator("#new-password").fill("Short1"); // < 8 chars
+  await page.locator("#confirm-new-password").fill("Short1");
+  await page.getByRole("button", { name: "Set New Password" }).click();
+  await expect(
+    page.getByText(/Password must be at least 8 characters/i)
+  ).toBeVisible();
 
-    await page.getByRole("button", { name: "Set New Password" }).click();
+  //Invalid Format
+  await page.goto("/change-password");
+  await page.locator("#current-password").fill(FIRST_LOGIN_USER.password);
+  await page.locator("#new-password").fill("newpassword1"); // lacks uppercase + special
+  await page.locator("#confirm-new-password").fill("newpassword1");
+  await page.getByRole("button", { name: "Set New Password" }).click();
+  await expect(
+    page.getByText(
+      /Password must include uppercase, lowercase, number, and special character/i
+    )
+  ).toBeVisible();
 
-    // await expect(page).toHaveURL("/dashboard");
-  });
+  //Confirm New Password
+  await page.goto("/change-password");
+  await page.locator("#current-password").fill(FIRST_LOGIN_USER.password);
+  await page.locator("#new-password").fill("ValidPass123!");
+  await page.locator("#confirm-new-password").fill("DifferentPass123!");
+  await page.getByRole("button", { name: "Set New Password" }).click();
+  await expect(page.getByText(/Passwords do not match/i)).toBeVisible();
 
-  test("new password too short", async ({ page }) => {
-    await page.locator("#current-password").fill(FIRST_LOGIN_USER.password);
-    await page.locator("#new-password").fill("Short1"); // < 8 chars
-    await page.locator("#confirm-new-password").fill("Short1");
-
-    await page.getByRole("button", { name: "Set New Password" }).click();
-
-    // await expect(page.getByText(/Password must be at least 8 characters/i)).toBeVisible();
-  });
-
-  test("new password missing required character types", async ({ page }) => {
-    await page.locator("#current-password").fill(FIRST_LOGIN_USER.password);
-    await page.locator("#new-password").fill("newpassword1"); // lacks uppercase + special
-    await page.locator("#confirm-new-password").fill("newpassword1");
-
-    await page.getByRole("button", { name: "Set New Password" }).click();
-
-    // await expect(page.getByText(/Password must include uppercase, lowercase, number, and special character/i)).toBeVisible();
-  });
-
-  test("confirm password mismatch", async ({ page }) => {
-    await page.locator("#current-password").fill(FIRST_LOGIN_USER.password);
-    await page.locator("#new-password").fill("ValidPass123!");
-    await page.locator("#confirm-new-password").fill("DifferentPass123!");
-
-    await page.getByRole("button", { name: "Set New Password" }).click();
-
-    // await expect(page.getByText(/Passwords do not match/i)).toBeVisible();
-  });
+  //Success
+  await page.goto("/change-password", { waitUntil: "domcontentloaded" });
+  await page.locator("#current-password").fill(FIRST_LOGIN_USER.password);
+  await page.locator("#new-password").fill("ValidPass123!");
+  await page.locator("#confirm-new-password").fill("ValidPass123!");
+  await page.getByRole("button", { name: "Set New Password" }).click();
+  await expect(page).toHaveURL("/dashboard");
 });

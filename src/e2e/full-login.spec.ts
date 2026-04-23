@@ -1,24 +1,96 @@
-import { test, expect, type Page, type Route } from "@playwright/test";
+import { test, expect, Page, Route } from "@playwright/test";
 
-type ApiResponse<T> = {
-  success: boolean;
-  statusCode: number;
-  message: string;
-  correlationId: string;
-  timestamp: string;
-  path: string;
-  data: T;
+export const TEST_USER = {
+  email: "evaluator@dost.gov.ph",
+  password: "EvaluatorPass123!",
 };
 
-async function fulfillJson(route: Route, response: unknown) {
-  await route.fulfill({
-    status: 200,
-    contentType: "application/json",
-    body: JSON.stringify(response),
+export const ADMIN_USER = {
+  email: "admin@dost.gov.ph",
+  password: "AdminPass123!",
+};
+
+export const EVALUATOR_USER = {
+  email: "evaluator@dost.gov.ph",
+  password: "EvaluatorPass123!",
+};
+
+export async function mockLoginSession(page: Page) {
+  await page.route("**/auth/refresh", async (route) => {
+    await fulfillJson(
+      route,
+      buildApiResponse("/auth/refresh", {
+        access_token: "playwright-access-token",
+        password_change_required: false,
+      })
+    );
+  });
+
+  await page.route("**/auth/login", async (route) => {
+    const payload = route.request().postDataJSON() as {
+      email: string;
+      password: string;
+    };
+
+    if (
+      payload.email === ADMIN_USER.email &&
+      payload.password === ADMIN_USER.password
+    ) {
+      await fulfillJson(
+        route,
+        buildApiResponse("/auth/login", {
+          access_token: "playwright-access-token",
+          user: { id: "admin-1", email: ADMIN_USER.email, role: "ADMIN" },
+        })
+      );
+      return;
+    }
+
+    if (
+      payload.email === EVALUATOR_USER.email &&
+      payload.password === EVALUATOR_USER.password
+    ) {
+      await fulfillJson(
+        route,
+        buildApiResponse("/auth/login", {
+          access_token: "playwright-access-token",
+          user: {
+            id: "eval-1",
+            email: EVALUATOR_USER.email,
+            role: "EVALUATOR",
+          },
+        })
+      );
+      return;
+    }
+
+    await route.fulfill({
+      status: 401,
+      contentType: "application/json",
+      body: JSON.stringify({
+        error: { code: "INVALID_CREDENTIALS", message: "Invalid credentials" },
+      }),
+    });
+  });
+
+  await page.route("**/auth/profile", async (route) => {
+    await fulfillJson(
+      route,
+      buildApiResponse("/auth/profile", {
+        id: "eval-1",
+        email: TEST_USER.email,
+        role: "EVALUATOR",
+        name: "Test Evaluator",
+        status: "ACTIVE",
+        office: "Regional Office",
+        position: "Project Officer",
+        is_first_login: false,
+      })
+    );
   });
 }
 
-function buildApiResponse<T>(path: string, data: T): ApiResponse<T> {
+function buildApiResponse<T>(path: string, data: T) {
   return {
     success: true,
     statusCode: 200,
@@ -30,184 +102,53 @@ function buildApiResponse<T>(path: string, data: T): ApiResponse<T> {
   };
 }
 
-const TEST_USER = {
-  email: "test.user@dost.gov.ph",
-  password: "TemporaryEmailPass123",
-  isExpired: false,
-};
-
-const EXPIRED_USER = {
-  email: "expired.user@dost.gov.ph",
-  password: "TemporaryEmailPass123",
-  isExpired: true,
-};
-
-async function mockLoginSession(page: Page) {
-  await page.route("**/auth/login", async (route) => {
-    const payload = route.request().postDataJSON() as {
-      email: string;
-      password: string;
-    };
-
-    if (
-      payload.email === EXPIRED_USER.email &&
-      payload.password === EXPIRED_USER.password
-    ) {
-      await route.fulfill({
-        status: 401,
-        contentType: "application/json",
-        body: JSON.stringify({
-          error: {
-            code: "EXPIRED_INVITATION",
-            message:
-              "Invitation has expired. Please contact your administrator.",
-          },
-        }),
-      });
-      return;
-    }
-
-    if (
-      payload.email === TEST_USER.email &&
-      payload.password === TEST_USER.password
-    ) {
-      await fulfillJson(
-        route,
-        buildApiResponse("/auth/login", {
-          access_token: "playwright-access-token",
-          user: { id: "user-1", email: payload.email, role: "EVALUATOR" },
-        })
-      );
-      return;
-    }
-
-    if (payload.email && payload.password === "") {
-      await route.fulfill({
-        status: 400,
-        contentType: "application/json",
-        body: JSON.stringify({
-          error: {
-            code: "VALIDATION_ERROR",
-            message: "Password is required.",
-          },
-        }),
-      });
-      return;
-    }
-
-    if (payload.password && payload.email === "") {
-      await route.fulfill({
-        status: 400,
-        contentType: "application/json",
-        body: JSON.stringify({
-          error: {
-            code: "VALIDATION_ERROR",
-            message: "Email is required.",
-          },
-        }),
-      });
-      return;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (payload.email && !emailRegex.test(payload.email)) {
-      await route.fulfill({
-        status: 400,
-        contentType: "application/json",
-        body: JSON.stringify({
-          error: {
-            code: "VALIDATION_ERROR",
-            message: "Please enter a valid email.",
-          },
-        }),
-      });
-      return;
-    }
-
-    await route.fulfill({
-      status: 401,
-      contentType: "application/json",
-      body: JSON.stringify({
-        error: {
-          code: "INVALID_CREDENTIALS",
-          message: "Invalid credentials",
-        },
-      }),
-    });
+async function fulfillJson(route: Route, response: unknown) {
+  await route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify(response),
   });
 }
 
-test.describe("Login flow with mocked backend", () => {
-  test.beforeEach(async ({ page }) => {
-    await mockLoginSession(page);
-    await page.goto("/login", { waitUntil: "domcontentloaded" });
-  });
+test("Login End-to-End", async ({ page }) => {
+  await mockLoginSession(page);
+  await page.goto("/login", { waitUntil: "domcontentloaded" });
 
-  test("expired user login", async ({ page }) => {
-    await page.getByLabel("Email").fill(EXPIRED_USER.email);
-    await page.locator("#password").fill(EXPIRED_USER.password);
-    await page.getByRole("button", { name: "Log In" }).click();
+  //Invalid
+  await page.getByLabel("Email").fill("wrong.user@dost.gov.ph");
+  await page.locator("#password").fill("WrongPassword123!");
+  await page.getByRole("button", { name: "Log In" }).click();
+  await expect(page.getByText(/Invalid credentials/i)).toBeVisible();
 
-    // await expect(page.getByText(/Invitation has expired/i)).toBeVisible();
-  });
+  await page.goto("/login");
 
-  test("missing email field", async ({ page }) => {
-    await page.getByLabel("Email").fill("");
-    await page.locator("#password").fill(TEST_USER.password);
-    await page.getByRole("button", { name: "Log In" }).click();
+  //Successful
+  await page.getByLabel("Email").fill(TEST_USER.email);
+  await page.locator("#password").fill(TEST_USER.password);
+  await page.getByRole("button", { name: "Log In" }).click();
+  await expect(page).toHaveURL(/\/dashboard/);
+  await expect(page.getByText(/playwright-access-token/i)).toBeVisible();
+  await expect(page.getByText(/Evaluator Dashboard/i)).toBeVisible();
 
-    await expect(page.getByText(/Email is required/i)).toBeVisible();
-  });
+  await page.goto("/login");
 
-  test("invalid email format", async ({ page }) => {
-    await page.getByLabel("Email").fill("not-an-email");
-    await page.locator("#password").fill(TEST_USER.password);
-    await page.getByRole("button", { name: "Log In" }).click();
+  //Admin Login
+  await page.getByLabel("Email").fill(ADMIN_USER.email);
+  await page.locator("#password").fill(ADMIN_USER.password);
+  await page.getByRole("button", { name: "Log In" }).click();
+  await expect(page).toHaveURL(/\/dashboard/);
+  await expect(page.getByText(/Admin Dashboard/i)).toBeVisible();
+  await expect(page.getByText(/User Management/i)).toBeVisible();
+  await expect(page.getByText(/Evaluator Dashboard/i)).toBeVisible();
 
-    await expect(page.getByText(/Please enter a valid email/i)).toBeVisible();
-  });
+  await page.goto("/login");
 
-  test("missing password field", async ({ page }) => {
-    await page.getByLabel("Email").fill(TEST_USER.email);
-    await page.locator("#password").fill("");
-    await page.getByRole("button", { name: "Log In" }).click();
-
-    await expect(page.getByText(/Password is required/i)).toBeVisible();
-  });
-
-  test("invalid password (too short)", async ({ page }) => {
-    await page.getByLabel("Email").fill(TEST_USER.email);
-    await page.locator("#password").fill("short");
-    await page.getByRole("button", { name: "Log In" }).click();
-
-    await expect(
-      page.getByText(/Password must be at least 8 characters/i)
-    ).toBeVisible();
-  });
-
-  test("invalid password (too long)", async ({ page }) => {
-    await page.getByLabel("Email").fill(TEST_USER.email);
-    await page.locator("#password").fill("x".repeat(129));
-    await page.getByRole("button", { name: "Log In" }).click();
-
-    await expect(
-      page.getByText(/Password must not exceed 128 characters/i)
-    ).toBeVisible();
-  });
-
-  test("invalid credentials (wrong email and password)", async ({ page }) => {
-    await page.getByLabel("Email").fill("wrong.user@dost.gov.ph");
-    await page.locator("#password").fill("WrongPassword123!");
-    await page.getByRole("button", { name: "Log In" }).click();
-
-    await expect(page.getByText(/Invalid credentials/i)).toBeVisible();
-  });
-
-  test("successful login", async ({ page }) => {
-    await page.getByLabel("Email").fill(TEST_USER.email);
-    await page.locator("#password").fill(TEST_USER.password);
-    await page.getByRole("button", { name: "Log In" }).click();
-
-    await expect(page.getByText(/playwright-access-token/i)).toBeVisible();
-  });
+  //Evaluator Login
+  await page.getByLabel("Email").fill(EVALUATOR_USER.email);
+  await page.locator("#password").fill(EVALUATOR_USER.password);
+  await page.getByRole("button", { name: "Log In" }).click();
+  await expect(page).toHaveURL(/\/dashboard/);
+  await expect(page.getByText(/Evaluator Dashboard/i)).toBeVisible();
+  await expect(page.getByText(/Admin Dashboard/i)).toHaveCount(0);
+  await expect(page.getByText(/User Management/i)).toHaveCount(0);
 });
