@@ -11,115 +11,52 @@ import { ProjectDatabaseHeader } from "@/components/project-database/database-la
 
 export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
   const {
-    counts: statusCounts,
-    isLoading: isCountsLoading,
-    isFetching: isCountsFetching,
-    isSuccess: isStatusCountsSuccess,
-  } = useProjectStatusCounts();
-
-  const totalAllProjects = useMemo(() => {
-    return Object.values(statusCounts).reduce((sum, count) => sum + count, 0);
-  }, [statusCounts]);
-
-  const showProjectDatabaseTour = isStatusCountsSuccess && totalAllProjects > 0;
-
-  const handleSearchChange = (value: string) => {
-    const limitedValue = value.slice(0, 100);
-    updateUrl({ q: limitedValue, page: 1 });
-  };
-
-  const handleClassificationSelect = (
-    projectId: string,
-    projectTitle: string,
-    newClassification: ProjectStatus
-  ) => {
-    if (STATUSES_REQUIRING_REPAYMENT_RATE.includes(newClassification)) {
-      setRepaymentRateInput("");
-      setModalError(null);
-      setStatusUpdateDialog({
-        open: true,
-        projectId,
-        projectTitle,
-        newStatus: newClassification,
-      });
-      return;
-    }
-    setStatusUpdateDialog(null);
-    setRepaymentRateInput("");
-    setModalError(null);
-    void updateStatus
-      .mutateAsync({
-        projectId,
-        status: newClassification as "INPROGRESS",
-      })
-      .catch((error) => {
-        const fallbackMessage =
-          "Failed to update project status. Please try again.";
-        toast.error(error instanceof Error ? error.message : fallbackMessage);
-      });
-  };
-
-  const closeStatusUpdateDialog = () => {
-    setStatusUpdateDialog(null);
-    setRepaymentRateInput("");
-    setModalError(null);
-  };
-
-  const confirmClassificationChange = async () => {
-    if (!statusUpdateDialog || !isRepaymentRateValid) return;
-
-    setModalError(null);
-    try {
-      await updateStatus.mutateAsync({
-        projectId: statusUpdateDialog.projectId,
-        status: statusUpdateDialog.newStatus,
-        repayment_rate: repaymentRateValue,
-      });
-      closeStatusUpdateDialog();
-    } catch (error) {
-      const fallbackMessage =
-        "Failed to update project status. Please check the repayment rate and try again.";
-      setModalError(error instanceof Error ? error.message : fallbackMessage);
-    }
-  };
-
-  const handleStatusSelect = (status: ProjectStatus) => {
-    const newStatus = statusFilter === status ? null : status;
-    updateUrl({ status: newStatus?.toLowerCase() ?? null, page: 1 });
-  };
-  const handleClearFilters = () => {
-    updateUrl({ q: null, status: null, page: 1 });
-  };
-  const handlePageChange = (page: number) => {
-    updateUrl({ page });
-  };
+    searchTerm,
+    statusFilter,
+    normalizedSearchTerm,
+    currentPage,
+    statusUpdateDialog,
+    repaymentRateInput,
+    isRepaymentRateValid,
+    modalError,
+    projectsFromApi,
+    paginationMeta,
+    isLoading,
+    isFetching,
+    updateStatus,
+    statusCounts,
+    isCountsLoading,
+    isCountsFetching,
+    totalAllProjects,
+    showProjectDatabaseTour,
+    handleSearchChange,
+    handleClassificationSelect,
+    closeStatusUpdateDialog,
+    confirmClassificationChange,
+    handleStatusSelect,
+    handleClearFilters,
+    handlePageChange,
+    updateUrl,
+    handleRepaymentInputChange,
+  } = useSimpleDatabasePage();
 
   return (
     <ProjectDatabaseTourProvider tourEnabled={showProjectDatabaseTour}>
       <div className="max-w-7xl mx-auto space-y-6">
-        <div className="text-center">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
-              <Database className="h-5 w-5 text-primary" />
-            </div>
-            <h1 className="text-3xl font-semibold tracking-tight text-primary">
-              Projects Database
-            </h1>
-          </div>
-          <p className="text-slate-600">
-            View and manage all project proposals with their evaluation status
-          </p>
-        </div>
+        <ProjectDatabaseHeader />
+
         <SearchCard
           searchTerm={searchTerm}
           onSearchChange={handleSearchChange}
         />
+
         <SummaryCards
           statusCounts={statusCounts}
           isLoading={isCountsLoading || isCountsFetching}
           selectedStatus={statusFilter}
           onStatusSelect={handleStatusSelect}
         />
+
         <ProjectList
           projects={projectsFromApi}
           isLoading={isLoading}
@@ -141,82 +78,18 @@ export function SimpleDatabasePage({ onNavigate }: SimpleDatabasePageProps) {
           onClearFilter={() => updateUrl({ status: null, page: 1 })}
           onClearFilters={handleClearFilters}
         />
-        <AlertDialog
-          open={!!statusUpdateDialog}
-          onOpenChange={(open) => !open && closeStatusUpdateDialog()}
-        >
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>
-                Mark as{" "}
-                {formatStatusLabel(
-                  statusUpdateDialog?.newStatus ?? "INPROGRESS"
-                )}
-              </AlertDialogTitle>
-              <AlertDialogDescription>
-                Please enter the repayment rate for this project to finalize the
-                status update.
-                {statusUpdateDialog?.projectTitle ? (
-                  <>
-                    {" "}
-                    Project:{" "}
-                    <strong>
-                      &quot;{statusUpdateDialog.projectTitle}&quot;
-                    </strong>
-                    .
-                  </>
-                ) : null}
-              </AlertDialogDescription>
-            </AlertDialogHeader>
 
-            <div className="space-y-2">
-              <label
-                htmlFor="repayment-rate"
-                className="text-sm font-medium text-foreground"
-              >
-                Repayment Rate(%)
-              </label>
-              <Input
-                id="repayment-rate"
-                type="number"
-                min={0}
-                max={100}
-                value={repaymentRateInput}
-                onChange={(e) => {
-                  setRepaymentRateInput(e.target.value);
-                  setModalError(null);
-                }}
-                placeholder="0 - 100"
-              />
-              <p className="text-xs text-muted-foreground">
-                Enter a repayment rate between 0 and 100
-              </p>
-              {repaymentRateInput.trim() !== "" && !isRepaymentRateValid ? (
-                <p className="text-sm text-destructive">
-                  Repayment rate must be a number between 0 and 100.
-                </p>
-              ) : null}
-              {modalError ? (
-                <p className="text-sm text-destructive">{modalError}</p>
-              ) : null}
-            </div>
-            <AlertDialogFooter>
-              <AlertDialogCancel disabled={updateStatus.isPending}>
-                Cancel
-              </AlertDialogCancel>
-              <AlertDialogAction
-                onClick={(e) => {
-                  e.preventDefault();
-                  void confirmClassificationChange();
-                }}
-                className={cn("bg-primary text-white hover:bg-blue-300")}
-                disabled={!isRepaymentRateValid || updateStatus.isPending}
-              >
-                {updateStatus.isPending ? "Saving..." : "Confirm"}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+        <RepaymentRateStatusDialog
+          open={!!statusUpdateDialog}
+          dialog={statusUpdateDialog}
+          repaymentRateInput={repaymentRateInput}
+          onRepaymentRateChange={handleRepaymentInputChange}
+          isRepaymentRateValid={isRepaymentRateValid}
+          modalError={modalError}
+          isUpdatePending={updateStatus.isPending}
+          onClose={closeStatusUpdateDialog}
+          onConfirm={confirmClassificationChange}
+        />
       </div>
     </ProjectDatabaseTourProvider>
   );

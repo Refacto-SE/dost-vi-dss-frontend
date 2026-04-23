@@ -101,94 +101,93 @@ export function SectorPerformance({
                   const isSelected = selectedSector === sector.sector;
                   const color = getSectorColor(sector.success);
 
-                    return (
-                      <div
-                        key={sector.sector}
-                        onClick={() =>
-                          setSelectedSector(
-                            isSelected ? "All Sectors" : sector.sector
-                          )
-                        }
-                        className={`grid grid-cols-[32px_1fr_72px_64px_56px] sm:grid-cols-[32px_1fr_80px_80px_64px] gap-x-2 px-3 py-2.5 cursor-pointer transition-all border-b border-gray-50 ${
-                          isSelected
-                            ? "bg-primary/5 border-l-2 border-l-primary"
-                            : "hover:bg-gray-50/80"
+                  return (
+                    <div
+                      key={sector.sector}
+                      onClick={() =>
+                        setSelectedSector(
+                          isSelected ? "All Sectors" : sector.sector
+                        )
+                      }
+                      className={`grid grid-cols-[32px_1fr_72px_64px_56px] sm:grid-cols-[32px_1fr_80px_80px_64px] gap-x-2 px-3 py-2.5 cursor-pointer transition-all border-b border-gray-50 ${
+                        isSelected
+                          ? "bg-primary/5 border-l-2 border-l-primary"
+                          : "hover:bg-gray-50/80"
+                      }`}
+                    >
+                      <span
+                        className={`text-xs tabular-nums ${
+                          rank <= 3
+                            ? "font-bold text-primary"
+                            : "text-muted-foreground"
                         }`}
                       >
-                        <span
-                          className={`text-xs tabular-nums ${
-                            rank <= 3
-                              ? "font-bold text-primary"
-                              : "text-muted-foreground"
+                        {rank}
+                      </span>
+
+                      <div className="min-w-12">
+                        <p
+                          className={`text-xs ${
+                            isSelected
+                              ? "font-semibold text-primary"
+                              : "font-medium group-hover:text-primary"
                           }`}
+                          title={sector.sector}
                         >
-                          {rank}
-                        </span>
-
-                        <div className="min-w-12">
-                          <p
-                            className={`text-xs ${
-                              isSelected
-                                ? "font-semibold text-primary"
-                                : "font-medium group-hover:text-primary"
-                            }`}
-                            title={sector.sector}
-                          >
-                            {sector.sector}
-                          </p>
-                          <div className="mt-1 h-1 bg-gray-100 rounded-full w-full max-w-[120px]">
-                            <div
-                              className="h-full rounded-full transition-all duration-500"
-                              style={{
-                                width: `${sector.success}%`,
-                                backgroundColor: color,
-                              }}
-                            />
-                          </div>
-                        </div>
-
-                        <div className="text-center">
-                          <span
-                            className="text-xs font-bold tabular-nums"
-                            style={{ color }}
-                          >
-                            {sector.success.toFixed(2)}%
-                          </span>
-                        </div>
-
-                        <div className="text-center">
-                          <span className="text-xs text-muted-foreground tabular-nums">
-                            {sector.projects}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center justify-end gap-0.5">
-                          {sector.trend > 0 ? (
-                            <ChevronUp className="w-3 h-3 text-green-600" />
-                          ) : sector.trend < 0 ? (
-                            <ChevronDown className="h-3 w-3 text-destructive" />
-                          ) : (
-                            <Minus className="w-3 h-3 text-muted-foreground" />
-                          )}
-                          <span
-                            className={`text-[10px] tabular-nums ${
-                              sector.trend > 0
-                                ? "text-green-600"
-                                : sector.trend < 0
-                                  ? "text-destructive"
-                                  : "text-muted-foreground"
-                            }`}
-                          >
-                            {sector.trend > 0 ? "+" : ""}
-                            {sector.trend.toFixed(2)}%
-                          </span>
+                          {sector.sector}
+                        </p>
+                        <div className="mt-1 h-1 bg-gray-100 rounded-full w-full max-w-[120px]">
+                          <div
+                            className="h-full rounded-full transition-all duration-500"
+                            style={{
+                              width: `${sector.success}%`,
+                              backgroundColor: color,
+                            }}
+                          />
                         </div>
                       </div>
-                    );
-                  })}
-                </>
-              )}
-            </div>
+
+                      <div className="text-center">
+                        <span
+                          className="text-xs font-bold tabular-nums"
+                          style={{ color }}
+                        >
+                          {sector.success.toFixed(2)}%
+                        </span>
+                      </div>
+
+                      <div className="text-center">
+                        <span className="text-xs text-muted-foreground tabular-nums">
+                          {sector.projects}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-end gap-0.5">
+                        {sector.trend > 0 ? (
+                          <ChevronUp className="w-3 h-3 text-green-600" />
+                        ) : sector.trend < 0 ? (
+                          <ChevronDown className="h-3 w-3 text-destructive" />
+                        ) : (
+                          <Minus className="w-3 h-3 text-muted-foreground" />
+                        )}
+                        <span
+                          className={`text-[10px] tabular-nums ${
+                            sector.trend > 0
+                              ? "text-green-600"
+                              : sector.trend < 0
+                                ? "text-destructive"
+                                : "text-muted-foreground"
+                          }`}
+                        >
+                          {sector.trend > 0 ? "+" : ""}
+                          {sector.trend.toFixed(2)}%
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </>
+            )}
           </div>
         </CardContent>
       </Card>

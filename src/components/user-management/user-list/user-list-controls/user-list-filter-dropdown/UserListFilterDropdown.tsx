@@ -18,7 +18,7 @@ import {
 import { cn } from "@/lib/utils";
 
 const SELECTED_ITEM_CLASS =
-  "bg-[#FCD116]/80 text-slate-900 font-medium focus:bg-[#FCD116]/80 focus:text-slate-900";
+  "bg-accent/80 text-slate-900 font-medium focus:bg-[#FCD116]/80 focus:text-slate-900";
 
 interface UserListFilterDropdownProps {
   filterMenuOpen: boolean;
