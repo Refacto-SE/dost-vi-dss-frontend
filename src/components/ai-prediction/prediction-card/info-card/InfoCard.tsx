@@ -131,10 +131,11 @@ export function ProjectInfo({ selectedProject }: ProjectInfoProps) {
     setFormData((prev) => ({ ...prev, budget: val }));
   };
 
-  // Helper to nicely format display date with time
-  const formattedAnalysisDate = selectedProject.analysisDate
-    ? (() => {
-        const date = new Date(selectedProject.analysisDate);
+  // Prefer full API instant for real time; date-only analysisDate would parse as UTC midnight
+  const formattedAnalysisDate = (() => {
+    if (selectedProject.evaluatedAt) {
+      const date = new Date(selectedProject.evaluatedAt);
+      if (!Number.isNaN(date.getTime())) {
         const dateStr = date.toLocaleDateString("en-US", {
           year: "numeric",
           month: "long",
@@ -146,8 +147,28 @@ export function ProjectInfo({ selectedProject }: ProjectInfoProps) {
           hour12: true,
         });
         return `${dateStr} at ${timeStr}`;
-      })()
-    : "N/A";
+      }
+    }
+    if (selectedProject.analysisDate) {
+      const parts = selectedProject.analysisDate.split("-").map(Number);
+      if (
+        parts.length === 3 &&
+        parts.every((n) => Number.isFinite(n)) &&
+        parts[0] !== undefined &&
+        parts[1] !== undefined &&
+        parts[2] !== undefined
+      ) {
+        const [y, m, d] = parts;
+        const localDate = new Date(y, m - 1, d);
+        return localDate.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+      }
+    }
+    return "N/A";
+  })();
 
   return (
     <Card

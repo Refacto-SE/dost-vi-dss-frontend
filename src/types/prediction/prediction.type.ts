@@ -8,7 +8,10 @@ export interface ProjectProposal {
   status: "Likely Successful" | "Moderate Risk" | "At Risk" | "Needs Revision";
   successRate: number;
   confidence: number;
+  /** YYYY-MM-DD; used where only the calendar day is needed */
   analysisDate?: string;
+  /** Full ISO instant from the API (e.g. `evaluated_at`); use for real date+time display */
+  evaluatedAt?: string;
 }
 
 export interface Proponent {
