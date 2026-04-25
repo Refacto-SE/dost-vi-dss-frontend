@@ -122,7 +122,9 @@ export function InfoCardFields({
       </div>
 
       <div>
-        <p className="text-sm font-medium text-muted-foreground mb-1">Budget</p>
+        <p className="text-sm font-medium text-muted-foreground mb-1">
+          Amount Requested
+        </p>
         {isEditing ? (
           <div className="space-y-1">
             <div className="relative">

@@ -22,6 +22,7 @@ import {
   getSuccessRateColor,
   formatBudget,
   formatDate,
+  formatTime,
 } from "@/utils/project-database/projectDatabaseHelper";
 
 interface ProjectInfoGridProps {
@@ -67,7 +68,7 @@ export function ProjectInfoGrid({
           <Wallet className="h-4 w-4 text-orange-600" />
         </div>
         <div className="min-w-0">
-          <p className="text-xs text-muted-foreground">Budget</p>
+          <p className="text-xs text-muted-foreground">Amount Requested</p>
           <p className="wrap-break-word text-sm font-medium tabular-nums">
             {formatBudget(budget)}
           </p>
@@ -99,6 +100,7 @@ export function ProjectInfoGrid({
           <p className="wrap-break-word text-sm font-medium">
             {formatDate(lastUpdated)}
           </p>
+          <p className="wrap-break-word text-xs">{formatTime(lastUpdated)}</p>
         </div>
       </div>
 

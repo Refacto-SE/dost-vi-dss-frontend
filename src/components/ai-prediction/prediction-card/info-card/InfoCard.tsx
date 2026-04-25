@@ -131,13 +131,22 @@ export function ProjectInfo({ selectedProject }: ProjectInfoProps) {
     setFormData((prev) => ({ ...prev, budget: val }));
   };
 
-  // Helper to nicely format display date
+  // Helper to nicely format display date with time
   const formattedAnalysisDate = selectedProject.analysisDate
-    ? new Date(selectedProject.analysisDate).toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      })
+    ? (() => {
+        const date = new Date(selectedProject.analysisDate);
+        const dateStr = date.toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+        const timeStr = date.toLocaleTimeString("en-US", {
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true,
+        });
+        return `${dateStr} at ${timeStr}`;
+      })()
     : "N/A";
 
   return (
