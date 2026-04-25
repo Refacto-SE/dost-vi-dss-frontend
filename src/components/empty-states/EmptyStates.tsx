@@ -16,7 +16,7 @@ export function NoProjectsEmptyState() {
       <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-blue-200/70 to-transparent" />
       <CardContent className="flex flex-col items-center justify-center px-6 py-16">
         <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 shadow-sm">
-          <FolderOpen className="h-9 w-9 text-[#0033A0]" />
+          <FolderOpen className="h-9 w-9 text-primary" />
         </div>
 
         <h3 className="mb-3 text-2xl font-semibold tracking-tight text-slate-900">
@@ -30,7 +30,7 @@ export function NoProjectsEmptyState() {
         <Link href="/upload-project" className="mt-6">
           <Button
             size="lg"
-            className="cursor-pointer gap-2 rounded-lg bg-[#0033A0] shadow-sm transition-colors hover:bg-[#0033A0]/90"
+            className="cursor-pointer gap-2 rounded-lg bg-primary shadow-sm transition-colors hover:bg-primary/90"
           >
             <FileUp className="h-4 w-4" />
             Upload Project
@@ -40,7 +40,7 @@ export function NoProjectsEmptyState() {
         <div className="mt-8 grid w-full max-w-2xl grid-cols-3 gap-3">
           <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-4 text-center">
             <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-blue-50 ring-1 ring-blue-100">
-              <Brain className="h-5 w-5 text-[#0033A0]" />
+              <Brain className="h-5 w-5 text-primary" />
             </div>
             <p className="text-xs font-medium text-slate-700">AI analysis</p>
           </div>
@@ -49,15 +49,11 @@ export function NoProjectsEmptyState() {
               <Lightbulb className="h-5 w-5 text-amber-600" />
             </div>
             <p className="text-xs font-medium text-slate-700">Predictions</p>
-            <p className="text-xs font-medium text-slate-700">Predictions</p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-4 text-center">
             <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-50 ring-1 ring-emerald-100">
               <ClipboardList className="h-5 w-5 text-emerald-600" />
             </div>
-            <p className="text-xs font-medium text-slate-700">
-              Recommendations
-            </p>
             <p className="text-xs font-medium text-slate-700">
               Recommendations
             </p>

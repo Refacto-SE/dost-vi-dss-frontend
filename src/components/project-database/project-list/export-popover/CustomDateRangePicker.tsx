@@ -32,8 +32,8 @@ export function CustomDateRangePicker({
             }
             className={`w-full h-9 px-2.5 text-[13px] text-left rounded-lg border transition-colors flex items-center justify-between cursor-pointer ${
               activeDatePicker === "from"
-                ? "border-[#0033A0] ring-2 ring-[#0033A0]/15 text-[#0033A0] bg-white"
-                : "border-slate-200 text-slate-700 bg-white hover:border-[#0033A0]/25"
+                ? "border-primary ring-2 ring-primary/15 text-primary bg-white"
+                : "border-slate-200 text-slate-700 bg-white hover:border-primary/25"
             }`}
           >
             {fromDate ? (
@@ -52,7 +52,7 @@ export function CustomDateRangePicker({
                   setFromDate(date as Date);
                   setActiveDatePicker("to");
                 }}
-                className="w-full p-0 [&_.rdp-day_data-\[selected-single\=true\]]:bg-[#0033A0] [&_.rdp-day_data-\[selected-single\=true\]]:text-white"
+                className="w-full p-0 [&_.rdp-day_data-\[selected-single\=true\]]:bg-primary [&_.rdp-day_data-\[selected-single\=true\]]:text-white"
               />
             </div>
           )}
@@ -67,8 +67,8 @@ export function CustomDateRangePicker({
             }
             className={`w-full h-9 px-2.5 text-[13px] text-left rounded-lg border transition-colors flex items-center justify-between cursor-pointer ${
               activeDatePicker === "to"
-                ? "border-[#0033A0] ring-2 ring-[#0033A0]/15 text-[#0033A0] bg-white"
-                : "border-slate-200 text-slate-700 bg-white hover:border-[#0033A0]/25"
+                ? "border-primary ring-2 ring-primary/15 text-primary bg-white"
+                : "border-slate-200 text-slate-700 bg-white hover:border-primary/25"
             }`}
           >
             {toDate ? (
@@ -88,7 +88,7 @@ export function CustomDateRangePicker({
                   setActiveDatePicker(null);
                 }}
                 disabled={fromDate ? (date) => date < fromDate : undefined}
-                className="w-full p-0 [&_.rdp-day_data-[selected-single=true]]:bg-[#0033A0] [&_.rdp-day_data-[selected-single=true]]:text-white"
+                className="w-full p-0 [&_.rdp-day_data-\[selected-single\=true\]]:bg-primary [&_.rdp-day_data-\[selected-single\=true\]]:text-white"
               />
             </div>
           )}

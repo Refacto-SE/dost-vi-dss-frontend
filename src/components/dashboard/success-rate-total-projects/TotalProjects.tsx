@@ -21,7 +21,7 @@ export function TotalProjects({
       <Card className="h-full">
         <CardContent>
           <div className="flex items-center justify-between gap-4">
-            <div>
+            <div className="flex flex-col gap-1.5 py-0.5">
               <p className="text-sm text-muted-foreground">
                 {selectedSector === "All Sectors"
                   ? "Total Projects"
@@ -38,7 +38,7 @@ export function TotalProjects({
                 </>
               ) : (
                 <div className="inline-flex items-center gap-2 mt-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-2">
-                  <Building2 className="h-4 w-4 text-[#F5B800]" />
+                  <Building2 className="h-4 w-4 text-brand-warning" />
                   <p className="text-sm font-semibold tracking-tight text-slate-700">
                     No projects yet
                   </p>
@@ -46,8 +46,8 @@ export function TotalProjects({
               )}
             </div>
 
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#FCD116]/20 ring-1 ring-[#FCD116]/20">
-              <Building2 className="h-7 w-7 text-[#F5B800]" />
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent/20 ring-1 ring-accent/20">
+              <Building2 className="h-7 w-7 text-brand-warning" />
             </div>
           </div>
         </CardContent>

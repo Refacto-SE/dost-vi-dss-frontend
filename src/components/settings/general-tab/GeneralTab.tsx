@@ -106,7 +106,7 @@ export function GeneralTab({
         <TabsContent value="general" className="space-y-4">
           <Card className="gap-0 border-border shadow-sm">
             <CardHeader className="pb-3 flex items-center justify-between">
-              <CardTitle className="flex items-center gap-2 text-base font-semibold tracking-tight text-[#0033A0]">
+              <CardTitle className="flex items-center gap-2 text-base font-semibold tracking-tight text-primary">
                 <TrendingUp className="h-4 w-4" />
                 Success Rate Classification
               </CardTitle>
@@ -114,7 +114,7 @@ export function GeneralTab({
                 variant="ghost"
                 size="icon"
                 onClick={handleEditStart}
-                className={`cursor-pointer rounded-full text-[#0033A0] transition-opacity duration-200 hover:bg-blue-50 ${
+                className={`cursor-pointer rounded-full text-primary transition-opacity duration-200 hover:bg-blue-50 ${
                   isEditing ? "invisible" : "visible"
                 }`}
                 aria-label="Edit threshold settings"

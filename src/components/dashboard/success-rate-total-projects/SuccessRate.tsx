@@ -22,7 +22,7 @@ export function SuccessRate({
       <Card className="h-full">
         <CardContent>
           <div className="flex items-center justify-between gap-4">
-            <div>
+            <div className="flex flex-col gap-1.5 py-0.5">
               <p className="text-sm text-muted-foreground">
                 {selectedSector === "All Sectors"
                   ? "Overall Success Rate"
@@ -45,7 +45,7 @@ export function SuccessRate({
                 </>
               ) : (
                 <div className="inline-flex mt-2 items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 py-2">
-                  <CheckCircle className="h-4 w-4 text-[#0033A0]" />
+                  <CheckCircle className="h-4 w-4 text-primary" />
                   <p className="text-sm font-semibold tracking-tight text-slate-700">
                     No success data yet
                   </p>
@@ -53,8 +53,8 @@ export function SuccessRate({
               )}
             </div>
 
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#0033A0]/10 ring-1 ring-[#0033A0]/10">
-              <CheckCircle className="h-7 w-7 text-[#0033A0]" />
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary/10 ring-1 ring-primary/10">
+              <CheckCircle className="h-7 w-7 text-primary" />
             </div>
           </div>
         </CardContent>
