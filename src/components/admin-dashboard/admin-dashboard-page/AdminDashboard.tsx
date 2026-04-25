@@ -7,30 +7,14 @@ import { useAdminDashboard } from "@/hooks/admin-dashboard/useAdminDashboard";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 
-function formatRelativeTime(dateString: string): string {
-  const rtf = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
-  const date = new Date(dateString);
-  const now = new Date();
-  const diffInDays = Math.round(
-    (date.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)
-  );
-
-  if (diffInDays === 0) return "Today";
-  if (diffInDays === -1) return "Yesterday";
-  if (diffInDays > -30) return rtf.format(diffInDays, "day");
-
-  const diffInMonths = Math.round(diffInDays / 30);
-  if (diffInMonths > -12) return rtf.format(diffInMonths, "month");
-
-  return rtf.format(Math.round(diffInDays / 365), "year");
-}
+import { formatRelativeTime, formatUptime } from "@/utils/admin-dashboard";
 
 export function AdminDashboard() {
   const { data, isLoading, isError, refetch } = useAdminDashboard();
 
   if (isLoading) {
     return (
-      <div className="max-w-5xl mx-auto space-y-6 mt-5 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto space-y-6">
         <div>
           <div className="h-9 bg-muted rounded w-64 max-w-[80%] mb-2 animate-pulse"></div>
           <div className="h-5 bg-muted rounded w-96 max-w-full animate-pulse"></div>
@@ -71,7 +55,7 @@ export function AdminDashboard() {
 
   if (isError) {
     return (
-      <div className="max-w-5xl mx-auto space-y-6 mt-5 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto space-y-6">
         <Alert variant="destructive">
           <AlertTitle>Error</AlertTitle>
           <AlertDescription>
@@ -90,15 +74,17 @@ export function AdminDashboard() {
   if (!data) return null;
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6 mt-5 px-4 sm:px-6 lg:px-8">
+    <div className="max-w-5xl mx-auto space-y-6">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight text-primary">
-          Admin Dashboard
-        </h1>
-        <p className="text-slate-600">
-          System-wide overview and management controls
-        </p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-semibold tracking-tight text-primary">
+            Admin Dashboard
+          </h1>
+          <p className="text-slate-600">
+            System-wide overview and management controls
+          </p>
+        </div>
       </div>
 
       {/* Key Metrics */}
@@ -128,7 +114,7 @@ export function AdminDashboard() {
               ? "ML service is down"
               : `Uptime: ${
                   data.ml_service_health.uptime
-                    ? Math.round(data.ml_service_health.uptime / 60) + "m"
+                    ? formatUptime(data.ml_service_health.uptime)
                     : "Unknown"
                 }`
           }
