@@ -66,6 +66,7 @@ export function InfoCardFields({
         {isEditing ? (
           <div className="space-y-1">
             <Input
+              id="pred-summary-title-input"
               name="title"
               value={formData.title}
               onChange={onChange}
@@ -89,6 +90,7 @@ export function InfoCardFields({
         {isEditing ? (
           <div className="space-y-1">
             <Input
+              id="pred-summary-proponent-input"
               name="proponent"
               value={formData.proponent}
               onChange={onChange}
@@ -107,7 +109,7 @@ export function InfoCardFields({
       <div>
         <p className="text-sm font-medium text-muted-foreground mb-1">Sector</p>
         {isEditing ? (
-          <div className="space-y-1">
+          <div id="pred-summary-sector-input" className="space-y-1">
             <SectorSelect
               value={formData.sector}
               options={sectorOptions}
@@ -128,6 +130,7 @@ export function InfoCardFields({
                 ₱
               </span>
               <Input
+                id="pred-summary-budget-input"
                 name="budget"
                 value={formData.budget}
                 onChange={onBudgetChange}

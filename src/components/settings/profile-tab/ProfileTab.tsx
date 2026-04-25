@@ -41,6 +41,7 @@ export function ProfileTab({
               Profile Information
             </CardTitle>
             <Button
+              id="prof-edit-btn"
               variant="ghost"
               size="icon"
               onClick={() => setIsEditing(true)}

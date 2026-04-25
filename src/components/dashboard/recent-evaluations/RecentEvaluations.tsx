@@ -54,6 +54,10 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
       variant: "outline",
       className: getStatusBadgeClass(status),
     };
+    return {
+      variant: "outline",
+      className: getStatusBadgeClass(status),
+    };
   }
 
   return (

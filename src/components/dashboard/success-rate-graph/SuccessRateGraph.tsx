@@ -93,7 +93,11 @@ export function SuccessRateGraph({
               </p>
             </div>
           ) : (
-            <ResponsiveContainer width="100%" height={250}>
+            <ResponsiveContainer
+              id="dash-graph-chart"
+              width="100%"
+              height={250}
+            >
               <LineChart data={filteredTrend}>
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis

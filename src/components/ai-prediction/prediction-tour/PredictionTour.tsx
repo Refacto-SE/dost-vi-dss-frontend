@@ -4,7 +4,7 @@ import { useCallback } from "react";
 import { ProductTour } from "@/components/product-tour";
 import type { ProductTourProps, TourStep } from "@/types/product-tour";
 
-const predictionTourSteps: TourStep[] = [
+export const predictionTourSteps: TourStep[] = [
   {
     id: "prediction-proj-selector",
     title: "Choose a project to review",
@@ -39,7 +39,9 @@ const predictionTourSteps: TourStep[] = [
   },
 ];
 
-function getVerticalScrollParent(element: HTMLElement): HTMLElement | null {
+export function getVerticalScrollParent(
+  element: HTMLElement
+): HTMLElement | null {
   let parent: HTMLElement | null = element.parentElement;
   while (parent && parent !== document.body) {
     const { overflowY } = getComputedStyle(parent);
@@ -56,14 +58,14 @@ function getVerticalScrollParent(element: HTMLElement): HTMLElement | null {
   return null;
 }
 
-const SCROLL_STYLE = `
+export const SCROLL_STYLE = `
   body.tour-is-scrolling .z-100,
   body.tour-is-scrolling .z-106 {
     transition: none !important;
   }
 `;
 
-function scrollElementIntoCenter(selector: string) {
+export function scrollElementIntoCenter(selector: string) {
   const el = document.querySelector<HTMLElement>(selector);
   if (!el) return;
 
