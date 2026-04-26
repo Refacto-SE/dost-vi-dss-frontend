@@ -34,6 +34,8 @@ interface UserListProps {
   onSearchQueryChange: (query: string) => void;
   onToggleStatus: (userId: string) => void;
   onDelete: (userId: string) => void;
+  onResendTempPassword: (userId: string) => void;
+  onAdminResetPassword: (userId: string) => void;
   currentPage?: number;
   onPageChange?: (page: number) => void;
   pagination?: PaginationMeta;
@@ -66,6 +68,7 @@ export function UserList({
   selectedSort,
   onSortChange,
   onResendTempPassword,
+  onAdminResetPassword,
 }: UserListProps) {
   const pageCount = pagination?.pageCount || 1;
   const selectedSortLabel =
@@ -184,6 +187,7 @@ export function UserList({
                   key={user.id}
                   user={user}
                   onResendTempPassword={onResendTempPassword}
+                  onAdminResetPassword={onAdminResetPassword}
                   onToggleStatus={onToggleStatus}
                   onDelete={onDelete}
                   isLoading={loadingUserIds.has(user.id)}

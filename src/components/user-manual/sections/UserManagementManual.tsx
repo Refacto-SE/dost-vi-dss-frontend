@@ -6,6 +6,7 @@ import {
   MoreVertical,
   Lightbulb,
   Mail,
+  KeyRound,
 } from "lucide-react";
 
 export function UserManagementManual() {
@@ -17,8 +18,9 @@ export function UserManagementManual() {
         </h2>
         <p className="leading-relaxed text-slate-600">
           View all registered users, create new accounts, manage user statuses,
-          and resend verification emails to users with expired verification.
-          Accessible only to admins.
+          reset passwords for users who have forgotten theirs, and resend
+          verification emails to users with expired verification. Accessible
+          only to admins.
         </p>
       </div>
 
@@ -153,11 +155,11 @@ export function UserManagementManual() {
             <div className="space-y-2">
               <p>
                 <strong className="text-green-700">Active</strong> &mdash;
-                Deactivate, Delete
+                Reset Password, Deactivate, Delete
               </p>
               <p>
                 <strong className="text-gray-600">Deactivated</strong> &mdash;
-                Activate, Delete
+                Reset Password, Activate, Delete
               </p>
               <p>
                 <strong className="text-amber-700">Pending</strong> &mdash;
@@ -169,6 +171,37 @@ export function UserManagementManual() {
               </p>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Reset Password */}
+      <div className="border border-gray-200 rounded-xl p-5 bg-white shadow-sm">
+        <h3 className="font-semibold text-gray-800 text-sm mb-2 flex items-center gap-2">
+          <KeyRound className="w-4 h-4 text-primary" />
+          Reset Password
+        </h3>
+        <p className="text-sm text-gray-600 leading-relaxed mb-2">
+          Available for <strong>Active</strong> and{" "}
+          <strong>Deactivated</strong> users — use this when a user reports
+          they have forgotten their password. This action:
+        </p>
+        <ul className="list-disc list-inside space-y-1 pl-2 text-sm text-gray-500 mb-3">
+          <li>Generates a new temporary password</li>
+          <li>Sends it to the user&apos;s registered email address</li>
+          <li>
+            <strong>Immediately logs the user out</strong> of all active
+            sessions (their current session is revoked)
+          </li>
+          <li>
+            Requires the user to log in with the temporary password and change
+            it within 3 days
+          </li>
+          <li>Does not change the user&apos;s Active or Deactivated status</li>
+        </ul>
+        <div className="bg-amber-50 border border-amber-100 rounded-lg px-4 py-3 text-xs text-amber-800">
+          <strong>Important:</strong> If the email fails to send, the
+          password is <em>not</em> changed and an error is shown. The user&apos;s
+          original password remains active.
         </div>
       </div>
 
