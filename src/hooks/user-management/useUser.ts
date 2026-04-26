@@ -7,6 +7,7 @@ import {
   getAllUsersAdmin,
   getUsersSummary,
   resendTempPassword,
+  adminResetPassword,
   updateUserStatus,
 } from "@/services/user.service";
 
@@ -91,6 +92,17 @@ export function useResendTempPassword() {
         queryClient.invalidateQueries({ queryKey: userKeys.all }),
         queryClient.invalidateQueries({ queryKey: userKeys.summaries() }),
       ]);
+    },
+  });
+}
+
+export function useAdminResetPassword() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: adminResetPassword,
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: userKeys.all });
     },
   });
 }
