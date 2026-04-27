@@ -19,18 +19,21 @@ export function SelectorIndicator({
   }
 
   const sectorColor = getSectorColor(activeSectorInfo.success);
+  const sectorBg = `color-mix(in srgb, ${sectorColor} 7%, transparent)`;
+  const sectorBorder = `color-mix(in srgb, ${sectorColor} 18%, transparent)`;
+  const sectorBadgeBg = `color-mix(in srgb, ${sectorColor} 12%, transparent)`;
   return (
     <div>
       <div
-        className="flex items-center gap-3 px-4 py-3 rounded-lg border"
+        className="flex items-center gap-3 rounded-xl border px-4 py-3 shadow-sm"
         style={{
-          backgroundColor: `${sectorColor}08`,
-          borderColor: `${sectorColor}30`,
+          backgroundColor: sectorBg,
+          borderColor: sectorBorder,
         }}
       >
         <div
           className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
-          style={{ backgroundColor: `${sectorColor}15` }}
+          style={{ backgroundColor: sectorBadgeBg }}
         >
           <List className="w-4 h-4" style={{ color: sectorColor }} />
         </div>
@@ -46,8 +49,8 @@ export function SelectorIndicator({
               <span
                 className={
                   activeSectorInfo.trend > 0
-                    ? " · text-green-600"
-                    : " · text-destructive"
+                    ? " · text-[var(--status-success)]"
+                    : " · text-[var(--status-needs-revision)]"
                 }
               >
                 {" "}

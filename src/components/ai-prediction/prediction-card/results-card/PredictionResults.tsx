@@ -14,8 +14,19 @@ interface PredictionResultsProps {
   selectedProject: ProjectProposal;
 }
 
+function formatPercentageParts(value: number) {
+  const [wholePart, fractionPart] = value.toFixed(2).split(".");
+
+  return {
+    wholePart,
+    fractionPart: fractionPart ?? "00",
+  };
+}
+
 export function PredictionResults({ selectedProject }: PredictionResultsProps) {
   const progressColor = getProgressColor(selectedProject.status);
+  const successRateParts = formatPercentageParts(selectedProject.successRate);
+  const confidenceParts = formatPercentageParts(selectedProject.confidence);
 
   return (
     <div className="lg:col-span-3 border-primary/20 h-full">
@@ -60,10 +71,16 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
 
                 <div className="absolute inset-0 z-20 flex flex-col items-center justify-center">
                   <span
-                    className="text-4xl font-bold"
+                    className="inline-flex items-baseline font-bold tracking-tight tabular-nums"
+                    aria-label={`${successRateParts.wholePart}.${successRateParts.fractionPart}%`}
                     style={{ color: progressColor }}
                   >
-                    {selectedProject.successRate}%
+                    <span className="text-3xl leading-none">
+                      {successRateParts.wholePart}
+                    </span>
+                    <span className="text-lg leading-none">
+                      .{successRateParts.fractionPart}%
+                    </span>
                   </span>
                   <span className="text-xs text-muted-foreground mt-1">
                     Success Rate
@@ -91,8 +108,11 @@ export function PredictionResults({ selectedProject }: PredictionResultsProps) {
                   <span className="text-muted-foreground">
                     Model Confidence
                   </span>
-                  <span className="font-medium text-primary">
-                    {selectedProject.confidence}%
+                  <span
+                    className="font-medium text-primary"
+                    aria-label={`${confidenceParts.wholePart}.${confidenceParts.fractionPart}%`}
+                  >
+                    {confidenceParts.wholePart}.{confidenceParts.fractionPart}%
                   </span>
                 </div>
                 <div className="relative">

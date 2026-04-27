@@ -122,7 +122,7 @@ export function PredictionPdfDocument({
                 { color: getProgressColor(selectedProject.status) },
               ]}
             >
-              {selectedProject.successRate}%
+              {selectedProject.successRate.toFixed(2)}%
             </Text>
           </View>
           <View style={styles.predictionCol}>
@@ -136,7 +136,7 @@ export function PredictionPdfDocument({
                 { color: getProgressColor(selectedProject.status) },
               ]}
             >
-              {selectedProject.confidence}%
+              {selectedProject.confidence.toFixed(2)}%
             </Text>
           </View>
         </View>

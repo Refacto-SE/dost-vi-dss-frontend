@@ -3,7 +3,7 @@ import { Info, CheckCircle, AlertTriangle, BarChart2 } from "lucide-react";
 import { AIAnalysisSummary } from "@/types/prediction";
 import { AnalysisCard } from "./AnalysisCard";
 
-interface AnalysisSummaryProps {
+export interface AnalysisSummaryProps {
   aiAnalysis: AIAnalysisSummary;
 }
 

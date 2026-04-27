@@ -36,6 +36,7 @@ export function UserManagement() {
     handleToggleStatus,
     handleDeleteUser,
     handleResendTempPassword,
+    handleAdminResetPassword,
   } = useUserManagementPage();
 
   const handleTourComplete = () => {
@@ -72,6 +73,7 @@ export function UserManagement() {
       <UserList
         users={paginatedUsers}
         onResendTempPassword={handleResendTempPassword}
+        onAdminResetPassword={handleAdminResetPassword}
         loadingUserIds={loadingUserIds}
         searchQuery={searchQuery}
         onSearchQueryChange={(query) => {

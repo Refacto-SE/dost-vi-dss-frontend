@@ -77,7 +77,7 @@ export function FilterBar({
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 ring-1 ring-primary/15">
-                  <Calendar className="h-4 w-4 text-primary" />
+                  <Calendar className="w-4 h-4 text-primary" />
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold tracking-tight text-primary">
@@ -131,7 +131,13 @@ export function FilterBar({
                       Custom
                     </Button>
                   </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="end">
+                  <PopoverContent
+                    className="z-30 w-auto p-0"
+                    align="end"
+                    side="bottom"
+                    sideOffset={8}
+                    avoidCollisions={false}
+                  >
                     <div className="p-3 space-y-3">
                       <div className="flex gap-4">
                         <div>

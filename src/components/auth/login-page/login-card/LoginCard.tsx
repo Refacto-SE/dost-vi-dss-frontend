@@ -171,7 +171,7 @@ export default function LoginCard() {
 
           <Button
             type="submit"
-            className="h-11 w-full cursor-pointer bg-primary shadow-sm transition-all duration-200 hover:bg-primary/90 hover:shadow-md"
+            className="h-11 mt-8 w-full cursor-pointer bg-primary shadow-sm transition-all duration-200 hover:bg-primary/90 hover:shadow-md"
             disabled={isPending}
           >
             {isPending ? (
@@ -202,16 +202,6 @@ export default function LoginCard() {
             )}
           </Button>
 
-          <div className="text-center">
-            <Button
-              type="button"
-              variant="link"
-              className="h-auto p-0 font-normal text-primary"
-              disabled={isPending}
-            >
-              Forgot password?
-            </Button>
-          </div>
         </form>
       </CardContent>
     </Card>

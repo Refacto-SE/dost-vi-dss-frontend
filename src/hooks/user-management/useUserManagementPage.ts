@@ -10,6 +10,7 @@ import {
   useUsers,
   useUserSummary,
   useResendTempPassword,
+  useAdminResetPassword,
 } from "@/hooks/user-management";
 import {
   INITIAL_USER_FORM_STATE,
@@ -213,6 +214,30 @@ export function useUserManagementPage() {
     }
   };
 
+  const adminResetPasswordMutation = useAdminResetPassword();
+
+  const handleAdminResetPassword = async (userId: string) => {
+    const user = users.find((u) => u.id === userId);
+    if (!user) return;
+    if (user.status !== "active" && user.status !== "deactivated") {
+      toast.error(USER_MANAGEMENT_MESSAGES.ADMIN_RESET_PASSWORD_INVALID_STATUS);
+      return;
+    }
+    setLoadingUserIds((prev) => new Set(prev).add(userId));
+    try {
+      await adminResetPasswordMutation.mutateAsync(userId);
+      toast.success(USER_MANAGEMENT_MESSAGES.ADMIN_RESET_PASSWORD_SUCCESS);
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    } finally {
+      setLoadingUserIds((prev) => {
+        const next = new Set(prev);
+        next.delete(userId);
+        return next;
+      });
+    }
+  };
+
   return {
     searchQuery,
     setSearchQuery,
@@ -239,5 +264,6 @@ export function useUserManagementPage() {
     handleToggleStatus,
     handleDeleteUser,
     handleResendTempPassword,
+    handleAdminResetPassword,
   };
 }

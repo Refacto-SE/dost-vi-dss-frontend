@@ -50,6 +50,7 @@ export const API_ROUTES = {
     COMPLETE_TOUR: "/users/complete-tour",
     RESEND_TEMP_PASSWORD: (userId: string) =>
       `/users/${userId}/resend-temp-password`,
+    ADMIN_RESET_PASSWORD: (userId: string) => `/users/${userId}/reset-password`,
   },
   SYSTEM_CONFIG: {
     GET: "/system-config",

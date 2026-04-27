@@ -31,7 +31,10 @@ export function InfoCardHeader({
         </div>
       </div>
       {!isEditing && (
-        <div className="flex items-center gap-2 shrink-0 ml-2">
+        <div
+          id="pred-edit-summary"
+          className="flex items-center gap-2 shrink-0 ml-2"
+        >
           <TooltipButton
             tooltip="Edit project summary"
             onClick={onEditClick}

@@ -10,7 +10,7 @@ import { BarChart3 } from "lucide-react";
 import { ContributingFactor } from "@/types/prediction";
 import { SUCCESS_LABEL_BADGE_CLASSES } from "@/utils/classification";
 
-interface ContributionBarProps {
+export interface ContributionBarProps {
   contributingFactors: ContributingFactor[];
 }
 export function ContributionBar({ contributingFactors }: ContributionBarProps) {

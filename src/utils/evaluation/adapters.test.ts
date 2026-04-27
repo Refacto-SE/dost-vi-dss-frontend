@@ -41,9 +41,10 @@ describe("evaluation adapters", () => {
       budget: "₱1,250,000",
       submissionDate: "2026-04-10",
       status: "Moderate Risk",
-      successRate: 85,
-      confidence: 91,
+      successRate: 84.6,
+      confidence: 91.4,
       analysisDate: "2026-04-10",
+      evaluatedAt: "2026-04-10T12:00:00.000Z",
     });
   });
   it("uses fallback values when sector, budget, or status are missing", () => {

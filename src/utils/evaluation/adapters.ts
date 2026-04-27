@@ -61,9 +61,8 @@ export function mapImpactLevel(impactLevel: string): ImpactLevel {
 export function adaptEvaluationToProjectProposal(
   evaluation: EvaluationDetails
 ): ProjectProposal {
-  const successRate = Math.round(
-    evaluation.meta_evaluation.overall_success_rate
-  );
+  const successRate = evaluation.meta_evaluation.overall_success_rate;
+  const confidence = evaluation.meta_evaluation.overall_confidence;
   const fallbackStatus: ProjectProposal["status"] =
     successRate >= 85
       ? "Likely Successful"
@@ -88,8 +87,9 @@ export function adaptEvaluationToProjectProposal(
     status:
       STATUS_MAP[evaluation.meta_evaluation.status_label] ?? fallbackStatus,
     successRate,
-    confidence: Math.round(evaluation.meta_evaluation.overall_confidence),
+    confidence,
     analysisDate: new Date(evaluation.evaluated_at).toISOString().split("T")[0],
+    evaluatedAt: evaluation.evaluated_at,
   };
 }
 
