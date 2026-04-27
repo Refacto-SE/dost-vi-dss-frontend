@@ -14,6 +14,7 @@ const useCreateUserMock = vi.fn();
 const useUpdateUserStatusMock = vi.fn();
 const useDeleteUserMock = vi.fn();
 const useResendTempPasswordMock = vi.fn();
+const useAdminResetPasswordMock = vi.fn();
 
 vi.mock("sonner", () => ({
   toast: {
@@ -36,6 +37,8 @@ vi.mock("@/hooks/user-management", () => ({
   useDeleteUser: (...args: unknown[]) => useDeleteUserMock(...args),
   useResendTempPassword: (...args: unknown[]) =>
     useResendTempPasswordMock(...args),
+  useAdminResetPassword: (...args: unknown[]) =>
+    useAdminResetPasswordMock(...args),
 }));
 
 import { INITIAL_USER_FORM_STATE } from "@/constant/user-management";
@@ -126,6 +129,9 @@ describe("useUserManagementPage", () => {
     });
     useResendTempPasswordMock.mockReturnValue({
       mutateAsync: resendMutateAsync,
+    });
+    useAdminResetPasswordMock.mockReturnValue({
+      mutateAsync: vi.fn(),
     });
   });
 

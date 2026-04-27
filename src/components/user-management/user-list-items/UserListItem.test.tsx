@@ -2,6 +2,7 @@
 import "@testing-library/jest-dom/vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { UserListItem } from "./UserListItem";
 
 const useAuthMock = vi.fn();
 const useTourSyncedUserActionsMenuMock = vi.fn();
@@ -20,6 +21,9 @@ vi.mock("lucide-react", () => ({
   UserX: () => <span data-testid="user-x-icon" />,
   UserCheck: () => <span data-testid="user-check-icon" />,
   RefreshCw: () => <span data-testid="refresh-icon" />,
+  KeyRound: () => <span data-testid="key-round-icon" />,
+  Loader2: () => <span data-testid="loader-icon" />,
+  X: () => <span data-testid="x-icon" />,
 }));
 
 vi.mock("@/contexts/auth.context", () => ({
@@ -137,8 +141,6 @@ vi.mock(
   })
 );
 
-import { UserListItem } from "./UserListItem";
-
 describe("UserListItem", () => {
   const baseUser = {
     id: "user-1",
@@ -166,6 +168,7 @@ describe("UserListItem", () => {
         onResendTempPassword={vi.fn()}
         onToggleStatus={vi.fn()}
         onDelete={vi.fn()}
+        onAdminResetPassword={vi.fn()}
       />
     );
 
@@ -199,6 +202,7 @@ describe("UserListItem", () => {
         onResendTempPassword={vi.fn()}
         onToggleStatus={vi.fn()}
         onDelete={vi.fn()}
+        onAdminResetPassword={vi.fn()}
       />
     );
 
@@ -218,6 +222,7 @@ describe("UserListItem", () => {
         onResendTempPassword={onResendTempPassword}
         onToggleStatus={vi.fn()}
         onDelete={vi.fn()}
+        onAdminResetPassword={vi.fn()}
       />
     );
 
@@ -244,6 +249,7 @@ describe("UserListItem", () => {
         onResendTempPassword={vi.fn()}
         onToggleStatus={vi.fn()}
         onDelete={vi.fn()}
+        onAdminResetPassword={vi.fn()}
       />
     );
 
@@ -262,6 +268,7 @@ describe("UserListItem", () => {
         onResendTempPassword={vi.fn()}
         onToggleStatus={vi.fn()}
         onDelete={vi.fn()}
+        onAdminResetPassword={vi.fn()}
         isLoading
       />
     );
@@ -280,6 +287,7 @@ describe("UserListItem", () => {
         onResendTempPassword={vi.fn()}
         onToggleStatus={vi.fn()}
         onDelete={vi.fn()}
+        onAdminResetPassword={vi.fn()}
       />
     );
 

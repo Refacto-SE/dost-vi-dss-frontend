@@ -47,4 +47,8 @@ export const USER_MANAGEMENT_MESSAGES = {
   RESEND_TEMP_PASSWORD_SUCCESS: "Temporary password resent successfully",
   RESEND_TEMP_PASSWORD_INVALID_STATUS:
     "Verification can only be resent for users with expired verification.",
+  ADMIN_RESET_PASSWORD_SUCCESS:
+    "Password reset email sent. User has been logged out of all sessions.",
+  ADMIN_RESET_PASSWORD_INVALID_STATUS:
+    "Password reset is only available for active or deactivated users.",
 } as const;

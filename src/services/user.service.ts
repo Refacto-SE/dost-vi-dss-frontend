@@ -93,6 +93,10 @@ export async function resendTempPassword(userId: string): Promise<void> {
   await api.patch(API_ROUTES.USERS.RESEND_TEMP_PASSWORD(userId));
 }
 
+export async function adminResetPassword(userId: string): Promise<void> {
+  await api.patch(API_ROUTES.USERS.ADMIN_RESET_PASSWORD(userId));
+}
+
 export async function completeTour(): Promise<void> {
   await api.patch(API_ROUTES.USERS.COMPLETE_TOUR);
 }

@@ -18,6 +18,7 @@ import {
   UserX,
   UserCheck,
   RefreshCw,
+  KeyRound,
 } from "lucide-react";
 import type { User } from "@/types/user-management";
 import { useRef, useState } from "react";
@@ -26,10 +27,12 @@ import { useAuth } from "@/contexts/auth.context";
 import { UserDetailsDialog } from "@/components/user-management/user-list-items/user-details-dialog/UserDetailsDialog";
 import { DeleteUserDialog } from "@/components/user-management/user-list-items/delete-user-dialog/DeleteUserDialog";
 import { ToggleStatusDialog } from "@/components/user-management/user-list-items/toggle-status-dialog/ToggleStatusDialog";
+import { ResetPasswordDialog } from "@/components/user-management/user-list-items/reset-password-dialog/ResetPasswordDialog";
 
 interface UserListItemProps {
   user: User;
   onResendTempPassword: (userId: string) => void;
+  onAdminResetPassword: (userId: string) => void;
   onToggleStatus: (userId: string) => void;
   onDelete: (userId: string) => void;
   isLoading?: boolean;
@@ -38,12 +41,14 @@ interface UserListItemProps {
 export function UserListItem({
   user,
   onResendTempPassword,
+  onAdminResetPassword,
   onToggleStatus,
   onDelete,
   isLoading = false,
 }: UserListItemProps) {
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [confirmStatusOpen, setConfirmStatusOpen] = useState(false);
+  const [confirmResetPasswordOpen, setConfirmResetPasswordOpen] = useState(false);
   const [viewDetailsOpen, setViewDetailsOpen] = useState(false);
   const userActionsTriggerRef = useRef<HTMLButtonElement>(null);
   const {
@@ -58,6 +63,14 @@ export function UserListItem({
 
   return (
     <>
+      <ResetPasswordDialog
+        user={user}
+        open={confirmResetPasswordOpen}
+        onOpenChange={setConfirmResetPasswordOpen}
+        onResetPassword={onAdminResetPassword}
+        isLoading={isLoading}
+      />
+
       <UserDetailsDialog
         user={user}
         open={viewDetailsOpen}
@@ -238,6 +251,18 @@ export function UserListItem({
                       >
                         <RefreshCw className="w-4 h-4" />
                         Resend Verification
+                      </DropdownMenuItem>
+                    )}
+                    {canToggleActivation && (
+                      <DropdownMenuItem
+                        className="cursor-pointer flex items-center gap-2"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setConfirmResetPasswordOpen(true);
+                        }}
+                        disabled={isLoading}
+                      >
+                        <KeyRound className="w-4 h-4" /> Reset Password
                       </DropdownMenuItem>
                     )}
                     {canToggleActivation && (
