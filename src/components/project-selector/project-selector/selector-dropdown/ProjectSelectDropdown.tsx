@@ -10,6 +10,7 @@ import { getSuccessRateColor } from "@/utils/prediction";
 import { useProjectSelection } from "@/stores";
 import { NoProjectsInDropdown } from "@/components/empty-states";
 import { ProjectMinimal } from "@/types/evaluation";
+import { projectListSublineDate } from "@/utils/selector";
 
 interface ProjectSelectDropdownProps {
   projects: ProjectMinimal[];
@@ -106,10 +107,10 @@ export function ProjectSelectDropdown({
                     </span>
                     <span
                       className="mt-0.5 w-full text-left text-[10px] leading-tight text-muted-foreground md:mt-1 md:text-[11px] md:leading-snug"
-                      title={`${project.proponent_name} • ${new Date(project.created_at).toLocaleDateString()}`}
+                      title={`${project.proponent_name} • ${projectListSublineDate(project)}`}
                     >
                       {project.proponent_name} •{" "}
-                      {new Date(project.created_at).toLocaleDateString()}
+                      {projectListSublineDate(project)}
                     </span>
                   </div>
                   <div className="flex w-full min-w-0 shrink-0 flex-wrap items-center gap-0.5 md:gap-1">

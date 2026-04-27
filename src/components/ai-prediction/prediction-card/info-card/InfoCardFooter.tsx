@@ -22,12 +22,14 @@ export function InfoCardFooter({
         isEditing ? "border-primary/15" : ""
       }`}
     >
-      <div>
-        <p className="text-sm font-medium text-muted-foreground mb-1">
-          Analysis Date
-        </p>
-        <p className="text-sm">{formattedAnalysisDate}</p>
-      </div>
+      {!isEditing && (
+        <div>
+          <p className="text-sm font-medium text-muted-foreground mb-1">
+            Analysis Date
+          </p>
+          <p className="text-sm">{formattedAnalysisDate}</p>
+        </div>
+      )}
 
       {isEditing && (
         <div className="flex gap-2">

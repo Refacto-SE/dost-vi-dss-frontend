@@ -44,6 +44,7 @@ describe("evaluation adapters", () => {
       successRate: 85,
       confidence: 91,
       analysisDate: "2026-04-10",
+      evaluatedAt: "2026-04-10T12:00:00.000Z",
     });
   });
   it("uses fallback values when sector, budget, or status are missing", () => {

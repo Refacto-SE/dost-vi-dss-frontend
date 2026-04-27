@@ -90,6 +90,7 @@ export function adaptEvaluationToProjectProposal(
     successRate,
     confidence: Math.round(evaluation.meta_evaluation.overall_confidence),
     analysisDate: new Date(evaluation.evaluated_at).toISOString().split("T")[0],
+    evaluatedAt: evaluation.evaluated_at,
   };
 }
 

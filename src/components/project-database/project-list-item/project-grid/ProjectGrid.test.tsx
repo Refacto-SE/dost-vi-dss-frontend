@@ -8,6 +8,7 @@ import { ProjectInfoGrid } from "./ProjectGrid";
 const getSuccessRateColorMock = vi.fn();
 const formatBudgetMock = vi.fn();
 const formatDateMock = vi.fn();
+const formatTimeMock = vi.fn();
 
 let selectState: {
   value?: string;
@@ -72,6 +73,7 @@ vi.mock("@/utils/project-database/projectDatabaseHelper", () => ({
   getSuccessRateColor: (...args: unknown[]) => getSuccessRateColorMock(...args),
   formatBudget: (...args: unknown[]) => formatBudgetMock(...args),
   formatDate: (...args: unknown[]) => formatDateMock(...args),
+  formatTime: (...args: unknown[]) => formatTimeMock(...args),
 }));
 
 describe("ProjectInfoGrid", () => {
@@ -80,6 +82,7 @@ describe("ProjectInfoGrid", () => {
     getSuccessRateColorMock.mockReturnValue("text-green-600");
     formatBudgetMock.mockReturnValue("PHP 100,000.00");
     formatDateMock.mockReturnValue("Apr 13, 2026");
+    formatTimeMock.mockReturnValue("12:00 PM");
   });
 
   it("renders the formatted project values and success color", () => {
@@ -98,6 +101,7 @@ describe("ProjectInfoGrid", () => {
     expect(screen.getByText("Energy")).toBeInTheDocument();
     expect(screen.getByText("PHP 100,000.00")).toBeInTheDocument();
     expect(screen.getByText("Apr 13, 2026")).toBeInTheDocument();
+    expect(screen.getByText("12:00 PM")).toBeInTheDocument();
     expect(screen.getByText("82%")).toHaveClass("text-green-600");
   });
 

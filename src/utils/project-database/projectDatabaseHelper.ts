@@ -141,6 +141,18 @@ export function formatDate(value?: string): string {
   });
 }
 
+// formats a date string to a time format (e.g., 12:30 PM).
+export function formatTime(value?: string): string {
+  if (!value) return "";
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toLocaleTimeString(undefined, {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+}
+
 export const STATUSES_REQUIRING_REPAYMENT_RATE: ProjectStatus[] = [
   "GRADUATED",
   "TERMINATED",
