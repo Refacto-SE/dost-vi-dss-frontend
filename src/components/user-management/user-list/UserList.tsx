@@ -47,7 +47,6 @@ interface UserListProps {
   onStatusChange: (status: UserStatusFilter) => void;
   selectedSort: UserSortOption;
   onSortChange: (sort: UserSortOption) => void;
-  onResendTempPassword: (userId: string) => void;
 }
 
 export function UserList({
