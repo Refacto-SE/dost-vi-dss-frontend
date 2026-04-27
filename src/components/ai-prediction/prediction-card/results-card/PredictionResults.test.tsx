@@ -21,9 +21,9 @@ describe("PredictionResults", () => {
     render(<PredictionResults selectedProject={selectedProject} />);
 
     expect(screen.getByText("Prediction Results")).toBeInTheDocument();
-    expect(screen.getByText("75%")).toBeInTheDocument();
+    expect(screen.getByLabelText("75.00%")).toBeInTheDocument();
     expect(screen.getByText("Success Rate")).toBeInTheDocument();
     expect(screen.getByText("Likely Successful")).toBeInTheDocument();
-    expect(screen.getByText("85%")).toBeInTheDocument();
+    expect(screen.getByLabelText("85.00%")).toBeInTheDocument();
   });
 });

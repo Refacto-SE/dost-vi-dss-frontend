@@ -131,7 +131,13 @@ export function FilterBar({
                       Custom
                     </Button>
                   </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="end">
+                  <PopoverContent
+                    className="z-30 w-auto p-0"
+                    align="end"
+                    side="bottom"
+                    sideOffset={8}
+                    avoidCollisions={false}
+                  >
                     <div className="p-3 space-y-3">
                       <div className="flex gap-4">
                         <div>
