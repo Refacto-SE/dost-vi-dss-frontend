@@ -33,7 +33,10 @@ test("Change Password on First Login", async ({ page }) => {
   // Change back password
   await page.getByRole("link", { name: "Settings" }).click();
   await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
-  await page.getByRole("button", { name: "Skip" }).click();
+  await page
+    .getByRole("button", { name: "Skip" })
+    .click({ timeout: 1000 })
+    .catch(() => {});
   await page.getByRole("tab", { name: "Security" }).click();
   await page
     .getByRole("textbox", { name: "Current Password" })

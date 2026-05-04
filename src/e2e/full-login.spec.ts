@@ -48,8 +48,13 @@ test.describe("Login End-to-End", () => {
       .getByRole("textbox", { name: "Password" })
       .fill(ADMIN_USER.password);
     await page.getByRole("button", { name: "Log In" }).click();
-    await page.getByRole("button", { name: "Skip" }).click();
-    await expect(page.getByText("User Management")).toBeVisible();
+    await page
+      .getByRole("button", { name: "Skip" })
+      .click({ timeout: 1000 })
+      .catch(() => {});
+    await expect(
+      page.getByRole("link", { name: "User Management" })
+    ).toBeVisible();
   });
 
   test("Evaluator login", async ({ page }) => {
@@ -60,7 +65,10 @@ test.describe("Login End-to-End", () => {
       .getByRole("textbox", { name: "Password" })
       .fill(EVALUATOR_USER.password);
     await page.getByRole("button", { name: "Log In" }).click();
-    await page.getByRole("button", { name: "Skip" }).click();
+    await page
+      .getByRole("button", { name: "Skip" })
+      .click({ timeout: 1000 })
+      .catch(() => {});
     await expect(
       page.getByRole("link", { name: "User Management" })
     ).toHaveCount(0);

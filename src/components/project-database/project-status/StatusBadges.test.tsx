@@ -25,22 +25,22 @@ vi.mock("lucide-react", () => ({
 }));
 
 describe("StatusBadges", () => {
-  it("uses the success rate when no status label is provided", () => {
-    const { rerender } = render(<StatusBadge status="" successRate={75} />);
+  it("renders the correct badge for each status label", () => {
+    const { rerender } = render(<StatusBadge status="Likely Successful" />);
+    expect(screen.getByText("Likely Successful")).toHaveClass("text-green-800");
 
-    expect(screen.getByText("Successful")).toHaveClass("text-green-700");
+    rerender(<StatusBadge status="Moderate Risk" />);
+    expect(screen.getByText("Moderate Risk")).toHaveClass("text-amber-800");
 
-    rerender(<StatusBadge status="" successRate={50} />);
-    expect(screen.getByText("Moderate Risk")).toHaveClass("text-yellow-800");
+    rerender(<StatusBadge status="At Risk" />);
+    expect(screen.getByText("At Risk")).toHaveClass("text-orange-800");
 
-    rerender(<StatusBadge status="" successRate={20} />);
-    expect(screen.getByText("At Risk")).toHaveClass("text-destructive");
-  });
+    rerender(<StatusBadge status="Needs Revision" />);
+    expect(screen.getByText("Needs Revision")).toHaveClass("text-rose-800");
 
-  it("uses the provided status label first", () => {
-    render(<StatusBadge status="Predicted Successful" successRate={0} />);
-
-    expect(screen.getByText("Successful")).toBeInTheDocument();
+    // Also verify that passing an empty status renders nothing
+    const { container } = render(<StatusBadge status="" />);
+    expect(container).toBeEmptyDOMElement();
   });
 
   it("falls back to in-progress when the classification is unknown", () => {

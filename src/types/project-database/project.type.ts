@@ -40,6 +40,7 @@ export interface ProjectListItem {
   budget?: number;
   duration_months?: number;
   sector?: string;
+  status_label?: string;
 }
 
 export interface GetProjectsParams {
@@ -98,6 +99,7 @@ export interface ProjectSearchResult {
   budget?: number;
   duration_months?: number;
   sector?: string;
+  status_label?: string;
 }
 
 export interface PaginatedProjectsResponse {
