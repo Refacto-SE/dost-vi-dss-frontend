@@ -8,6 +8,7 @@ import { useRecommendationsEdit } from "./useRecommendationsEdit";
 const mockUpdateRecommendationMutation = vi.hoisted(() => vi.fn());
 const mockReplaceRecommendationActionItemsMutation = vi.hoisted(() => vi.fn());
 const mockToastError = vi.hoisted(() => vi.fn());
+const mockToastInfo = vi.hoisted(() => vi.fn());
 const mockSanitizeRecommendationForEditing = vi.hoisted(() => vi.fn());
 const mockCloneActionItems = vi.hoisted(() => vi.fn());
 const mockHaveActionItemsChanged = vi.hoisted(() => vi.fn());
@@ -38,6 +39,7 @@ vi.mock("@/utils/recommendation", () => ({
 vi.mock("sonner", () => ({
   toast: {
     error: mockToastError,
+    info: mockToastInfo,
   },
 }));
 
