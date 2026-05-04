@@ -52,7 +52,9 @@ test.describe("Login End-to-End", () => {
       .getByRole("button", { name: "Skip" })
       .click({ timeout: 1000 })
       .catch(() => {});
-    await expect(page.getByText("User Management")).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "User Management" })
+    ).toBeVisible();
   });
 
   test("Evaluator login", async ({ page }) => {
