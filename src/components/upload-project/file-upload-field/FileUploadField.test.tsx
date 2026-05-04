@@ -48,16 +48,16 @@ describe("FileUploadField", () => {
     expect(screen.getAllByText(file.name)[0]).toBeInTheDocument();
   });
 
-  it("rejects a file above the 35MB limit", () => {
+  it("rejects a file above the 100MB limit", () => {
     const { input, onFileChange, onError } = renderField();
-    const file = makeFile(35 * 1024 * 1024 + 1, "too-large.pdf");
+    const file = makeFile(100 * 1024 * 1024 + 1, "too-large.pdf");
 
     fireEvent.change(input, { target: { files: [file] } });
 
     expect(onFileChange).not.toHaveBeenCalled();
     expect(onError).toHaveBeenCalledWith(
       true,
-      "File exceeds the 35MB size limit"
+      "File exceeds the 100MB size limit"
     );
     expect(screen.getAllByText(file.name)[0]).toBeInTheDocument();
   });

@@ -102,6 +102,7 @@ export function useRecommendationsEdit({
       Object.keys(recommendationPayload).length === 0 &&
       !actionItemsChanged
     ) {
+      toast.info("No changes detected");
       setEditingRecommendation(null);
       setEditedData(null);
       return;
