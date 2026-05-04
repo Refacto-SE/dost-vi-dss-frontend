@@ -2,7 +2,7 @@ import React from "react";
 import { Label } from "@/components/ui/label";
 import { Upload, CheckCircle, AlertCircle } from "lucide-react";
 
-const MAX_FILE_SIZE_MB = 35;
+const MAX_FILE_SIZE_MB = 100;
 const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
 
 interface FileUploadFieldProps {
