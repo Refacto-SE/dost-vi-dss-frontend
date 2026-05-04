@@ -4,7 +4,7 @@ import {
 } from "@/types/recommendation/recommendation.type";
 
 export const MAX_RECOMMENDATION_TITLE_LENGTH = 120;
-export const MAX_RECOMMENDATION_DESCRIPTION_LENGTH = 500;
+export const MAX_RECOMMENDATION_DESCRIPTION_LENGTH = 1000;
 export const MAX_ACTION_ITEM_LENGTH = 180;
 
 export function sanitizeRecommendationForEditing(

@@ -173,6 +173,7 @@ describe("UserList", () => {
     selectedSort: "evaluations-desc" as const,
     onSortChange: vi.fn(),
     onResendTempPassword: vi.fn(),
+    onAdminResetPassword: vi.fn(),
   };
 
   beforeEach(() => {

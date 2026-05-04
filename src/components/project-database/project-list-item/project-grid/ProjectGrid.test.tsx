@@ -5,7 +5,6 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ProjectInfoGrid } from "./ProjectGrid";
 
-const getSuccessRateColorMock = vi.fn();
 const formatBudgetMock = vi.fn();
 const formatDateMock = vi.fn();
 const formatTimeMock = vi.fn();
@@ -24,6 +23,8 @@ vi.mock("lucide-react", () => ({
   Clock: () => <span />,
   Award: () => <span />,
   XCircle: () => <span />,
+  AlertTriangle: () => <span />,
+  CheckCircle: () => <span />,
 }));
 
 vi.mock("@/components/ui/select", () => ({
@@ -70,7 +71,6 @@ vi.mock("@/components/ui/select", () => ({
 }));
 
 vi.mock("@/utils/project-database/projectDatabaseHelper", () => ({
-  getSuccessRateColor: (...args: unknown[]) => getSuccessRateColorMock(...args),
   formatBudget: (...args: unknown[]) => formatBudgetMock(...args),
   formatDate: (...args: unknown[]) => formatDateMock(...args),
   formatTime: (...args: unknown[]) => formatTimeMock(...args),
@@ -79,7 +79,6 @@ vi.mock("@/utils/project-database/projectDatabaseHelper", () => ({
 describe("ProjectInfoGrid", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    getSuccessRateColorMock.mockReturnValue("text-green-600");
     formatBudgetMock.mockReturnValue("PHP 100,000.00");
     formatDateMock.mockReturnValue("Apr 13, 2026");
     formatTimeMock.mockReturnValue("12:00 PM");
@@ -102,7 +101,7 @@ describe("ProjectInfoGrid", () => {
     expect(screen.getByText("PHP 100,000.00")).toBeInTheDocument();
     expect(screen.getByText("Apr 13, 2026")).toBeInTheDocument();
     expect(screen.getByText("12:00 PM")).toBeInTheDocument();
-    expect(screen.getByText("82%")).toHaveClass("text-green-600");
+    expect(screen.getByText("82%")).toBeInTheDocument();
   });
 
   it("changes the project status and respects the disabled state", () => {

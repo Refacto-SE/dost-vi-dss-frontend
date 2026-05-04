@@ -2,7 +2,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   formatBudget,
   formatDate,
-  getSuccessRateColor,
   isApiErrorResponse,
   isWrappedResponse,
   unwrapApiResponse,
@@ -116,12 +115,6 @@ describe("projectDatabaseHelper", () => {
       "[/projects] Unexpected paginated API response shape",
       { correlationId: "corr-321" }
     );
-  });
-
-  it("maps success rate values to the correct color class", () => {
-    expect(getSuccessRateColor(80)).toBe("text-green-600");
-    expect(getSuccessRateColor(50)).toBe("text-accent");
-    expect(getSuccessRateColor(20)).toBe("text-destructive");
   });
 
   it("formats budget values safely", () => {
