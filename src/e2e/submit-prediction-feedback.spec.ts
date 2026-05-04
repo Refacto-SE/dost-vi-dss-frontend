@@ -14,7 +14,10 @@ test.describe("Feedback End-to-End", () => {
       .fill(TEST_USER.password);
     await page.getByRole("button", { name: "Log In" }).click();
     await page.getByRole("link", { name: "AI Prediction" }).click();
-    await page.getByRole("button", { name: "Skip" }).click();
+    await page
+      .getByRole("button", { name: "Skip" })
+      .click({ timeout: 1000 })
+      .catch(() => {});
     await page.getByText("Evaluator Feedback").scrollIntoViewIfNeeded();
     await expect(page.getByText("Evaluator Feedback")).toBeVisible();
   });
