@@ -19,7 +19,6 @@ import {
 } from "lucide-react";
 import type { ProjectStatus } from "@/types/project-database";
 import {
-  getSuccessRateColor,
   formatBudget,
   formatDate,
   formatTime,
@@ -33,7 +32,6 @@ interface ProjectInfoGridProps {
   status: ProjectStatus;
   onStatusChange: (value: ProjectStatus) => void;
   isStatusDisabled: boolean;
-  /** When true, this row’s status block is the product-tour highlight target. */
   dataTourAnchor?: boolean;
 }
 
@@ -82,11 +80,7 @@ export function ProjectInfoGrid({
         </div>
         <div className="min-w-0">
           <p className="text-xs text-muted-foreground">Success Rate</p>
-          <p
-            className={`text-sm font-bold ${getSuccessRateColor(successRate)}`}
-          >
-            {successRate}%
-          </p>
+          <p className="text-sm font-bold">{successRate}%</p>
         </div>
       </div>
 

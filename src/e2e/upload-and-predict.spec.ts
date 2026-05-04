@@ -58,7 +58,12 @@ test.describe("Upload to prediction flow", () => {
       page.getByText("Sustainable Fisheries Program").first()
     ).toBeVisible();
     await expect(page.getByText("Prediction Results")).toBeVisible();
-    await expect(page.getByText("82%").first()).toBeVisible();
+    await expect(
+      page
+        .locator("span", { hasText: "82" })
+        .filter({ hasText: ".00%" })
+        .first()
+    ).toBeVisible();
     await expect(page.getByText("Moderate Risk").first()).toBeVisible();
     await expect(
       page.getByRole("button", { name: /view ai recommendations/i })

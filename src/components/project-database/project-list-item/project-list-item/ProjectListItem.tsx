@@ -79,7 +79,7 @@ export function ProjectListItemComponent({
         {/* Until lg: stacked actions (full-width button). lg+: badge, View Details, menu in one row. */}
         <div className="grid w-full grid-cols-[1fr_auto] gap-x-2 gap-y-2 lg:flex lg:w-auto lg:shrink-0 lg:items-center lg:gap-2">
           <span className="col-start-1 row-start-1 justify-self-start self-center lg:order-1">
-            <StatusBadge status={""} successRate={successRate} />
+            <StatusBadge status={project.status_label ?? ""} />
           </span>
           <div className="col-start-2 row-start-1 justify-self-end self-center lg:order-3 lg:justify-self-auto">
             <ProjectActionMenu
@@ -92,7 +92,7 @@ export function ProjectListItemComponent({
           <Button
             size="sm"
             onClick={handleViewDetails}
-            className="col-span-2 lg:col-span-1 w-full lg:w-auto cursor-pointer bg-primary text-white hover:bg-primary/90"
+            className="col-span-2 lg:col-span-1 lg:order-2 w-full lg:w-auto cursor-pointer bg-primary text-white hover:bg-primary/90"
           >
             <Eye className="mr-2 h-4 w-4 shrink-0" />
             View Details
