@@ -5,7 +5,8 @@ import { ProjectSelectDropdown } from "@/components/project-selector/project-sel
 import { ProjectMinimal } from "@/types/evaluation";
 
 interface ProjectSelectorProps {
-  projects: ProjectMinimal[];
+  recentProjects: ProjectMinimal[];
+  latestProjects: ProjectMinimal[];
   isLoadingProjects: boolean;
   variant?: "card" | "plain";
 }
@@ -15,7 +16,8 @@ interface ProjectSelectorProps {
  * Only shown when projects exist - parent handles loading/empty states
  */
 export function ProjectSelector({
-  projects,
+  recentProjects,
+  latestProjects,
   isLoadingProjects,
   variant = "card",
 }: ProjectSelectorProps) {
@@ -23,7 +25,8 @@ export function ProjectSelector({
     return (
       <div className="tour-project-selector w-full min-w-0 max-w-full">
         <ProjectSelectDropdown
-          projects={projects}
+          recentProjects={recentProjects}
+          latestProjects={latestProjects}
           isLoadingProjects={isLoadingProjects}
         />
       </div>
@@ -37,7 +40,8 @@ export function ProjectSelector({
     >
       <CardContent className="p-4 sm:p-5 md:p-6">
         <ProjectSelectDropdown
-          projects={projects}
+          recentProjects={recentProjects}
+          latestProjects={latestProjects}
           isLoadingProjects={isLoadingProjects}
         />
       </CardContent>

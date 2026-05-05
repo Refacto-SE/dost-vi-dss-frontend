@@ -13,6 +13,19 @@ import {
   getSelectionReconcileAction,
 } from "../projectSelectionReconcile";
 
+function areSameProjectMinimal(left: ProjectMinimal, right: ProjectMinimal) {
+  return (
+    left.id === right.id &&
+    left.project_title === right.project_title &&
+    left.proponent_name === right.proponent_name &&
+    left.created_at === right.created_at &&
+    left.evaluated_at === right.evaluated_at &&
+    left.overall_success_rate === right.overall_success_rate &&
+    left.overall_confidence === right.overall_confidence &&
+    left.sector === right.sector
+  );
+}
+
 /**
  * Reconciles locally persisted project selection with server state.
  * Preserves explicit project selection (including non-minimal-list IDs),
@@ -25,7 +38,13 @@ export function useReconciledProjectSelection() {
 
   const { data: projectsResponse, isLoading: isLoadingProjects } =
     useProjectsMinimal();
-  const { selectedProjectId, setSelectedProjectId } = useProjectSelection();
+  const {
+    selectedProjectId,
+    setSelectedProjectId,
+    recentProjects,
+    addRecentProject,
+    removeRecentProject,
+  } = useProjectSelection();
   const lastSelectedAtRef = useRef(0);
   const hasInitializedFromUrlRef = useRef(false);
   const lastRecoverySourceIdRef = useRef<string | null>(null);
@@ -34,6 +53,16 @@ export function useReconciledProjectSelection() {
   const baseProjects = useMemo(
     () => projectsResponse?.data ?? [],
     [projectsResponse]
+  );
+
+  const recentProjectIds = useMemo(
+    () => new Set(recentProjects.map((project) => project.id)),
+    [recentProjects]
+  );
+
+  const latestProjects = useMemo(
+    () => baseProjects.filter((project) => !recentProjectIds.has(project.id)),
+    [baseProjects, recentProjectIds]
   );
 
   const isSelectedProjectInBaseList = useMemo(() => {
@@ -74,25 +103,19 @@ export function useReconciledProjectSelection() {
     };
   }, [selectedProjectEvaluationResponse, selectedProjectId]);
 
-  const projects = useMemo(() => {
-    if (!hydratedSelectedProject) {
-      return baseProjects;
-    }
+  const selectedProjectForRecentHistory = useMemo(
+    () =>
+      hydratedSelectedProject ??
+      baseProjects.find((project) => project.id === selectedProjectId) ??
+      null,
+    [baseProjects, hydratedSelectedProject, selectedProjectId]
+  );
 
-    if (
-      baseProjects.some((project) => project.id === hydratedSelectedProject.id)
-    ) {
-      return baseProjects;
-    }
-
-    return [hydratedSelectedProject, ...baseProjects];
-  }, [baseProjects, hydratedSelectedProject]);
-
-  const hasProjects = projects.length > 0;
+  const hasProjects = baseProjects.length > 0;
 
   const fallbackProjectId = useMemo(
-    () => getFallbackProjectId(projects),
-    [projects]
+    () => getFallbackProjectId(baseProjects),
+    [baseProjects]
   );
 
   const reconciledProjectId = useMemo(
@@ -176,6 +199,26 @@ export function useReconciledProjectSelection() {
   ]);
 
   useEffect(() => {
+    if (!selectedProjectId || !selectedProjectForRecentHistory) {
+      return;
+    }
+
+    if (
+      recentProjects[0] &&
+      areSameProjectMinimal(recentProjects[0], selectedProjectForRecentHistory)
+    ) {
+      return;
+    }
+
+    addRecentProject(selectedProjectForRecentHistory);
+  }, [
+    addRecentProject,
+    recentProjects,
+    selectedProjectForRecentHistory,
+    selectedProjectId,
+  ]);
+
+  useEffect(() => {
     const recoverySelection = getHydrationRecoverySelection({
       shouldHydrateSelectedProject,
       hydrationErrorStatus: selectedProjectHydrationErrorStatus,
@@ -196,6 +239,7 @@ export function useReconciledProjectSelection() {
             ? `Project "${selectedProjectId}" was not found. We switched to the latest available project.`
             : `Project "${selectedProjectId}" was not found and there are no projects available right now.`
         );
+        removeRecentProject(selectedProjectId);
         lastRecoverySourceIdRef.current = selectedProjectId;
       }
 
@@ -210,7 +254,8 @@ export function useReconciledProjectSelection() {
   ]);
 
   return {
-    projects,
+    recentProjects,
+    latestProjects,
     hasProjects,
     isLoadingProjects,
     reconciledProjectId,

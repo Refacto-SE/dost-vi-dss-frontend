@@ -30,8 +30,13 @@ import { RecommendationPageTour } from "@/components/recommendation/recommendati
  */
 export function RecommendationPage() {
   const router = useRouter();
-  const { projects, hasProjects, isLoadingProjects, reconciledProjectId } =
-    useReconciledProjectSelection();
+  const {
+    recentProjects,
+    latestProjects,
+    hasProjects,
+    isLoadingProjects,
+    reconciledProjectId,
+  } = useReconciledProjectSelection();
   const {
     data: evaluationResponse,
     isLoading,
@@ -109,7 +114,8 @@ export function RecommendationPage() {
       {/* Show ProjectSelector only when projects exist */}
       {!isLoadingProjects && hasProjects && !hasEvaluationError && (
         <ProjectSelector
-          projects={projects}
+          recentProjects={recentProjects}
+          latestProjects={latestProjects}
           isLoadingProjects={isLoadingProjects}
         />
       )}
@@ -135,7 +141,8 @@ export function RecommendationPage() {
               isRetrying={isFetching}
               projectSelector={
                 <ProjectSelector
-                  projects={projects}
+                  recentProjects={recentProjects}
+                  latestProjects={latestProjects}
                   isLoadingProjects={isLoadingProjects}
                   variant="plain"
                 />

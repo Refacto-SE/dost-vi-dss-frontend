@@ -2,6 +2,7 @@
 import "@testing-library/jest-dom/vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { ProjectMinimal } from "@/types/evaluation";
 
 const testSpies = vi.hoisted(() => ({
   push: vi.fn(),
@@ -118,7 +119,8 @@ vi.mock("@/components/recommendation/recommendation-page-tour", () => ({
 import { RecommendationPage } from "./RecommendationPage";
 
 type SelectionState = {
-  projects: Array<{ id: string; title: string }>;
+  recentProjects: ProjectMinimal[];
+  latestProjects: ProjectMinimal[];
   hasProjects: boolean;
   isLoadingProjects: boolean;
   reconciledProjectId: string | null;
@@ -133,7 +135,15 @@ type EvaluationState = {
 
 function makeSelectionState(overrides: Partial<SelectionState> = {}) {
   return {
-    projects: [{ id: "project-1", title: "Project One" }],
+    recentProjects: [],
+    latestProjects: [
+      {
+        id: "project-1",
+        project_title: "Project One",
+        proponent_name: "Proponent",
+        created_at: "2026-04-12T00:00:00.000Z",
+      },
+    ],
     hasProjects: true,
     isLoadingProjects: false,
     reconciledProjectId: "project/1 name",
@@ -188,7 +198,8 @@ describe("RecommendationPage", () => {
   it("shows the empty state when there are no projects", () => {
     testSpies.useReconciledProjectSelection.mockReturnValue(
       makeSelectionState({
-        projects: [],
+        recentProjects: [],
+        latestProjects: [],
         hasProjects: false,
         reconciledProjectId: null,
       })

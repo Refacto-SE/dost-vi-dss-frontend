@@ -19,6 +19,13 @@ vi.mock("@/components/ui/select", () => ({
   Select: ({ children }: { children: React.ReactNode }) => (
     <div>{children}</div>
   ),
+  SelectGroup: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  SelectLabel: ({ children }: { children: React.ReactNode }) => (
+    <div>{children}</div>
+  ),
+  SelectSeparator: () => <hr />,
   SelectTrigger: ({ children }: { children: React.ReactNode }) => (
     <button type="button">{children}</button>
   ),
@@ -72,7 +79,11 @@ describe("ProjectSelectDropdown", () => {
     selectedProjectId = "proj-1";
 
     render(
-      <ProjectSelectDropdown projects={projects} isLoadingProjects={false} />
+      <ProjectSelectDropdown
+        recentProjects={[]}
+        latestProjects={projects}
+        isLoadingProjects={false}
+      />
     );
 
     const trigger = screen.getByRole("button", {
@@ -86,7 +97,11 @@ describe("ProjectSelectDropdown", () => {
   it("shows the project title and metadata in the dropdown item", () => {
     selectedProjectId = "proj-1";
     render(
-      <ProjectSelectDropdown projects={projects} isLoadingProjects={false} />
+      <ProjectSelectDropdown
+        recentProjects={[]}
+        latestProjects={projects}
+        isLoadingProjects={false}
+      />
     );
 
     expect(screen.getAllByText("Smart Irrigation")).toHaveLength(2);
@@ -95,5 +110,25 @@ describe("ProjectSelectDropdown", () => {
     expect(screen.getByTestId("select-item-proj-1")).toHaveClass(
       "data-[state=checked]:bg-blue-50/70"
     );
+  });
+
+  it("shows recent and latest labels when recent projects exist", () => {
+    selectedProjectId = "proj-1";
+
+    render(
+      <ProjectSelectDropdown
+        recentProjects={[
+          {
+            ...projects[0],
+            project_title: "Recently Viewed",
+          },
+        ]}
+        latestProjects={projects}
+        isLoadingProjects={false}
+      />
+    );
+
+    expect(screen.getByText("Recent")).toBeInTheDocument();
+    expect(screen.getByText("Latest")).toBeInTheDocument();
   });
 });

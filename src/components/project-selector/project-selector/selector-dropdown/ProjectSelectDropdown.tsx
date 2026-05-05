@@ -1,7 +1,10 @@
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
@@ -11,19 +14,45 @@ import { ProjectMinimal } from "@/types/evaluation";
 import { projectListSublineDate } from "@/utils/selector";
 
 interface ProjectSelectDropdownProps {
-  projects: ProjectMinimal[];
+  recentProjects: ProjectMinimal[];
+  latestProjects: ProjectMinimal[];
   isLoadingProjects: boolean;
 }
 
 export function ProjectSelectDropdown({
-  projects,
+  recentProjects,
+  latestProjects,
   isLoadingProjects,
 }: ProjectSelectDropdownProps) {
   const { selectedProjectId, setSelectedProjectId } = useProjectSelection();
   const isLoading = isLoadingProjects;
+  const projects = [...recentProjects, ...latestProjects];
 
   // Get the selected project to display its title
   const selectedProject = projects.find((p) => p.id === selectedProjectId);
+
+  const renderProjectItem = (project: ProjectMinimal) => (
+    <SelectItem
+      key={project.id}
+      value={project.id}
+      className="overflow-hidden items-start px-2 py-1 focus:bg-slate-50 focus:text-blue-800 data-[state=checked]:bg-blue-50/70 data-[state=checked]:text-blue-900 md:py-1.5"
+    >
+      <div className="flex w-full min-w-0 flex-col gap-0.5">
+        <span
+          className="w-full text-pretty text-left text-xs font-medium leading-tight md:text-sm md:leading-snug"
+          title={project.project_title}
+        >
+          {project.project_title}
+        </span>
+        <span
+          className="w-full text-left text-[10px] leading-tight text-muted-foreground md:text-[11px] md:leading-snug"
+          title={`${project.proponent_name} • ${projectListSublineDate(project)}`}
+        >
+          {project.proponent_name} • {projectListSublineDate(project)}
+        </span>
+      </div>
+    </SelectItem>
+  );
 
   return (
     <>
@@ -62,29 +91,22 @@ export function ProjectSelectDropdown({
         <SelectContent className="w-[calc(var(--radix-select-trigger-width)-0.5rem)] max-w-[95vw] border-slate-200/90 bg-white/95 shadow-lg backdrop-blur-sm">
           {projects.length === 0 ? (
             <NoProjectsInDropdown />
+          ) : recentProjects.length > 0 ? (
+            <>
+              <SelectGroup>
+                <SelectLabel>Recent</SelectLabel>
+                {recentProjects.map(renderProjectItem)}
+              </SelectGroup>
+              {latestProjects.length > 0 && <SelectSeparator />}
+              {latestProjects.length > 0 && (
+                <SelectGroup>
+                  <SelectLabel>Latest</SelectLabel>
+                  {latestProjects.map(renderProjectItem)}
+                </SelectGroup>
+              )}
+            </>
           ) : (
-            projects.map((project) => (
-              <SelectItem
-                key={project.id}
-                value={project.id}
-                className="overflow-hidden items-start px-2 py-1 focus:bg-slate-50 focus:text-blue-800 data-[state=checked]:bg-blue-50/70 data-[state=checked]:text-blue-900 md:py-1.5"
-              >
-                <div className="flex w-full min-w-0 flex-col gap-0.5">
-                  <span
-                    className="w-full text-pretty text-left text-xs font-medium leading-tight md:text-sm md:leading-snug"
-                    title={project.project_title}
-                  >
-                    {project.project_title}
-                  </span>
-                  <span
-                    className="w-full text-left text-[10px] leading-tight text-muted-foreground md:text-[11px] md:leading-snug"
-                    title={`${project.proponent_name} • ${projectListSublineDate(project)}`}
-                  >
-                    {project.proponent_name} • {projectListSublineDate(project)}
-                  </span>
-                </div>
-              </SelectItem>
-            ))
+            latestProjects.map(renderProjectItem)
           )}
         </SelectContent>
       </Select>

@@ -26,6 +26,7 @@ import {
   ProfileResponse,
 } from "@/types/auth";
 import { configureAuth, setAuthorizationHeader } from "@/lib/api/client";
+import { useProjectSelection } from "@/stores";
 import {
   SESSION_TIMEOUT_FALLBACK_MINUTES,
   SESSION_TIMEOUT_STORAGE_KEY,
@@ -172,6 +173,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally {
       setToken(null);
       setRequiresPasswordChange(false);
+      useProjectSelection.getState().clearSelection();
       queryClient.clear();
     }
   }, [queryClient, setRequiresPasswordChange, setToken]);
