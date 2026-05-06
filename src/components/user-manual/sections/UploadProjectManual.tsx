@@ -80,7 +80,7 @@ export function UploadProjectManual() {
               only
             </li>
             <li>
-              Maximum size: <strong>35 MB per file</strong>
+              Maximum size: <strong>100 MB per file</strong>
             </li>
             <li>Both files are required before submission is enabled</li>
             <li>

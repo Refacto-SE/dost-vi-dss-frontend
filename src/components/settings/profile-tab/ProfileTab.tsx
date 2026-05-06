@@ -15,7 +15,9 @@ import { useState } from "react";
 
 interface ProfileTabProps {
   userProfile: UserProfile;
-  handleSaveProfile: (profile: SettingsProfile) => void;
+  handleSaveProfile: (
+    profile: SettingsProfile
+  ) => Promise<SettingsProfile | null>;
   isPending: boolean;
 }
 
@@ -63,13 +65,17 @@ export function ProfileTab({
                     id="name"
                     value={profile.name ?? ""}
                     maxLength={50}
-                    readOnly={!isEditing}
-                    onChange={(e) =>
+                    readOnly={!isEditing || isPending}
+                    onChange={(e) => {
+                      if (!isEditing || isPending) {
+                        return;
+                      }
+
                       setProfile({
                         ...profile,
                         name: FormatStr(e.target.value),
-                      })
-                    }
+                      });
+                    }}
                   />
                   <div className="flex justify-end">
                     <span
@@ -102,13 +108,17 @@ export function ProfileTab({
                     id="department"
                     value={profile.office ?? ""}
                     maxLength={30}
-                    readOnly={!isEditing}
-                    onChange={(e) =>
+                    readOnly={!isEditing || isPending}
+                    onChange={(e) => {
+                      if (!isEditing || isPending) {
+                        return;
+                      }
+
                       setProfile({
                         ...profile,
                         office: FormatStr(e.target.value),
-                      })
-                    }
+                      });
+                    }}
                   />
                   <div className="flex justify-end">
                     <span
@@ -128,13 +138,17 @@ export function ProfileTab({
                     id="position"
                     value={profile.position ?? ""}
                     maxLength={30}
-                    readOnly={!isEditing}
-                    onChange={(e) =>
+                    readOnly={!isEditing || isPending}
+                    onChange={(e) => {
+                      if (!isEditing || isPending) {
+                        return;
+                      }
+
                       setProfile({
                         ...profile,
                         position: FormatStr(e.target.value),
-                      })
-                    }
+                      });
+                    }}
                   />
                   <div className="flex justify-end">
                     <span
@@ -152,16 +166,25 @@ export function ProfileTab({
               <div className="flex justify-end gap-4 mt-10">
                 <Button
                   type="button"
-                  onClick={() => setIsEditing(false)}
+                  onClick={() => {
+                    setProfile(userProfile);
+                    setIsEditing(false);
+                  }}
+                  disabled={isPending}
                   className="bg-gray-200 text-gray-800 hover:bg-gray-300 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600 cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                   Cancel
                 </Button>
                 <Button
-                  onClick={() => {
-                    handleSaveProfile(profile);
-                    setIsEditing(false);
+                  type="button"
+                  onClick={async () => {
+                    const savedProfile = await handleSaveProfile(profile);
+
+                    if (savedProfile) {
+                      setProfile(savedProfile);
+                      setIsEditing(false);
+                    }
                   }}
                   disabled={isPending}
                   className="cursor-pointer bg-primary hover:bg-primary/90"

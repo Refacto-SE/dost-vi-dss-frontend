@@ -133,8 +133,8 @@ export function UserManagementManual() {
         </h3>
         <p className="text-sm text-gray-600 leading-relaxed mb-2">
           Available for <strong>Active</strong> and <strong>Deactivated</strong>{" "}
-          users — use this when a user reports they have forgotten their
-          password. This action:
+          users — use this when a user or evaluator has forgotten their password
+          and needs an admin to issue a new temporary one. This action:
         </p>
         <ul className="list-disc list-inside space-y-1 pl-2 text-sm text-gray-500 mb-3">
           <li>Generates a new temporary password</li>
@@ -144,8 +144,13 @@ export function UserManagementManual() {
             sessions (their current session is revoked)
           </li>
           <li>
-            Requires the user to log in with the temporary password and change
-            it within 3 days
+            Forces the user to log in with the temporary password and change it
+            before they can continue
+          </li>
+          <li>The temporary password must be changed within 3 days</li>
+          <li>
+            The user returns to the normal active flow after completing the
+            change
           </li>
           <li>Does not change the user&apos;s Active or Deactivated status</li>
         </ul>

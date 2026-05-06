@@ -1,4 +1,9 @@
-import { BrainCircuit, BarChart2 } from "lucide-react";
+import {
+  BrainCircuit,
+  BarChart2,
+  CheckCircle,
+  AlertTriangle,
+} from "lucide-react";
 
 const SECTION_FACTORS = [
   "Technical Viability",
@@ -81,24 +86,33 @@ export function PredictionAnalysis() {
           </p>
           <div className="space-y-2">
             <div className="border border-green-200 bg-green-50 rounded-lg px-4 py-3">
-              <p className="font-medium text-green-800 text-xs mb-1">
-                ✅ Strengths Identified
+              <p className="mb-1 flex items-center gap-1.5 text-xs font-medium text-green-800">
+                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-green-500">
+                  <CheckCircle className="h-3.5 w-3.5 text-white" />
+                </span>
+                Strengths Identified
               </p>
               <p className="text-green-700 text-xs">
                 Bullet points of the proposal&apos;s strong areas.
               </p>
             </div>
             <div className="border border-orange-200 bg-orange-50 rounded-lg px-4 py-3">
-              <p className="font-medium text-orange-800 text-xs mb-1">
-                ⚠ Areas for Attention
+              <p className="mb-1 flex items-center gap-1.5 text-xs font-medium text-orange-800">
+                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-orange-500">
+                  <AlertTriangle className="h-3.5 w-3.5 text-white" />
+                </span>
+                Areas for Attention
               </p>
               <p className="text-orange-700 text-xs">
                 Bullet points of areas that need improvement.
               </p>
             </div>
             <div className="border border-blue-200 bg-blue-50 rounded-lg px-4 py-3">
-              <p className="font-medium text-blue-800 text-xs mb-1">
-                📊 Market Assessment
+              <p className="mb-1 flex items-center gap-1.5 text-xs font-medium text-blue-800">
+                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-blue-500">
+                  <BarChart2 className="h-3.5 w-3.5 text-white" />
+                </span>
+                Market Assessment
               </p>
               <p className="text-blue-700 text-xs">
                 Narrative assessment of market readiness.

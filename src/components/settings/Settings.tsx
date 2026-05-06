@@ -45,7 +45,7 @@ export function Settings() {
   const showSettingsTour = shouldShowTour("settings");
   const [activeTab, setActiveTab] = useState(isAdmin ? "general" : "profile");
 
-  const { mutate: updateProfile, isPending: isUpdatingProfile } =
+  const { mutateAsync: updateProfile, isPending: isUpdatingProfile } =
     usePatchSettingsProfile();
   const { mutate: updateThresholdSettings, isPending: isUpdatingThresholds } =
     usePatchSettingsGeneral();
@@ -79,19 +79,35 @@ export function Settings() {
     return <SettingsSkeleton />;
   }
 
-  const handleSaveProfile = async (profile: SettingsProfile) => {
-    if (!profile.name || !profile.office || !profile.position) {
+  const handleSaveProfile = async (
+    profile: SettingsProfile
+  ): Promise<SettingsProfile | null> => {
+    const name = profile.name?.trim() ?? "";
+    const office = profile.office?.trim() ?? "";
+    const position = profile.position?.trim() ?? "";
+
+    if (!name || !office || !position) {
       toast.error("All fields must be filled out before saving.");
-      return;
+      return null;
     }
 
     const update: SettingsUpdateProfile = {
-      new_name: profile.name,
-      new_office: profile.office,
-      new_position: profile.position,
+      new_name: name,
+      new_office: office,
+      new_position: position,
     };
 
-    updateProfile(update);
+    try {
+      await updateProfile(update);
+      return {
+        ...profile,
+        name,
+        office,
+        position,
+      };
+    } catch {
+      return null;
+    }
   };
 
   const handleChangePassword = async (
@@ -183,6 +199,7 @@ export function Settings() {
           thresholdSettings={thresholdSettings}
         />
         <ProfileTab
+          key={`${userProfile.id}-${userProfile.email}-${userProfile.name ?? ""}-${userProfile.office ?? ""}-${userProfile.position ?? ""}-${userProfile.status}`}
           userProfile={userProfile}
           handleSaveProfile={handleSaveProfile}
           isPending={isUpdatingProfile}

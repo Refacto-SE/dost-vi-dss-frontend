@@ -1,9 +1,10 @@
 /** @vitest-environment jsdom */
 import "@testing-library/jest-dom";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ProfileTab } from "./ProfileTab";
 import { UserProfile } from "@/types/auth";
+import { SettingsProfile } from "@/types/settings";
 import { Tabs } from "@/components/ui/tabs";
 
 describe("ProfileTab", () => {
@@ -19,7 +20,9 @@ describe("ProfileTab", () => {
 
   function renderWithTabs(props: {
     userProfile: UserProfile;
-    handleSaveProfile: (profile: UserProfile) => void;
+    handleSaveProfile: (
+      profile: SettingsProfile
+    ) => Promise<SettingsProfile | null>;
     isPending: boolean;
   }) {
     return render(
@@ -47,7 +50,7 @@ describe("ProfileTab", () => {
 
   it("allows editing name, office, and position, then saves", async () => {
     const user = userEvent.setup();
-    const handleSaveProfile = vi.fn();
+    const handleSaveProfile = vi.fn().mockResolvedValue(baseProfile);
 
     renderWithTabs({
       userProfile: baseProfile,
@@ -74,6 +77,86 @@ describe("ProfileTab", () => {
       name: "New User",
       office: "Office X",
       position: "ABC",
+    });
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("button", { name: /Save Profile/i })
+      ).not.toBeInTheDocument();
+    });
+  });
+
+  it("keeps edit mode open when saving invalid data", async () => {
+    const user = userEvent.setup();
+    const handleSaveProfile = vi.fn().mockResolvedValue(null);
+
+    renderWithTabs({
+      userProfile: baseProfile,
+      handleSaveProfile,
+      isPending: false,
+    });
+
+    await user.click(document.getElementById("prof-edit-btn")!);
+    await user.clear(screen.getByLabelText(/Full Name/i));
+
+    await user.click(screen.getByRole("button", { name: /Save Profile/i }));
+
+    await waitFor(() => {
+      expect(handleSaveProfile).toHaveBeenCalledTimes(1);
+    });
+
+    expect(
+      screen.getByRole("button", { name: /Save Profile/i })
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText(/Full Name/i)).toHaveValue("");
+  });
+
+  it("restores the persisted profile when canceling edits", async () => {
+    const user = userEvent.setup();
+
+    renderWithTabs({
+      userProfile: baseProfile,
+      handleSaveProfile: vi.fn().mockResolvedValue(baseProfile),
+      isPending: false,
+    });
+
+    await user.click(document.getElementById("prof-edit-btn")!);
+    await user.clear(screen.getByLabelText(/Full Name/i));
+    await user.type(screen.getByLabelText(/Full Name/i), "temporary name");
+
+    await user.click(screen.getByRole("button", { name: /Cancel/i }));
+
+    expect(screen.getByLabelText(/Full Name/i)).toHaveValue("user");
+    expect(screen.getByLabelText(/Office/i)).toHaveValue("Office A");
+    expect(screen.getByLabelText(/Position/i)).toHaveValue("XYZ");
+  });
+
+  it("syncs back to the persisted profile after source data changes", async () => {
+    const { rerender } = renderWithTabs({
+      userProfile: baseProfile,
+      handleSaveProfile: vi.fn().mockResolvedValue(baseProfile),
+      isPending: false,
+    });
+
+    rerender(
+      <Tabs defaultValue="profile">
+        <ProfileTab
+          key="updated-user-profile"
+          userProfile={{
+            ...baseProfile,
+            name: "Updated User",
+            office: "Office B",
+            position: "ABC",
+          }}
+          handleSaveProfile={vi.fn().mockResolvedValue(baseProfile)}
+          isPending={false}
+        />
+      </Tabs>
+    );
+
+    await waitFor(() => {
+      expect(screen.getByLabelText(/Full Name/i)).toHaveValue("Updated User");
+      expect(screen.getByLabelText(/Office/i)).toHaveValue("Office B");
+      expect(screen.getByLabelText(/Position/i)).toHaveValue("ABC");
     });
   });
 
