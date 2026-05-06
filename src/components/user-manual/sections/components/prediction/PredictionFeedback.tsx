@@ -21,23 +21,26 @@ export function PredictionFeedback() {
           </p>
           <div className="space-y-2">
             <p>
-              <strong>Step 1</strong> &mdash; &ldquo;Do you agree with this
-              prediction?&rdquo;
+              <strong>Quick feedback</strong> &mdash; choose whether the
+              prediction looks right.
             </p>
             <div className="pl-4 space-y-1">
               <p>
-                • <strong>&ldquo;Yes, I agree&rdquo;</strong> &mdash; records
-                agreement as a positive training signal. No notes field shown.
-                Submit to confirm.
+                • <strong>Helpful</strong> &mdash; records agreement as a
+                positive training signal. No notes field is shown.
               </p>
               <p>
-                • <strong>&ldquo;No, I don&rsquo;t agree&rdquo;</strong> &mdash;
-                shows each section with its current classification and a
-                dropdown to suggest an estimated classification (High, Medium,
-                or Low). All sections are optional. An optional notes field is
-                shown below.
+                • <strong>Not helpful</strong> &mdash; opens the detailed form,
+                where each section can be relabeled with a dropdown and an
+                optional notes field appears below.
               </p>
             </div>
+            <p>
+              The detailed form is titled{" "}
+              <strong>&ldquo;Tell us what changed&rdquo;</strong>
+              and only the sections that need a different label should be
+              updated.
+            </p>
           </div>
           <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-800 mt-2">
             Feedback is{" "}

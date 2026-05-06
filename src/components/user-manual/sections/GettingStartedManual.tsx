@@ -45,9 +45,20 @@ export function GettingStartedManual() {
               screen before you can access the dashboard.
             </p>
             <ul className="list-disc list-inside space-y-1 pl-2 mt-2">
-              <li>Enter your new password and confirm it.</li>
+              <li>
+                Enter your temporary password, new password, and confirmation.
+              </li>
               <li>
                 Passwords must be at least <strong>8 characters</strong> long.
+              </li>
+              <li>
+                The new password must include <strong>uppercase</strong>,{" "}
+                <strong>lowercase</strong>, <strong>a number</strong>, and{" "}
+                <strong>a special character</strong>.
+              </li>
+              <li>
+                The new password and confirmation must match before you can
+                continue.
               </li>
               <li>
                 After successfully changing the password, your account becomes{" "}

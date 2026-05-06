@@ -6,6 +6,7 @@ import {
   Lock,
   ShieldCheck,
 } from "lucide-react";
+import { ThresholdSlider } from "./components/ThresholdSlider";
 
 export function SettingsManual() {
   return (
@@ -43,63 +44,44 @@ export function SettingsManual() {
           </p>
 
           <div className="space-y-5">
-            {/* Likely Successful threshold */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="font-medium text-gray-800 flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-green-500 inline-block" />
-                    Likely Successful Threshold
-                  </p>
-                  <p className="text-xs text-gray-400">
-                    Projects at or above this value are classified as Likely
-                    Successful
-                  </p>
-                </div>
-                <span className="text-sm font-bold text-gray-700 bg-gray-100 px-3 py-1 rounded">
-                  default: 80%
-                </span>
-              </div>
-              <div className="relative h-2 rounded-full bg-gray-200">
-                <div className="absolute left-0 h-full w-3/5 rounded-full bg-blue-600" />
-              </div>
-              <div className="flex justify-between text-xs text-gray-400">
-                <span>50%</span>
-                <span>100%</span>
-              </div>
-            </div>
-
-            {/* Moderate Risk threshold */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="font-medium text-gray-800 flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-yellow-400 inline-block" />
-                    Moderate Risk Threshold
-                  </p>
-                  <p className="text-xs text-gray-400">
-                    Projects at or above this but below Likely Successful are
-                    Moderate Risk
-                  </p>
-                </div>
-                <span className="text-sm font-bold text-gray-700 bg-gray-100 px-3 py-1 rounded">
-                  default: 60%
-                </span>
-              </div>
-              <div className="relative h-2 rounded-full bg-gray-200">
-                <div className="absolute left-0 h-full w-3/5 rounded-full bg-blue-600" />
-              </div>
-              <div className="flex justify-between text-xs text-gray-400">
-                <span>30%</span>
-                <span>80%</span>
-              </div>
-            </div>
+            <ThresholdSlider
+              color="green"
+              title="Likely Successful Threshold"
+              description="Projects with success rate ≥ 75% are likely to succeed"
+              value="75%"
+              barWidth="w-3/4"
+              minLabel="50%"
+              maxLabel="100%"
+            />
+            <ThresholdSlider
+              color="yellow"
+              title="Moderate Risk Threshold"
+              description="Projects with success rate 60% – 74% are moderate risk"
+              value="60%"
+              barWidth="w-3/5"
+              minLabel="30%"
+              maxLabel="80%"
+            />
+            <ThresholdSlider
+              color="orange"
+              title="At Risk Threshold"
+              description="Projects with success rate 45% – 59% are at risk"
+              value="45%"
+              barWidth="w-2/5"
+              minLabel="30%"
+              maxLabel="60%"
+            />
+            <ThresholdSlider
+              color="rose"
+              title="Needs Revision Threshold"
+              description="Projects with success rate below 45% need revision"
+              value="< 45%"
+              barWidth=""
+              minLabel=""
+              maxLabel=""
+              isAutomatic
+            />
           </div>
-
-          <p className="text-xs text-gray-500">
-            <strong>At Risk</strong> is automatically calculated as below the
-            Moderate Risk threshold.
-          </p>
 
           {/* Classification Ranges preview */}
           <div className="border border-gray-200 rounded-xl p-4 bg-white space-y-2">
@@ -110,19 +92,25 @@ export function SettingsManual() {
               <div className="border border-green-200 bg-green-50 rounded-lg px-4 py-2 flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-green-500" />
                 <span className="font-medium text-green-800 text-sm">
-                  Likely Successful &mdash; 80%&ndash;100%
+                  Likely Successful &mdash; 75%&ndash;100%
                 </span>
               </div>
               <div className="border border-yellow-200 bg-yellow-50 rounded-lg px-4 py-2 flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-yellow-400" />
                 <span className="font-medium text-yellow-800 text-sm">
-                  Moderate Risk &mdash; 60%&ndash;79%
+                  Moderate Risk &mdash; 60%&ndash;74%
                 </span>
               </div>
               <div className="border border-red-200 bg-red-50 rounded-lg px-4 py-2 flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-red-500" />
                 <span className="font-medium text-red-800 text-sm">
-                  At Risk &mdash; below 60%
+                  At Risk &mdash; 45%&ndash;59%
+                </span>
+              </div>
+              <div className="border border-rose-200 bg-rose-50 rounded-lg px-4 py-2 flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+                <span className="font-medium text-rose-800 text-sm">
+                  Needs Revision &mdash; below 45%
                 </span>
               </div>
             </div>
