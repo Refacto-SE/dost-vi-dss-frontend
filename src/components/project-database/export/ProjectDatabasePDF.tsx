@@ -57,7 +57,7 @@ export const ProjectDatabasePDF = ({
             <Text style={styles.cellHeaderLeft}>Sector</Text>
           </View>
           <View style={styles.colBudget}>
-            <Text style={styles.cellHeaderCenter}>Budget</Text>
+            <Text style={styles.cellHeaderCenter}>Amount Requested</Text>
           </View>
           <View style={styles.colSuccessRate}>
             <Text style={styles.cellHeaderCenter}>Success Rate</Text>
