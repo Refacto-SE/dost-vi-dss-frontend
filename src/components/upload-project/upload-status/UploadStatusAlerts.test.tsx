@@ -88,7 +88,9 @@ describe("UploadStatusAlerts", () => {
       )
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Supported formats: PDF, DOCX • Max size: 35MB per file")
+      screen.getByText(
+        "Supported formats: PDF, DOCX • Max size: 100MB per file"
+      )
     ).toBeInTheDocument();
   });
 });

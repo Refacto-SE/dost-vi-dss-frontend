@@ -1,5 +1,4 @@
 import {
-  Users,
   UserPlus,
   Filter,
   Search,
@@ -8,6 +7,7 @@ import {
   Mail,
   KeyRound,
 } from "lucide-react";
+import { UserManagementSummaryStats } from "./UserManagementSummaryStats";
 
 export function UserManagementManual() {
   return (
@@ -25,56 +25,7 @@ export function UserManagementManual() {
       </div>
 
       {/* Summary Stats */}
-      <div>
-        <h3 className="mb-3 flex items-center gap-2 text-base font-semibold text-slate-800">
-          <Users className="h-4 w-4 text-slate-400" />
-          Summary Statistics
-        </h3>
-        <div className="grid gap-4 sm:grid-cols-4">
-          {[
-            {
-              label: "TOTAL USERS",
-              sub: "All registered users",
-              color: "text-blue-500",
-              bg: "bg-blue-50",
-            },
-            {
-              label: "ADMINISTRATORS",
-              sub: "Admin role count",
-              color: "text-red-500",
-              bg: "bg-red-50",
-            },
-            {
-              label: "EVALUATORS",
-              sub: "Evaluator role count",
-              color: "text-green-500",
-              bg: "bg-green-50",
-            },
-            {
-              label: "TOTAL EVALUATIONS",
-              sub: "All-time count",
-              color: "text-purple-500",
-              bg: "bg-purple-50",
-            },
-          ].map((s) => (
-            <div
-              key={s.label}
-              className="border border-gray-200 rounded-xl p-4 bg-white shadow-sm flex items-center gap-3"
-            >
-              <div
-                className={`w-10 h-10 rounded-full ${s.bg} ${s.color} flex items-center justify-center shrink-0`}
-              >
-                <Users className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="text-xs text-gray-400 font-medium">{s.label}</p>
-                <p className="text-xl font-bold text-gray-900">&mdash;</p>
-                <p className="text-xs text-gray-400">{s.sub}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+      <UserManagementSummaryStats />
 
       {/* Search & Controls */}
       <div className="border border-gray-200 rounded-xl p-5 bg-white shadow-sm">
@@ -154,8 +105,8 @@ export function UserManagementManual() {
             </p>
             <div className="space-y-2">
               <p>
-                <strong className="text-green-700">Active</strong> &mdash;
-                Reset Password, Deactivate, Delete
+                <strong className="text-green-700">Active</strong> &mdash; Reset
+                Password, Deactivate, Delete
               </p>
               <p>
                 <strong className="text-gray-600">Deactivated</strong> &mdash;
@@ -181,9 +132,9 @@ export function UserManagementManual() {
           Reset Password
         </h3>
         <p className="text-sm text-gray-600 leading-relaxed mb-2">
-          Available for <strong>Active</strong> and{" "}
-          <strong>Deactivated</strong> users — use this when a user reports
-          they have forgotten their password. This action:
+          Available for <strong>Active</strong> and <strong>Deactivated</strong>{" "}
+          users — use this when a user or evaluator has forgotten their password
+          and needs an admin to issue a new temporary one. This action:
         </p>
         <ul className="list-disc list-inside space-y-1 pl-2 text-sm text-gray-500 mb-3">
           <li>Generates a new temporary password</li>
@@ -193,14 +144,19 @@ export function UserManagementManual() {
             sessions (their current session is revoked)
           </li>
           <li>
-            Requires the user to log in with the temporary password and change
-            it within 3 days
+            Forces the user to log in with the temporary password and change it
+            before they can continue
+          </li>
+          <li>The temporary password must be changed within 3 days</li>
+          <li>
+            The user returns to the normal active flow after completing the
+            change
           </li>
           <li>Does not change the user&apos;s Active or Deactivated status</li>
         </ul>
         <div className="bg-amber-50 border border-amber-100 rounded-lg px-4 py-3 text-xs text-amber-800">
-          <strong>Important:</strong> If the email fails to send, the
-          password is <em>not</em> changed and an error is shown. The user&apos;s
+          <strong>Important:</strong> If the email fails to send, the password
+          is <em>not</em> changed and an error is shown. The user&apos;s
           original password remains active.
         </div>
       </div>

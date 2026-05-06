@@ -1,13 +1,4 @@
-import { Download, Pencil, BrainCircuit } from "lucide-react";
-
-const SECTION_FACTORS = [
-  "Technical Viability",
-  "Financial Viability",
-  "Market Potential",
-  "Management Capability",
-  "Socio-Economic Impact",
-  "Environmental and Health Impact & Gender Sensitivity",
-];
+import { Download, BrainCircuit } from "lucide-react";
 
 export function RecommendationManual() {
   return (
@@ -61,31 +52,8 @@ export function RecommendationManual() {
             <li>
               <strong>Recommendation title and description</strong>
             </li>
+            <li>Action items that can be expanded and edited inline</li>
           </ul>
-
-          <div className="space-y-2 mt-4">
-            {SECTION_FACTORS.map((factor) => (
-              <div
-                key={factor}
-                className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3"
-              >
-                <div className="flex-1 min-w-0">
-                  <div className="mb-1 flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-medium text-slate-500">
-                      {factor}
-                    </span>
-                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">
-                      High Impact
-                    </span>
-                  </div>
-                  <p className="truncate text-xs text-slate-500">
-                    Recommendation description&hellip;
-                  </p>
-                </div>
-                <Pencil className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-              </div>
-            ))}
-          </div>
 
           <div className="mt-4 space-y-2 rounded-lg border border-slate-100 bg-slate-50 p-4 text-xs text-slate-600">
             <p className="text-sm font-semibold text-slate-700">

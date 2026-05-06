@@ -1,8 +1,8 @@
 import { test, expect } from "@playwright/test";
 
 const TEST_USER = {
-  email: "test@dost.gov.ph",
-  password: "TestPass123",
+  email: "evaluator@dost.gov.ph",
+  password: "EvaluatorPass123!!",
 };
 
 test.describe("Feedback End-to-End", () => {
@@ -13,8 +13,11 @@ test.describe("Feedback End-to-End", () => {
       .getByRole("textbox", { name: "Password" })
       .fill(TEST_USER.password);
     await page.getByRole("button", { name: "Log In" }).click();
+    await page
+      .getByRole("button", { name: "Skip" })
+      .click({ timeout: 1000 })
+      .catch(() => {});
     await page.getByRole("link", { name: "AI Prediction" }).click();
-    await page.getByRole("button", { name: "Skip" }).click();
     await page.getByText("Evaluator Feedback").scrollIntoViewIfNeeded();
     await expect(page.getByText("Evaluator Feedback")).toBeVisible();
   });

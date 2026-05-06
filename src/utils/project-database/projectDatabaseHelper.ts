@@ -107,12 +107,6 @@ export function unwrapPaginatedApiResponse<T>(
   throw new Error(`Invalid paginated API response for ${endpoint}`);
 }
 
-export const getSuccessRateColor = (rate: number): string => {
-  if (rate >= 70) return "text-green-600";
-  if (rate >= 40) return "text-accent";
-  return "text-destructive";
-};
-
 // formats budget (number or string) as PHP currency with 2 decimal places
 export function formatBudget(budget: number | string | undefined): string {
   if (!budget) return "";

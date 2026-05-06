@@ -1,29 +1,10 @@
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
-  CheckCircle,
-  XCircle,
-  Mail,
-  Shield,
-  Clock3,
-  MoreVertical,
-  Trash2,
-  UserX,
-  UserCheck,
-  RefreshCw,
-  KeyRound,
-} from "lucide-react";
+import { CheckCircle, XCircle, Mail, Shield, Clock3 } from "lucide-react";
 import type { User } from "@/types/user-management";
-import { useRef, useState } from "react";
-import { useTourSyncedUserActionsMenu } from "@/hooks/user-management/useTourSyncedUserActionsMenu";
+import { useState } from "react";
 import { useAuth } from "@/contexts/auth.context";
+import { UserActionMenu } from "./user-action-menu/UserActionMenu";
 import { UserDetailsDialog } from "@/components/user-management/user-list-items/user-details-dialog/UserDetailsDialog";
 import { DeleteUserDialog } from "@/components/user-management/user-list-items/delete-user-dialog/DeleteUserDialog";
 import { ToggleStatusDialog } from "@/components/user-management/user-list-items/toggle-status-dialog/ToggleStatusDialog";
@@ -48,18 +29,12 @@ export function UserListItem({
 }: UserListItemProps) {
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [confirmStatusOpen, setConfirmStatusOpen] = useState(false);
-  const [confirmResetPasswordOpen, setConfirmResetPasswordOpen] = useState(false);
+  const [confirmResetPasswordOpen, setConfirmResetPasswordOpen] =
+    useState(false);
   const [viewDetailsOpen, setViewDetailsOpen] = useState(false);
-  const userActionsTriggerRef = useRef<HTMLButtonElement>(null);
-  const {
-    open: userActionsMenuOpen,
-    onOpenChange: onUserActionsMenuOpenChange,
-    contentClassName: userActionsMenuContentClassName,
-  } = useTourSyncedUserActionsMenu(userActionsTriggerRef);
+
   const { user: loggedInUser } = useAuth();
   const isCurrentUser = loggedInUser?.id === user.id;
-  const canToggleActivation =
-    user.status === "active" || user.status === "deactivated";
 
   return (
     <>
@@ -217,86 +192,14 @@ export function UserListItem({
             </div>
             <div className="flex shrink-0 items-center gap-2 self-start sm:self-auto">
               {!isCurrentUser && (
-                <DropdownMenu
-                  open={userActionsMenuOpen}
-                  onOpenChange={onUserActionsMenuOpenChange}
-                >
-                  <DropdownMenuTrigger asChild>
-                    <Button
-                      ref={userActionsTriggerRef}
-                      variant="ghost"
-                      size="icon"
-                      className="cursor-pointer hover:bg-slate-100"
-                      disabled={isLoading}
-                      onClick={(event) => event.stopPropagation()}
-                      onKeyDown={(event) => event.stopPropagation()}
-                      data-tour="user-actions"
-                    >
-                      <MoreVertical className="w-4 h-4" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent
-                    align="start"
-                    sideOffset={6}
-                    className={userActionsMenuContentClassName}
-                  >
-                    {user.status === "unverified" && (
-                      <DropdownMenuItem
-                        className="cursor-pointer flex items-center gap-2"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onResendTempPassword(user.id);
-                        }}
-                        disabled={isLoading}
-                      >
-                        <RefreshCw className="w-4 h-4" />
-                        Resend Verification
-                      </DropdownMenuItem>
-                    )}
-                    {canToggleActivation && (
-                      <DropdownMenuItem
-                        className="cursor-pointer flex items-center gap-2"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setConfirmResetPasswordOpen(true);
-                        }}
-                        disabled={isLoading}
-                      >
-                        <KeyRound className="w-4 h-4" /> Reset Password
-                      </DropdownMenuItem>
-                    )}
-                    {canToggleActivation && (
-                      <DropdownMenuItem
-                        className="cursor-pointer flex items-center gap-2"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setConfirmStatusOpen(true);
-                        }}
-                        disabled={isLoading}
-                      >
-                        {user.status === "active" ? (
-                          <>
-                            <UserX className="w-4 h-4" /> Deactivate
-                          </>
-                        ) : (
-                          <>
-                            <UserCheck className="w-4 h-4" /> Activate
-                          </>
-                        )}
-                      </DropdownMenuItem>
-                    )}
-                    <DropdownMenuItem
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setConfirmDeleteOpen(true);
-                      }}
-                      className="flex cursor-pointer items-center gap-2 text-red-600 focus:bg-accent/80 focus:text-red-700"
-                      disabled={isLoading}
-                    >
-                      <Trash2 className="w-4 h-4" /> Delete
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                <UserActionMenu
+                  user={user}
+                  isLoading={isLoading}
+                  onResendTempPassword={onResendTempPassword}
+                  onSetConfirmResetPasswordOpen={setConfirmResetPasswordOpen}
+                  onSetConfirmStatusOpen={setConfirmStatusOpen}
+                  onSetConfirmDeleteOpen={setConfirmDeleteOpen}
+                />
               )}
             </div>
           </>

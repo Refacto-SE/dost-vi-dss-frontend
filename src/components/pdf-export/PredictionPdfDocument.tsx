@@ -91,7 +91,9 @@ export function PredictionPdfDocument({
             </Text>
           </View>
           <View style={styles.tableRow}>
-            <Text style={[styles.tableColKey, styles.textKey]}>Budget</Text>
+            <Text style={[styles.tableColKey, styles.textKey]}>
+              Amount Requested
+            </Text>
             <Text style={[styles.tableColValue, styles.textValue]}>
               {hasPeso && (
                 <Text style={{ fontFamily: "Roboto" }}>{"\u20B1"}</Text>

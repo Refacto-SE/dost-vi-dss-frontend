@@ -140,7 +140,7 @@ export function UploadStatusAlerts({
         <Alert className="min-w-0 border-accent/40 bg-accent/10">
           <FileText className="h-4 w-4 shrink-0 text-accent" />
           <AlertDescription className="min-w-0 text-sm leading-snug wrap-break-word">
-            Supported formats: PDF, DOCX • Max size: 35MB per file
+            Supported formats: PDF, DOCX • Max size: 100MB per file
           </AlertDescription>
         </Alert>
       )}

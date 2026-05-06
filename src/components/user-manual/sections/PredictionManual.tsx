@@ -61,7 +61,7 @@ export function PredictionManual() {
                 "Project Title",
                 "Proponent (company name)",
                 "Sector",
-                "Budget",
+                "Amount Requested",
                 "Analysis Date",
               ].map((field) => (
                 <li key={field} className="flex items-center gap-2">
