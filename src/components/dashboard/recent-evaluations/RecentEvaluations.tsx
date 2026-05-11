@@ -127,7 +127,6 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
                         {evaluation.status_label}
                       </Badge>
                     </div>
-                    words
                   </div>
                 );
               })}
