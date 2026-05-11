@@ -103,12 +103,12 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
                   >
                     <div className="flex-1 min-w-0">
                       <h4 className="text-sm font-medium">
-                        <span className="block break-words whitespace-normal">
+                        <span className="block wrap-break-word whitespace-normal">
                           {formatStr(evaluation.project_title)}
                         </span>
                       </h4>
                       <p className="text-xs text-muted-foreground">
-                        <span className="block break-words whitespace-normal">
+                        <span className="block wrap-break-word whitespace-normal">
                           {formatStr(evaluation.proponent_name)}
                         </span>
                       </p>
@@ -116,7 +116,6 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
                         {formatDate(evaluation.evaluated_at)}
                       </p>
                     </div>
-
                     {/* Score + badge stacked under text on mobile, aligned right on larger screens */}
                     <div className="flex flex-col items-start sm:items-end gap-1 shrink-0">
                       {evaluation.success_score && (
@@ -128,6 +127,7 @@ export function RecentEvaluations({ evaluationList }: RecentEvalProps) {
                         {evaluation.status_label}
                       </Badge>
                     </div>
+                    words
                   </div>
                 );
               })}
