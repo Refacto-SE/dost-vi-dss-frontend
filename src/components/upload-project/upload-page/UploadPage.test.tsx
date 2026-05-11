@@ -10,6 +10,8 @@ const testSpies = vi.hoisted(() => ({
   useUploadNavigationGuard: vi.fn(),
   shouldShowTour: vi.fn(),
   markPageTourDone: vi.fn(),
+  setIsUploading: vi.fn(),
+  setUploadProgress: vi.fn(),
   handleSubmit: vi.fn((event?: { preventDefault?: () => void }) => {
     event?.preventDefault?.();
   }),
@@ -44,8 +46,17 @@ vi.mock("./hooks/useEvaluationProgressTimeline", () => ({
 }));
 
 vi.mock("./hooks/useUploadNavigationGuard", () => ({
-  useUploadNavigationGuard: (step: string) =>
-    testSpies.useUploadNavigationGuard(step),
+  useUploadNavigationGuard: (step: string, onBeforeLeave?: () => void) =>
+    testSpies.useUploadNavigationGuard(step, onBeforeLeave),
+}));
+
+vi.mock("@/contexts/upload.context", () => ({
+  useUpload: () => ({
+    setIsUploading: testSpies.setIsUploading,
+    setUploadProgress: testSpies.setUploadProgress,
+    isUploading: false,
+    uploadProgress: 0,
+  }),
 }));
 
 vi.mock("@/hooks/useOnboardingTour", () => ({
@@ -90,6 +101,11 @@ describe("UploadPage", () => {
     vi.clearAllMocks();
     testSpies.shouldShowTour.mockReturnValue(false);
     testSpies.useUploadPageController.mockReturnValue(makeControllerState());
+    testSpies.useUploadNavigationGuard.mockReturnValue({
+      showGuardDialog: false,
+      onConfirmLeave: vi.fn(),
+      onCancelLeave: vi.fn(),
+    });
   });
 
   it("passes controller data into the page and shows the upload tour when needed", () => {
@@ -109,7 +125,8 @@ describe("UploadPage", () => {
       setUploadProgress: controller.setUploadProgress,
     });
     expect(testSpies.useUploadNavigationGuard).toHaveBeenCalledWith(
-      "evaluating"
+      "evaluating",
+      expect.any(Function)
     );
 
     const cardProps = testSpies.uploadDocumentsCard.mock.calls[0]?.[0] as {

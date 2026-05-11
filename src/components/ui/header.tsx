@@ -2,6 +2,7 @@
 
 import { PanelsLeftBottom, CircleHelp } from "lucide-react";
 import { useSidebar } from "@/components/ui/sidebar";
+import { useUpload } from "@/contexts/upload.context";
 import Link from "next/link";
 import {
   Tooltip,
@@ -12,6 +13,13 @@ import {
 
 export default function Header() {
   const { state, toggleSidebar, isMobile } = useSidebar();
+  const { isUploading } = useUpload();
+
+  const handleManualClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (isUploading) {
+      event.preventDefault();
+    }
+  };
 
   return (
     <header className="flex w-full min-w-0 items-center justify-between border-b-0 bg-transparent px-4 py-2">
@@ -47,7 +55,19 @@ export default function Header() {
             <TooltipTrigger asChild>
               <Link
                 href="/user-manual"
-                className="cursor-pointer rounded-full p-2 text-slate-500 transition-colors duration-200 hover:bg-slate-100 hover:text-blue-700 focus-visible:ring-2 focus-visible:ring-blue-500"
+                onClick={handleManualClick}
+                aria-disabled={isUploading}
+                tabIndex={isUploading ? -1 : 0}
+                title={
+                  isUploading
+                    ? "User manual is unavailable during upload/evaluation"
+                    : "User Manual"
+                }
+                className={`rounded-full p-2 text-slate-500 transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                  isUploading
+                    ? "cursor-not-allowed opacity-50"
+                    : "cursor-pointer hover:bg-slate-100 hover:text-blue-700"
+                }`}
                 aria-label="User Manual"
               >
                 <CircleHelp className="h-6 w-6" />
