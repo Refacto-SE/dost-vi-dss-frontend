@@ -52,6 +52,7 @@ export function ProjectListItemComponent({
     try {
       await deleteProject.mutateAsync(project.id);
       setIsDeleteDialogOpen(false);
+      toast.success("Project deleted successfully.");
     } catch (error) {
       console.error("Failed to delete project:", error);
       toast.error("Failed to delete project. Please try again.");

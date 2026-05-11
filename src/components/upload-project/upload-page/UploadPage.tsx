@@ -1,4 +1,5 @@
 "use client";
+import { useCallback } from "react";
 import { UploadPageHeader } from "@/components/upload-project/upload-header";
 import { UploadPageTour } from "@/components/upload-project/upload-page-tour";
 import { UploadDocumentsCard } from "./components/UploadDocumentsCard";
@@ -6,6 +7,8 @@ import { useUploadPageController } from "./hooks/useUploadPageController";
 import { useEvaluationProgressTimeline } from "./hooks/useEvaluationProgressTimeline";
 import { useUploadNavigationGuard } from "./hooks/useUploadNavigationGuard";
 import { useOnboardingTour } from "@/hooks/useOnboardingTour";
+import { ConfirmationDialog } from "@/components/ui/confirmation-dialog";
+import { useUpload } from "@/contexts/upload.context";
 
 export function UploadPage() {
   const { shouldShowTour, markPageTourDone } = useOnboardingTour();
@@ -32,7 +35,17 @@ export function UploadPage() {
     setUploadProgress,
   });
 
-  useUploadNavigationGuard(uploadStepInfo.step);
+  const { setIsUploading } = useUpload();
+
+  const handleBeforeLeave = useCallback(() => {
+    // The backend call is still running, but we release the UI lock
+    // immediately so the sidebar/logout are usable on the next page.
+    setIsUploading(false);
+    setUploadProgress(0);
+  }, [setIsUploading, setUploadProgress]);
+
+  const { showGuardDialog, onConfirmLeave, onCancelLeave } =
+    useUploadNavigationGuard(uploadStepInfo.step, handleBeforeLeave);
 
   return (
     <div className="mx-auto max-w-5xl space-y-3">
@@ -55,6 +68,16 @@ export function UploadPage() {
           />
         </form>
       </div>
+
+      <ConfirmationDialog
+        open={showGuardDialog}
+        onOpenChange={(open) => {
+          if (!open) onCancelLeave();
+        }}
+        title="Leave while evaluation is in progress?"
+        description="Evaluation is in progress. Leaving now will interrupt the current process and reset this evaluation. Are you sure you want to go back?"
+        onConfirm={onConfirmLeave}
+      />
     </div>
   );
 }

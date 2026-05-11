@@ -19,6 +19,7 @@ import { LogoutDialog } from "@/components/ui/logout-dialog";
 import { useLogout } from "@/hooks/auth";
 import { useSettingsProfile } from "@/hooks/settings";
 import { Badge } from "@/components/ui/badge";
+import { useUpload } from "@/contexts/upload.context";
 
 type SidebarUserFooterProps = {
   expanded: boolean;
@@ -27,7 +28,10 @@ type SidebarUserFooterProps = {
 export function SidebarUserFooter({ expanded }: SidebarUserFooterProps) {
   const { data: user, isLoading } = useSettingsProfile();
   const { mutate: logout, isPending: isLoggingOut } = useLogout();
+  const { isUploading } = useUpload();
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
+
+  const isLogoutDisabled = isLoggingOut || isUploading;
 
   const handleLogoutConfirm = () => {
     logout();
@@ -82,12 +86,14 @@ export function SidebarUserFooter({ expanded }: SidebarUserFooterProps) {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <SidebarMenuButton
+                      disabled={isLogoutDisabled}
+                      aria-label="Account menu"
                       className="
                         h-7! w-7! p-0! rounded-full
                         group-data-[collapsible=icon]:h-7! group-data-[collapsible=icon]:w-7! group-data-[collapsible=icon]:p-0!
                         group-data-[collapsible=icon]:bg-transparent! group-data-[collapsible=icon]:hover:bg-transparent!
                         group-data-[collapsible=icon]:data-[state=open]:bg-transparent!
-                        cursor-pointer
+                        cursor-pointer disabled:cursor-not-allowed
                       "
                     >
                       <UserProfile
@@ -122,7 +128,7 @@ export function SidebarUserFooter({ expanded }: SidebarUserFooterProps) {
 
                     <DropdownMenuItem
                       onClick={() => setShowLogoutDialog(true)}
-                      disabled={isLoggingOut}
+                      disabled={isLogoutDisabled}
                       className="cursor-pointer text-red-600 focus:bg-red-50 focus:text-red-600"
                     >
                       <LogOut className="mr-2 h-4 w-4" />
@@ -159,10 +165,16 @@ export function SidebarUserFooter({ expanded }: SidebarUserFooterProps) {
               <button
                 type="button"
                 onClick={() => setShowLogoutDialog(true)}
-                disabled={isLoggingOut}
+                disabled={isLogoutDisabled}
                 className="inline-flex h-7 w-7 items-center justify-center rounded-md text-red-600 hover:bg-red-50 focus-visible:ring-2 focus-visible:ring-red-300 disabled:opacity-50"
                 aria-label="Log out"
-                title={isLoggingOut ? "Logging out..." : "Log out"}
+                title={
+                  isUploading
+                    ? "Logout is unavailable during upload/evaluation"
+                    : isLoggingOut
+                      ? "Logging out..."
+                      : "Log out"
+                }
               >
                 <LogOut className="h-3.5 w-3.5" />
               </button>
