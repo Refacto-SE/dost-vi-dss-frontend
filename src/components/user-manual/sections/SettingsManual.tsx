@@ -123,11 +123,10 @@ export function SettingsManual() {
           </p>
 
           <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-xs text-amber-800">
-            <strong>Important:</strong> Saving new thresholds{" "}
-            <strong>retroactively re-classifies ALL existing projects</strong>{" "}
-            based on their existing success scores. This does{" "}
-            <strong>not</strong> re-evaluate projects &mdash; only re-labels
-            them.
+            <strong>Important:</strong> Saving new thresholds only affects{" "}
+            <strong>future project uploads</strong>. Existing projects already
+            in the database are <strong>not</strong> re-classified — their
+            current labels remain unchanged.
           </div>
         </div>
       </div>
@@ -266,9 +265,8 @@ export function SettingsManual() {
         <Lightbulb className="w-4 h-4 mt-0.5 shrink-0" />
         <span>
           Changes to <strong>Success Rate Classification</strong> thresholds
-          affect how project badges are displayed across the entire platform
-          &mdash; including the Dashboard, Projects Database, and AI Prediction
-          page. All existing projects are retroactively re-classified.
+          apply to <strong>new project uploads only</strong>. Projects already
+          in the database keep their existing classification labels.
         </span>
       </div>
     </div>
